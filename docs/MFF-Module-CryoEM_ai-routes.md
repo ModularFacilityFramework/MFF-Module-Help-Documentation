@@ -1,6 +1,6 @@
 # CryoEM module: routes for the AI module
 
-Module `cryoem`, v0.1.101. The CryoEM module serves the module `ai` (a call with `req.delegatedFrom === 'ai'`, made with `callModuleAsUser`) under `/external`. See `docs/MFF-Core_module-core-api.md` for delegated calls.
+Module `cryoem`, v0.1.103. The CryoEM module serves the module `ai` (a call with `req.delegatedFrom === 'ai'`, made with `callModuleAsUser`) under `/external`. See `docs/MFF-Core_module-core-api.md` for delegated calls.
 
 - The module's manifest has `actsAsUsers: true` and `"optionalCalls": ["ai"]` (core v0.1.316 or later). They are used to read the person's GPU limit from the `slurm` module when an AI chat starts an export or a single job, and to check the person's click with the `ai` module.
 - Rights are checked by CryoEM itself, with `coreApi.hasPage`, for the person the AI acts for.
@@ -35,6 +35,13 @@ Read only, for the AI module only (from 0.1.101).
 
 `GET /external/microscope-evidence?dataset=<id>` needs the Raw data right. `GET /external/microscope-evidence?project=P..&workspace=W..[&job=J..]` needs the export right; the dataset's own files are read only if the person also has the Raw data right.
 
-It answers `{ microscopes, evidence: [{ source, file, field, value, unit, note? }], problems, dataset | imports + datasets }`. The sources are `epu_session_xml`, `epu_movie_xml`, `movie_header`, `cryosparc_import` and `dataset_record`. It gives file names only, never a path or a host name. Nothing is guessed: what is missing appears in `problems`.
+It answers `{ microscopes, evidence: [{ source, file, field, value, unit, note? }], problems, dataset | imports + datasets }`. The sources are `epu_session_xml`, `epu_movie_xml`, `movie_header`, `gain_file`, `document`, `cryosparc_import` and `dataset_record` (`gain_file` and `document` were added in 0.1.102 and 0.1.103; the fields below were extended then too). It gives file names only, never a path or a host name, and no serial numbers or gain paths. Nothing is guessed: what is missing appears in `problems`.
 
-**Setting `MODULE_CRYOEM_MICROSCOPES`** (optional, in the backend's `.env`, JSON): a list of `{ name (required), model, instrumentModels[], instrumentIds[], voltagesKv[], detectors[], csMm }`, up to 20 entries, so that the AI can say which microscope the data came from. Unset: the AI is told there is no list. There is no schema change and no new table.
+What each source gives (`field` values):
+- `epu_session_xml`: also `software/EpuVersion` and `camera/Name` (from 0.1.102).
+- `epu_movie_xml`: `software/EpuVersion`; `optics/NominalMagnification`; `camera/Name`, `camera/CameraLocation`, `camera/ReadoutArea` (width x height), `camera/Binning` (x, y), `camera/SuperResolutionFactor`, `camera/ExposureTime`, `camera/DarkGainCorrection`, `camera/ElectronCountingEnabled`, `camera/EnableCompression`, `camera/NumberOffractions`; `custom/DetectorCommercialName`, `custom/BinaryResult.Detector`, `custom/DoseOnCamera`; `detector/CommercialName`, `detector/ElectronCounted`, `detector/FrameRate`, `detector/TotalDose`, `detector/DoseRate`, `detector/CountsToElectrons` (the `note` is the matching `Detectors[name]` entry); `filter/EnergySelectionSlitInserted`, `filter/EnergySelectionSlitWidth`, `filter/EnergyShift`.
+- `movie_header`: `format`, `image_width`, `image_height`, `frames` (counted from image directories, EER too), `cameraName`, `numberOfFrames` (EER metadata), `bits_per_sample`, `compression`, `pixelSize`, `sensorPixelSize.width`.
+- `gain_file`: `gain` (the file's extension), `gain_width`, `gain_height`, `gain_bits_per_sample`.
+- `document`: field `line`: lines of up to 3 collection-parameters `.docx` or `.txt` files in the dataset that mention the microscope, camera, kV, pixel size, magnification, dose, exposure, frames, EPU or a date. Lines with e-mail addresses are dropped.
+
+**Setting `MODULE_CRYOEM_MICROSCOPES`** (optional, in the backend's `.env`, JSON): a list of `{ name (required), model, instrumentModels[], instrumentIds[], voltagesKv[], detectors[], csMm }`, and optionally `cameras [{ name, model, readout }]`, `epuVersions` (strings), `pixelSizesA` (numbers) and `magnifications` (numbers), up to 20 entries, so that the AI can say which microscope the data came from. The optional lists come back as given (validated), `[]` if absent. Unset: the AI is told there is no list. There is no schema change and no new table.
