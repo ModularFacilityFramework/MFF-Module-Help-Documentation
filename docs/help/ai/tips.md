@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 06/12/2026
 ---
 
 ## common
@@ -51,3 +51,4 @@ updated: 04/12/2026
 - always_on: Skill groups offered in every chat without a button. General by default.
 - tool_risk: What a tool can do: read only, make new files, or read the person's MFF data.
 - limits: Changes apply to everyone at once. Each limit has a default and a range.
+- skill_tools_missing: This skill needs tools that are not installed or are switched off, so the AI cannot follow all its steps and tells people so. Install and switch them on in Setup → Tools.

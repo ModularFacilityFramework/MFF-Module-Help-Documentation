@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 05/12/2026
+updated: 06/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
@@ -35,6 +35,7 @@ The text that tells the AI who it is, what its field is, what to decline and the
 Skills are short written instructions the AI follows for one kind of task.
 - Write a new skill, or edit, test, switch on or off an existing one. A skill can belong to groups (for example cryoEM, MX), have a shortcut command, and say when to use it.
 - **Add** brings in a ready-made skill that comes with the module. **Update** appears when the module has a newer text of a skill you already have.
+- A yellow note above the list, and "n tools missing" under a skill's state, show when a skill that is on needs tools that are not installed or are switched off. Install and switch them on in **Setup → Tools**: a skill never switches tools on by itself.
 - **History** keeps every saved version of a skill, and can restore one.
 - **Groups always on** lists the skill groups offered in every chat without a button. "General" by default.
 - Only a model that can use tools uses skills.
