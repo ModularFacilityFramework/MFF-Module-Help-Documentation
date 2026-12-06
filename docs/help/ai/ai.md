@@ -84,6 +84,17 @@ Ask which microscope or camera recorded a dataset or a cryoSPARC workspace, or t
 
 The AI does this before writing materials and methods, pipelines or anything that depends on the microscope. If it cannot tell, it writes [to check: microscope] or [to check: detector].
 
+### Help with cryo-EM processing {#cryoem-help}
+With **Use cryoEM skills** on, ask about your own cryoSPARC jobs or a processing problem:
+- `/diagnose` and the project and job (for example `/diagnose P67 J84`): reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
+- `/params`: box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
+- `/assess`: whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.
+- Without a job number, you still get an answer first, from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101. The AI then offers to check your job.
+
+Every answer links the forum posts and guide pages it used, with their dates. Old forum answers may be about an older cryoSPARC version.
+
+In 0.1.71–0.1.73 the microscope and camera are checked by the system itself when you ask about them, including when you ask it to try again. The verdicts are listed under the answer.
+
 ### Writing help {#writing}
 Ask for materials and methods, a paper section, a grant section or a validation table. The AI gathers the facts from your facility records first, writes a full draft, and marks every fact it could not check as **[to check]**. It then lists those items so you can fill them in. References are taken only from database or literature searches, never from memory.
 

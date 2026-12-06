@@ -4,6 +4,10 @@ audience: all
 updated: 06/12/2026
 ---
 
+## 06/12/2026 (version 0.1.77)
+- Better cryo-EM help: /diagnose, /params and /assess on your own cryoSPARC jobs, with answers sourced from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101.
+- Questions about the microscope or camera are checked against your data's records by the system before the AI answers.
+
 ## 06/12/2026 (version 0.1.70)
 - The AI tells which microscope and camera recorded your data: confirmed from the files, or inferred from clues and labelled as inferred, never guessed. New shortcuts: /microscope and /camera.
 - Answers that name a microscope, camera or site the records do not support get a note.
