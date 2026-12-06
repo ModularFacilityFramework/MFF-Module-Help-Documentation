@@ -86,6 +86,8 @@ All names start `MODULE_CRYOEM_CRYOSPARC_`:
 | `ACTIONS` | actions switched on: `detach`, `clear`, `delete` (also covers Delete records). **Empty: all off** |
 | `TEST_PATH` | one throwaway project's folder, where actions work while not switched on. Remove after testing |
 
+Another setting does not use this prefix: `MODULE_CRYOEM_MICROSCOPES` (module 0.1.101, optional; see `MFF-Module-CryoEM_ai-routes.md`).
+
 Apart from `GROUP_FOLDERS`, no folder or disc is a setting: the folder rules are fixed. **Updating to 0.1.59:** apply the schema (a new column on `cryoem_cs_folders`). Old `ROOTS`, `MOUNTS` and `EXCLUDE` lines do nothing and can be deleted. The tables `cryoem_places` and `cryoem_rd_state` are no longer used; MFF-core never drops a table, so an existing database keeps them until an administrator drops them by hand. A folder that was only on the list of folders where files may be removed is no longer searched: add it with "Add folder" if it holds projects cryoSPARC has no record of.
 
 The module makes only the cryoSPARC calls it needs. More about this account: see the internal notes.

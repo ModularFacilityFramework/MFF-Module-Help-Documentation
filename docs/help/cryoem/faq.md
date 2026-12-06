@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 05/12/2026
+updated: 06/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
@@ -45,3 +45,6 @@ Where the AI chat is installed it can queue one cryoSPARC job at a time for you,
 - The AI chat never stops, clears, deletes, moves, copies or shares anything. If a job could not be queued, you are told, and a job that was already made stays in the workspace, not queued.
 - At present only the person whose cryoSPARC account MFF itself uses can queue jobs this way. Others are told so.
 - The chat can also read a job's results: its state, numbers of particles, resolution, FSC and B-factor, where cryoSPARC has them.
+
+## Can the AI chat tell which microscope my data came from? {#ai-microscope}
+It reads what the data's own files say and tells you what it found. It does not guess.
