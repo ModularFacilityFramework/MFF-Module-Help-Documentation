@@ -21,6 +21,7 @@ The tools the AI may use: web search, files, structures, cryoSPARC, publications
 - Switch each tool on or off. A tool that works with MFF data always works with the asking person's own rights.
 - Below: the MFF documents the AI can read, and who may read each.
 - The cryoSPARC job tools (job types, plan, start, results) need the CryoEM module 0.1.100 or later. The start tool queues jobs only after the person's click.
+- **Cryo-EM: which microscope** and **Cryo-EM: which camera** read the data's own records through the CryoEM module (0.1.103 or later). They match them against the facility's microscopes, set in the CryoEM module's MICROSCOPES setting.
 
 ## Tool servers {#toolservers}
 Outside tool servers and the tools each one offers. Add a server, switch it on or off, choose which of its tools are used, or remove it.

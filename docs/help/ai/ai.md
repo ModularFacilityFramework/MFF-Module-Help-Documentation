@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 05/12/2026
+updated: 06/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -73,6 +73,16 @@ Good to know:
 - At most 4 jobs started by the AI can be queued or running for you at once.
 - Only the person whose cryoSPARC account MFF signs in with can queue jobs; others can read.
 - **2D classes:** the AI cannot see the class pictures. Look at them in cryoSPARC (the AI gives the link) and tell it the class numbers to keep. The numbers start at 0; check that they match the class cards.
+
+### Which microscope and camera {#microscope}
+Ask which microscope or camera recorded a dataset or a cryoSPARC workspace, or type `/microscope` or `/camera` and the dataset name. The AI answers from the data's own records, never from titles or guesses:
+- **Confirmed**: the movie files from EPU name the microscope or camera. The answer says which field and file.
+- **Inferred**: no file names it, so clues point to it: the voltage, the movie frame size, the gain file, the EPU version, the pixel size and magnification, the collection document next to the data. The answer names each clue and how sure it is (high, medium, low).
+- **Cannot tell**: the clues leave more than one, and the answer lists the ones left.
+- Anything that does not fit (a voltage the microscope does not use, a camera never seen on it) is shown as a contradiction.
+- If an answer names a microscope, camera or site that the records do not support, a note under the answer says so.
+
+The AI does this before writing materials and methods, pipelines or anything that depends on the microscope. If it cannot tell, it writes [to check: microscope] or [to check: detector].
 
 ### Writing help {#writing}
 Ask for materials and methods, a paper section, a grant section or a validation table. The AI gathers the facts from your facility records first, writes a full draft, and marks every fact it could not check as **[to check]**. It then lists those items so you can fill them in. References are taken only from database or literature searches, never from memory.

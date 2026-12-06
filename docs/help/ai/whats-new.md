@@ -4,6 +4,10 @@ audience: all
 updated: 06/12/2026
 ---
 
+## 06/12/2026 (version 0.1.70)
+- The AI tells which microscope and camera recorded your data: confirmed from the files, or inferred from clues and labelled as inferred, never guessed. New shortcuts: /microscope and /camera.
+- Answers that name a microscope, camera or site the records do not support get a note.
+
 ## 06/12/2026 (version 0.1.63)
 - Setup → Skills warns when a skill that is on needs tools that are not installed or are switched off.
 - When the AI cannot use a tool a skill needs, it says why (not installed, switched off, not for your role or level) and that tools are switched on in the AI module's Setup → Tools.
