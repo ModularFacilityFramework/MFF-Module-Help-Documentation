@@ -33,5 +33,12 @@ Under **Data collection**, **Read values from the files** fills in what the data
 
 A dataset's folder, values and records are shown only to people who may see the sample's project, or who have the EPU import or Raw data right. Others see its sample, kind and dates.
 
+## Results {#results}
+One line per dataset (add the datasets on Data first). People who manage experiments press **Details**, choose the cryoSPARC project and the **final job**, and press **Use this job**. The projects the dataset was sent to from MFF are offered; with the cryoSPARC right every project is, for data sent to cryoSPARC another way.
+
+MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, particles, micrographs, box and pixel size, symmetry, defocus range and cryoSPARC version. If the chosen job does not hold a resolution itself (for example local resolution), the one of the refinement before it is shown, and the page says so. A figure cryoSPARC does not record shows **not recorded**.
+
+**Read again** reads the job afresh, **Choose another job** replaces it, **Remove choice** forgets it. Nothing in cryoSPARC is changed. Results are shown only to people who may see the sample's project.
+
 ## Facilities {#facilities}
 Kept by people who manage experiments. Name, microscopes (one per line), acknowledgement wording (used later in the methods text), whether it is our own, and which eBIC parts it uses. A facility is retired rather than deleted: it is no longer offered for new experiments and stays on old ones.

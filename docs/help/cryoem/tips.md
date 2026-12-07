@@ -28,6 +28,7 @@
 - acknowledgement: The wording this facility asks for in publications. It is copied as written.
 - downloaded: When MFF first saw the data on our server, which can be later than the transfer itself. A typed date replaces it.
 - typed_dates: Fill only what MFF did not record or recorded wrongly. Empty keeps MFF's own date.
+- final_job: The job that made the map you report, usually the last refinement. Its figures and the jobs before it feed the methods text.
 
 ## epu
 - state: How far the session has come: arrived, imported, copied, in Raw data.

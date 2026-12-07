@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.116)
+- Experiments have a Results sub-tab: choose the final cryoSPARC job of each dataset and see its figures.
+
 ## 07/12/2026 (version 0.1.115)
 - Experiments have a Data sub-tab: each dataset with its download, copy and cryoSPARC dates and its data collection values.
 
