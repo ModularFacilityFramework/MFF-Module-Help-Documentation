@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.79)
+- New Modelling (ABCFold) tab: shortlist the folds of a screen and model them with ABCFold.
+
 ## 07/12/2026 (version 0.1.78)
 - A finished screen with stopped folds has a **Continue the N stopped folds** button.
 <!-- staff -->
