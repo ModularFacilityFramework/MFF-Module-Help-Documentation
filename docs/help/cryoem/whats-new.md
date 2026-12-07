@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.117)
+- Experiments have a Methods sub-tab: a data collection table, the Materials and methods text, and Write with AI.
+
 ## 07/12/2026 (version 0.1.116)
 - Experiments have a Results sub-tab: choose the final cryoSPARC job of each dataset and see its figures.
 

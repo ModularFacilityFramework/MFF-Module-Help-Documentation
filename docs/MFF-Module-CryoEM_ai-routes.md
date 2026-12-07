@@ -1,6 +1,6 @@
 # CryoEM module: routes for the AI module
 
-Module `cryoem`, v0.1.107. The CryoEM module serves the module `ai` (a call with `req.delegatedFrom === 'ai'`, made with `callModuleAsUser`) under `/external`. See `docs/MFF-Core_module-core-api.md` for delegated calls.
+Module `cryoem`, v0.1.117. The CryoEM module serves the module `ai` (a call with `req.delegatedFrom === 'ai'`, made with `callModuleAsUser`) under `/external`. See `docs/MFF-Core_module-core-api.md` for delegated calls.
 
 - The module's manifest has `actsAsUsers: true` and `"optionalCalls": ["ai"]` (core v0.1.316 or later). They are used to read the person's GPU limit from the `slurm` module when an AI chat starts an export or a single job, and to check the person's click with the `ai` module.
 - Rights are checked by CryoEM itself, with `coreApi.hasPage`, for the person the AI acts for.
@@ -49,3 +49,12 @@ What each source gives (`field` values):
 - `document`: field `line`: lines of up to 3 collection-parameters `.docx` or `.txt` files in the dataset that mention the microscope, camera, kV, pixel size, magnification, dose, exposure, frames, EPU or a date. Lines with e-mail addresses are dropped.
 
 **Setting `MODULE_CRYOEM_MICROSCOPES`** (optional, in the backend's `.env`, JSON): a list of `{ name (required), model, instrumentModels[], instrumentIds[], voltagesKv[], detectors[], csMm }`, and optionally `cameras [{ name, model, readout }]`, `epuVersions` (strings), `pixelSizesA` (numbers) and `magnifications` (numbers), up to 20 entries, so that the AI can say which microscope the data came from. The optional lists come back as given (validated), `[]` if absent. Unset: the AI is told there is no list. There is no schema change and no new table.
+
+## Experiments: methods facts (0.1.117 on)
+Code: `backend/experiments/methods.js`, `backend/experiments/chain.js`. Read only, AI only; the person needs `experiments` or `experiments_manage`. The experiments themselves: `docs/MFF-Module-CryoEM_experiments.md`.
+
+- `GET /external/experiments`: `{ experiments: [{ id, title, visit, facility, startDate, status }] }`, newest first, 200 at most.
+- `GET /external/experiments/:id/methods-facts[?line=<lineId>]`: `{ experiment: { id, title, facility: { name, acknowledgement }, visit, startDate, endDate, microscope }, samples: [{ lineId, name, restricted, facts }], datasets: [{ id, lineId, label, kind, facts, processing: { project, workspace, finalJob } | null }] }`. A fact is `{ key, label, value, unit, source, status: "recorded" | "entered" | "missing" }`. Without `line`: the samples taken forward or with a dataset (while there is neither, all not ruled out). `restricted` marks a sample whose project the person cannot see; its datasets then have no `processing`.
+- `GET /external/cryosparc/projects/:p/jobs/:j/chain`: `{ version, jobs: [{ uid, type, title, version, completedAt, params: [{ name, title, value, isDefault }], counts, inputs, pixelA? }], motion: { doseWeighting, eerFractions, gainRef } }`. Only for a job chosen as the final job of a dataset the person may see (else 403 `not_final`). Settings naming files or folders are left out.
+
+The other direction: **Write with AI** calls the AI module's `POST /external/drafts` with `{ kind: "methods", experimentId, lineId? }`, then `GET` and `DELETE /external/drafts/:id` as the same person.

@@ -40,5 +40,18 @@ MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, parti
 
 **Read again** reads the job afresh, **Choose another job** replaces it, **Remove choice** forgets it. Nothing in cryoSPARC is changed. Results are shown only to people who may see the sample's project.
 
+## Methods {#methods}
+**Text of** chooses the whole experiment or one sample; each has its own text.
+
+**Data collection** is a table built from the datasets (one column per dataset), with no AI. **missing** means nothing recorded or typed that value: add it on the Data sub-tab.
+
+**Materials and methods** is the text. People who manage experiments can type it and press **Save**, or press **Write with AI**. The AI writes from what the experiment holds: facility and its acknowledgement wording, grid preparation, data collection values and the cryoSPARC jobs behind each final map. It usually takes a few minutes, longer when it is busy. You can leave the page: the draft arrives there when you next open it, and is kept 30 days if you do not.
+
+If there is already text, a new draft does not replace it: it waits above the box, and you choose **Use this draft** or **Discard draft**.
+
+A value nobody recorded appears as **[to check: …]**. Check every sentence of a draft before using it.
+
+The text about a sample is shown only to people who may see its project; the whole-experiment text only to people who may see all of them.
+
 ## Facilities {#facilities}
 Kept by people who manage experiments. Name, microscopes (one per line), acknowledgement wording (used later in the methods text), whether it is our own, and which eBIC parts it uses. A facility is retired rather than deleted: it is no longer offered for new experiments and stays on old ones.

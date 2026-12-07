@@ -10,6 +10,9 @@ Tabs are shown only to people who have access. Ask facility staff.
 ## Where is the Proposal tab? {#proposal-tab}
 It is now called **Forms**. Ask facility staff for the Forms right if you do not see it. Your old proposals are all there.
 
+## Why does the methods text say [to check]? {#methods-to-check}
+No record holds that value. Type it on the Data sub-tab (or the sample's grid preparation) and ask for a new draft, or correct the text yourself.
+
 ## Does Detach delete the form? {#detach-form}
 No. **Detach**, on an experiment's Forms sub-tab, only removes the link. The form is kept.
 
