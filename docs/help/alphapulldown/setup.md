@@ -1,0 +1,40 @@
+---
+title: Setup
+audience: all
+updated: 07/12/2026
+---
+
+Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
+
+## Environment {#environment}
+- **Environment manager** and **Environment name**: the software environment the jobs use. Keep the defaults unless facility staff tell you otherwise.
+- **Template cut-off date (DD/MM/YYYY)**: structure templates released after this date are not used. It is used only the first time features are built for a proteome. After that the proteome's existing set keeps its date; staff move the cut-off by changing the feature set tag in the library settings. It is today unless you set one.
+- **Mail type**: optional, which job events send you an email, for example END,FAIL.
+
+## Resources per protein {#resources}
+What is asked of the cluster for each protein searched: **Partition** (**cpu** unless you change it; blank also means cpu), **CPUs**, **Memory** and **Wall time**. **Proteins searched at once** multiplies these.
+
+**Precompute features** does not use these: it has the facility's own settings.
+
+## Limits {#limits}
+- **Prediction jobs in flight at once**.
+- **Warn when a complex is longer than (aa)**.
+
+## From your account {#account}
+Your account, email and workspace folder are shown for information and cannot be changed here.
+
+## Saving {#save}
+Press **Save settings**. These settings are yours alone.
+
+## If something goes wrong {#problems}
+- **Your workspace storage isn't available**: contact an administrator.
+- A message that the databases folder is **not set**: tell facility staff.
+- **Template cut-off date must be a real date**: write it as day, month, year.
+
+<!-- staff -->
+## Shared library (staff) {#for-staff}
+Only developers and administrators see this section. **Feature set tag** is part of the name of every feature set. Change it whenever the genetic databases or the AlphaPulldown software are updated, so features built the old and the new way are kept apart. Press **Save library settings**.
+
+## Precompute service (staff) {#for-staff-service}
+Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.
+<!-- /staff -->

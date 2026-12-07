@@ -1,0 +1,81 @@
+---
+title: What's new
+audience: all
+updated: 07/12/2026
+---
+
+## 07/12/2026 (version 0.1.136)
+- Methods drafts from CryoEM's **Write with AI** are tidier. They start at the first heading and always have an Acknowledgements part. Values that were not recorded are left out cleanly, or marked [to check].
+- The processing paragraph names each cryoSPARC job as cryoSPARC does, in the order you ran them. It gives each setting with its unit (for example a particle diameter in Å).
+- If the AI cannot read a record for the draft, it marks those values [to check]. It does not look for them elsewhere.
+- The chat page keeps its full height when the help panel is open beside it.
+
+## 07/12/2026 (version 0.1.133)
+- The AI can write the Materials and methods text of a CryoEM experiment (Write with AI on the experiment's Methods tab, when CryoEM offers it). Missing values are marked [to check], and the text arrives in the page by itself.
+
+## 07/12/2026 (version 0.1.114)
+- Ask about a failed or stuck cryoSPARC job without its number: the AI finds your recent problem jobs itself and answers faster.
+- If none of your jobs matches, the AI still gives the usual causes and fixes, with their sources. It asks for the project and job once, at the end.
+- cryoSPARC answers name settings only as cryoSPARC shows them (for example "Extraction box size (pix)"). They say where a fact about your sample or microscope comes from (for example "the workspace title says ...").
+- Answers are shorter: no repeated sentences, and at most one question at the end.
+
+## 07/12/2026 (version 0.1.100)
+- Cryo-EM answers are checked before you see them: box, crop, pixel and Nyquist numbers are computed by MFF, wrong comparisons are corrected, and links and microscope or camera claims are checked against what was read.
+- /diagnose, /params and /assess always search the cryoSPARC forum and guide, and give an answer before asking you for a job number.
+
+## 06/12/2026 (version 0.1.77)
+- Better cryo-EM help: /diagnose, /params and /assess on your own cryoSPARC jobs, with answers sourced from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101.
+- Questions about the microscope or camera are checked against your data's records by the system before the AI answers.
+
+## 06/12/2026 (version 0.1.70)
+- The AI tells which microscope and camera recorded your data: confirmed from the files, or inferred from clues and labelled as inferred, never guessed. New shortcuts: /microscope and /camera.
+- Answers that name a microscope, camera or site the records do not support get a note.
+
+## 06/12/2026 (version 0.1.63)
+- Setup → Skills warns when a skill that is on needs tools that are not installed or are switched off.
+- When the AI cannot use a tool a skill needs, it says why (not installed, switched off, not for your role or level) and that tools are switched on in the AI module's Setup → Tools.
+
+## 05/12/2026 (version 0.1.61)
+- The AI can run cryoSPARC jobs for you, one at a time and only after your click: picking, 2D classes, ab initio, refinement, CTF refinement and local resolution. New shortcuts: /pick, /refine, /validate, /literature.
+- It reads a job's results (resolution, FSC, B-factor, particles, 2D classes) and compares them with reference numbers.
+
+## 04/12/2026 (version 0.1.58)
+- The AI services on the GPU server can now require a key, and the cryoSPARC web address is a setting.
+
+## 04/12/2026 (version 0.1.57)
+- Help: a "?" next to tabs and sections opens this help at the right place, and small tips explain the controls and table columns.
+
+## 03/12/2026 (version 0.1.56)
+- The AI tab follows MFF's new look, including dark mode.
+- The chat uses the whole window, and the AI tab can go into Focus mode.
+
+## 03/12/2026 (version 0.1.55)
+- The AI knows it works inside MFF for the facility, and keeps to science and structural biology at large. It politely declines other topics.
+- General skills are always on, shown by a small "General ✓" chip. They include scientific writing: methods, papers and grants from your facility records, with unchecked facts marked [to check].
+
+## 03/12/2026 (version 0.1.54)
+- With "Use cryoEM skills" on, the AI always reads the matching cryo-EM skill first. The answer says which skill it used, or that none matched.
+
+## 03/12/2026 (version 0.1.53)
+- One "Use … skills" button per skill group, for example cryoEM and MX.
+- Skill shortcuts: type / in the question box to see them.
+- "Skill used" under an answer opens the skill it followed.
+
+## 03/12/2026 (version 0.1.52)
+- A cryoSPARC skill: the AI can show your cryoSPARC projects and jobs, and plan a standard pre-processing. Nothing starts until you click "Yes, queue it".
+
+## 02/12/2026 (version 0.1.51)
+- The AI can draw PDB entries as images and animated GIFs, shown in the chat.
+
+## 02/12/2026 (version 0.1.50)
+- You can send a new question at any time, even while an answer is being written.
+- When the AI asks you something, you can click one of its answers.
+
+## 02/12/2026 (version 0.1.49)
+- Training data: draw and edit outlines on images, and check rotations view by view.
+
+## 01/12/2026 (version 0.1.44)
+- New Training data page, for people who check the images used to train the facility's AI.
+
+## 30/11/2026 (version 0.1.41)
+- Every date is shown day month year.

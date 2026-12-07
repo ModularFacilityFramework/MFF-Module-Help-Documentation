@@ -1,0 +1,67 @@
+---
+title: Setup
+audience: all
+updated: 07/12/2026
+---
+
+The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
+
+## Model {#model}
+Which AI model is loaded and how it is doing: what it can do, how long a conversation it accepts, memory and load.
+- **Switch** loads another model. The AI is unavailable for everyone for a few minutes while it switches; a banner tells people.
+- **Who may switch the model** and **History of switches** are below the switch.
+- **Refresh** checks the model again.
+
+## Benchmark {#benchmark}
+A set of test questions to compare models. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. While a benchmark runs, questions from people wait.
+
+## Tools {#tools}
+The tools the AI may use: web search, files, structures, cryoSPARC, publications and others.
+- Each tool says what it does and its risk: reads only, makes new files, or reads the person's MFF data.
+- Switch each tool on or off. A tool that works with MFF data always works with the asking person's own rights.
+- Below: the MFF documents the AI can read, and who may read each.
+- The cryoSPARC job tools (job types, plan, start, results) need the CryoEM module 0.1.100 or later. The start tool queues jobs only after the person's click.
+- **Cryo-EM: which microscope** and **Cryo-EM: which camera** read the data's own records through the CryoEM module (0.1.103 or later). They match them against the facility's microscopes, set in the CryoEM module's MICROSCOPES setting.
+- **Cryo-EM search** searches and reads the cryoSPARC forum, the cryoSPARC guide, cryoEM 101 and the RELION docs. The search words leave the facility, as for web search.
+- **cryoSPARC: job details and event log** needs the CryoEM module 0.1.104 or later.
+- **Cryo-EM: box and Fourier crop table** computes extraction box, Fourier crop, pixel size, field of view and Nyquist from the job's real pixel size. It needs the CryoEM module 0.1.105 or later; the job details need 0.1.106.
+- **cryoSPARC: my failed, queued and running jobs** finds your own recent cryoSPARC jobs that failed, were stopped, are queued or are running, in one step. The AI uses it when you describe a problem ("my job has been queued for hours", "my extraction fails with cufftAllocFailed") without giving a project or job number. Your own jobs are those the AI chat made for you, or those cryoSPARC records you as making. It sees only projects MFF shows you. Needs the CryoEM module 0.1.107 or later; with an older one, the AI looks through your newest workspaces instead and says the list may include other people's jobs.
+
+<!-- staff -->
+For CryoEM's **Write with AI**: install and switch on the tools "Cryo-EM experiment: facts for the methods" and "cryoSPARC: the chain of jobs behind a map", and add the skill cryoem-methods (/methods). Without them CryoEM shows that the AI part is not switched on.
+<!-- /staff -->
+
+## Tool servers {#toolservers}
+Outside tool servers and the tools each one offers. Add a server, switch it on or off, choose which of its tools are used, or remove it.
+
+## Identity {#identity}
+The text that tells the AI who it is, what its field is, what to decline and the order of work. It goes into every chat, for every model.
+- Edit the text and press **Save**. Every save is a new version. Your unsaved text is kept if you leave the page.
+- **History** lists the saved versions: **Show** opens one read-only, **Restore** makes it the text in use again (as a new version).
+- **Back to the default** returns to the text that comes with the module. The current text stays in the History.
+
+## Skills {#skills}
+Skills are short written instructions the AI follows for one kind of task.
+- Write a new skill, or edit, test, switch on or off an existing one. A skill can belong to groups (for example cryoEM, MX), have a shortcut command, and say when to use it.
+- **Add** brings in a ready-made skill that comes with the module. **Update** appears when the module has a newer text of a skill you already have.
+- A yellow note above the list, and "n tools missing" under a skill's state, show when a skill that is on needs tools that are not installed or are switched off. Install and switch them on in **Setup → Tools**: a skill never switches tools on by itself.
+- **History** keeps every saved version of a skill, and can restore one.
+- **Groups always on** lists the skill groups offered in every chat without a button. "General" by default.
+- Only a model that can use tools uses skills.
+- Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine) and cryosparc-validation (/validate), which compare your run with what is usual for the sample and microscope voltage; structure-literature-check (/literature); and cryoem-methods (/methods), which writes the Materials and methods text for CryoEM's **Write with AI**. Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
+
+<!-- staff -->
+CryoEM's **Write with AI** needs the skill cryoem-methods (/methods) and two tools; see [Tools](ai/setup#tools).
+<!-- /staff -->
+
+## Safety {#safety}
+The safety check on questions and answers: its settings, how many checks of each kind were made, and the questions and answers it stopped.
+
+## Limits {#limits}
+How much the AI may do: answers at the same time, queue length, questions per person, answer length, tool steps per answer, waiting times, file sizes, storage per person, and how long deleted chats are kept. Each limit shows its default and allowed range. Changed values are highlighted until you save them.
+
+## Usage {#usage}
+How much the AI is used.
+
+## Configuration {#config}
+Whether the module's settings are complete, and the models it knows. **Check again** reads them again. The settings themselves are changed by the people who install MFF.
