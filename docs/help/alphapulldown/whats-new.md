@@ -4,6 +4,10 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.81)
+- Stopping a modelling run now also cancels the jobs still waiting in ABCFold's queue, then the ones already started.
+- The fields of the Modelling tab have help tips.
+
 ## 07/12/2026 (version 0.1.79)
 - New Modelling (ABCFold) tab: shortlist the folds of a screen and model them with ABCFold.
 
