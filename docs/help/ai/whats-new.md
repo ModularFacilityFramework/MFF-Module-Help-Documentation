@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 06/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.100)
+- Cryo-EM answers are checked before you see them: box, crop, pixel and Nyquist numbers are computed by MFF, wrong comparisons are corrected, and links and microscope or camera claims are checked against what was read.
+- /diagnose, /params and /assess always search the cryoSPARC forum and guide, and give an answer before asking you for a job number.
 
 ## 06/12/2026 (version 0.1.77)
 - Better cryo-EM help: /diagnose, /params and /assess on your own cryoSPARC jobs, with answers sourced from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101.

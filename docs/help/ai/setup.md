@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 06/12/2026
+updated: 07/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
@@ -24,6 +24,7 @@ The tools the AI may use: web search, files, structures, cryoSPARC, publications
 - **Cryo-EM: which microscope** and **Cryo-EM: which camera** read the data's own records through the CryoEM module (0.1.103 or later). They match them against the facility's microscopes, set in the CryoEM module's MICROSCOPES setting.
 - **Cryo-EM search** searches and reads the cryoSPARC forum, the cryoSPARC guide, cryoEM 101 and the RELION docs. The search words leave the facility, as for web search.
 - **cryoSPARC: job details and event log** needs the CryoEM module 0.1.104 or later.
+- **Cryo-EM: box and Fourier crop table** computes extraction box, Fourier crop, pixel size, field of view and Nyquist from the job's real pixel size. It needs the CryoEM module 0.1.105 or later; the job details need 0.1.106.
 
 ## Tool servers {#toolservers}
 Outside tool servers and the tools each one offers. Add a server, switch it on or off, choose which of its tools are used, or remove it.

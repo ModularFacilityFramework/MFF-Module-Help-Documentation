@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 06/12/2026
+updated: 07/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -92,6 +92,10 @@ With **Use cryoEM skills** on, ask about your own cryoSPARC jobs or a processing
 - Without a job number, you still get an answer first, from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101. The AI then offers to check your job.
 
 Every answer links the forum posts and guide pages it used, with their dates. Old forum answers may be about an older cryoSPARC version.
+
+- Box size, Fourier crop, pixel size, field of view and Nyquist are worked out by MFF itself from your job's real pixel size (the micrographs' pixel recorded by cryoSPARC), not by the AI. The AI copies that table.
+- MFF checks each answer before you see it. It checks numbers that do not add up, comparisons such as "within the expected range", links to pages it did not read, and statements about a microscope or camera your data's records do not show. The AI corrects them, or MFF removes or marks them with a note under the answer.
+- Forum answers can be old. The date and cryoSPARC version are given when known.
 
 In 0.1.71–0.1.73 the microscope and camera are checked by the system itself when you ask about them, including when you ask it to try again. The verdicts are listed under the answer.
 
