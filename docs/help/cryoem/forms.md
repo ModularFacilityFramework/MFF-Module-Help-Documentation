@@ -37,19 +37,23 @@ In the list, **Edit** (**View** if you can only read it) opens a form, **Export 
 One report covers one microscope session with its samples.
 
 **The top of the report:**
-- BAG session ID, for example BI00000-1.
-- Microscope (Krios I to IV).
 - Start and End (dd/mm/yyyy hh:mm).
-- People, and who led the session.
+- Short description: printed, and also the title in the list.
 - Magnification note.
-- Title in the list: optional, not printed.
-- Notes: printed under the title line.
+- Led by.
+- Microscope (Krios 1 to 4): it fills the data collection table.
+- BAG session ID, for example BI00000-1: optional, not printed.
 - Status.
+- Notes: printed under the first line.
+
+The first line of the report is: start - end. Short description. Magnification note. Led by name. For example: "09:00 Mon 15 Jun 2026 - 09:00 Wed 17 Jun 2026. Test session for two grids. Led by A Person."
 
 **For each sample:**
 - Owner and Group: pick from the list or type your own.
 - About one paragraph on how it went, without biological insight.
 - Pictures, each with a caption and a kind: 2D classes, FSC curve, 3D map, Micrograph or Other. **Earlier** and **Later** put them in order. PNG, JPEG or GIF, up to 8 MB each and 12 per sample. Adding the first picture saves the report.
+
+Each sample is printed as "Name: paragraph", with the name underlined. The name is the owner (with the group, if given), or the sample's name if there is no owner, or both if one person has several samples. Its pictures follow, each with your caption under it, without figure numbers.
 
 **Buttons:** **Save**, **Preview** (with **Copy**, to paste it into the shared document), **Save and export .docx** and **Close**.
 
@@ -61,5 +65,6 @@ The table of a session report has one column per sample and the template's 18 ro
 
 - **+ Add sample** copies the settings of the sample before it, but not the number of micrographs.
 - **Same for all** copies the first filled value of a row to every sample.
+- **Copy to the others**, above each column, copies that column's filled values (not the number of micrographs) to all the other samples. It asks before replacing different values.
 - **Fill empty cells**: choose a Raw data dataset to fill in what its files say: microscope, voltage, magnification, pixel size, detector, exposure, filter, slit, format, frames and micrographs. Apertures, defocus, dose and flux are never filled. What you typed is kept, and differences are listed. This needs the Raw data right too.
 - In the .docx, more than 6 samples are split into several tables.

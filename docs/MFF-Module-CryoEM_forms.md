@@ -11,6 +11,8 @@ has it; the module's own page-access list no longer has `proposal`.
 ## Tables
 - `cryoem_session_reports` and `cryoem_session_report_images` are new.
 - `cryoem_proposals` gains `bag_session` and `status`.
+- `cryoem_session_reports` has the same project columns as proposals (`project_id`, `in_template`,
+  `item_project_id`, `item_in_template`), and the same read and write project rules apply.
 
 ## Routes
 All under `/api/cryoem`:
@@ -28,4 +30,5 @@ All under `/api/cryoem`:
 | `GET /report-prefill?dataset=` | needs the Forms and Raw data rights |
 
 ## Science project items
-A session report is a project item of type `session_report`.
+A session report is a project item of type `session_report`. Its title is the short description, or
+"Session report <BAG ID or number>"; its link is `/dashboard?tab=cryoem`.

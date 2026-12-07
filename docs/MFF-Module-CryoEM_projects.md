@@ -48,14 +48,16 @@ needed first.
 ## Project items
 - Each sample and proposal is listed on its project's page in Science (item types `sample` and `proposal`;
   title: the sample acronym or the proposal title; the link opens the CryoEM tab).
-- From v0.1.108 session reports are listed too (item type `session_report`).
+- From v0.1.108 session reports are listed too (item type `session_report`; title: the short description, or
+  "Session report <BAG ID or number>"; link `/dashboard?tab=cryoem`). They follow the same read and write
+  project rules as proposals.
 - Moving or deleting a record moves or removes its item.
 - If Science cannot be updated, the record is still saved and the page shows a warning. Saving again retries.
   A delete whose item removal fails also shows a warning.
 
 ## Tables
 `cryoem_samples` and `cryoem_proposals` have the nullable columns `project_id`, `in_template`,
-`item_project_id` and `item_in_template`. An existing installation needs core's Update (apply schema).
+`item_project_id` and `item_in_template`; from v0.1.108 so does `cryoem_session_reports`. An existing installation needs core's Update (apply schema).
 
 ## API answers
 Sample and proposal lists and saves add `project_id`, `in_template`, `project_label`, `can_write`,

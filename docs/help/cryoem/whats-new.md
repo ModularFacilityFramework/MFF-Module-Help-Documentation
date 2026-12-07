@@ -4,6 +4,12 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.110)
+- The session report now matches the current report document.
+
+## 07/12/2026 (version 0.1.109)
+- The empty Overview tab is gone.
+
 ## 07/12/2026 (version 0.1.108)
 - The Proposal tab is now **Forms**. Your old proposals are all there. If you do not see the tab, ask facility staff for the Forms right.
 - New form type: **eBIC session report**, one report per microscope session, with a data collection table, pictures and Word export.

@@ -15,11 +15,11 @@
 - grid: Foil, metal, mesh and hole size. UltrAuFoil grids are gold only.
 - pictures: Paste with Ctrl+V, drop files or upload. PNG, JPEG or GIF, up to 8 MB, 12 per area.
 - new_form: Choose the type of form: a sample proposal or a session report.
-- bag_session: The BAG session ID the form is for, for example BI00000-1.
+- bag_session: Optional. The BAG session ID, to find the form again, for example BI00000-1. Not printed in a session report.
 - status: Your own marker: Draft, Ready or Submitted. MFF sends nothing anywhere.
-- people: Who was on the session, and who led it. Printed in the title line.
-- magnification_note: A few words on the magnification used. Printed in the title line.
-- report_title: Only for finding the report in the list. Not printed.
+- people: Who led the session. Printed as "Led by ...".
+- magnification_note: A few words on the magnification used. Printed in the report's first line.
+- report_title: One or two sentences on the session. Printed in the report's first line.
 - paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
 ## epu
