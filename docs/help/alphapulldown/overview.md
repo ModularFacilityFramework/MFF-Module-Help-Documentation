@@ -6,7 +6,7 @@ updated: 07/12/2026
 
 AlphaPulldown screens one protein or complex of interest, the **bait**, against a list of other proteins, the **candidates**, to predict which of them may interact with it.
 
-**The module is still being built.** Today you can look at the shared library of proteomes (staff add new ones), define and confirm a bait, pick candidates, prepare their features, run the screen and read its scores, shortlist folds and model them with ABCFold. The summary is not available yet.
+**The module is still being built.** Today you can look at the shared library of proteomes (staff add new ones), define and confirm a bait, pick candidates, prepare their features, run the screen and read its scores, shortlist folds, model them with ABCFold and compare the results in the Summary.
 
 ## The tabs {#tabs}
 | Tab | What it is for | Ready? |
@@ -16,7 +16,7 @@ AlphaPulldown screens one protein or complex of interest, the **bait**, against 
 | Candidates | The proteins to screen against the bait | Opens once the bait is confirmed |
 | AlphaPulldown | Preparing the features, running the screen and reading its scores | Opens once the bait is confirmed |
 | Modelling (ABCFold) | Shortlisting folds and modelling them further | Opens once the bait is confirmed |
-| Summary | The ranked results | Not yet |
+| Summary | The ranked results | Opens once the bait is confirmed |
 | Setup | Your own job settings, used by your feature runs and by later steps | Yes |
 | Genetic databases | The sequence and structure databases predictions search: their age, updates and checks | Yes, for staff and granted roles |
 

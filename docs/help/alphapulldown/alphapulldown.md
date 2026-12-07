@@ -54,5 +54,5 @@ Every column has two sort buttons. You can filter by state, search by accession 
 
 Your chosen list, choices of what to fold, size limit and options, open screen, filter, search and sorting are remembered for you.
 
-## What is not built yet {#not-built}
-Shortlisting and further modelling are on the [Modelling](alphapulldown/modelling#shortlist) tab. The **Summary** tab is not built yet.
+## What comes next {#not-built}
+Shortlisting and further modelling are on the [Modelling](alphapulldown/modelling#shortlist) tab. The ranked results are on the [Summary](alphapulldown/summary) tab.

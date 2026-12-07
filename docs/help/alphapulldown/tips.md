@@ -53,6 +53,14 @@ updated: 07/12/2026
 - seeds: How many random starts each engine makes per fold (1 to 20). More seeds take longer and give more models to pick from.
 - templates: Known structures given to AlphaFold 3 as hints. Only used when AlphaFold 3 is the only engine ticked.
 
+## summary
+- min_interface_iptm: The lowest interface ipTM (best bait-candidate chain pair) a fold may have. Empty means no limit.
+- min_ipsae: The lowest ipSAE (from AlphaJudge) a fold may have. Empty means no limit.
+- min_pdockq2: The lowest pDockQ2 (from AlphaJudge) a fold may have. Empty means no limit.
+- min_engines: Show only folds that this many modelling engines pass.
+- only_modelled: Show only folds that have been through a modelling run.
+- hide_flagged: Hide folds with a flag other than "Not modelled yet" (outside the genome, engines disagree, clash).
+
 ## setup
 - env_manager: How the software environment is started.
 - env_name: The software environment the jobs use.

@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.82)
+- New Summary tab: the finished folds of a screen ranked, with the modelling results, flags, filters and CSV download.
+
 ## 07/12/2026 (version 0.1.81)
 - Stopping a modelling run now also cancels the jobs still waiting in ABCFold's queue, then the ones already started.
 - The fields of the Modelling tab have help tips.
