@@ -1,11 +1,11 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 ## I cannot see an article a colleague mentioned. Why? {#missing-article}
-It may be for staff only, or it may have been removed. Also check your search and the module picked on the left.
+It may be for staff only, or it may have been removed. Type words from its title in **Search the documentation**, or open the part of MFF it is about in the contents on the left.
 
 ## I cannot see CryoEM reference, Write articles or Feedback. Why? {#missing-tabs}
 They are given separately by an administrator. Ask one if you need them.
