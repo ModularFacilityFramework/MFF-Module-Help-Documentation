@@ -442,11 +442,16 @@ Only regular `*.md` files up to 2 MB directly in the folder are offered: no sub-
 Modules need no code for the Help tab: write `docs/help/<module id>/` (send the text to `mff-docs`) and the tab appears. Format: `docs/help/README.md`.
 
 - **Help tab:** last in the Dashboard tab row for the module shown, on a menu page too. The sub-tab row of a hosting page has no Help: Help is the last tab of the Dashboard row and shows the open part's help. The page stays mounted underneath. It opens at the page named after the registered tab key, else `overview`.
-- **`coreApi.ui.HelpIcon`:** `<HelpIcon module="lab" page="benches" anchor="booking" label="Booking" />` is a "?" next to a title or section heading. It opens a side panel at that page and anchor. `page` defaults to `overview`; `anchor` and `label` are optional. It draws nothing while there is no such page, so it can be placed before the text is written.
+- **`coreApi.ui.HelpIcon`:** `<HelpIcon module="lab" page="benches" anchor="booking" label="Booking" />` is a "?" next to a title or section heading. It opens a side panel at that page and anchor (from core v0.1.321 showing only that section; see "The help panel" below). `page` defaults to `overview`; `anchor` and `label` are optional. It draws nothing while there is no such page, so it can be placed before the text is written.
 - **`coreApi.ui.HelpTip`:** `<HelpTip module="lab" tab="benches" tipKey="bench_id" anchor="booking">Bench</HelpTip>` is a hover or focus tip from `tips.md` (`## benches`, else `## common`); "More" opens page `<tab>` (at `anchor`). Without children it draws a small "i". Without a tip it draws the children unchanged. In a column header give `SortHeader` a `label`: `<coreApi.ui.SortHeader table={t} column="bench" label="Bench"><HelpTip ...>Bench</HelpTip></coreApi.ui.SortHeader>`.
 - **`coreApi.openHelp(module, page, anchor)`:** opens the panel from code.
 - Test for the feature: `!!(coreApi.ui && coreApi.ui.HelpIcon)`. An older core has none, so guard the components: `const HelpIcon = coreApi.ui.HelpIcon || (() => null); const HelpTip = coreApi.ui.HelpTip || (({ children }) => children || null);`
 - The panel stays open across pages and reloads until closed (per user).
+
+**The help panel (core v0.1.321)**
+- `HelpIcon`, `HelpTip`'s "More", `openHelp` and help links open the panel showing only that section (with no anchor: the page). "Open the full documentation" in it goes to `/help?doc=<module>/<page>#<anchor>` for users who have module `help` with a menu page at `/help`; others get all of that module's help in the panel.
+- The panel docks: while it is open the whole page is narrowed by its width (user-resizable, from 260 px up to the window less 360 px; half the window below 620 px).
+- For modules: `body` is then the box `position:fixed` is measured from, and the app scrolls inside `#root`, not the window. Size a viewer from its container (a window `resize` event is sent when the room changes), not from `window.innerWidth`; listen for `scroll` with capture.
 
 **How core reads the files**
 - Every lower-case `<name>.md` in the module's folder is a page, except `tips.md`. Name it after a registered tab key, an inner tab key or a manifest `pages` key. Under 100 KB. No sub-folders, no symlinks.
@@ -498,7 +503,7 @@ The paths are under the API base (`/api`). Not `/api/help`: a module may be moun
 **Browser (core v0.1.305)**
 
 - `coreApi.openHelp(module, page, anchor)` opens any result, articles included (`openHelp('core', 'article-12')`).
-- `coreApi.ui.HelpMarkdown({ text })`: preview of an article, drawn as the viewer draws it.
+- `coreApi.ui.HelpMarkdown({ text })`: preview of an article, drawn as the viewer draws it. From core v0.1.321: `HelpMarkdown({ text, module, page, onLink(module, page, anchor) })`; test with `!!coreApi.ui.helpMarkdownOnLink`. Without `onLink` a help link opens the panel. Headings with `{#x}` get `data-anchor="x"`, no `id`.
 - `coreApi.refreshHelp()`: call after saving, so the change shows at once (otherwise within 5 minutes).
 - The module `help` gets no Help tab or Help row from core; HelpIcon, HelpTip and the panel work for it.
 

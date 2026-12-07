@@ -1,7 +1,7 @@
 ---
 title: Getting started
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 This is the facility's web system. What you see depends on your role and on the modules you have been given.
@@ -17,7 +17,7 @@ The page you were on, the tab, your filters, sort order and most half-typed form
 
 ## Help {#help}
 - The **Help** tab at the end of the tab row shows the help of the page you are on, with a search box.
-- A **?** next to a title opens help in a panel beside the page. The panel stays open while you work. Close it with ×.
+- A **?** next to a title opens just that part of the help, in a panel beside the page. The page makes room for it, so nothing is covered, and the panel stays open while you work. Drag its left edge to make it wider or narrower. **Open the full documentation** at the bottom shows all of it. Close the panel with ×.
 - A dotted underline on a name means there is a short tip: point at it. **More** opens the full page.
 - Where the facility collects it, each help page ends with **Was this useful?** and **Report a problem**. What you write goes to the staff.
 

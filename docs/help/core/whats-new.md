@@ -5,6 +5,7 @@ updated: 07/12/2026
 ---
 
 ## 07/12/2026
+- The help panel sits beside the page instead of on top of it, and you can drag it wider. A **?** now shows just the part you asked about.
 <!-- staff -->
 - The Users page has a search box that narrows the lists as you type.
 <!-- /staff -->
