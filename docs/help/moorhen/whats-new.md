@@ -1,8 +1,11 @@
 ---
 title: What's new in Moorhen
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.14)
+- With MFF's help panel open beside the page, Moorhen still fills the space left for it, and closing the panel gives the width back.
 
 ## 04/12/2026 (version 0.1.13)
 - Help in MFF: a "?" next to section titles and short tips on the Settings tab's fields and columns. Hover over a name, or tab to it, to see the tip.
