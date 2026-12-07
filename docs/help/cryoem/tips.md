@@ -9,11 +9,18 @@
 - nomenclature: Worked out from the parts and copies. Type in Override to use your own words.
 - leftover: Whether you take the leftover sample away or the facility stores it at -80 °C.
 
-## proposal
+## forms
 - title: Only for finding your draft again. It is not printed on the form.
 - pixel_size: The pixel size you would like the data collected at.
 - grid: Foil, metal, mesh and hole size. UltrAuFoil grids are gold only.
 - pictures: Paste with Ctrl+V, drop files or upload. PNG, JPEG or GIF, up to 8 MB, 12 per area.
+- new_form: Choose the type of form: a sample proposal or a session report.
+- bag_session: The BAG session ID the form is for, for example BI00000-1.
+- status: Your own marker: Draft, Ready or Submitted. MFF sends nothing anywhere.
+- people: Who was on the session, and who led it. Printed in the title line.
+- magnification_note: A few words on the magnification used. Printed in the title line.
+- report_title: Only for finding the report in the list. Not printed.
+- paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
 ## epu
 - state: How far the session has come: arrived, imported, copied, in Raw data.

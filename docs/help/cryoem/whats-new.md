@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.108)
+- The Proposal tab is now **Forms**. Your old proposals are all there. If you do not see the tab, ask facility staff for the Forms right.
+- New form type: **eBIC session report**, one report per microscope session, with a data collection table, pictures and Word export.
 
 ## 05/12/2026 (version 0.1.100)
 - The AI chat can queue a single cryoSPARC job from a short list after you answer "Yes, queue it", and can read a job's results. See Questions.

@@ -1,11 +1,14 @@
 ---
 title: Questions and answers
 audience: all
-updated: 06/12/2026
+updated: 07/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
 Tabs are shown only to people who have access. Ask facility staff.
+
+## Where is the Proposal tab? {#proposal-tab}
+It is now called **Forms**. Ask facility staff for the Forms right if you do not see it. Your old proposals are all there.
 
 ## Why is my sample or proposal greyed? {#greyed}
 You can read the project but not change it, or the project is archived. The reason is shown with the record.
@@ -14,7 +17,7 @@ You can read the project but not change it, or the project is archived. The reas
 Check the project tab at the top. Records made before projects existed are under **Project template**.
 
 ## I left the page half way through a form. Is it lost? {#drafts}
-No. Unsaved sample and proposal forms are kept until you save or cancel them. Your choices in the export window are kept for the datasets you worked on last.
+No. Unsaved sample forms, proposals and session reports are kept until you save, cancel or close them. Your choices in the export window are kept for the datasets you worked on last.
 
 ## My dataset is not in Raw data. {#no-dataset}
 It appears once its data folder has been added and scanned. Clear your filters first, then ask facility staff.

@@ -6,7 +6,8 @@ install Science first (core refuses the install or update with 409 otherwise).
 
 ## The page
 - Core's project tabs (`coreApi.ui.ProjectTabs`, remembered as `cryoem.dashboard`) are at the top of the
-  CryoEM page. The Sample and Proposal pages list only the selected project's records. The Project template tab
+  CryoEM page. The Sample and Forms pages (Forms was the Proposal page before v0.1.108; see
+  `docs/MFF-Module-CryoEM_forms.md`) list only the selected project's records. The Project template tab
   lists the records made before projects.
 - A new record goes into the selected project. In a tab where the user cannot create (template, read-only,
   archived, or no project of their own) the new-record button is greyed out with core's reason.
@@ -47,6 +48,7 @@ needed first.
 ## Project items
 - Each sample and proposal is listed on its project's page in Science (item types `sample` and `proposal`;
   title: the sample acronym or the proposal title; the link opens the CryoEM tab).
+- From v0.1.108 session reports are listed too (item type `session_report`).
 - Moving or deleting a record moves or removes its item.
 - If Science cannot be updated, the record is still saved and the page shows a warning. Saving again retries.
   A delete whose item removal fails also shows a warning.
