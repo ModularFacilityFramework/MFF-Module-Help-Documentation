@@ -22,6 +22,11 @@
 - report_title: One or two sentences on the session. Printed in the report's first line.
 - paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
+## experiments
+- decision: Whether this sample goes: Taken forward, Reserve or Not taken.
+- grid_preparation: How the grids were made. The methods text is written from this later.
+- acknowledgement: The wording this facility asks for in publications. It is copied as written.
+
 ## epu
 - state: How far the session has come: arrived, imported, copied, in Raw data.
 - dry_run: Meant to run the copy step without copying anything.

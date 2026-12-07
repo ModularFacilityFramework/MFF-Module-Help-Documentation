@@ -11,6 +11,7 @@ The CryoEM module is where you tell the facility about your sample, write a requ
 |---|---|
 | **Sample** | Describe each sample you bring to the facility |
 | **Forms** | Write a BAG time request or an eBIC session report and export it as a Word file (needs the Forms right) |
+| **Experiments** | One place per visit to a facility: its samples, decisions and grid preparation (needs the Experiments right) |
 | **EPU import** | Sessions that arrived from the microscope, and copying them |
 | **Raw data** | The datasets on the facility's discs, and export to cryoSPARC |
 | **cryoSPARC** | The cryoSPARC project folders, their sizes and who they are shared with |
