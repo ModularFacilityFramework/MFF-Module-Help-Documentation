@@ -1,10 +1,13 @@
 ---
 title: Users
 audience: staff
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 Open **Users & Groups**, then **Users**.
+
+## Find a person {#search}
+Type a few letters in **Search** at the top of the page. All three lists narrow as you type, by user name, first or last name, e-mail, group or role. Capital letters make no difference. **N of M users** shows how many of all the users are shown. Clear the box to see everyone again. The page remembers what you typed, so if a person seems to be missing, check the box first.
 
 ## New accounts {#approve}
 People who registered are listed under **Pending Approval**. Check who they are, then **Approve** or **Reject** them. **Approve & merge** joins the new account to a person already recorded without sign-in.

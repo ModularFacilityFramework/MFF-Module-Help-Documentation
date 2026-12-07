@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026
+<!-- staff -->
+- The Users page has a search box that narrows the lists as you type.
+<!-- /staff -->
 
 ## 04/12/2026
 - Feedback is now kept and sent to the team, and you can read the response under **My feedback**.

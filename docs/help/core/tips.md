@@ -16,6 +16,7 @@ updated: 04/12/2026
 - server-storage (staff): Gives this person their own folder on the server, used by modules that work with files.
 - linux-account (staff): The full name of the server (Linux) account with the same user name, or "no Linux account".
 - blocked-name (staff): One user name that nobody may register or be approved with. Capital letters make no difference.
+- user-search (staff): Type a few letters of a name, user name, e-mail, group or role to show only the matching people.
 
 ## tags
 - name: A short word or two. Everyone who can sign in sees it.
