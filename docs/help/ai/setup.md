@@ -27,6 +27,10 @@ The tools the AI may use: web search, files, structures, cryoSPARC, publications
 - **Cryo-EM: box and Fourier crop table** computes extraction box, Fourier crop, pixel size, field of view and Nyquist from the job's real pixel size. It needs the CryoEM module 0.1.105 or later; the job details need 0.1.106.
 - **cryoSPARC: my failed, queued and running jobs** finds your own recent cryoSPARC jobs that failed, were stopped, are queued or are running, in one step. The AI uses it when you describe a problem ("my job has been queued for hours", "my extraction fails with cufftAllocFailed") without giving a project or job number. Your own jobs are those the AI chat made for you, or those cryoSPARC records you as making. It sees only projects MFF shows you. Needs the CryoEM module 0.1.107 or later; with an older one, the AI looks through your newest workspaces instead and says the list may include other people's jobs.
 
+<!-- staff -->
+For CryoEM's **Write with AI**: install and switch on the tools "Cryo-EM experiment: facts for the methods" and "cryoSPARC: the chain of jobs behind a map", and add the skill cryoem-methods (/methods). Without them CryoEM shows that the AI part is not switched on.
+<!-- /staff -->
+
 ## Tool servers {#toolservers}
 Outside tool servers and the tools each one offers. Add a server, switch it on or off, choose which of its tools are used, or remove it.
 
@@ -45,6 +49,10 @@ Skills are short written instructions the AI follows for one kind of task.
 - **Groups always on** lists the skill groups offered in every chat without a button. "General" by default.
 - Only a model that can use tools uses skills.
 - Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine), cryosparc-validation (/validate), with the apoferritin training project's reference numbers as reference files, and structure-literature-check (/literature). Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
+
+<!-- staff -->
+CryoEM's **Write with AI** needs the skill cryoem-methods (/methods) and two tools; see [Tools](ai/setup#tools).
+<!-- /staff -->
 
 ## Safety {#safety}
 The safety check on questions and answers: its settings, how many checks of each kind were made, and the questions and answers it stopped.

@@ -19,6 +19,9 @@ The AI is for work at the facility and for science: structural biology, data pro
 ## Why does it say "[to check]"? {#to-check}
 When it writes methods, papers or grants, it uses only facts from your facility records, tools or what you told it. Anything it could not check is marked [to check] instead of guessed. Fill those in yourself, or give it the details and ask it to update the draft.
 
+## Why does the methods text have [to check] in it? {#methods-to-check}
+The AI writes only what MFF's records say about your experiment: the samples and grids, the data collection, your cryoSPARC jobs, and the facility's own acknowledgement wording. Where a value is not recorded (for example the glow-discharge settings), it writes [to check: …] instead of guessing. All of them are listed under To check at the end. Fill them in on the Methods tab before you use the text. The references come from a fixed list checked by the facility, and nothing is searched on the internet for this text.
+
 ## Can I trust its references? {#references}
 It cites only what a database or literature search returned in that answer, never from memory. Still check each reference before you use it. If it found none, it writes [citation to check].
 

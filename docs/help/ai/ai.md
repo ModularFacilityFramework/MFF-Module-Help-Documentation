@@ -35,6 +35,8 @@ Tick **Think first** for hard questions. The AI is slower but more careful. Its 
 - Deleted chats go to **Deleted**, where you can restore them. They are removed for good after a time set by the facility (30 days unless changed).
 - **New chat** starts an empty chat. **‹** hides the list; **›** shows it again.
 
+Methods drafts. When you press **Write with AI** on an experiment's Methods tab in CryoEM, the AI writes the Materials and methods text as you, with your rights, and shows it there when it is ready. You can leave the page meanwhile. The draft also appears in your AI chats as "Methods draft: experiment …", so you can see what the AI read. When CryoEM has taken the text, or after 30 days if it never does, that chat moves to **Deleted**.
+
 ### Attaching files {#files}
 Use **Attach files**, drag files onto the question box, or paste them.
 - Accepted: PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), text files (code, CSV, JSON and similar), PNG, JPEG and WebP images, MTZ reflection files, and mmCIF and PDB coordinate files.

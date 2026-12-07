@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.133)
+- The AI can write the Materials and methods text of a CryoEM experiment (Write with AI on the experiment's Methods tab, when CryoEM offers it). Missing values are marked [to check], and the text arrives in the page by itself.
+
 ## 07/12/2026 (version 0.1.114)
 - Ask about a failed or stuck cryoSPARC job without its number: the AI finds your recent problem jobs itself and answers faster.
 - If none of your jobs matches, the AI still gives the usual causes and fixes, with their sources. It asks for the project and job once, at the end.
