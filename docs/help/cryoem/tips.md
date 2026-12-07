@@ -26,6 +26,8 @@
 - decision: Whether this sample goes: Taken forward, Reserve or Not taken.
 - grid_preparation: How the grids were made. The methods text is written from this later.
 - acknowledgement: The wording this facility asks for in publications. It is copied as written.
+- downloaded: When MFF first saw the data on our server, which can be later than the transfer itself. A typed date replaces it.
+- typed_dates: Fill only what MFF did not record or recorded wrongly. Empty keeps MFF's own date.
 
 ## epu
 - state: How far the session has come: arrived, imported, copied, in Raw data.

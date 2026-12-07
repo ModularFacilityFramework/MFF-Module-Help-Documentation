@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.115)
+- Experiments have a Data sub-tab: each dataset with its download, copy and cryoSPARC dates and its data collection values.
+
 ## 07/12/2026 (version 0.1.114)
 - Experiments have a Shipping sub-tab for parcels, dewars, pucks and slots.
 
