@@ -10,6 +10,9 @@ Tabs are shown only to people who have access. Ask facility staff.
 ## Where is the Proposal tab? {#proposal-tab}
 It is now called **Forms**. Ask facility staff for the Forms right if you do not see it. Your old proposals are all there.
 
+## Does Detach delete the form? {#detach-form}
+No. **Detach**, on an experiment's Forms sub-tab, only removes the link. The form is kept.
+
 ## Why is my sample or proposal greyed? {#greyed}
 You can read the project but not change it, or the project is archived. The reason is shown with the record.
 

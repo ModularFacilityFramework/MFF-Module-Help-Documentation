@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.113)
+- Experiments have a Forms sub-tab for the eBIC session report and sample proposals.
+
 ## 07/12/2026 (version 0.1.112)
 - New Experiments tab: one place per visit, with its facility, samples, decisions and grid preparation.
 
