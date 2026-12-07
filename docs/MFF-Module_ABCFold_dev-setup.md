@@ -79,5 +79,7 @@ Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapu
 - Ranking scores are each engine's own and not comparable between engines.
 - File names are relative to the job folder, for `GET /jobs/:id/download?file=`.
 - The PAE files are AlphaFold 3 style JSON (key `pae`), also those named `.npz` or `.npy`, because ABCFold rewrites them.
+- `chainPairIptm` has been checked on a real output of one chain only. For several chains it follows the engines' published source or docs (read on 07/12/2026), not a real file.
+- Use the values off the diagonal. The diagonal is the chain's own pTM for AlphaFold 3, Boltz and Chai-1, 0 for Protenix, and `null` for OpenFold3. Boltz and Chai-1 are not symmetric (`[i][j]` may differ from `[j][i]`); Protenix is.
 - pLDDT is the mean over atoms of the model file.
 - `engines` is empty while the job is queued; while it runs only the engines that have written are filled.
