@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.120)
+- Export: a gain estimated by RELION is shown with a short plain line instead of a warning box.
+
 ## 07/12/2026 (version 0.1.118)
 - cryoSPARC tab: Remove disc is also on the disc's row in the Discs table.
 

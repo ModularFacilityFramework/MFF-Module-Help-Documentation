@@ -1,7 +1,7 @@
 ---
 title: Export to cryoSPARC
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 One click makes a cryoSPARC project or workspace for a dataset, imports the movies and queues the processing.
@@ -27,7 +27,7 @@ The window closes when the export is accepted. Open it again to follow progress 
 
 ## Gain reference {#export-gain}
 - MFF picks a gain file when it knows one. You can choose another.
-- A gain marked **estimated (RELION)** was worked out from the images, not supplied with the microscope. It is only picked when no supplied gain is recorded.
+- A gain marked **estimated by RELION** was estimated by RELION from this dataset's movies.
 - **Gain from another folder…** looks for gain files elsewhere.
 - Choose **None** only if your movies are already gain-corrected.
 - MFF sets no flip or rotation. Set them if your gain needs it.
