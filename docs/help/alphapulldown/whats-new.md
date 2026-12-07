@@ -4,6 +4,12 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.78)
+- A finished screen with stopped folds has a **Continue the N stopped folds** button.
+<!-- staff -->
+- Large folds can be given their own GPU jobs on the big cards (two new optional settings).
+<!-- /staff -->
+
 ## 07/12/2026 (version 0.1.77)
 - The screen is on the AlphaPulldown tab: choose what to fold, run AlphaFold 3 on your bait with each candidate, and read the scores in a table.
 

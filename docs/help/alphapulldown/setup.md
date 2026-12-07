@@ -4,7 +4,7 @@ audience: all
 updated: 07/12/2026
 ---
 
-Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them.
+Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
 
 ## Environment {#environment}
 - **Environment manager** and **Environment name**: the software environment the jobs use. Keep the defaults unless facility staff tell you otherwise.

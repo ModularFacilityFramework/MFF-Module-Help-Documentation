@@ -58,7 +58,7 @@ Added for Science projects (v0.1.23): columns science_project_id and items_pendi
 ## Dependencies
 ciftools 0.2.5 (mmCIF reading) was added to the module's package.json.
 
-## The screen's settings (0.1.77)
+## The screen's settings (0.1.77, 0.1.78)
 Optional keys in core's `.env`:
 
 | Key | Default | Meaning |
@@ -67,3 +67,11 @@ Optional keys in core's `.env`:
 | `MODULE_ALPHAPULLDOWN_SCREEN_PARTITION` | `gpu` | Slurm partition of the screen's jobs |
 | `MODULE_ALPHAPULLDOWN_SCREEN_GRES` | `gpu:1` | Slurm GRES of those jobs |
 | `MODULE_ALPHAPULLDOWN_ALPHAJUDGE_ENV` | `alphajudge` | The micromamba environment with AlphaJudge 1.4.5 |
+| `MODULE_ALPHAPULLDOWN_SCREEN_GRES_LARGE` | none | (0.1.78) GPU request for the large folds |
+| `MODULE_ALPHAPULLDOWN_SCREEN_SMALL_MAX_RESIDUES` | none | (0.1.78) Folds above this many residues count as large |
+
+When both of the last two are set, folds above that many residues run in their own GPU jobs on the big cards. If not, every fold asks for the same GPU request. The cut between card sizes has not been measured yet.
+
+From the user's Setup a screen job takes only the software environment (manager and name) and the Slurm mail setting; partition, memory, CPUs, time and processes at once are fixed or come from the keys above. AlphaJudge's environment is the key above.
+
+A finished screen has **Continue the N stopped folds** (0.1.78): folds that a job left stopped (out of time or cancelled), or whose job was never sent, are put into new jobs; whole folds are never redone.

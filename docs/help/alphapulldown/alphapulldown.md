@@ -37,6 +37,8 @@ If two choices give the same fold, it is made once.
 ## Screens of this bait {#results}
 Each screen lists its name, when it started (dd/MM/yyyy HH:mm), how many folds are done of those to run, and how many are running, failed (including out of memory) and stopped.
 
+On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
+
 **Show results** opens a table with one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped).
 
 | Column | Meaning |
