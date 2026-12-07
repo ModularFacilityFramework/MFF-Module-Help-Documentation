@@ -5,7 +5,7 @@ updated: 07/12/2026
 ---
 
 ## Can I run a pulldown yet? {#can-i-run}
-Not yet. You can look at the proteomes (staff add new ones), define and confirm a bait, pick candidates and prepare the features of the bait and a list of candidates. The screen itself is not built yet, and so neither are the results.
+Yes, for the screen: you can fold the bait with each candidate and read the scores. Shortlisting, ABCFold and the Summary are not built yet. The screen only works once an administrator has set the folder of the AlphaFold 3 weights.
 
 ## Should I take all proteins or only reviewed ones? {#all-or-reviewed}
 You do not have to choose when downloading: both are kept. For screening, bacteria and parasites usually need all proteins, because most are unreviewed. For well studied organisms such as human, the reviewed set already has about one protein per gene. The ID card gives advice for each proteome.

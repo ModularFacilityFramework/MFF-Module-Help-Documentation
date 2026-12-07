@@ -4,15 +4,53 @@ audience: all
 updated: 07/12/2026
 ---
 
-This tab is for the screen of your bait against the candidates. Today it does the first step: preparing the **features** (the sequence searches). The screen itself is not built yet.
+This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
 
 ## Features {#features}
-- The tab opens once the bait is confirmed. Pick one of the bait's saved lists of candidates; your choice is remembered for each bait.
+- Pick one of the bait's saved lists of candidates; your choice is remembered for each bait.
 - The screen needs the features of the bait's chains and of every candidate. Proteins the shared library already has features for are used as they are, so nobody searches the same protein twice. The missing ones are computed by a job in your own name and added to the shared library for everybody.
 - The panel under the list says how many proteins already have features, how many have to be searched and how long it should take. **Start** runs it. You can follow the run, and it goes on if you leave the page.
 - A bait chain you edited (a mutation, or your own sequence) is not a protein of the proteome: it is searched for your project alone and not shared.
 - You are no longer asked for a template cut-off date: a proteome keeps one shared set of features, and new proteins use its date. Staff move the cut-off by changing the feature set tag.
 - The bait and the candidates should come from one proteome. If their feature sets have different dates, the run is refused with a message saying so.
 
+## What to fold {#screen}
+Below the features you choose how many copies of the bait and of the candidate are folded together. AlphaFold 3 folds each candidate with the bait, using the features already stored: nothing is searched. If some proteins have no features yet, the page says so, and you must run the features part first.
+
+**Choices:**
+1. The bait as defined in the Bait tab, with one copy of the candidate.
+2. Every bait chain once, with one copy of the candidate. A cheap first look, but it can make chimeric pairs, so for a barrel such as OmpF use the bait as defined.
+3. The bait as defined, with the candidate as an oligomer of n (2 to 50).
+4. A mixed oligomer of n chains in all (needs a bait of one kind of chain): every split between bait and candidate, plus controls of the same size (the bait alone × n once, each candidate alone × n).
+5. Exact numbers of copies.
+
+If two choices give the same fold, it is made once.
+
+**Size limit.** What counts is the number of residues in all chains of the fold, with every copy. The limit is 3,500 unless you change it; under **Show size limit and prediction options** you can set it from 500 to 8,000. It is set by the memory of the graphics card, not by a number of chains. Folds above it are listed as skipped and not run. The default is an estimate that will be refined by measurement.
+
+**Options:** seeds (1 unless changed), samples per seed (5) and recycles (10).
+
+**The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). It also says **No estimate of the time yet: no fold has been timed on this cluster**. **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
+
+**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. You can **Delete** it once nothing is running; its folder and results are removed.
+
+## Screens of this bait {#results}
+Each screen lists its name, when it started (dd/MM/yyyy HH:mm), how many folds are done of those to run, and how many are running, failed (including out of memory) and stopped.
+
+**Show results** opens a table with one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped).
+
+| Column | Meaning |
+|---|---|
+| Interface ipTM | The best ipTM over the pairs of a bait chain and a candidate chain (the two directions averaged). Use this number to compare folds of different sizes |
+| ipSAE and pDockQ2 | Two further interface scores, from AlphaJudge |
+| Interface PAE min | The smallest predicted aligned error between a bait chain and a candidate chain, in Å. Lower is better |
+| ipTM and pTM of the whole complex | The whole-complex ipTM depends on the size of the complex: do not compare it between folds of different sizes |
+
+Every column has two sort buttons. You can filter by state, search by accession or name, hide the controls and **Download as CSV**.
+
+**The screen shows scores only. It does not say which candidates are real.** The AlphaFold 3 authors' rules of thumb for ipTM (above 0.8 confident, below 0.6 likely failed) are for the whole-complex ipTM of one fold; they are not a cut-off for the interface ipTM.
+
+Your chosen list, choices of what to fold, size limit and options, open screen, filter, search and sorting are remembered for you.
+
 ## What is not built yet {#not-built}
-The screen itself, its scores and the shortlist are still being built. The **Modelling** and **Summary** tabs stay locked.
+The shortlist for ABCFold is the next step. The **Modelling** and **Summary** tabs stay locked.

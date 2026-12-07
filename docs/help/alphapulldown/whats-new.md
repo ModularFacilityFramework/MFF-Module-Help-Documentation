@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.77)
+- The screen is on the AlphaPulldown tab: choose what to fold, run AlphaFold 3 on your bait with each candidate, and read the scores in a table.
+
 ## 07/12/2026 (version 0.1.76)
 - The AlphaPulldown tab opens, with the features step: prepare the features of your bait and a list of candidates.
 
