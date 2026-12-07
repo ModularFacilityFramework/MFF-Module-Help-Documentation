@@ -37,6 +37,9 @@ The finished e-mail goes only when all jobs have finished. Look at the export's 
 ## Can I export the same dataset twice? {#export-twice}
 Yes. If the dataset already has a cryoSPARC project, the window offers to add a workspace to it instead.
 
+## How do I get rid of the warning about a retired disc? {#retired-disc}
+A cryoSPARC manager presses **Remove disc** beside the warning on the cryoSPARC tab. See "A disc that is not coming back" on the [cryoSPARC page](cryoem/cryosparc#remove-disc).
+
 ## Can the AI chat start an export? {#ai-export}
 Where the AI chat is installed it can prepare one for you. It shows what it will do and starts only after you confirm. Such an export is marked "Started from AI chat".
 

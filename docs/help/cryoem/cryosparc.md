@@ -1,7 +1,7 @@
 ---
 title: cryoSPARC
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 Shows cryoSPARC's project folders, grouped by research group.
@@ -14,6 +14,10 @@ Shows cryoSPARC's project folders, grouped by research group.
 - **Recount** in an opened row counts that folder again.
 
 "No record" means MFF has seen no cryoSPARC record for a folder. It does **not** mean the folder is safe to remove.
+
+## A disc that is not coming back {#remove-disc}
+
+If a disc is not mounted, the cryoSPARC tab says "The disc at … is not mounted." and keeps the last figures of its folders. If the disc has been retired and will not come back, a cryoSPARC manager can press **Remove disc** beside the warning and confirm. MFF then forgets that those folders were on that disc, and the warning goes away. Nothing is deleted, on any disc or in cryoSPARC. Folders that cryoSPARC still has a project for stay in the list as "Unknown, not available" until the project is dealt with in cryoSPARC. If the disc is mounted again, MFF finds it at the next reading.
 
 <!-- staff -->
 ## Managing cryoSPARC projects {#cryosparc-manage}

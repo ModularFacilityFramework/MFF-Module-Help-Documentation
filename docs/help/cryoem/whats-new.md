@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.111)
+- cryoSPARC tab: managers can remove a retired disc, so its "not mounted" warning goes away.
+
 ## 07/12/2026 (version 0.1.110)
 - The session report now matches the current report document.
 
