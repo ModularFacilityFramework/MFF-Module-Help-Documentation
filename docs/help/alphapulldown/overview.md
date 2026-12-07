@@ -1,12 +1,12 @@
 ---
 title: AlphaPulldown: overview
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
 
 AlphaPulldown screens one protein or complex of interest, the **bait**, against a list of other proteins, the **candidates**, to predict which of them may interact with it.
 
-**The module is still being built.** Today you can fill the shared library with proteomes, define and confirm a bait and pick candidates. Running the predictions and reading the results are not available yet.
+**The module is still being built.** Today you can look at the shared library of proteomes (staff add new ones), define and confirm a bait, pick candidates and prepare their features. Running the predictions and reading the results are not available yet.
 
 ## The tabs {#tabs}
 | Tab | What it is for | Ready? |
@@ -14,7 +14,7 @@ AlphaPulldown screens one protein or complex of interest, the **bait**, against 
 | Library | UniProt proteomes shared by all users | Yes |
 | Bait | Your protein or complex of interest | Yes |
 | Candidates | The proteins to screen against the bait | Opens once the bait is confirmed |
-| AlphaPulldown | Running the screen | Not yet |
+| AlphaPulldown | Preparing the features for a screen; later, running it | Features step; opens once the bait is confirmed |
 | Modelling (ABCFold) | Further modelling of promising pairs | Not yet |
 | Summary | The ranked results | Not yet |
 | Setup | Your own job settings, for the later steps | Settings can be saved |

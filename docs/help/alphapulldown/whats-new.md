@@ -4,6 +4,9 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.76)
+- The AlphaPulldown tab opens, with the features step: prepare the features of your bait and a list of candidates.
+
 ## 07/12/2026 (version 0.1.75)
 - Only staff download proteomes and update, check, stop or resume the genetic databases. Everyone else can look; the buttons are replaced by a short note. Downloading no longer needs a project.
 

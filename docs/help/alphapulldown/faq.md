@@ -5,7 +5,7 @@ updated: 07/12/2026
 ---
 
 ## Can I run a pulldown yet? {#can-i-run}
-No. You can look at the proteomes (staff add new ones), define and confirm a bait and pick candidates. The screen itself and the results are still being built.
+Not yet. You can look at the proteomes (staff add new ones), define and confirm a bait, pick candidates and prepare the features of the bait and a list of candidates. The screen itself is not built yet, and so neither are the results.
 
 ## Should I take all proteins or only reviewed ones? {#all-or-reviewed}
 You do not have to choose when downloading: both are kept. For screening, bacteria and parasites usually need all proteins, because most are unreviewed. For well studied organisms such as human, the reviewed set already has about one protein per gene. The ID card gives advice for each proteome.
@@ -17,7 +17,7 @@ No. The sequence is translated from the genome. Its name, function and location 
 Other versions of the protein from the same gene. Including them adds nearly identical proteins to screen.
 
 ## Why is my tab locked? {#locked}
-A tab opens when the step before it is done. Candidates needs a confirmed bait. The later tabs are not built yet.
+A tab opens when the step before it is done. Candidates and then AlphaPulldown open once the bait is confirmed. Modelling and Summary are not built yet.
 
 ## Why can't I download or edit? {#read-only}
 You need write access to a project. Editing a bait needs write access to its project. The Project template is read-only. Only staff download proteomes and change the genetic databases.
