@@ -48,7 +48,7 @@ Skills are short written instructions the AI follows for one kind of task.
 - **History** keeps every saved version of a skill, and can restore one.
 - **Groups always on** lists the skill groups offered in every chat without a button. "General" by default.
 - Only a model that can use tools uses skills.
-- Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine), cryosparc-validation (/validate), with the apoferritin training project's reference numbers as reference files, and structure-literature-check (/literature). Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
+- Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine) and cryosparc-validation (/validate), which compare your run with what is usual for the sample and microscope voltage; structure-literature-check (/literature); and cryoem-methods (/methods), which writes the Materials and methods text for CryoEM's **Write with AI**. Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
 
 <!-- staff -->
 CryoEM's **Write with AI** needs the skill cryoem-methods (/methods) and two tools; see [Tools](ai/setup#tools).
