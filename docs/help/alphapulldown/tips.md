@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 ## common
@@ -42,6 +42,16 @@ updated: 04/12/2026
 - position: Where the gene is, its strand, and how far it is from the bait gene.
 - why: The filter or action that put this protein in the list.
 - save: Keeps the list and its filter settings for this bait.
+
+## modelling
+- least_iptm: The lowest whole-complex ipTM a fold may have to be kept. Empty means no limit.
+- least_ipsae: The lowest ipSAE (from AlphaJudge) a fold may have. Empty means no limit.
+- least_pdockq2: The lowest pDockQ2 (from AlphaJudge) a fold may have. Empty means no limit.
+- most_interface_pae: The largest error, in angstrom, allowed between bait and candidate. Smaller is better. Empty means no limit.
+- keep_best: How many folds go on to modelling, best first (1 to 200).
+- one_per_candidate: Keep only the best fold of each candidate, even if several stoichiometries pass.
+- seeds: How many random starts each engine makes per fold (1 to 20). More seeds take longer and give more models to pick from.
+- templates: Known structures given to AlphaFold 3 as hints. Only used when AlphaFold 3 is the only engine ticked.
 
 ## setup
 - env_manager: How the software environment is started.

@@ -9,9 +9,9 @@ This tab takes the promising folds of a screen further with ABCFold. It opens on
 ## Shortlist {#shortlist}
 | Field | Starts at | Meaning |
 |---|---|---|
-| Least ipTM | 0.6 | The lowest ipTM a fold may have |
+| Least ipTM | 0.6 | The lowest whole-complex ipTM a fold may have; empty means no limit |
 | Least ipSAE | empty | The lowest ipSAE; empty means no limit |
-| Least pDockQ2 | 0.23 | The lowest pDockQ2 |
+| Least pDockQ2 | 0.23 | The lowest pDockQ2; empty means no limit |
 | Most interface PAE (Å) | empty | The highest interface PAE; empty means no limit |
 | Keep the best | 20 | How many folds go on, a whole number from 1 to 200 |
 | One fold per candidate | on | Keep only one fold of each candidate |
@@ -34,7 +34,7 @@ ABCFold runs a few of your jobs at a time and queues the rest, so a big run take
 
 The results table can be sorted and downloaded as CSV. For each engine it gives the interface ipTM, the ipTM and the ranking score, next to the screen's interface ipTM. The interface ipTM of a model with several chains is only a guide: ABCFold has checked these values on a single chain only.
 
-**Stop** drops the jobs not yet sent. A job already passed to ABCFold may not be stopped from here: look in ABCFold's Results. **Delete** only removes the run from this list; its jobs stay in ABCFold.
+**Stop** stops the whole run: it drops the jobs not yet sent to ABCFold, cancels every job still waiting in ABCFold's queue, and then cancels on the cluster the jobs ABCFold had already started. A job that has finished, or is just finishing, is left as it is. **Delete** only removes the run from this list; its jobs stay in ABCFold.
 
 ## Messages you may see {#messages}
 | Message | What to do |
