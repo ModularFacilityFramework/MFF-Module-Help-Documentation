@@ -26,13 +26,15 @@ export const Loading = () => <div style={loadingStyle}>Loading...</div>;
 export const Empty = ({ children }) => <div style={emptyStyle}>{children}</div>;
 export const ErrorText = ({ children }) => (children ? <p style={{ color: 'var(--danger)', fontSize: '13px' }} role="alert">{children}</p> : null);
 
-// Draws an article with core's help renderer (core v0.1.305), so it looks as in
-// the help panel; an older core shows the plain text.
-export function ArticleText({ coreApi, text }) {
+// Draws a page with core's help renderer (core v0.1.305), so it looks as in
+// the help panel; an older core shows the plain text. `module` and `page` say
+// whose text it is, and `onLink` takes its links to other help (newer core;
+// otherwise they open in the help panel).
+export function ArticleText({ coreApi, text, module, page, onLink }) {
   const HelpMarkdown = coreApi.ui.HelpMarkdown;
   // The staff markers are not text to read.
   const shown = (text || '').split('\n').filter(line => !/^<!-- \/?staff -->$/.test(line.trim())).join('\n');
-  return HelpMarkdown ? <HelpMarkdown text={shown} /> : <div style={{ whiteSpace: 'pre-wrap', fontSize: '14px' }}>{shown}</div>;
+  return HelpMarkdown ? <HelpMarkdown text={shown} module={module} page={page} onLink={onLink} /> : <div style={{ whiteSpace: 'pre-wrap', fontSize: '14px' }}>{shown}</div>;
 }
 
 export const errorMessage = err => err.response?.data?.error || err.message;

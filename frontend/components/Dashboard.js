@@ -10,14 +10,16 @@
 //
 // Who sees what is set on core's Access page: the module itself, then the
 // "cryoem", "write" and "feedback" pages declared in module.manifest.json.
-import React from 'react';
-import ReadTab from './ReadTab';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import DocsTab from './DocsTab';
 import CryoemTab from './CryoemTab';
 import WriteTab from './WriteTab';
 import FeedbackTab from './FeedbackTab';
+import { HELP_PATH, readLink } from './docs';
 
 const TABS = [
-  { key: 'read', label: 'Read', component: ReadTab },
+  { key: 'read', label: 'Documentation', component: DocsTab },
   { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
   { key: 'write', label: 'Write articles', page: 'write', component: WriteTab },
   { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab }
@@ -61,11 +63,26 @@ function Dashboard({ coreApi }) {
   const { usePageState, useModuleAccess } = coreApi;
   const { loading, pages } = useModuleAccess('help');
   const [activeTab, setActiveTab] = usePageState('help.dashboard.tab', 'read', TABS.map(t => t.key));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const linked = location.pathname === HELP_PATH && !!readLink(location.search, location.hash);
+
+  // Leaving the documentation takes the page name off the address.
+  function pickTab(key) {
+    setActiveTab(key);
+    if (linked && key !== 'read') navigate(HELP_PATH, { replace: true });
+  }
+  useEffect(() => {
+    if (linked && activeTab !== 'read') setActiveTab('read');
+    // Only a new address counts: choosing a tab must not be undone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
 
   if (loading) return <div style={loadingStyle}>Loading...</div>;
 
   const visibleTabs = TABS.filter(tab => !tab.page || pages === null || pages.includes(tab.page));
-  const currentTab = visibleTabs.find(t => t.key === activeTab) || visibleTabs[0];
+  // A link to a documentation page shows it, whichever tab was open before.
+  const currentTab = visibleTabs.find(t => t.key === (linked ? 'read' : activeTab)) || visibleTabs[0];
   const ActiveComponent = currentTab.component;
 
   return (
@@ -75,7 +92,7 @@ function Dashboard({ coreApi }) {
           <div
             key={tab.key}
             style={tabStyle(tab.key === currentTab.key)}
-            onClick={() => setActiveTab(tab.key)}
+            onClick={() => pickTab(tab.key)}
           >
             {tab.label}
           </div>
