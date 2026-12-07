@@ -4,6 +4,12 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.136)
+- Methods drafts from CryoEM's **Write with AI** are tidier. They start at the first heading and always have an Acknowledgements part. Values that were not recorded are left out cleanly, or marked [to check].
+- The processing paragraph names each cryoSPARC job as cryoSPARC does, in the order you ran them. It gives each setting with its unit (for example a particle diameter in Å).
+- If the AI cannot read a record for the draft, it marks those values [to check]. It does not look for them elsewhere.
+- The chat page keeps its full height when the help panel is open beside it.
+
 ## 07/12/2026 (version 0.1.133)
 - The AI can write the Materials and methods text of a CryoEM experiment (Write with AI on the experiment's Methods tab, when CryoEM offers it). Missing values are marked [to check], and the text arrives in the page by itself.
 

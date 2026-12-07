@@ -144,6 +144,33 @@ Setup -> Model (switch permission as before):
 - Route `GET /ai/external/clicks/:token`: only for the CryoEM module (a delegated or background call, as the same person). It returns `{userId, planId, confirmation, clickedAt, answerId}` once, within 15 minutes, then `404`.
 - New table `ai_click_confirmations`.
 
+## Methods drafts (CryoEM's Write with AI)
+- Tools (install and switch on in Setup → Tools; read-only):
+  - `cryoem_methods_facts` ("Cryo-EM experiment: facts for the methods"): the experiment's facility, acknowledgement wording, samples and grids, and datasets with their final cryoSPARC job. It reads `GET /external/experiments/:id/methods-facts` of the CryoEM module.
+  - `cryosparc_job_chain` ("cryoSPARC: the chain of jobs behind a map"): every job behind a dataset's final job, with its changed settings and their units. It reads `GET /external/cryosparc/projects/:p/jobs/:j/chain`; CryoEM answers only for a dataset's final job.
+  - Both need cryoem 0.1.119 or later.
+- Skill `cryoem-methods` (see `MFF-Module-AI_skills.md`).
+- Routes, all under `<api>/ai`. Only the CryoEM module may call them (a delegated or background call, as the person), and only for the person's own drafts. The person needs AI server storage (otherwise `403 no_storage`):
+  - `POST /external/drafts` `{kind: "methods", experimentId, lineId?}` → `202 {draft}`;
+  - `GET /external/drafts?experimentId=` → `{drafts}`, newest first;
+  - `GET /external/drafts/:id` → `{draft}`, with the text once done;
+  - `DELETE /external/drafts/:id` → `204`. It stops a draft still being written and moves its chat to Deleted.
+- Errors are `{error, code}`:
+  - `400` for a bad kind or ID;
+  - `403 caller` for any other caller;
+  - `404` for another person's draft;
+  - `409 skill_off` or `tool_off` when the skill or a tool is not on;
+  - `409 writing` when a draft for the same record is still being written;
+  - `429 one_at_a_time` when the AI is still answering another question of the person;
+  - `429 too_many` when the person has asked too often in a short time;
+  - `503 queue_full` when too many people are asking the AI.
+- A draft is written as a chat in the person's AI storage, titled "Methods draft: experiment …". It sees only the facts, chain, results, calculator and skill tools, and it cannot ask questions. The backend tidies the text before CryoEM gets it:
+  - it starts at the first heading;
+  - it always has an Acknowledgements part;
+  - template braces and empty optional values are removed;
+  - it ends with one rebuilt **To check** list.
+- A draft not collected by CryoEM is removed after 30 days by the hourly cleanup, and its chat goes to Deleted. If the backend restarts while a draft is being written, that draft is marked failed.
+
 ## Date and time
 - Every request, for every model (Qwen, Mistral, DeepSeek), starts its system prompt with a line made fresh for that request. It gives the current date and time in Europe/London (with GMT/BST), today's date in ISO form `YYYY-MM-DD` (a machine format inside the text sent to the model's API), and when the user's message was sent, and tells the model never to say it does not know the date or time.
 - This comes before the per-model system prompt, and it is added even when that prompt is empty.
@@ -290,5 +317,6 @@ Rules:
   - `ai_transcribe_log`: one row per recording from the chat's microphone (user, seconds of audio, ms, ok). It holds no text, and the recording is not kept.
   - `ai_db_query_log`: every query of the two database tools (Advanced level only): answer id, user, database (`mariadb` or `mssql`), the query text, rows returned, ms, ok, error. It holds the SQL the AI wrote, not the chat.
   - `ai_job_log`: one row per job request, refused ones included: the service, purpose (`nucleo:<skill>@<version>`), username and user id, the job and request references, level, kind (text or vision), model, status and error code, image count, tokens, a guard summary, the number of hidden addresses and paths, and queue, first-token and total times. Never the text, the images or the answer.
+  - `ai_drafts`: one row per methods draft. It holds the person, the calling module, the kind, the experiment and line, the chat and generation, the state (queued, running, done, stopped, failed), the error, and when it was created and finished. Never the text, which lives only in the person's chat.
 - Hourly cleanup (`actsAsUsers` in the manifest): abandoned uploads after a day, deleted chats after the limit "Keep deleted chats". Files of people deleted from MFF are not removed.
 - If the backend is restarted while an answer is being written, that answer is lost; the page offers "Answer it now".

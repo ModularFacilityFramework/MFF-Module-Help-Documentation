@@ -61,7 +61,7 @@ With **Use cryoEM skills** on, the AI can work in cryoSPARC for you, always with
 - **Pre-process a dataset:** `/cryosparc` and the dataset name (import, motion correction, CTF, curate, denoise).
 - **Pick and classify:** `/pick` (blob picker, extract, 2D classes, select 2D classes).
 - **Make and refine a map:** `/refine` (ab initio, non-uniform refinement with octahedral symmetry, CTF refinement).
-- **Check a map:** `/validate` (compares with the reference numbers, local resolution, the validation table and the processing paragraph of your methods).
+- **Check a map:** `/validate` (compares with what is usual for your sample and microscope voltage, local resolution, the validation table and the processing paragraph of your methods).
 - **Is it published?:** `/literature` (PDB, EMDB and papers, with the date of the search).
 
 How a job starts:

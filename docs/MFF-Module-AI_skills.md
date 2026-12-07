@@ -48,7 +48,8 @@ Module `ai` 0.1.52 and later.
   - `pdb-structure-gif` (groups MX and cryoEM, command /pdbgif);
   - `mff-database` (group General, Advanced only);
   - `structural-biology-writing` (group General);
-  - `cryosparc-picking-2d` (command /pick), `cryosparc-ab-initio-refine` (command /refine) and `cryosparc-validation` (command /validate), with the apoferritin training project's reference numbers as reference files;
+  - `cryosparc-picking-2d` (command /pick), `cryosparc-ab-initio-refine` (command /refine) and `cryosparc-validation` (command /validate). They compare a run with what is usual for the sample and voltage (`processing-rules.md`); they ship no reference numbers of real data;
+  - `cryoem-methods` (groups cryoEM and General, command /methods): the Materials and methods text of a cryo-EM experiment, single particle or tomography, from the experiment's records and its cryoSPARC jobs only. Reference files: `templates.md` (paragraph templates, maker names) and `citations.md` (checked software references; nothing else is cited). Missing values become "[to check: …]", listed again under **To check** at the end. No web search, no job plans, no questions back. It needs the tools `cryoem_methods_facts`, `cryosparc_job_chain` and `cryosparc_job_results`;
   - `structure-literature-check` (command /literature).
 - When the stored text differs from the module's version, the banner shows "Update". Update saves the module's text and files as a **new version**; History keeps the old one.
 - `mff-database` is about MFF's MariaDB:
@@ -57,6 +58,7 @@ Module `ai` 0.1.52 and later.
   - `LIMIT` on every query; stop after two errors; never select secret columns;
   - its reference file `table-map.md` maps the core and AI tables.
 - `structural-biology-writing` covers materials and methods, papers and grants. It works from the facility's records, marks gaps "[to check]", writes the full draft at once, and takes citations only from tool results.
+- Every ready-made skill is general: examples use invented project, job and dataset names (P12, W3, J52, Demo_Session_1), never the facility's own data, hosts or paths.
 
 ## Database tool safeguards
 The tool `db_query_mariadb` (Advanced only):
