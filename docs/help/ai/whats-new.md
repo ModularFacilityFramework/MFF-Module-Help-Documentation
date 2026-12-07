@@ -4,6 +4,12 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.114)
+- Ask about a failed or stuck cryoSPARC job without its number: the AI finds your recent problem jobs itself and answers faster.
+- If none of your jobs matches, the AI still gives the usual causes and fixes, with their sources. It asks for the project and job once, at the end.
+- cryoSPARC answers name settings only as cryoSPARC shows them (for example "Extraction box size (pix)"). They say where a fact about your sample or microscope comes from (for example "the workspace title says ...").
+- Answers are shorter: no repeated sentences, and at most one question at the end.
+
 ## 07/12/2026 (version 0.1.100)
 - Cryo-EM answers are checked before you see them: box, crop, pixel and Nyquist numbers are computed by MFF, wrong comparisons are corrected, and links and microscope or camera claims are checked against what was read.
 - /diagnose, /params and /assess always search the cryoSPARC forum and guide, and give an answer before asking you for a job number.
