@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.129)
+- Only staff can now update, check, stop or resume the genetic databases. Others who can open the tab can look, and the tab says so.
 
 ## 05/12/2026 (version 0.1.125)
 - When stored templates are old, only the templates are searched again.

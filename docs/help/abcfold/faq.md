@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
@@ -48,3 +48,6 @@ Updating the PDB databases does not make stored MSAs old. A job that uses templa
 
 ## Why can't I see or use the Genetic databases tab? {#databases-access}
 It is closed until granted. Ask facility staff for ABCFold's Genetic databases page. If the tab says AlphaPulldown is not installed or did not answer, tell facility staff.
+
+## Why are there no Update or Check buttons? {#databases-staff}
+Only staff can update, check, stop or resume the genetic databases. You can still see the list, the history and the logs. If a database needs updating, tell facility staff.
