@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.75)
+- Only staff download proteomes and update, check, stop or resume the genetic databases. Everyone else can look; the buttons are replaced by a short note. Downloading no longer needs a project.
 
 ## 05/12/2026 (version 0.1.74)
 - Precompute and Redo templates now always give way to other work. A job that is put back in the queue starts again by itself and is not counted as failed.

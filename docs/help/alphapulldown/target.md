@@ -1,7 +1,7 @@
 ---
 title: Bait
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 Here you say what your protein or complex of interest is, check which organism it comes from, and confirm it.
@@ -31,7 +31,7 @@ Sequences must be 10 to 20,000 residues, using the 20 amino acid letters and X. 
 The genome is the UniProt proteome your bait comes from. The candidates are picked from it.
 
 - It is taken automatically from the **first chain started from a UniProt ID**, and the page says why that proteome was chosen.
-- If the library does not have it, it is downloaded at once. The button shows **Downloading…**, then **Up to date**.
+- If the library does not have it and you are staff, it is downloaded at once. The button shows **Downloading…**, then **Up to date**. Otherwise you see "Only staff can download a proteome into the shared library. Ask staff to add it."
 - To choose another, search by organism name, taxon id or proteome id (**Search genomes**), or press **Suggest from my chains**, then **Use**. Your choice is never changed for you. **Use that proteome** goes back to the automatic one.
 - If UniProt lists no proteome for your entry, the page says so: choose by hand.
 

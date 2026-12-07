@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 ## Can I run a pulldown yet? {#can-i-run}
@@ -20,7 +20,7 @@ Other versions of the protein from the same gene. Including them adds nearly ide
 A tab opens when the step before it is done. Candidates needs a confirmed bait. The later tabs are not built yet.
 
 ## Why can't I download or edit? {#read-only}
-You need write access to a project. Downloading needs any project you can write in. Editing a bait needs write access to its project. The Project template is read-only.
+You need write access to a project. Editing a bait needs write access to its project. The Project template is read-only. Only staff download proteomes and change the genetic databases.
 
 ## Why does the search not find my strain's proteins? {#no-entries}
 For some strains UniProt keeps bare sequences only, with no entries to search. Paste your sequence as **My own sequence**.

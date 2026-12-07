@@ -1,14 +1,14 @@
 ---
 title: Library
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
 
 ## Before you start {#before-you-start}
 - Everyone who can see the tab can search and read.
-- To download, you need a project you can write in. If you have none, the buttons are greyed and say why.
+- Only staff can download a proteome. Everyone else can look, search UniProt and open the ID card; the buttons are replaced by a short note. If a proteome you need is missing, ask staff.
 
 ## The Proteomes table {#table}
 One table lists, each once: the proteomes suggested here, the organisms EMBL covers, everything the library already holds, and what you search for. **Click a row** to open its ID card.
@@ -52,6 +52,8 @@ Warnings are written under a proteome's row and on its ID card. They tell you wh
 - **Very large** (20,000 proteins or more): building features for all of it later would take a long time.
 
 ## Downloading {#download}
+Downloading is for staff only. Others see "Only staff can download proteomes." where the button would be.
+
 Press the button once. The download starts at once, whatever the size, and goes on if you leave the page.
 
 In the table, the button is left out when it would only repeat the Status column (for example **Up to date**).
@@ -80,8 +82,8 @@ The card shows organism and lineage, genome assembly, numbers of proteins (revie
 For a proteome that is in the library, its ID card also shows each release held, when it was downloaded, its size, its checksums, the feature sets built from it, counts of locations and keywords, and under **For your methods** a text you can copy into a paper. Where counts say *curated* and *automatic*, they mean from reviewed and from unreviewed entries.
 
 ## If something goes wrong {#problems}
-- **The download failed: …** The reason is under the button. Press **Download** again.
-- **Interrupted**: MFF was restarted during the download. Press **Start again**; it begins from the start.
+- **The download failed: …** The reason is under the button. Staff can press **Download** again.
+- **Interrupted**: MFF was restarted during the download. Staff can press **Start again**; it begins from the start.
 - A warning that a folder is **not set**: tell facility staff. You can still search and read ID cards.
 - **UniProt did not answer**: try again later. Proteomes already in the library stay listed.
 

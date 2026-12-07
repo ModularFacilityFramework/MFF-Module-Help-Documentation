@@ -1,26 +1,30 @@
 ---
 title: Genetic databases
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
 
-This tab lists the sequence and structure databases that predictions search, shows how old they are, and lets staff update and check them. Staff see it; other people only when granted on Page Access. ABCFold shows the same databases; who may use them there is set by ABCFold's own access to its Genetic databases page.
+Anyone with access to this tab can look at the databases, the history and the logs. Only staff can update, check, stop or resume.
+
+This tab lists the sequence and structure databases that predictions search and shows how old they are. Staff see it; other people only when granted on Page Access (the **databases** role there gives the right to look). Others see the line "You can look at the databases, the history and the logs. Only staff can update, check, stop or resume them.", and the Actions column says "Only staff can update or check the databases."
+
+ABCFold shows the same databases; who may look at them there is set by ABCFold's own access to its Genetic databases page, and changing them is for staff there too.
 
 ## The table
 One row per database: what it is used for, its size and number of files, its release, the date of its data and when it was last updated, and its status: up to date, update available, updating, failed, stopped, missing or unknown. A warning appears when the PDB structures and the PDB sequences are of different dates: templates can then be missed, and some proteins fail.
 
 Databases kept for AlphaFold 2 are listed but cannot be updated from here.
 
-## Update
+## Update (staff only)
 Update asks you to confirm. The PDB structures and sequences are updated together: only new and changed entries are downloaded, which can take hours. The other databases are fixed releases chosen by AlphaFold 3, so Update downloads the whole file again (many are large). The old file stays in use until the new one is complete, so running jobs are not disturbed. An update goes on if you leave the page.
 
-## Stop and Resume
+## Stop and Resume (staff only)
 Stop ends an update or check. Resume carries on from what was already downloaded.
 
 ## Progress, log and history
 A running job shows its step, how much is done, the speed, the time so far and when the step should end. Log shows what it has written. History lists who started each update or check, when, and how it ended.
 
-## Check
+## Check (staff only)
 Check reads a database to see that it is complete, and for the PDB that the structures and sequences agree.
 
 ## An update started outside the app
