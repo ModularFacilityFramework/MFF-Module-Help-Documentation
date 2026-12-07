@@ -1,7 +1,7 @@
 ---
 title: Results: your jobs
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -11,7 +11,7 @@ Each card is one job, with its number (J1, J2 and so on), name, status, project,
 
 | Status | What it means |
 |---|---|
-| queued | Waiting for your earlier job to end |
+| queued | Waiting for one of your earlier jobs to end |
 | SUBMITTED or PENDING | Sent to the cluster, not started yet |
 | RUNNING | Running now |
 | COMPLETED | Finished normally |
@@ -19,8 +19,8 @@ Each card is one job, with its number (J1, J2 and so on), name, status, project,
 | CANCELLED | Cancelled |
 | draft | Could not be sent to the cluster |
 
-## One job at a time {#queue}
-Only one of your jobs is with the cluster at a time. Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it or **Cancel (leave the queue)**. A job that has already been sent cannot be cancelled from ABCFold.
+## Waiting jobs {#queue}
+Only a few of your jobs are with the cluster at a time (4, unless the facility has set another number). Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it or **Cancel (leave the queue)**. A job that has already been sent cannot be cancelled from ABCFold.
 
 ## Looking inside a job {#job-tabs}
 - **sbatch script**: the script that was run.

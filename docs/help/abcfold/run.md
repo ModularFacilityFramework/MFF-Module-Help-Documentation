@@ -1,7 +1,7 @@
 ---
 title: Run: starting a job
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
 
 Enter your sequences and start a job in the chosen project.
@@ -18,10 +18,10 @@ Enter your sequences and start a job in the chosen project.
 
 If the facility has a shared MSA library, the job looks there before searching. See the results page, MSAs and the shared library.
 
-## Homo-oligomers {#homo-oligomer}
-To predict several identical chains together, set the number next to the **Homo-oligomer** button to the number of copies of your first protein, from 1 to 50. Every program you ticked gets that many copies. Other proteins and ligands stay as you entered them. The button switches between one copy and your last number.
+## Several copies of a protein {#homo-oligomer}
+To predict several chains of the same protein together, give the number of copies, from 1 to 50. For your first protein use the number next to the **Homo-oligomer** button; every further protein has its own **Copies** box on its line. So you can ask for, say, two of one protein with one of another. Every program you ticked gets those copies. Ligands stay as you entered them. The button switches the first protein between one copy and your last number.
 
-Large numbers of copies make a much bigger prediction, which takes longer and may run out of memory.
+Many copies make a much bigger prediction, which takes longer and may run out of memory.
 
 ## Ligand affinity scoring {#affinity}
 This part is optional and is for Boltz-2 only. It asks for an affinity score for one ligand. It is separate from the ligands you list under **Sequences**.

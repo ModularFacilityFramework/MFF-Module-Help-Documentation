@@ -28,7 +28,7 @@ updated: 04/12/2026
 - sequence: The protein sequence in one-letter code.
 - smiles: A text description of the ligand's chemistry. Give this or a CCD code.
 - ccd: The ligand's code in the PDB Chemical Component Dictionary, for example ATP.
-- copies: Number of copies of the first protein, 1 to 50, to predict a homo-oligomer.
+- copies: How many chains of this protein to predict together, 1 to 50.
 - model_seeds: Whole numbers separated by commas. Each seed gives another set of predictions and takes more time.
 - models: The prediction programs to run. Tick at least one.
 - mmseqs2: Searches for related sequences with the public ColabFold service. Your sequences are sent over the internet.
@@ -41,7 +41,7 @@ updated: 04/12/2026
 
 ## results
 - status: Where the job is: queued, waiting on the cluster, running, finished or stopped with a problem.
-- queue_position: Your place in your own queue. Your jobs are sent one at a time.
+- queue_position: Your place in your own queue. A few of your jobs run at a time; the others wait.
 
 ## databases
 - database: The database's name, what it holds and where it is.

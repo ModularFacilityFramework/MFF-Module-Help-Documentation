@@ -4,6 +4,10 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.131)
+- Every protein can have several copies, not only the first one.
+- Several of your jobs now go to the cluster at once (4 unless the facility sets another number).
+
 ## 07/12/2026 (version 0.1.129)
 - Only staff can now update, check, stop or resume the genetic databases. Others who can open the tab can look, and the tab says so.
 

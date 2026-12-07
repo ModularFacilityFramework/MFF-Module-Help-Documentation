@@ -8,7 +8,7 @@ updated: 07/12/2026
 Choose a project you can write in: not a read-only or archived project, and not "Project template". If a message says your workspace storage is not available, or that you do not have access to the cluster, ask facility staff.
 
 ## Why is my job queued? {#queued}
-You already have a job with the cluster. The next one is sent when that one ends. You do not need to keep the page open.
+A few of your jobs can be with the cluster at a time; this one waits until one of them ends. You do not need to keep the page open.
 
 ## Why is my job pending for a long time? {#pending}
 The cluster is waiting for free computers of the kind you asked for. Asking for more GPUs or memory can make the wait longer.
