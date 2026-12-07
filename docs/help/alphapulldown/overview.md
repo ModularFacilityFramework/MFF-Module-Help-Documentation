@@ -17,7 +17,7 @@ AlphaPulldown screens one protein or complex of interest, the **bait**, against 
 | AlphaPulldown | Preparing the features for a screen; later, running it | Features step; opens once the bait is confirmed |
 | Modelling (ABCFold) | Further modelling of promising pairs | Not yet |
 | Summary | The ranked results | Not yet |
-| Setup | Your own job settings, for the later steps | Settings can be saved |
+| Setup | Your own job settings, used by your feature runs and by later steps | Yes |
 | Genetic databases | The sequence and structure databases predictions search: their age, updates and checks | Yes, for staff and granted roles |
 
 Facility staff decide which tabs you see. A tab shown as **(locked)** opens when the step before it is done.

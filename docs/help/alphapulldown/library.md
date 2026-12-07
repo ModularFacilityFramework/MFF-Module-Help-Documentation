@@ -104,7 +104,7 @@ This is a facility service for everyone. The work runs as cluster jobs under the
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
-**Templates up to** is today's date unless the proteome already has features, when it is their date. Change it before starting if you need another; another date starts a separate set of features. Resume keeps the run's date.
+**Templates up to** is filled in with the date of the proteome's existing set of features (the one with most features) if there is one, otherwise with today (not the date in your Setup). Change it before starting if you need another; another date starts a separate set of features. Resume keeps the run's date.
 
 - **Stop** cancels the jobs. Finished proteins are kept; half-done ones are thrown away.
 - **Resume** does only the missing and failed proteins. Use it after a stop, a failure or a restart.

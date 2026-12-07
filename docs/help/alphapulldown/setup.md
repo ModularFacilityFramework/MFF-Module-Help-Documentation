@@ -1,14 +1,14 @@
 ---
 title: Setup
 audience: all
-updated: 05/12/2026
+updated: 07/12/2026
 ---
 
-Your own settings for the jobs of later steps; **nothing in the current tabs starts a job with them**. Precompute features does not use them.
+Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them.
 
 ## Environment {#environment}
 - **Environment manager** and **Environment name**: the software environment the jobs use. Keep the defaults unless facility staff tell you otherwise.
-- **Template cut-off date (DD/MM/YYYY)**: structure templates released after this date are not used. A different date makes a separate set of features; the old one is kept. It is today unless you set one.
+- **Template cut-off date (DD/MM/YYYY)**: structure templates released after this date are not used. It is used only the first time features are built for a proteome. After that the proteome's existing set keeps its date; staff move the cut-off by changing the feature set tag in the library settings. It is today unless you set one.
 - **Mail type**: optional, which job events send you an email, for example END,FAIL.
 
 ## Resources per protein {#resources}
