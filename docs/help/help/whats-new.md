@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
+
+## 07/12/2026 (version 0.1.16)
+- Help & documentation now fills the page: contents by part of MFF on the left, the whole page on the right, search, and a link to any section.
+- It remembers the page you were reading and how far down you were.
+- The tab "Read" is now called "Documentation".
 
 ## 04/12/2026 (version 0.1.14)
 - Write articles: the two staff-only lines must each be on their own line, so that text meant for staff is not shown to others by mistake.

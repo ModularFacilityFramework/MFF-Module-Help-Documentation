@@ -1,5 +1,5 @@
 ## read
-- search: Searches the help pages of every part of MFF you use, and the facility's articles.
+- search: Searches the help pages of every part of MFF you use, and the facility's articles. Results open at the section found.
 
 ## write
 - title: A short name people will search for. Up to 200 characters.
