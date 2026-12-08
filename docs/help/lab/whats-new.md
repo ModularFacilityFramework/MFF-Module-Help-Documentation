@@ -1,7 +1,7 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## 04/12/2026 (version 0.1.17)
@@ -19,20 +19,11 @@ updated: 04/12/2026
 - Lab now has tabs for Equipment, Tools, Chemicals, Consumables, IT and Resources. They have no content yet.
 - Lab remembers which tab you had open.
 - The empty Overview tab was removed.
-<!-- staff -->
-- New tabs are hidden from other roles until ticked in Page Access.
-<!-- /staff -->
 
 ## 04/12/2026 (version 0.1.8)
 - A **?** button beside Lab's tabs opens the help for the tab you are on.
-<!-- staff -->
-- Page Access has short tips on its column headings, read-only note and Save button.
-<!-- /staff -->
 
 ## 04/12/2026 (version 0.1.7)
-<!-- staff -->
-- Page Access now shows as read-only to facility managers and facility staff, instead of offering a Save that failed.
-<!-- /staff -->
 - Small internal improvements.
 
 ## 03/12/2026 (version 0.1.6)
@@ -46,9 +37,6 @@ updated: 04/12/2026
 - Behind the scenes: corrected how Lab connects to its database.
 
 ## 27/11/2026 (version 0.1.3)
-<!-- staff -->
-- The Page Access table can be sorted by any column, and your choice is kept.
-<!-- /staff -->
 - Small internal improvements.
 
 ## 19/11/2026 (version 0.1.2)
