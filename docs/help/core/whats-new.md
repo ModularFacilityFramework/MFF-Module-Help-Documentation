@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.325)
+<!-- staff -->
+- Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.323)
 <!-- staff -->
 - Access to every page, of MFF and of every module, is set only on **Setup**, **Preferences**, **Access**. Developers and administrators always have access, shown with a lock.

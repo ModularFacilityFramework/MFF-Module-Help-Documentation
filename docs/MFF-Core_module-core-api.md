@@ -72,7 +72,7 @@ See `docs/MFF-Core_module-access.md` for the full contract, including the fronte
 
 ### Limiting a module or page to named accounts: `registerAccessRestriction(allows, { page }?)`
 
-**Deprecated (core v0.1.323): remove the call.** Access is set on core's Access page only, and developer, administrator and `SUPERUSER_ROLE` always have access. Until a module removes the call, the restriction still narrows access for everyone else; those three are no longer asked. The rest of this section describes that remaining behaviour.
+**Deprecated (core v0.1.323): remove the call.** Access is set on core's Access page only, and developer, administrator and `SUPERUSER_ROLE` always have access. The one exception is Desk (manifest `"private": true`, core v0.1.325, honoured for `desk` only): there the rule alone decides module, page and API access, the fixed roles are asked too, core's grants are ignored, and no rule means closed (`docs/MFF-Core_module-access.md`). Do not use `private` in another module. Until a module removes the call, the restriction still narrows access for everyone else; those three are no longer asked. The rest of this section describes that remaining behaviour.
 
 Core's grants always let developers, administrators and `SUPERUSER_ROLE` in. A restriction narrows a module, or one of its pages, further for everyone else: it lets in only users for whom `allows(user)` returns `true`. It only narrows: the user still needs the normal grant (so an allowed account must also be granted the module, unless it is a developer or administrator).
 

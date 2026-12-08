@@ -1,7 +1,7 @@
 ---
 title: Modules, database and testers
 audience: staff
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Under **Setup**, **Preferences**. These actions are for developers and administrators.
@@ -10,7 +10,7 @@ Under **Setup**, **Preferences**. These actions are for developers and administr
 - **Sync** reads the list again.
 - **Update all** updates every module that has a new version or an unfinished update, with a database backup first, then one rebuild and one restart. People may see the page reload.
 - If an update reports local changes, ask whoever looks after the server.
-- **Edit access** says who may use a module: see [Access](core/access).
+- **Edit access** says who may use a module: see [Access](core/access). Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
 - **Available to install** lists modules that can be added.
 - Removing a module deletes its data. Take a backup and be sure before you do it.
 

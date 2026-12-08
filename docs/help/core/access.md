@@ -7,7 +7,10 @@ updated: 08/12/2026
 Open **Setup**, **Preferences**, then **Access**. This is the one place where access to every page of MFF and of every module is set. Modules have no access settings of their own.
 
 ## Who always has access {#always}
-Developers and administrators always have access to every page, of the app and of every module. They are shown with a lock, and this cannot be changed.
+Developers and administrators always have access to every page, of the app and of every module, except Desk (below). They are shown with a lock, and this cannot be changed.
+
+## Desk is private {#private}
+Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
 
 ## Core pages {#core}
 The **Core** tab has one line for each page of the app. Press **Edit access**.
