@@ -31,6 +31,13 @@ The folder you opened last is remembered: it is where **Save to server…** save
 
 The file is new and owned by your server account. If a file with that name already exists, nothing is replaced: choose another name. A file name may use letters, digits, dots, hyphens and underscores, and ends in .cif or .pdb. A model can be up to 200 MB.
 
+## Your session is kept in the project {#session-kept}
+When you leave Moorhen, MFF keeps your session in the project: the models and maps you have open, how they are shown, and the view. This happens by itself, with no button and no question, whenever Moorhen loses focus: you click elsewhere in MFF, open another MFF tab or page, switch to another browser tab, or switch to another window.
+
+The next time you open Moorhen in the same project, your session comes back by itself, and a short message says so. Each project has its own kept session, and only you see yours. Moorhen's backup menu also lists it as **Kept by MFF when you left Moorhen**.
+
+If you close the browser or the computer stops while you are working in Moorhen, the last changes may not be kept. Open Moorhen in the project again: it brings back the kept session, and Moorhen's own backups may have newer work.
+
 ## Automatic backups {#backups}
 Moorhen saves backups of your session as you work. In MFF these are kept on the server, for you and for this project, so you can restore them later from Moorhen's own backup menu, even on another computer. Backups for one project can use up to 1 GB; remove old ones in Moorhen when it is full.
 

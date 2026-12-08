@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.20)
+- Nothing in Moorhen opens a new browser tab or window. The Moorhen documentation opens from the Settings tab in the same tab, and the entry in Moorhen's **Help** menu is gone.
+
+## 08/12/2026 (version 0.1.19)
+- When you leave Moorhen, your session is kept in the project, and it comes back the next time you open Moorhen there.
+
 ## 08/12/2026 (version 0.1.18)
 - Moorhen opens only inside the MFF page. Firefox and Safari no longer get a link to open it in a tab of their own: use Chrome, Edge or another Chromium-based browser.
 
