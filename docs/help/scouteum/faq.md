@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Why is the Overview empty? {#why-empty}
@@ -13,5 +13,5 @@ Inside the **MX** page, as one of its tabs. It has no entry of its own in the le
 ## How do I leave full screen? {#full-screen}
 Press **Esc**. Press **F** to go back to full screen.
 
-## I cannot see the Scouteum tab or a sub-tab. {#no-access}
-Staff decide which roles see each sub-tab. Ask the facility staff.
+## I cannot see the Scouteum tab. {#no-access}
+Access to Scouteum is given in MFF's **Access** page. Ask the facility staff.

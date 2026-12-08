@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.41)
+- The **Page Access** sub-tab is gone. Who can open Scouteum is now set only in MFF's **Access** page, like every other part of MFF, and everyone who can open it sees all of its sub-tabs.
 
 ## 04/12/2026 (version 0.1.37)
 - A **?** at the end of the sub-tab row opens the help for the sub-tab you are on.
