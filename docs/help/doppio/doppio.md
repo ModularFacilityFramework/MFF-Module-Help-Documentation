@@ -57,7 +57,7 @@ While Doppio is shown, MFF does not reload the page by itself. It shows a notice
 - "Missing, invalid or expired ticket", "Open Doppio from its start page" or "Doppio is not running": go back to the Doppio page in MFF.
 
 ## Doppio setup {#setup}
-The **Doppio setup** tab explains how Doppio is run. It is shown only to people who have been given it on MFF's Access page; developers and administrators always have it. Most users do not need it.
+The **Doppio setup** tab explains how Doppio is run. It is shown only to people who have been given it on MFF's Access page; developers and administrators always have it. With read access you can see the setting but not change it; changing it needs write access. Most users do not need it.
 
 <!-- staff -->
 ## Setup for staff {#setup-staff}

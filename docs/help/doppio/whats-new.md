@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.80)
+- Someone given read access to Doppio setup can now see its setting without being able to change it.
+
 ## 08/12/2026 (version 0.1.79)
 - Who can use Doppio and who sees Doppio setup is now set only on MFF's Access page. The Page access table on Doppio setup is gone.
 
