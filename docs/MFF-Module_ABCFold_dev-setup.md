@@ -83,3 +83,9 @@ Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapu
 - Use the values off the diagonal. The diagonal is the chain's own pTM for AlphaFold 3, Boltz and Chai-1, 0 for Protenix, and `null` for OpenFold3. Boltz and Chai-1 are not symmetric (`[i][j]` may differ from `[j][i]`); Protenix is.
 - pLDDT is the mean over atoms of the model file.
 - `engines` is empty while the job is queued; while it runs only the engines that have written are filled.
+
+## Access levels (0.1.135)
+- The manifest sets `"accessLevels": true` (core v0.1.328, see `docs/MFF-Core_module-access.md`, "Access levels"): `GET` needs read, other methods write.
+- The Genetic databases page is `"admin": true`, so it starts closed until granted.
+- `"readRoutes"` lists the two previews and the two download tickets: they are `POST`s that only look, so read is enough.
+- A queued job is not sent to the cluster while its owner has no write on Run or Results (checked with `coreApi.pageLevel`); it waits until they may write again.

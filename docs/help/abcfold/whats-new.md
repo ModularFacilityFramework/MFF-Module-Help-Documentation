@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.135)
+- A tab can now be given to you as read only: you can look and download, and the buttons that change things are off or hidden.
 
 ## 07/12/2026 (version 0.1.131)
 - Every protein can have several copies, not only the first one.

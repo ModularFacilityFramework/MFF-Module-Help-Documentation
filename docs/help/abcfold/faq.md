@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
@@ -51,3 +51,6 @@ It is closed until granted. Ask facility staff for ABCFold's Genetic databases p
 
 ## Why are there no Update or Check buttons? {#databases-staff}
 Only staff can update, check, stop or resume the genetic databases. You can still see the list, the history and the logs. If a database needs updating, tell facility staff.
+
+## Why are the Save, Run or Delete buttons off or missing? {#read-only}
+Your access to that tab is read only: you can look, preview and download, but not change anything. A queued job of yours also waits until you may write again. Ask facility staff if you need to change things.
