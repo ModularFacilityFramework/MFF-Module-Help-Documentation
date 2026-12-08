@@ -20,7 +20,11 @@ AlphaPulldown screens one protein or complex of interest, the **bait**, against 
 | Setup | Your own job settings, used by your feature runs and by later steps | Yes |
 | Genetic databases | The sequence and structure databases predictions search: their age, updates and checks | Yes |
 
-An administrator grants each tab on MFF's Access page (Setup → Preferences → Access). **Candidates** is open to everyone with the module; the other tabs start closed until granted. Developers and administrators always see every tab. A tab shown as **(locked)** opens when the step before it is done.
+An administrator sets, on MFF's Access page (Setup → Preferences → Access), whether each tab is **none** (hidden), **read** (look only) or **write** for a person. By default everyone with the module has write on Library, Bait, Candidates, AlphaPulldown, Modelling, Summary and Setup; **Library: precompute features** and **Genetic databases** start closed until granted. Developers and administrators always have write on every tab.
+
+With read only on a tab you see everything, but the buttons that change things are hidden or greyed: download, save, start, stop, delete, shortlist edits and saving settings. The AlphaPulldown tab then shows the runs but cannot prepare or start a screen. The page says "You can look at this page but not change it." Only staff download proteomes and update the genetic databases, whatever their access.
+
+A tab shown as **(locked)** opens when the step before it is done.
 
 ## How to start {#start}
 1. Pick a project with the project tabs at the top, or ask for one. Projects belong to the Science module.

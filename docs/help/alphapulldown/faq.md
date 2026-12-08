@@ -19,10 +19,12 @@ Other versions of the protein from the same gene. Including them adds nearly ide
 ## Why is my tab locked? {#locked}
 A tab opens when the step before it is done. Candidates, AlphaPulldown, Modelling and Summary open once the bait is confirmed.
 
-A tab you cannot see at all has not been granted to you: an administrator grants each tab on MFF's Access page (Setup → Preferences → Access).
+A tab you cannot see at all is set to none for you: an administrator sets each tab on MFF's Access page (Setup → Preferences → Access).
 
 ## Why can't I download or edit? {#read-only}
-You need write access to a project. Editing a bait needs write access to its project. The Project template is read-only. Only staff download proteomes and change the genetic databases.
+If the page says "You can look at this page but not change it.", your access to that tab is read only. Ask facility staff if you need to change things.
+
+Otherwise, you need write access to a project. Editing a bait needs write access to its project. The Project template is read-only. Only staff download proteomes and change the genetic databases.
 
 ## Why does the search not find my strain's proteins? {#no-entries}
 For some strains UniProt keeps bare sequences only, with no entries to search. Paste your sequence as **My own sequence**.
