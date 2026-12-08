@@ -1,5 +1,7 @@
 # Module access — who can see and use an installed module (and one page within it)
 
+**One rule (core v0.1.323): access is set on core's Access page only.** A module keeps no page-access setting, gate, role list, table or Setup option of its own. It declares its pages in `module.manifest.json` `"pages"` and protects them with `coreApi.requirePage(key)` / `coreApi.hasPage`. Developer, administrator (and `SUPERUSER_ROLE`, if set) always have access to every module and page; this is not editable.
+
 An admin decides, per module, which **roles**, **groups** and **individual users** may use it (Setup → Preferences → Modules → **Access**). Anyone not granted gets no left-hand sidebar entry, no Dashboard tab, no route, and a `404` from the module's API — the module simply does not exist for them. There is no "you don't have access" screen.
 
 The exact same model also applies *inside* a module, to one of its own declared pages at a time — see "Page access within a module" below.
@@ -9,8 +11,9 @@ The exact same model also applies *inside* a module, to one of its own declared 
 - **Nothing granted = developers and administrators only** (plus the `SUPERUSER_ROLE`, if set). An installed module starts closed; an admin opens it to roles, groups or users. A declared page with no grants is closed the same way, unless its manifest says `"openByDefault": true`, which opens it to everyone who has access to the module.
 - **Once anything is granted, only those are allowed:** the granted users, every user whose group (`setup_users.group_id`) is granted, every user holding a granted role, and **developers/administrators always** (plus the `SUPERUSER_ROLE`, if set). An admin cannot lock themselves out.
 - A user belongs to exactly one group today, so "group access" means users whose group is granted.
-- Any one match is enough (role OR group OR user). Page/tab access for *core* pages by role is still Setup → Preferences → 🔐 Access → Core - same `developer`/`administrator`/`SUPERUSER_ROLE` always-allowed rule as above (fixed to match: it used to only bypass for `developer`).
-- **A module can narrow itself further.** With `coreApi.registerAccessRestriction` (core v0.1.234) a module limits itself, or one of its pages, to the users its own rule accepts, such as named accounts. This overrides "developers/administrators always": they are refused like anyone else. See `docs/MFF-Core_module-core-api.md`, "Limiting a module or page to named accounts".
+- Any one match is enough (role OR group OR user). Page/tab access for *core* pages by role is Setup → Preferences → 🔐 Access → Core, with the same `developer`/`administrator`/`SUPERUSER_ROLE` always-allowed rule. A Core page with no role listed is open to everyone. `is_enabled = 0` means developer/administrator only (before v0.1.323: nobody); a row whose `allowed_roles` names only those roles means the same, and the editor shows it as not enabled.
+- **The always-allowed roles cannot be edited.** They are shown locked, and `PUT .../access`, `PUT .../pages/:pageKey/access` and `PATCH /page-access/:id` answer `400` when a save names one of them.
+- **`coreApi.registerAccessRestriction` is deprecated: remove the call.** Until it is removed it still narrows access for everyone else, but developer, administrator and `SUPERUSER_ROLE` are no longer asked (core v0.1.323). See `docs/MFF-Core_module-core-api.md`, "Limiting a module or page to named accounts".
 
 A user's grant on a module decides what they can **open**, not what other modules may use. A module that lists another module in its manifest `"requires"` may call it on behalf of any user who may use the *caller* directly or through a module that (transitively) requires the caller (one-way: a user of `alphapulldown` alone is served by `abcfold` and, through it, `slurm`; a user of `abcfold` alone is not served for `alphapulldown`), even if that user has no grant on the target; the user still cannot open the target directly. From core v0.1.316 a module listed in the caller's `"optionalCalls"` is delegated to in the same way, without having to be installed; an entry with a `page` is delegated only for users who hold that page of the calling module. See `docs/MFF-Core_module-core-api.md`, "Calling a module you depend on".
 
@@ -41,7 +44,7 @@ A Dashboard tab remembered from an earlier visit, or requested with `?tab=`, tha
 
 ## What a module must do
 
-Nothing, for whole-module access by grants (a module that must be limited to named accounts calls `registerAccessRestriction`). The access check happens in core, before the module's router. A module should **not** render its own "no access" page for this: a user without access never reaches it. (A module may still do its own finer-grained checks inside, with `req.user` and `checkRole`, exactly as before.)
+Nothing, for whole-module access by grants. The access check happens in core, before the module's router. A module should **not** render its own "no access" page for this: a user without access never reaches it. (A module may still do its own finer-grained checks inside, with `req.user` and `checkRole`, exactly as before.)
 
 ## Page access within a module
 

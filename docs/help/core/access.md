@@ -1,23 +1,32 @@
 ---
 title: Access: who sees what
 audience: staff
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
-Open **Setup**, **Preferences**, then **Access**. Developers and administrators can always see everything.
+Open **Setup**, **Preferences**, then **Access**. This is the one place where access to every page of MFF and of every module is set. Modules have no access settings of their own.
+
+## Who always has access {#always}
+Developers and administrators always have access to every page, of the app and of every module. They are shown with a lock, and this cannot be changed.
 
 ## Core pages {#core}
-Under **Core**, each page of the system is listed with who has it. Press **Edit access**.
-- Move roles between **Has access** and **No access**: click one, or drag it across.
-- Untick **Page enabled** to close the page to everybody.
-- With no role chosen, the page is open to everyone.
+The **Core** tab has one line for each page of the app. Press **Edit access**.
+- With no role listed, everyone can open the page.
+- List roles to limit it to them. Move roles between **Has access** and **No access**: click one, or drag it across.
+- Untick **Page enabled** to close the page to everyone except developers and administrators.
 - Press **Save Changes**.
 
 ## Modules {#modules}
-Each module has its own tab here. **Module access** says who may use it: roles, groups or single people. With nothing chosen, only developers and administrators see the module.
+There is one tab for each installed module. A module that is removed disappears from this page. **Module access** says who sees the module at all: roles, groups or single people. With nothing chosen, only developers and administrators see the module.
 
 ## Pages of a module {#module-pages}
-Some modules list pages of their own under **Pages**. Press **Edit access** on a page to limit it further. The list says whether a page with nothing chosen is open to everyone with the module, or closed.
+Under **Pages**, each page of the module is listed. **Pages** says who may open each one. Press **Edit access** on a page to choose. The list says whether a page with nothing chosen is open to everyone with the module, or closed.
+
+## "The module itself also limits who may use this" {#module-limits}
+This warning means someone you grant here may still be refused by the module. It never applies to developers or administrators.
+
+## Announcements and reports {#announcements}
+Developers can manage announcements and open the user and file reports, as administrators can.
 
 ## What people notice {#effect}
 Someone without access has no menu entry or tab for it. The help of a closed page is not shown to them either.

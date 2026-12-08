@@ -1,8 +1,16 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.323)
+<!-- staff -->
+- Access to every page, of MFF and of every module, is set only on **Setup**, **Preferences**, **Access**. Developers and administrators always have access, shown with a lock.
+- Unticking **Page enabled** now closes a page to everyone except developers and administrators.
+- A module that is removed no longer shows on the Access page.
+- Developers can manage announcements and open the user and file reports, as administrators can.
+<!-- /staff -->
 
 ## 07/12/2026
 - The help panel sits beside the page instead of on top of it, and you can drag it wider. A **?** now shows just the part you asked about.

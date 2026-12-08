@@ -24,7 +24,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     getUserWorkspacePathForUserId,        // (userId) => Promise<{active, path, reason}> - background identity, see below
     registerUpgradeHandler,               // (path, handler, { page?, identify? }) - WebSocket upgrade, see "WebSocket: `registerUpgradeHandler`"
     registerIdentifiedRoute,              // (path, { identify, page? }) - the module's own sign-in for a proxied application, see "Module's own sign-in"
-    registerAccessRestriction,            // (allows, { page }?) - limit this module, or one page, to the users your rule accepts, see "Limiting a module or page to named accounts"
+    registerAccessRestriction,            // DEPRECATED (core v0.1.323): remove the call. See "Limiting a module or page to named accounts"
     onUserSignOut,                        // (handler) - be told when a user's sign-in ends, see "When a user's sign-in ends: `onUserSignOut(handler)`"
     serviceTokens, findServiceUser,       // serviceTokens (true) and findServiceUser(req, { username } | { id }): another program's calls to a module's internal routes (core v0.1.238). See MFF-Core_service-tokens.md
                                           // findServiceUser(req, who, { moduleAccess: false }) (core v0.1.301): returns the account if it may sign in, even without a grant to the module; the module then decides what that person may see. Without the option nothing changes.
@@ -72,7 +72,9 @@ See `docs/MFF-Core_module-access.md` for the full contract, including the fronte
 
 ### Limiting a module or page to named accounts: `registerAccessRestriction(allows, { page }?)`
 
-Core's grants always let developers, administrators and `SUPERUSER_ROLE` in. A restriction is for a module, or one of its pages, that must be limited further, for example to named accounts. It lets in only users for whom `allows(user)` returns `true`, with **no role bypass**. It only narrows: the user still needs the normal grant (so an allowed account must also be granted the module, unless it is a developer or administrator).
+**Deprecated (core v0.1.323): remove the call.** Access is set on core's Access page only, and developer, administrator and `SUPERUSER_ROLE` always have access. Until a module removes the call, the restriction still narrows access for everyone else; those three are no longer asked. The rest of this section describes that remaining behaviour.
+
+Core's grants always let developers, administrators and `SUPERUSER_ROLE` in. A restriction narrows a module, or one of its pages, further for everyone else: it lets in only users for whom `allows(user)` returns `true`. It only narrows: the user still needs the normal grant (so an allowed account must also be granted the module, unless it is a developer or administrator).
 
 Call it inside `register(coreApi)`; it is bound to your own module:
 
@@ -85,7 +87,7 @@ coreApi.registerAccessRestriction((user) => keyHolders.includes(user.username), 
 - Several calls must all pass.
 - **Fails closed:** anything but `true`, a throw, no answer within 5 s, or no user means refused. A call core cannot understand (not a function, an option other than `page`, a page the manifest does not declare) closes the whole module and throws.
 - A refused user does not get the module (or page) in `GET /api/modules`, so there is no sidebar entry, tab or route. The module API answers `404`, including `registerIdentifiedRoute` paths, signed module-to-module calls and background calls on that user's behalf; WebSocket upgrades are refused. `getModulesForUser`, `hasPage`, `listPageUsers`, project module access and `requirePage` (`403`, also on delegated calls) follow it. The signed-out module list leaves out every restricted module and page.
-- Under "view as", the viewed identity **and** the developer's own identity must both pass, so viewing as an allowed account opens nothing.
+- Under "view as", the viewed identity must pass (the developer's own identity always does).
 - For what this does not cover, see the internal notes. Your frontend code is still part of the one build: the restriction hides the UI, not the code.
 - On a core older than v0.1.234 the function does not exist: check `typeof coreApi.registerAccessRestriction === 'function'` and keep your own server-side check.
 - **What it does not protect against:** whoever runs the deployment. Setup → Preferences → Modules and Access still list every installed module to developers and administrators, so they can update or remove it.
