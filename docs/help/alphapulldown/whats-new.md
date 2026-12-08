@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.90)
+- No more "are you sure" for ordinary actions: Update on a genetic database, Redo templates and Add all matching proteins happen as soon as you press them. Deleting a bait, a saved list, a screen or a modelling run, and clearing the selected sequences, still ask first.
+
 ## 08/12/2026 (version 0.1.89)
 - Each tab can be given as none (hidden), read (look only) or write on MFF's Access page. Everyone with the module has write on the main tabs by default; Library: precompute features and Genetic databases start closed. With read only, the buttons that change things are hidden or greyed.
 

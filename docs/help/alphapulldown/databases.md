@@ -16,7 +16,7 @@ One row per database: what it is used for, its size and number of files, its rel
 Databases kept for AlphaFold 2 are listed but cannot be updated from here.
 
 ## Update (staff only)
-Update asks you to confirm. The PDB structures and sequences are updated together: only new and changed entries are downloaded, which can take hours. The other databases are fixed releases chosen by AlphaFold 3, so Update downloads the whole file again (many are large). The old file stays in use until the new one is complete, so running jobs are not disturbed. An update goes on if you leave the page.
+Update starts as soon as you press it. The PDB structures and sequences are updated together: only new and changed entries are downloaded, which can take hours. The other databases are fixed releases chosen by AlphaFold 3, so Update downloads the whole file again (many are large). The old file stays in use until the new one is complete, so running jobs are not disturbed. An update goes on if you leave the page.
 
 ## Stop and Resume (staff only)
 Stop ends an update or check. Resume carries on from what was already downloaded.
@@ -31,4 +31,4 @@ Check reads a database to see that it is complete, and for the PDB that the stru
 It is shown as running, and Update is off until it ends.
 
 ## Redo templates {#redo-templates}
-Features made before the PDB files last changed used the older templates. Redo templates computes only the template part again for those proteins and keeps the sequence searches, so it is much quicker than precomputing. Updating the PDB never makes the sequence searches run again; they are only run again if the sequence databases or the software change. It sends jobs to the cluster. Like precompute jobs, they run in the low-priority queue and may be put back to wait for other work. It is not possible while the PDB files are being updated or while that proteome is being precomputed. Only people allowed to precompute see this part.
+Features made before the PDB files last changed used the older templates. Redo templates computes only the template part again for those proteins and keeps the sequence searches, so it is much quicker than precomputing. Updating the PDB never makes the sequence searches run again; they are only run again if the sequence databases or the software change. It starts as soon as you press it and sends jobs to the cluster. Like precompute jobs, they run in the low-priority queue and may be put back to wait for other work. It is not possible while the PDB files are being updated or while that proteome is being precomputed. Only people allowed to precompute see this part.
