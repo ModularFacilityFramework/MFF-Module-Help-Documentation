@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## I do not see a module or a tab {#missing}
@@ -15,3 +15,11 @@ Sign in with a recovery code or a code by e-mail. Then open [Preferences](core/p
 
 ## The page reloaded by itself {#reload}
 The system was updated. Your place and most half-typed forms are kept.
+
+<!-- staff -->
+## Why can I not rename this person? {#cannot-rename}
+They have a Linux account, or they are in the job system. Both know them by their user name. See [Resources](core/resources#linux).
+
+## Why is a Linux account not switched off yet? {#linux-off}
+The person's jobs are blocked first. If the job system cannot be read, open the job column's row on [Resources](core/resources#job-system) and choose **Switch off the Linux account without waiting**.
+<!-- /staff -->

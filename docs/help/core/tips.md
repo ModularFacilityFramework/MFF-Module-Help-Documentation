@@ -18,8 +18,12 @@ updated: 08/12/2026
 - user-search (staff): Type a few letters of a name, user name, e-mail, group or role to show only the matching people.
 
 ## resources
-- server-storage (staff): A folder on the server for the person's files. On a group or role it counts for every member, and you are asked first. Removing it deletes no files.
+- server-storage (staff): A folder on the server for the person's files. On a group or role it counts for every member. Removing it deletes no files.
 - sign-in (staff): Whether the person can sign in to MFF. On: they get an e-mail with a link to set a password (7 days). Off: their password and two-factor sign-in are removed and they are signed out everywhere. Not for your own account, nor while a registration awaits approval.
+- workstation-sign-in (staff): How many workstations this person, group or role may sign in to. Click the number and tick them. A greyed tick comes from their group or role. A new tick waits in "Changes waiting for your yes".
+- sign-in-rule (staff): "only report" lists who would be let in or refused and changes nothing. "enforce" applies it. Try it on the test machine first, and keep an administrator session open there. MFF's server lets in everyone with an account; compute servers only administrators; workstations only those ticked.
+- job-system (staff): Whether this person can run jobs. Open their row, choose the account (their group's is offered), check what would be run, then Add. Block stops new jobs and cancels queued ones; tick the box to cancel running ones too. Nothing is deleted. On a group or role, a tick lists its members as "to be added".
+- draining (staff): A compute server that lacks someone's account should not take jobs. With this on, MFF drains such a server (only one it is allowed to change) and brings it back when the account is there. Off, it only lists them.
 - app-pages (staff): Which of MFF's own pages the role can open. Changed under Setup, Preferences, Access.
 - linux-account (staff): An account on the facility's Linux servers under the person's user name. Machines are changed only where that is switched on. Ticking looks on the machines first; unticking deletes nothing.
 - linux-change (staff): May MFF change this machine: no, compare only (the default); yes, as the test machine; or yes, only after a successful test. Keep an administrator session open on the machine; the machine itself must also allow it.

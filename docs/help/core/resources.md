@@ -26,7 +26,7 @@ Press **pages** under a module to choose, for each of its pages:
 A module that does not tell looking from changing offers **None** and **Open** instead. **Has now** says what they get in the end, and why.
 
 ## Server storage {#server-storage}
-Gives a person their own folder on the server, used by modules that work with files. On a group or role it counts for every member, and you are asked first. Removing it deletes no files.
+Gives a person their own folder on the server, used by modules that work with files. On a group or role it counts for every member. Removing it deletes no files.
 
 ## Sign-in {#sign-in}
 On the **Users** list: whether the person can sign in to MFF. Switching it on sends them an e-mail with a link to set a password, valid 7 days. Switching it off removes their password and two-factor sign-in, and signs them out everywhere. You cannot change your own, nor that of someone whose registration still waits for approval.
@@ -42,6 +42,14 @@ The button beside the tick says where things stand: ready, to be done, take over
 
 A user name with a Linux account can no longer be changed.
 
+Accounts of outside people can be made on machines that keep them to a password held on that machine. It is the same password as in MFF, and a change of it follows by itself. People at the university keep their university password.
+
+## Workstation sign-in {#workstations}
+How many workstations a person, group or role may sign in to. Click the number and tick the workstations. A greyed tick comes from their group or role. A new tick waits under **Changes waiting for your yes**.
+
+## Sign-in rule {#sign-in-rule}
+In the machines table, each machine has a sign-in rule. **only report** lists who would be let in or refused, and changes nothing. **enforce** applies it. Try it on the test machine first, with an administrator session kept open there. MFF's own server lets in everyone with an account; compute servers only administrators; workstations only those ticked.
+
 ## May MFF change it {#linux-change}
 Each machine has a setting **May MFF change it**:
 - **no, compare only** (the default): MFF looks, and changes nothing;
@@ -51,6 +59,18 @@ Each machine has a setting **May MFF change it**:
 Keep an administrator session open on the machine while you try it. The machine itself must also allow it.
 
 New accounts are listed under **Changes waiting for your yes**, with what would be done on which machine. **Make these changes** does it. **Held back** says why something is not done: for example, a conflict on one machine means nothing is made anywhere, and accounts of outside people wait for sign-in rules. Machines that were off catch up by themselves. Switching an account off needs no second yes.
+
+## The job system {#job-system}
+Shown where MFF has a module that runs jobs; the column carries that module's name. It says whether a person can run jobs. Open their row, choose the account (their group's is offered), check what would be run, then press **Add**. **Block** stops new jobs and cancels queued ones; tick the box to cancel running ones too. Nothing is deleted. On a group or role, a tick lists its members as "to be added".
+
+What the button says:
+- **ready**: the person can run jobs;
+- **waiting**: server storage or the Linux account must come first, or a server lacks the account;
+- **working**: being done now;
+- **failed**: with the reason, and **Retry**;
+- **blocked**, **not added**, or **not read** (the job system could not be asked).
+
+**Draining:** a compute server that lacks someone's account should not take jobs. With draining on, MFF drains such a server (only one it is allowed to change) and brings it back when the account is there. With it off, MFF only lists them.
 
 ## Service accounts {#service-accounts}
 Accounts nobody signs in to. Type a name, press **Look up**, then add it or take it over.

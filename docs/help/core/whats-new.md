@@ -4,6 +4,14 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (versions 0.1.333 to 0.1.335)
+<!-- staff -->
+- Resources: which workstations each person, group or role may sign in to, and a sign-in rule per machine (only report, or enforce). See [Resources](core/resources#workstations).
+- Accounts of outside people can be made on machines that keep them to a password held there, the same as their MFF password.
+- Resources shows whether each person can run jobs, with Add and Block, and can drain a compute server that lacks someone's account. See [The job system](core/resources#job-system).
+- MFF no longer asks "are you sure" on Resources, when renaming a user, archiving or restoring a group, or applying the database schema. Only stopping someone's sign-in (which deletes their password and two-factor sign-in) and permanent deletes still ask.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.332)
 <!-- staff -->
 - MFF can now make Linux accounts on a machine where that is switched on, after your yes under **Changes waiting for your yes**. See [May MFF change it](core/resources#linux-change).

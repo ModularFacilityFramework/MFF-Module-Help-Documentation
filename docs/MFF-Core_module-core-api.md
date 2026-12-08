@@ -36,6 +36,9 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     hasPage, listPageUsers,               // the module's own declared pages: who may open them; with { level: 'write' } (core v0.1.328), who may change them. See "Projects"
     getModuleConfig,                      // () => Record<string, string> - see below
     registerUpdateStep,                   // (step) - work a module does once its new version runs (core v0.1.322), see "Work after an update: `registerUpdateStep`"
+    registerLinuxAccountsProvider,        // core v0.1.331+: the one module that manages machines, see "Machines and the job system"
+    registerResourceProvider,             // core v0.1.334+: the one module that runs a job system, see "Machines and the job system"
+    computeNodeState, drainComputeNode, resumeComputeNode, // core v0.1.335: free a compute server, see "Machines and the job system"
     docs,                                 // { available, list, read } - read-only shared documentation, see "Documentation"
     dates,                                // day-month-year date formatting - see "Dates" (core v0.1.247)
     serverFolders: { route, list, check }, // pick a folder on the server, under /home - see "Server folders under /home" (core v0.1.244)
@@ -95,6 +98,24 @@ coreApi.registerAccessRestriction((user) => keyHolders.includes(user.username), 
 - For what this does not cover, see the internal notes. Your frontend code is still part of the one build: the restriction hides the UI, not the code.
 - On a core older than v0.1.234 the function does not exist: check `typeof coreApi.registerAccessRestriction === 'function'` and keep your own server-side check.
 - **What it does not protect against:** whoever runs the deployment. Setup → Preferences → Modules and Access still list every installed module to developers and administrators, so they can update or remove it.
+
+### Machines and the job system (core v0.1.331 to v0.1.335)
+
+All of these are absent on an older core: test `typeof coreApi.<name> === 'function'` before calling. Core records and decides (Users & Groups → Resources); it never changes a machine itself.
+
+**`coreApi.registerLinuxAccountsProvider({ key, machines(), check(machineId), plan(machineId, wanted), apply?(machineId, wanted, { actor }) })`**, for the one module that manages machines.
+- `machines()` → `[{ id, name, role: 'mff' | 'server' | 'workstation', state, reason, applyEnabled, wantedVersion?: 2, outsideRule?: boolean }]`.
+- `plan` and `apply` answer `{ accounts: [{ name, result: 'ok' | 'change' | 'take-over' | 'conflict' | 'refused' | 'directory', reason, actions: [{ do }] }], signIn?: [{ name, allowed, allowedNow, reason }] }`; `apply` adds `done` and `error` per account.
+- `wanted`, version 1: `{ version, protected, managedGroups, accounts: [{ name, uid, kind, group: { name, gid }, groups, enabled, takeOver, reopen, fullName, shell, home, makeHome }] }`.
+- Version 2 adds `signInRule: 'report' | 'enforce'`, and per account `signIn` and `passwordHash` (only for outside people who may sign in).
+
+**`coreApi.registerResourceProvider({ key, label, status(users), choices(), add(user, { account, makeDefault }, { actor, dryRun }), disable(user, { actor, dryRun, cancelRunning }), enable(user, { actor, dryRun }), nodeState?(name), drain?(name, owner, why), resume?(name, owner) })`**, for the one module that runs a job system.
+- `status(users)` → `{ [userId]: { state: 'ready' | 'blocked' | 'no_association' | 'not_added' | 'no_linux_account' | 'unknown', accounts, defaultAccount } }`.
+- `choices()` → `{ accounts, groupAccount: { [groupId]: account } }`.
+- With `dryRun`, `add`, `disable` and `enable` answer `{ commands: [] }` and change nothing.
+- `nodeState(name)` answers `null` for a machine that is not a compute node; `resume` lifts only that owner's drain.
+
+**`coreApi.computeNodeState(name)`, `coreApi.drainComputeNode(name, why)`, `coreApi.resumeComputeNode(name)`**: for a module that needs a compute server free. The owner of the drain is the calling module. They answer `null` when there is no job system.
 
 ### When a user name changes: `onUsernameChange(handler)`
 
