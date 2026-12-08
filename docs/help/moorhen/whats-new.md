@@ -1,8 +1,11 @@
 ---
 title: What's new in Moorhen
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.17)
+- Administrators can now give someone read-only access to Moorhen. They can open Moorhen and server files, but cannot save, keep backups or change settings, and Moorhen says so where it matters.
 
 ## 07/12/2026 (version 0.1.14)
 - With MFF's help panel open beside the page, Moorhen still fills the space left for it, and closing the panel gives the width back.

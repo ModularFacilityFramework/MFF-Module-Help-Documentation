@@ -63,6 +63,8 @@ Moorhen administrators also see **Facility settings** at the bottom of this tab.
 - **"This project is read-only for you, so models cannot be saved from it."**: you can open files but not save in this project. Ask the owner for write access, or work in your own project.
 - **"Moorhen cannot be opened while viewing as someone else."**: this happens while an administrator views MFF as another user. Go back to your own view.
 - **"Read-only while viewing as someone else."** on the Settings tab: while an administrator views MFF as another user, Settings can be read but not saved. Go back to your own view to change them.
+- **"You have read-only access to Moorhen, so models cannot be saved to the server."**: you may open Moorhen and look at server files, but not save models, keep backups or change settings. If you need to, ask an administrator for write access to Moorhen.
+- **"Read-only: your access to Moorhen lets you look but not change anything."** on the Settings tab: the same read-only access. Settings can be seen but not saved.
 - **"Server files are not configured on this server"** or **"The server does not let MFF open your files yet…"**: server files are not set up for you yet. Ask the facility staff. You can still use Moorhen with its own Open menu from your computer.
 - **"No server folder is available to you."**: your account may not open any of the folders. Ask the facility staff, or add a folder of your own in Settings.
 - **"This Moorhen window has ended. Open the Moorhen tab again."** or **"This link has expired."**: you signed out, or the window is more than 8 hours old. Open the Moorhen tab again. Restore your work from Moorhen's backups if needed.
