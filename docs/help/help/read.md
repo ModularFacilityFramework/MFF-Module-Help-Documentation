@@ -54,7 +54,7 @@ The page you were reading, how far down you were on it, the parts of the content
 At the end of each page, press **Yes** or **No**. A new answer replaces your earlier one.
 
 ## Editing {#editing}
-Staff who have been given **Edit wiki** see **Edit this page**, **Add facility notes** and **New wiki page**. See [Editing the wiki](help/editwiki).
+People given **Edit wiki** see **Edit this page**, **Add facility notes** and **New wiki page**. See [Editing the wiki](help/editwiki).
 
 ## Report a problem {#report}
 1. Press **Report a problem** at the end of the page.

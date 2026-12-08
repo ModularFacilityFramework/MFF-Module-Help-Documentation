@@ -14,5 +14,5 @@ The facility's documentation, at full page: the help pages of every part of MFF 
 ## What is where {#where}
 - [Documentation](help/read): contents by part of MFF, full pages, search and links to any section.
 - **CryoEM reference**, if you have been given it: magnifications, hole sizes and session outcomes.
-- [Wiki](help/wiki), for staff once the wiki is connected: how the documentation was written to it.
+- [Wiki](help/wiki), once the wiki is connected, for people given that page: how the documentation was written to it.
 - An article about a particular part of MFF is also in that part's **Help**.

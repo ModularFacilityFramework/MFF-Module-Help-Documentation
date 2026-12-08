@@ -14,7 +14,7 @@ They are given separately by an administrator. Ask one if you need them.
 Your account has not been given this module. Ask facility staff.
 
 ## Why can I not edit this help page? {#cannot-edit}
-MFF's own help pages are written from its documentation and replaced at each update. Staff with **Edit wiki** can add **facility notes** under them instead. See [Editing the wiki](help/editwiki#notes).
+MFF's own help pages are written from its documentation and replaced at each update. People given **Edit wiki** can add **facility notes** under them instead. See [Editing the wiki](help/editwiki#notes).
 
 ## The note says the wiki cannot be reached. Is the help out of date? {#wiki-down}
 You are reading MFF's copy, taken at the time shown. It is up to date unless someone changed the wiki since then.

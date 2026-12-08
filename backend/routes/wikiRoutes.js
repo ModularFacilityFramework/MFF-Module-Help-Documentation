@@ -1,7 +1,8 @@
-// The facility wiki in MFF. Everyone with the module reads (pages in the
-// category "Staff only" and staff blocks: staff only). Editing needs staff and
-// the "editwiki" page on the Access page; "Write again" and the writer's
-// report need staff. Nothing is saved while viewing as someone else.
+// The facility wiki in MFF. Everyone with the module reads; pages in the
+// category "Staff only" and staff blocks are text for staff (the audience
+// core's help uses too), not page access. Who may edit, write again and see
+// the writer's report is set on core's Access page only: the pages "editwiki"
+// and "wiki". Nothing is saved while viewing as someone else.
 const express = require('express');
 const { isStaff } = require('../lib/articles');
 const { describe } = require('../lib/wiki/writer');
@@ -24,7 +25,8 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
   };
   const viewingAs = req => !!req.user.viewAs;
   const staffOf = req => isStaff(req.user);
-  const mayEdit = async req => staffOf(req) && !viewingAs(req) && wiki.enabled() && await coreApi.hasPage(req.user, 'editwiki');
+  const mayEdit = async req => !viewingAs(req) && wiki.enabled() && await coreApi.hasPage(req.user, 'editwiki');
+  const mayWiki = req => coreApi.hasPage(req.user, 'wiki');
   const needWiki = (req, res, next) => (wiki.enabled() ? next() : res.status(404).json({ error: 'No wiki is set up.' }));
   const needEdit = async (req, res, next) => {
     try {
@@ -34,7 +36,8 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
       res.status(500).json({ error: 'Something went wrong. Try again.' });
     }
   };
-  const needStaff = (req, res, next) => (staffOf(req) && !viewingAs(req) ? next() : res.status(403).json({ error: 'For staff only.' }));
+  const needWikiPage = coreApi.requirePage('wiki');
+  const notViewingAs = (req, res, next) => (viewingAs(req) ? res.status(403).json({ error: 'Nothing can be done while viewing as someone else.' }) : next());
 
   async function personName(userId) {
     const users = await coreApi.listUsers();
@@ -43,7 +46,7 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
   }
 
   router.get('/wiki/status', authenticateToken, handle(async (req, res) => {
-    const staff = staffOf(req);
+    const wikiPage = await mayWiki(req);
     const enabled = wiki.enabled();
     const s = reader.status();
     const body = {
@@ -51,12 +54,12 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
       reachable: s.reachable,
       lastRefresh: s.lastRefresh,
       pages: reader.size(),
-      staff,
+      wikiPage,
       mayEdit: enabled && await mayEdit(req),
-      mayWrite: writer.enabled() && staff && !viewingAs(req),
+      mayWrite: writer.enabled() && wikiPage && !viewingAs(req),
       writes: writer.enabled()
     };
-    if (staff) {
+    if (wikiPage) {
       body.error = s.error;
       // A failed read of the last run must not hide the Wiki tab.
       try {
@@ -99,7 +102,7 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
 
   // "Write again": write the docs to the wiki now. Answers at once; the
   // status shows the run and its result.
-  router.post('/wiki/write-again', authenticateToken, needWiki, needStaff, handle(async (req, res) => {
+  router.post('/wiki/write-again', authenticateToken, needWiki, needWikiPage, notViewingAs, handle(async (req, res) => {
     if (!writer.enabled()) return res.status(409).json({ error: 'This MFF does not write the documentation to the wiki (MODULE_HELP_WIKI_WRITE=off).' });
     if (writer.isRunning()) return res.status(409).json({ error: 'The wiki is being written already.' });
     const by = await personName(req.user.id);
@@ -110,7 +113,7 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
   }));
 
   // Edits saved through MFF, newest first.
-  router.get('/wiki/edits', authenticateToken, needWiki, needStaff, handle(async (req, res) => {
+  router.get('/wiki/edits', authenticateToken, needWiki, needWikiPage, handle(async (req, res) => {
     const [rows, users] = await Promise.all([
       pool.query('SELECT id, title, revid, summary, created_page, user_id, saved_at FROM help_wiki_edits ORDER BY saved_at DESC, id DESC LIMIT 1000'),
       coreApi.listUsers()

@@ -1,10 +1,10 @@
 ---
 title: The Wiki tab
-audience: staff
+audience: all
 updated: 08/12/2026
 ---
 
-For staff, once the facility wiki is connected. It shows how MFF's documentation was written to the wiki, and the pages changed through MFF.
+For people given the **Wiki** page on MFF's Access page (developers and administrators always), once the facility wiki is connected. It shows how MFF's documentation was written to the wiki, and the pages changed through MFF.
 
 ## How the documentation gets to the wiki {#how}
 MFF's help and developer documentation are written to the wiki when an administrator runs **Update all** (or updates Help & documentation):

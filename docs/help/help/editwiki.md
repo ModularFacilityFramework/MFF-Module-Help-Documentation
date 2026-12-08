@@ -1,10 +1,10 @@
 ---
 title: Editing the wiki
-audience: staff
-updated: 07/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Facility staff who have been given **Edit wiki** can change the facility wiki without leaving MFF. Everyone with Help & documentation can read it.
+People given the **Edit wiki** page on MFF's Access page (developers and administrators always) can change the facility wiki without leaving MFF. Everyone with Help & documentation can read it.
 
 ## Change a page {#edit}
 1. Open the page in [Documentation](help/read).

@@ -9,9 +9,9 @@
 // (Preferences/File Upload) exactly, so this stays visually native.
 //
 // Who sees what is set on core's Access page: the module itself, then the
-// "cryoem", "write", "feedback" and "editwiki" pages declared in
+// "cryoem", "write", "feedback", "editwiki" and "wiki" pages declared in
 // module.manifest.json. With a wiki set up, "Write articles" is gone (its
-// articles moved to the wiki) and staff get the "Wiki" tab.
+// articles moved to the wiki) and the "Wiki" tab shows to those given it.
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DocsTab from './DocsTab';
@@ -26,7 +26,7 @@ const TABS = [
   { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
   { key: 'write', label: 'Write articles', page: 'write', noWiki: true, component: WriteTab },
   { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab },
-  { key: 'wiki', label: 'Wiki', staffWiki: true, component: WikiTab }
+  { key: 'wiki', label: 'Wiki', page: 'wiki', wikiOnly: true, component: WikiTab }
 ];
 
 // Colours are core's theme variables (docs/MFF-Core_module-ui-guide.md,
@@ -92,7 +92,7 @@ function Dashboard({ coreApi }) {
 
   const wikiOn = !!wiki?.enabled;
   const visibleTabs = TABS.filter(tab => (!tab.page || pages === null || pages.includes(tab.page))
-    && !(tab.noWiki && wikiOn) && !(tab.staffWiki && !(wikiOn && wiki.staff)));
+    && !(tab.noWiki && wikiOn) && !(tab.wikiOnly && !wikiOn));
   // A link to a documentation page shows it, whichever tab was open before.
   const currentTab = visibleTabs.find(t => t.key === (linked ? 'read' : activeTab)) || visibleTabs[0];
   const ActiveComponent = currentTab.component;

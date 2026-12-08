@@ -1,6 +1,7 @@
-// For staff, once a wiki is set up: how MFF's documentation was last written
-// to the wiki (by Update all or "Write again"), what failed, "Write again",
-// and the edits saved through MFF.
+// The Wiki tab, for those given the "wiki" page on core's Access page, once a
+// wiki is set up: how MFF's documentation was last written to the wiki (by
+// Update all or "Write again"), what failed, "Write again", and the edits saved
+// through MFF.
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, toolbarStyle, primaryButtonStyle, mutedStyle, Loading, Empty, ErrorText, errorMessage
@@ -100,7 +101,7 @@ function WikiTab({ coreApi }) {
   const last = status.writer?.last;
   const failure = running ? null : status.writer?.lastFailure;
   const whyNot = running ? '' : !status.writes ? 'Writing to the wiki is turned off on this MFF (MODULE_HELP_WIKI_WRITE=off).'
-    : !status.mayWrite ? 'Only staff can write again, and not while viewing as someone else.' : '';
+    : !status.mayWrite ? 'Nothing can be written while viewing as someone else.' : '';
   const counts = last && [
     `${last.created} created`, `${last.written} updated`, `${last.moved} moved`, `${last.deleted} deleted`, `${last.unchanged} unchanged`
   ].join(', ');

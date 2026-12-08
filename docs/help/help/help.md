@@ -8,9 +8,9 @@ The page opens on [Documentation](help/read), where you read and search all of M
 
 ## Tabs {#tabs}
 - **Documentation** is for everyone with this module.
-- **CryoEM reference**, **Write articles** and **Feedback** appear only for people who have been given those pages.
+- **CryoEM reference**, **Write articles**, **Feedback** and **Wiki** appear only for people who have been given those pages on MFF's Access page. Developers and administrators always see them.
 - **Write articles** is gone once the facility wiki is connected: its articles are on the wiki.
-- **Wiki** is for staff, once the facility wiki is connected: see [The Wiki tab](help/wiki).
-- **Edit wiki**, given on the Access page, lets staff change the wiki from Documentation: see [Editing the wiki](help/editwiki).
+- **Wiki** appears once the facility wiki is connected, for people given that page: see [The Wiki tab](help/wiki).
+- **Edit wiki**, given on the Access page, lets people change the wiki from Documentation: see [Editing the wiki](help/editwiki).
 
 The **?** next to the tabs opens the help for the tab you are on.

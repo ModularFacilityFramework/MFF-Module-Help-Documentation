@@ -20,7 +20,7 @@ The service account needs the grants to read, edit, create, move (with subpages)
 
 ## The writer (Update all and "Write again")
 
-`coreApi.registerUpdateStep` runs it once the module's new code runs after Install, Update or Update all. Staff can run it again with **Write again** (the Wiki tab). One run at a time.
+`coreApi.registerUpdateStep` runs it once the module's new code runs after Install, Update or Update all. People with the page `wiki` can run it again with **Write again** (the Wiki tab). One run at a time.
 
 - **Which files:** every `docs/<file>.md` → `MFF:Developer/<file>` (category `Staff only`); `docs/help/README.md` → `MFF:Developer/User-help-writing-guide`; every `docs/help/<module>/<page>.md` except `tips.md` → `MFF:<Module>/<page>` (the module id with a capital first letter; underscores are spaces on the wiki).
 - **What it writes:** it keeps `help_wiki_owned` (file, title, hash of the source and converter version). A file whose hash is unchanged is skipped. A new file is created with `createonly` and then protected (edit and move: administrators). If a page with that title already exists, it is taken over only when it carries the writer's own mark for the same file (`<div class="mff-meta" data-source="<file>">`: written by another MFF, or before the list was lost), and protected if it is not; otherwise the file fails with a message and nothing is overwritten. A file no longer present deletes its page. A file renamed since the last commit written (`git diff -M`) moves its page with a redirect and its subpages (so its `/Notes` page moves too).
@@ -47,7 +47,7 @@ MFF keeps a copy of every content page (main and `MFF:` namespaces, no redirects
 
 The page HTML is rebuilt from an allowlist (`html.js`) and cut into parts at its headings. Links to help pages become `help:<module>/<page>#<anchor>`, to other wiki pages `wiki:<title>#<anchor>`. A staff block is a level-0 part with audience `staff`. A page's `/Notes` page is added at its end under the heading "At this facility" (anchor `facility-notes`).
 
-**Who sees what.** A page in the category `Staff only` (or written from a staff-only file) is for staff only (`developer`, `administrator`, `facility_manager`, `facility_staff`), and so are staff blocks. This holds because users reach the wiki only through MFF. Such a page must not be included in another page.
+**Who sees what.** A page in the category `Staff only` (or written from a staff-only file) is for staff only (`developer`, `administrator`, `facility_manager`, `facility_staff`), and so are staff blocks. This is who reads which text (the same staff as core's help), not page access: who may open the Wiki tab or edit is set on core's Access page only. It holds because users reach the wiki only through MFF. Such a page must not be included in another page.
 
 **Core's help** (`registerHelpProvider({ source })`): a help page is answered from the copy once the writer has written it there (parts), else from its file (Markdown, exactly as core read it before). Facility pages in a category `MFF module <id>` are added to that module's help as `article-<page id>`. Field tips come from the files. Core applies module access, page access and staff filtering.
 
@@ -55,7 +55,7 @@ The page HTML is rebuilt from an allowlist (`html.js`) and cut into parts at its
 
 ## The editor
 
-For staff with the page `editwiki` ("Edit wiki") on core's Access page; never while viewing as someone else. Routes: `GET /help/wiki/edit?title=`, `POST /help/wiki/preview`, `POST /help/wiki/save`.
+For people with the page `editwiki` ("Edit wiki") on core's Access page (no role check of its own); never while viewing as someone else. Routes: `GET /help/wiki/edit?title=`, `POST /help/wiki/preview`, `POST /help/wiki/save`.
 
 - Saves go through the service account with the summary `<First Last> (<username>) via MFF: <what changed>`, and are recorded in `help_wiki_edits` (shown on the Wiki tab).
 - A save is refused (`409`, the person's text kept, the current text shown) if the page changed, was created or was deleted since it was opened. The wiki does not count an edit by the same account as a conflict, and every MFF save is the same account, so the module compares the page's latest revision time with the one opened, and saves to one page one at a time; `basetimestamp` and `starttimestamp` are sent too, for edits made on the wiki itself.
@@ -66,13 +66,13 @@ For staff with the page `editwiki` ("Edit wiki") on core's Access page; never wh
 
 | Route | Who | What |
 |---|---|---|
-| `GET /help/wiki/status` | module users | `{ enabled, reachable, lastRefresh, pages, staff, mayEdit, mayWrite }`; staff also get `error` and `writer` (`running`, `last`, `lastCommit`) |
+| `GET /help/wiki/status` | module users | `{ enabled, reachable, lastRefresh, pages, wikiPage, mayEdit, mayWrite, writes }`; with the page `wiki` also `error` and `writer` (`running`, `last`, `lastFailure`, `lastCommit`) |
 | `GET /help/wiki/index` | module users | `{ developer: [{ title, name }], facility: [{ category, pages }] }` for that person |
 | `GET /help/wiki/page?title=` | module users | a facility or developer page: `{ title, name, updated, staff, categories, modules, generated, locked, parts }` |
 | `GET /help/wiki/search?q=` | module users | `{ results: [{ title, name, heading, anchor, snippet }] }` (at most 100) |
-| `GET /help/wiki/edit?title=`, `POST /help/wiki/preview`, `POST /help/wiki/save` | staff with `editwiki` | the editor |
-| `POST /help/wiki/write-again` | staff | starts the writer; `202`, or `409` while it runs |
-| `GET /help/wiki/edits` | staff | the edits saved through MFF |
+| `GET /help/wiki/edit?title=`, `POST /help/wiki/preview`, `POST /help/wiki/save` | page `editwiki` | the editor |
+| `POST /help/wiki/write-again` | page `wiki` | starts the writer; `202`, or `409` while it runs |
+| `GET /help/wiki/edits` | page `wiki` | the edits saved through MFF |
 
 All answer `404` while no wiki is set up, except `status`.
 

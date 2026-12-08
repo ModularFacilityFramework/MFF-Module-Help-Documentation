@@ -1,6 +1,6 @@
 ## read
 - search: Searches the help pages of every part of MFF you use, and the facility's articles and wiki pages. Results open at the section found.
-- new_page (staff): Start a new page on the facility wiki. Facility articles go under MFF:Facility/.
+- new_page: Start a new page on the facility wiki. Facility articles go under MFF:Facility/.
 
 ## editwiki
 - title: The page's title on the wiki. Facility articles start with MFF:Facility/, for example MFF:Facility/Booking the Krios.

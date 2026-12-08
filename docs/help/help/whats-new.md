@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.608)
+- Who sees the **Wiki** tab and may press **Write again** is now set on MFF's Access page (the page **Wiki: Write again and edits**), like every other tab. **Edit wiki** no longer also needs a staff role. Developers and administrators always have both.
+
 ## 08/12/2026 (version 0.1.607)
 - Writing to the wiki after an update waits for the database when MFF has just restarted, instead of stopping. A run that stops is shown on the **Wiki** tab, with **Write again**.
 
