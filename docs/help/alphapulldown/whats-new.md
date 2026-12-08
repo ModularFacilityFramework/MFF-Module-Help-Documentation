@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.87)
+- The chromosome filter on Candidates is now one button above the filters, **Chromosomes: all** or **Chromosomes: 2 of 5**, that opens a small window with the list.
+
 ## 08/12/2026 (version 0.1.85)
 - Candidates has a new filter, **Chromosome or plasmid**, for genomes with more than one: keep only the proteins encoded on the ones you tick.
 
