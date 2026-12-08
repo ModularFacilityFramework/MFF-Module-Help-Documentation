@@ -17,10 +17,10 @@ The cluster is waiting for free computers of the kind you asked for. Asking for 
 Not from ABCFold yet. A queued job can be cancelled. For a running job, ask facility staff.
 
 ## Why is there no report? {#no-report}
-The report is written when the job finishes, and only if at least one program produced a structure. There is also no report if **Skip visualizations** was ticked. Look at the **stdout** and **stderr** tabs.
+The report is written when the job finishes, and only if at least one program produced a structure. There is also no report if **Skip visualizations** was ticked. Look at the **stdout** and **stderr** sections.
 
 ## The report link no longer works {#report-expired}
-Open the **Report** tab again to get a new link. For **Download all**, press the button again.
+Open the **Report** section again to get a new link. For **Download all**, press the button again.
 
 ## My job failed. What should I do? {#failed}
 Open the job and read **Why it failed** and the **stderr** tab. If it ran out of time or memory, raise the wall time or memory on the Setup tab, save, then use **Resubmit**, check the form and run it. If you do not understand the message, send the job number to facility staff.

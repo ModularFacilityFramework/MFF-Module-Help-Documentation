@@ -23,6 +23,7 @@ Each card is one job, with its number (J1, J2 and so on), name, status, project,
 Only a few of your jobs are with the cluster at a time (4, unless the facility has set another number). Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it or **Cancel (leave the queue)**. A job that has already been sent cannot be cancelled from ABCFold.
 
 ## Looking inside a job {#job-tabs}
+Under a job are sections, all closed at first. Click a heading to open or close it; the page remembers which ones you keep open. More than one can be open.
 - **sbatch script**: the script that was run.
 - **stdout** and **stderr**: the messages from the job. They update by themselves while it runs.
 - **Report**: ABCFold's comparison of the predictions, when the job has finished. It shows inside the page. Its PAE plots open in the same place; your browser's Back button returns to the report.
@@ -36,7 +37,7 @@ An MSA (multiple sequence alignment) is the set of related sequences the program
 - **a piece of a longer stored protein** (at least 30 residues, exactly matching): the matching part of its MSA is used;
 - **not found**: the job searches as usual, and adds the new MSA to the library when it can, for the next job.
 
-The **MSAs & methods** tab says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
+The **MSAs & methods** section says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
 
 The library is not used for a job with your own custom template, or with templates and any program besides AlphaFold 3 alone. A job that searches the facility's own databases (not MMseqs2) reuses library MSAs only when every protein is found.
 
@@ -53,4 +54,4 @@ You see **Resubmit**, **Edit** and **Clone** only if you have the **Run** tab, a
 Download anything you want to keep before you use Resubmit, Rerun or Delete.
 
 ## If something goes wrong {#problems}
-Open the job: **Why it failed** and the **stderr** tab usually give the reason. See also the questions page.
+Open the job: **Why it failed** and the **stderr** section usually give the reason. See also the questions page.

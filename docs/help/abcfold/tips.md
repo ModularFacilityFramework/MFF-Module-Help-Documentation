@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## common
@@ -36,7 +36,7 @@ updated: 04/12/2026
 - custom_template_path: Optional. Your own template: a file inside your workspace.
 - affinity: Optional Boltz-2 affinity score for one ligand: give its SMILES or CCD code and, if needed, its chain.
 - override: Lets the job write over output that is already there.
-- no_visuals: Skips the plots and the report page, so there is no Report tab for this job.
+- no_visuals: Skips the plots and the report page, so there is no Report section for this job.
 - no_server: Does not start a local web server. The report page is still written.
 
 ## results
