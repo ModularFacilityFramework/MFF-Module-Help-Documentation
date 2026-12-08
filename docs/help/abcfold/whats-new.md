@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.141)
+- On the Run tab the sbatch script is closed until you click it.
+
 ## 08/12/2026 (version 0.1.140)
 - The "open in a new tab" link above the report is back.
 
