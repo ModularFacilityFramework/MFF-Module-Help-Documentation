@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.47)
+- The automatic page reload after an update now waits only while Join fleet holds a typed password or your tick that the key was compared. It no longer waits for an open confirmation or a security key being compared in Settings.
+
 ## 08/12/2026 (version 0.1.46)
 - **Drain first**: update, restart and driver installation can wait until a compute server has no jobs left (off until ticked).
 - Removing a machine now offers to disable MFF's Linux accounts on it first, and remembers the ones left.
