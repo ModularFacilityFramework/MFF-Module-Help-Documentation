@@ -9,6 +9,12 @@ The Setup sub-tab of the AI tab is for the people who run the AI. Only people th
 ## Model {#model}
 Which AI model is loaded and how it is doing: what it can do, how long a conversation it accepts, memory and load.
 - **Switch** loads another model. The AI is unavailable for everyone for a few minutes while it switches; a banner tells people.
+- The models you can switch to:
+  - **Qwen3.6 27B**: the default. It sees images, uses tools and can think before answering.
+  - **Qwen4 35B-A3B**: newer and much faster, above all when it thinks. It also sees images, uses tools and thinks.
+  - **Mistral Small 3.2 24B**: sees images.
+  - **DeepSeek R1 Distill Qwen 32B**: always thinks; text only.
+  The model in use is shown beside the chat.
 - **Switch** and the benchmark's **Run** are only for people the facility has given the page "Switch the AI model and run benchmarks (on Setup)" on MFF's Access page. Administrators and developers always have it. Everyone else on Setup sees the model, but cannot switch it.
 - **History of switches** is below the switch.
 - **Refresh** checks the model again.

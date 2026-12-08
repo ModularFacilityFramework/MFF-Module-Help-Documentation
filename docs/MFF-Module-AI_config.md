@@ -114,6 +114,43 @@ Setup -> Model (switch permission as before):
 - API: `POST <api>/ai/setup/switch` `{keyword:'qwen', variant:'qwen-fp8'|'qwen-fp8kv'|'qwen' (optional), mode}`. A variant that belongs to another model, or that the server does not offer, gives `400`.
 - Page state: the chosen target persists per user (`ai.setup.switchTarget`).
 
+## Qwen4-35B-A3B
+- Qwen's mixture-of-experts model: 35B parameters in total, 3B active per token, Apache 2.0. The official FP8
+  checkpoint `Qwen/Qwen4-35B-A3B-FP8` is used, 60.2 GB in `<model folder>/Qwen4-35B-A3B-FP8`. It has 39.7 GB of
+  weights on the GPU, and a 20.5 GB n-gram table that stays in host RAM.
+- **Controller keyword** `qwen4`, served as "qwen4", on the same GPU as the other models. The guard and Whisper keep
+  running beside it.
+- **Its own vLLM.** It needs a newer vLLM than the other models: a nightly build, 0.35.0rc1.dev512 (08/12/2026; the
+  newest release, 0.34.0, cannot serve it). That build is in its own Python environment, `vllm-qwen4`, beside the
+  existing `vllm` environment (0.26.0), which is unchanged. The controller can now give each model its own vLLM
+  install and environment variables (`tools/gpu-host/vllm_controller.cpp`).
+- **Flags:**
+  - `--max-model-len 262144`, `--max-num-seqs 256`, `--enable-prefix-caching`;
+  - `--trust-remote-code`, for Qwen's official tokenizer, which is Python code in the model folder. It was read
+    before use: no network or shell calls. Unlike the folder's compatibility template, it keeps special tokens in
+    user text from becoming control tokens;
+  - `--enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4`.
+- **Measured on GPU 3 (08/12/2026):**
+
+| | Qwen4-35B-A3B FP8 | Qwen3.6-27B bf16 (for comparison) |
+|---|---|---|
+| Load time (switch) | 286 s, the first time | 130–150 s |
+| KV cache | 2,130,178 tokens | 504,123 tokens |
+| Requests at the full 262,144 tokens | 8.13 at once | 1.92 at once |
+| At its native 1,048,576 tokens (if set) | about 2.0 at once (computed) | not supported |
+| One image + a short question, no thinking | 0.2–0.35 s | 0.7–1.0 s |
+| The same with thinking | 1.1–1.8 s | 11–151 s |
+| A short calculation question with thinking | 1.0 s, 88 thinking tokens | 59 s, 1,557 thinking tokens |
+
+- **Thinking:** on by default. The module's `enable_thinking: false` switches it off, as for Qwen3.6. Qwen4 also has
+  levels, `reasoning_effort` `xhigh`, `high` (default), `low` and `off`. The module does not use the levels yet.
+- **Recommended sampling** (model card): thinking `temperature 1.0, top_p 0.95, top_k 20`; no thinking `temperature
+  0.7, top_p 0.8, top_k 20, presence_penalty 1.5`. Set per model on Setup → Model.
+- **MFF's model list:** `MODULE_AI_MODELS` in core's `.env` includes `qwen4=Qwen4 35B-A3B|vision,thinking,tools`.
+- **Controller fix in the same release:** the controller ignores SIGCHLD to let the kernel reap. That setting was
+  inherited by vLLM, and the newer vLLM's kernel compiler (DeepGEMM) then failed with "No child processes". The
+  controller now gives vLLM the default SIGCHLD.
+
 ## MFF docs tools
 - Tools: `docs_index` (list of docs with title, area and summary, with an optional filter), `search_docs` (best matching sections, with extracts) and `read_doc` (one section by heading, or the whole doc in 8,000-character parts).
 - They are installed, switched on and given an audience on Setup → Tools like any tool. The AI is told to look in the docs first for questions about MFF, a module, procedures or servers, and to name the doc it used.

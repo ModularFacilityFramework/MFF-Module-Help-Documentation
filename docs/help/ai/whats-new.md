@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.140)
+- A new model can be chosen on Setup → Model: **Qwen4 35B-A3B**. It sees images, uses tools, and can think before
+  answering. It answers much faster than Qwen3.6 27B, above all when it thinks, and keeps longer conversations.
+  Switching to it takes about 5 minutes, during which the AI answers nobody.
+
 ## 08/12/2026 (version 0.1.139)
 - Who may switch the AI model and run benchmarks is now set on MFF's Access page, as the page "Switch the AI model and run benchmarks (on Setup)". The list "Who may switch the model" on Setup → Model is gone. Administrators and developers can always switch.
 - People who could switch before keep that right only once they are given the new page on the Access page.
