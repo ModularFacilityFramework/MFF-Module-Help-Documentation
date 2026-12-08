@@ -84,8 +84,22 @@ function WikiTab({ coreApi }) {
     api.post('/help/wiki/write-again').then(load).catch(err => setError(errorMessage(err)));
   }
 
-  if (!status) return error ? <ErrorText>{error}</ErrorText> : <Loading />;
+  if (!status && !error) return <Loading />;
+  if (!status) {
+    // The status could not be read: still offer the button (the server decides).
+    return (
+      <div>
+        <div style={toolbarStyle}>
+          <button type="button" style={primaryButtonStyle} onClick={writeAgain}>Write again</button>
+          <HelpIcon module="help" page="wiki" anchor="write-again" label="Write again" />
+        </div>
+        <ErrorText>{error}</ErrorText>
+      </div>
+    );
+  }
   const last = status.writer?.last;
+  const whyNot = running ? '' : !status.writes ? 'Writing to the wiki is turned off on this MFF (MODULE_HELP_WIKI_WRITE=off).'
+    : !status.mayWrite ? 'Only staff can write again, and not while viewing as someone else.' : '';
   const counts = last && [
     `${last.created} created`, `${last.written} updated`, `${last.moved} moved`, `${last.deleted} deleted`, `${last.unchanged} unchanged`
   ].join(', ');
@@ -99,7 +113,9 @@ function WikiTab({ coreApi }) {
         <HelpTip module="help" tab="wiki" tipKey="write_again" />
         <HelpIcon module="help" page="wiki" anchor="write-again" label="Write again" />
       </div>
+      {whyNot && <p style={mutedStyle}>{whyNot}</p>}
       <ErrorText>{error}</ErrorText>
+      {status.writerError && <ErrorText>{status.writerError}</ErrorText>}
       <h3 style={sectionTitle}>Documentation written to the wiki</h3>
       {!last ? <Empty>The documentation has not been written to the wiki yet. It is written by Update all, or now with Write again.</Empty> : (
         <>

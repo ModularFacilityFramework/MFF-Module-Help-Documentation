@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.606)
+- Code boxes on wiki pages show the code again, not HTML.
+- The **Wiki** tab shows even when the last run cannot be read, and says why **Write again** is greyed out.
 
 ## 07/12/2026 (version 0.1.605)
 - The facility wiki in MFF: once it is connected, all help and the facility's articles come from the wiki, and MFF keeps a copy for when the wiki cannot be reached.

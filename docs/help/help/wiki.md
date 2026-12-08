@@ -1,7 +1,7 @@
 ---
 title: The Wiki tab
 audience: staff
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 For staff, once the facility wiki is connected. It shows how MFF's documentation was written to the wiki, and the pages changed through MFF.
@@ -22,6 +22,8 @@ Each file or page that could not be written, and why. A common reason: a page wi
 
 ## Write again {#write-again}
 Writes the documentation to the wiki now: what failed, and anything changed since. Pages already up to date are not written again. It can take a few minutes the first time; the tab shows **Writing...** until it ends.
+
+The button is greyed out while a run is going, or when writing to the wiki is turned off on this MFF; a line under it says which.
 
 ## MFF's copy {#copy}
 MFF keeps a copy of the wiki, read again every 15 minutes and right after a page is saved in MFF. If the wiki cannot be reached, everyone reads that copy and a note says so. Pages cannot be saved while the wiki is down.

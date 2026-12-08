@@ -58,7 +58,14 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
     };
     if (staff) {
       body.error = s.error;
-      body.writer = enabled ? await writer.status() : null;
+      // A failed read of the last run must not hide the Wiki tab.
+      try {
+        body.writer = enabled ? await writer.status() : null;
+      } catch (err) {
+        console.error('help wiki: status of the writer:', err.message);
+        body.writer = null;
+        body.writerError = `The last run could not be read: ${err.message}`;
+      }
     }
     res.json(body);
   }));

@@ -17,6 +17,11 @@ const DROP_CLASSES = ['mw-editsection', 'toc', 'catlinks', 'mff-generated', 'mff
 const HEADING = /^h([1-6])$/;
 const ANCHOR = /^[a-z0-9-]{1,150}$/;
 const IMAGE = /^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i;
+// node-html-parser keeps a <pre>'s inside as raw text by default, so the
+// wiki's highlighted code (<pre> full of <span>s) came out as escaped HTML.
+// Parse <pre> like any element; its spans are then reduced to their text.
+const OPTIONS = { blockTextElements: { script: true, noscript: true, style: true } };
+const parseHtml = html => parse(html, OPTIONS);
 
 const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = s => String(s).toLowerCase().replace(/%[0-9a-f]{2}/gi, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 150);
@@ -112,14 +117,14 @@ function metaOf(root) {
   };
 }
 
-const textOf = html => parse(html).text.replace(/\s+/g, ' ').trim();
+const textOf = html => parseHtml(html).text.replace(/\s+/g, ' ').trim();
 
 // Parts: [{ anchor, level, title, audience, html, text }]. A part with level 0
 // and no heading belongs to the section before it (or is the text before the
 // first heading). A staff block is such a part of its own, with audience
 // 'staff', so "?" shows it with its section.
 function cut(cleanHtml) {
-  const root = parse(`<div>${cleanHtml}</div>`).firstChild;
+  const root = parseHtml(`<div>${cleanHtml}</div>`).firstChild;
   const parts = [];
   let current = { anchor: '', level: 0, title: '', audience: 'all', html: '' };
   const push = () => {
@@ -155,7 +160,7 @@ function cut(cleanHtml) {
 // A parsed wiki page: { meta, parts }. `images(src)` maps an image source to
 // a data: URI (already fetched) or null.
 function readPage(title, html, images = () => null) {
-  const root = parse(html);
+  const root = parseHtml(html);
   const meta = metaOf(root);
   const cleaned = root.childNodes.map(node => clean(node, { title, images })).join('');
   return { meta, parts: cut(cleaned) };
@@ -163,7 +168,7 @@ function readPage(title, html, images = () => null) {
 
 // Image sources on a page, to fetch before readPage.
 function imageSources(html) {
-  return [...new Set(parse(html).querySelectorAll('img').map(img => img.getAttribute('src')).filter(Boolean))];
+  return [...new Set(parseHtml(html).querySelectorAll('img').map(img => img.getAttribute('src')).filter(Boolean))];
 }
 
 module.exports = { readPage, imageSources, escapeHtml, slug, wikiHref };
