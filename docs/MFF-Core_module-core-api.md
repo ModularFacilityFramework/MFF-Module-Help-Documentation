@@ -4,6 +4,8 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
 
 ## Backend — `App_backend/src/core/index.js`, passed to your `backendEntry`'s `register(coreApi)`
 
+**Start order (core v0.1.344).** The backend listens before modules load, and `register()` still runs one module after another. But a timer or promise a module starts in `register()` may now run while later modules are still loading, and calls to the server answer `503 { starting: true }` (`Retry-After: 2`) until all are loaded. Do not assume another module is ready inside `register()`; retry a call that gets `503` with `starting`.
+
 ```js
 {
     authenticateToken,                    // middleware - requires a valid access token

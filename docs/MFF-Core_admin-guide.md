@@ -118,6 +118,11 @@ From core v0.1.266, open MFF pages reload themselves after an update; a page tha
 - Health endpoint: `GET /api/health`
 - Optional metrics: `GET /api/metrics` (when enabled)
 
+## Backend start (core v0.1.344)
+- The backend listens before the modules load, then loads them one at a time. Until the last one is loaded, these work: health, config, app-version, sign-in (`auth` me, login, refresh, MFA), page state, branding, announcements and the update-job state. Every other request is answered `503 { starting: true }` with `Retry-After: 2`. `GET /api/health` adds `{ starting, modulesLoaded, modules }` while loading.
+- `App_backend/.startup-files.json` lists the files the last start loaded, so the next start reads them all at once. It is made by the backend, not in git, and safe to delete: the next start is then slower, once.
+- In the journal, "Server started" and "All modules loaded" give the seconds since the start, and each "Loaded module" line ends with its own milliseconds. A slow start: look for the module with the largest number.
+
 ## Backups (recommended)
 - Schedule database backups (mysqldump/mariadb-dump)
 - Periodically back up the uploads directory
