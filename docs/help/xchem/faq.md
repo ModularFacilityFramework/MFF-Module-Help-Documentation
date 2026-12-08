@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## How do I create a campaign? {#create-campaign}
@@ -15,6 +15,7 @@ You have not been given access to its Overview page. Ask an administrator.
 
 <!-- staff -->
 Access is set under Setup, Preferences, Access: give the XCHEM module, then its Overview page, to the roles, groups or people who need it. Until then only developers and administrators have it.
+Read access to the Overview page is enough to see the campaign list. XCHEM has nothing to change yet, so write access adds nothing for now.
 <!-- /staff -->
 
 ## Why did the page open on the same project as last time? {#remembered}

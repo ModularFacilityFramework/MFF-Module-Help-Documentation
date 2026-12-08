@@ -1,11 +1,12 @@
 # XCHEM: projects and campaigns
 
-State at XCHEM v0.1.18. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
+State at XCHEM v0.1.21. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
 
 ## Access
 - The manifest declares one page, `"pages": [{ "key": "overview", "label": "Overview" }]`, closed by default: it is granted under Setup, Preferences, Access (`docs/MFF-Core_module-access.md`).
 - `GET /campaigns` takes `coreApi.requirePage('overview')`; the dashboard tab and menu page carry `pageKey: 'overview'`.
 - Which projects' campaigns a user can read is decided separately by project membership (`coreApi.projects.access`). Both are needed.
+- The manifest sets `"accessLevels": true` (core 0.1.328): grants are read or write. The only route is a `GET`, so read is enough; there is no admin page, no `readRoutes` and no edit button yet. A future button that changes data is shown only when `coreApi.useModuleAccess('xchem').canWrite(pageKey)` allows it (an older core has no `canWrite`: treat as true).
 
 ## Screen
 - Core's `coreApi.ui.ProjectTabs` (`rememberAs="xchem.dashboard"`, `moduleId="xchem"`) is at the top of the XCHEM page. XCHEM's own tab (Overview) is shown inside it. See `docs/MFF-Core_module-core-api.md`, "Projects".
