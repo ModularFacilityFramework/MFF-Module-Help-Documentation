@@ -35,7 +35,7 @@ The file is new and owned by your server account. If a file with that name alrea
 Moorhen saves backups of your session as you work. In MFF these are kept on the server, for you and for this project, so you can restore them later from Moorhen's own backup menu, even on another computer. Backups for one project can use up to 1 GB; remove old ones in Moorhen when it is full.
 
 ## Browsers {#browsers}
-Moorhen needs a feature that only Chrome, Edge and other Chromium browsers allow inside a page. In Firefox or Safari the Moorhen tab shows one link, **Open Moorhen in its own tab**. Moorhen works fully in that tab.
+Moorhen needs a feature that only Chrome, Edge and other Chromium-based browsers allow inside a page. Use one of them for Moorhen. In Firefox or Safari the Moorhen tab shows one line: **This browser cannot run Moorhen inside MFF. Use Chrome, Edge or another Chromium-based browser.**
 
 ## The Settings tab {#settings-tab}
 

@@ -16,7 +16,7 @@ Moorhen is a molecular graphics program for building and checking protein models
 ## What you need {#what-you-need}
 - A project you can open. To save models, you need to be able to write in that project.
 - Your own account on the facility server. Moorhen uses it to open and save your files, so you see exactly the files your account may read.
-- A Chrome, Edge or other Chromium-based browser shows Moorhen inside the MFF page. Firefox and Safari show a link that opens Moorhen in its own browser tab instead. It works the same there.
+- Moorhen runs inside the MFF page in Chrome, Edge or another Chromium-based browser. Firefox and Safari cannot run it there.
 
 ## The two tabs {#tabs}
 - **Moorhen**: Moorhen itself, nothing else. See [Using Moorhen](moorhen/moorhen#moorhen-tab).

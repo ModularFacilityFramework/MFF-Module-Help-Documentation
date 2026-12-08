@@ -16,8 +16,8 @@ No. Saving always makes a new file, and Moorhen never deletes files on the serve
 ## Can I open files from my own computer? {#own-computer}
 Yes. Moorhen's own **File** menu still opens files from your computer and downloads models to it. **Open from server…** and **Save to server…** are the MFF additions.
 
-## Why does Moorhen open in its own tab in Firefox or Safari? {#own-tab}
-Moorhen needs a browser feature that only Chromium browsers (Chrome, Edge and others) allow inside another page. Firefox and Safari allow it in a tab of its own, so MFF gives you a link to that tab. Moorhen works the same there.
+## Why does Moorhen not start in Firefox or Safari? {#browsers}
+Moorhen needs a browser feature that only Chromium-based browsers (Chrome, Edge and others) allow inside another page. Firefox and Safari do not, so use Chrome or Edge for Moorhen.
 
 ## What is the difference between Stable and Dev? {#stable-dev}
 Stable is the released Moorhen. Dev is the newest test version, with new features that may still change or have bugs. Choose on the Settings tab; it affects only you.

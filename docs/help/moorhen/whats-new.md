@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.18)
+- Moorhen opens only inside the MFF page. Firefox and Safari no longer get a link to open it in a tab of their own: use Chrome, Edge or another Chromium-based browser.
+
 ## 08/12/2026 (version 0.1.17)
 - Administrators can now give someone read-only access to Moorhen. They can open Moorhen and server files, but cannot save, keep backups or change settings, and Moorhen says so where it matters.
 
