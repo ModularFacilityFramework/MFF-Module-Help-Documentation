@@ -1,8 +1,10 @@
 ---
 title: Writing articles
 audience: all
-updated: 04/12/2026
+updated: 07/12/2026
 ---
+
+Once the facility wiki is connected, this tab is removed: its articles are moved to the wiki as `MFF:Facility/<title>`, with their kind, modules and staff-only setting as categories. They are then changed with **Edit this page** (see [Editing the wiki](help/editwiki)).
 
 ## Write or change an article {#write}
 1. Press **New article**, or press the title of an article to change it.

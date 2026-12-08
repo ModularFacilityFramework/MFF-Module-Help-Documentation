@@ -1,7 +1,7 @@
 {
   "id": "help",
   "label": "Help & documentation",
-  "version": "0.1.17",
+  "version": "0.1.605",
   "tablePrefix": "help_",
   "mountPath": "/help",
   "backendEntry": "backend/index.js",
@@ -18,6 +18,10 @@
     {
       "key": "feedback",
       "label": "Read help feedback"
+    },
+    {
+      "key": "editwiki",
+      "label": "Edit wiki"
     }
   ]
 }

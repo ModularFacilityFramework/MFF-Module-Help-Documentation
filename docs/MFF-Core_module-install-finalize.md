@@ -31,6 +31,10 @@ The admin page shows progress (with the build log) and reloads itself when the b
 - **Git cleanliness check:** after Install/Update, `git status --porcelain` is checked for the module folder and for core. It warns only about modified tracked files, or untracked files that the incoming commits add (checked after a best-effort `git fetch`); other untracked paths are not warned about. The result is in the response (`gitCheck`), in the job log, and in `GET /modules-management/job` as `job.gitCheck`: `{ clean, module: { entries }, core: { entries }, message }`.
 - **At every backend start**, every installed module folder, plus `CLAUDE.md.bak-*` and `.claude/*.bak-*`, are added to core's `.git/info/exclude`.
 
+## Work after the update (`finishing`)
+
+Core v0.1.322. After `restarting` (or after a restart done by hand) the job has status `finishing`: the update steps of the modules it touched run, one after another (`coreApi.registerUpdateStep`, see `MFF-Core_module-core-api.md`). The job records `steps: [{ id, label, from, to, status, message, failed, failedCount }]` and `failedSteps`, and ends as `done`. A failed step does not mark the module's update failed and causes no rebuild. If the backend stops during a step, the step is marked failed and is not run again.
+
 ## A module's history replaced on origin
 
 Core v0.1.311. If a module's history was replaced on origin (the branch and the folder have diverged), Update and Update all reset the module folder to origin's branch, provided nothing there would be overwritten; the job log says so and the old position is kept in the module folder as `refs/mff-backup/<time>-<commit>`. If the folder has edited tracked files, or files in the way of new ones, the update fails, names them and changes nothing.

@@ -34,23 +34,9 @@ The manual steps below remain as the fallback.
 
 ## Shared documentation (`coreApi.docs`)
 
-A deployment needs an MFF-docs checkout beside the core checkout (so that core's `docs` link, `../MFF-docs/docs`, resolves) for `coreApi.docs` to work (core v0.1.219). This includes production. Core neither fetches nor updates that checkout. See `docs/MFF-Core_module-core-api.md`, "Documentation".
+Core's `docs` link is `../MFF-Module-Help-Documentation/docs`. `coreApi.docs` (core v0.1.219) still reads `<core>/docs`, so it works only where the `MFF-Module-Help-Documentation` repo is checked out beside the core checkout. Core neither fetches nor updates that checkout. See `docs/MFF-Core_module-core-api.md`, "Documentation".
 
-The in-app user help (core v0.1.303) is read from the same checkout (`docs/help/`). Without it there is no help and no error. Run from the MFF-core folder.
-
-One time:
-
-```bash
-git clone https://github.com/ModularFacilityFramework/MFF-Module-Documentation.git ../MFF-docs
-```
-
-At each update (text changes need no rebuild or restart):
-
-```bash
-git -C ../MFF-docs pull --ff-only
-```
-
-Several MFF-core checkouts side by side share the one `../MFF-docs`.
+The in-app user help no longer needs that checkout (core v0.1.322): it comes with the module `help` (Help & documentation), so **Update all** brings it. Production order: update core, then Update all; until the module `help` is updated there is no help.
 
 ## First-time setup
 1. Clone the repository and enter the project root.

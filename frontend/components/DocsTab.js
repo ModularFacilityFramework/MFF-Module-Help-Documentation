@@ -1,14 +1,16 @@
 // The full-page documentation: contents on the left, the page or the search
 // results on the right, each scrolling on its own. At /help the address names
-// the open page (/help?doc=<module>/<page>#<anchor>, which core's "?" panel
-// links to); the open page, the opened modules, the search and the place read
-// to on each page are remembered per user.
+// the open page (/help?doc=<module>/<page>#<anchor> or /help?wiki=<title>#<anchor>,
+// which core's "?" panel links to); the open page, the opened groups, the search
+// and the place read to on each page are remembered per user. With a wiki, its
+// facility pages and the developer documentation (staff) are listed too.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHref, useLocation, useNavigate } from 'react-router-dom';
 import DocsTree from './DocsTree';
 import DocsPage from './DocsPage';
 import DocsSearch from './DocsSearch';
-import { HELP_PATH, START, docKey, isDoc, readLink, linkSearch } from './docs';
+import WikiEditor, { isEditing } from './WikiEditor';
+import { HELP_PATH, START, docKey, isDoc, plainDoc, readLink, linkSearch, afterSave } from './docs';
 import { inputStyle, buttonStyle, toolbarStyle, mutedStyle, GENERAL } from './ui';
 
 const NoHelp = () => null;
@@ -37,8 +39,11 @@ function useFillHeight() {
   return [ref, height];
 }
 
-function DocsTab({ coreApi }) {
-  const { api, usePageState } = coreApi;
+const noticeStyle = { ...mutedStyle, border: '1px solid var(--line)', borderRadius: '4px', padding: '4px 8px', marginBottom: '8px' };
+
+function DocsTab({ coreApi, wiki = null }) {
+  const { api, usePageState, dates } = coreApi;
+  const wikiMode = !!wiki?.enabled;
   const HelpTip = coreApi.ui.HelpTip || NoHelp;
   const location = useLocation();
   const navigate = useNavigate();
@@ -50,6 +55,8 @@ function DocsTab({ coreApi }) {
   const [find, setFind] = usePageState('help.read.find', { q: '', open: false }, isFind);
   const [open, setOpen] = usePageState('help.read.open', [GENERAL], isList);
   const [places, setPlaces] = usePageState('help.read.scroll', {}, isPlaces);
+  // The wiki page being edited, with the unsaved text (see WikiEditor).
+  const [editing, setEditing, resetEditing] = usePageState('help.wiki.editor', null, isEditing);
 
   const current = linked || saved || START;
   const key = docKey(current);
@@ -57,6 +64,7 @@ function DocsTab({ coreApi }) {
   const searching = !!query && find.open;
 
   const [articles, setArticles] = useState([]);
+  const [wikiIndex, setWikiIndex] = useState(null);
   const [names, setNames] = useState({});
   const [helpModules, setHelpModules] = useState([]);
   const [missing, setMissing] = useState(''); // key of a page that is not there
@@ -67,8 +75,16 @@ function DocsTab({ coreApi }) {
   const placed = useRef(''); // key whose remembered place has been applied
   const pending = useRef(null); // { key, top } not yet saved
 
+  const [indexAsked, setIndexAsked] = useState(0); // asked again after a save
   useEffect(() => {
-    api.get('/help/articles').then(res => setArticles(res.data)).catch(() => {});
+    if (wikiMode) {
+      api.get('/help/wiki/index').then(res => setWikiIndex(res.data)).catch(() => setWikiIndex({ developer: [], facility: [] }));
+    } else {
+      api.get('/help/articles').then(res => setArticles(res.data)).catch(() => {});
+    }
+  }, [api, wikiMode, indexAsked]);
+
+  useEffect(() => {
     api.get('/help/article-modules')
       .then(res => setNames(Object.fromEntries(res.data.map(m => [m.id, m.label]))))
       .catch(() => {}); // modules then show as their ids
@@ -80,7 +96,7 @@ function DocsTab({ coreApi }) {
   const moduleLabel = useCallback(id => (id === GENERAL ? 'General' : names[id] || id), [names]);
   const modules = [
     GENERAL,
-    ...[...new Set([...helpModules, ...articles.flatMap(a => a.modules)])]
+    ...[...new Set([...helpModules, ...(wikiMode ? [] : articles.flatMap(a => a.modules))])]
       .filter(id => id !== GENERAL)
       .sort((a, b) => moduleLabel(a).localeCompare(moduleLabel(b), undefined, { sensitivity: 'base', numeric: true }))
   ].map(id => ({ id, label: moduleLabel(id) }));
@@ -109,8 +125,8 @@ function DocsTab({ coreApi }) {
   const linkedKey = linked ? docKey(linked) : '';
   useEffect(() => {
     if (!linked) return;
-    if (!saved || docKey(saved) !== linkedKey) setSaved({ module: linked.module, page: linked.page });
-    if (!open.includes(linked.module)) setOpen(prev => [...prev, linked.module]);
+    if (!saved || docKey(saved) !== linkedKey) setSaved(plainDoc(linked));
+    if (linked.module && !open.includes(linked.module)) setOpen(prev => [...prev, linked.module]);
     // Searching takes the page name off the address, so an address that has one
     // always means "show this page".
     if (find.open) setFind(prev => ({ ...prev, open: false }));
@@ -127,8 +143,8 @@ function DocsTab({ coreApi }) {
     const target = docKey(doc);
     setMissing('');
     setFind(prev => ({ ...prev, open: false }));
-    setSaved({ module: doc.module, page: doc.page });
-    setOpen(prev => (prev.includes(doc.module) ? prev : [...prev, doc.module]));
+    setSaved(plainDoc(doc));
+    if (doc.module) setOpen(prev => (prev.includes(doc.module) ? prev : [...prev, doc.module]));
     if (anchor) setJump({ key: target, anchor });
     // On the Dashboard tab there is no address to keep up to date.
     if (atHelp) navigate({ pathname: HELP_PATH, search: linkSearch(doc) });
@@ -172,11 +188,30 @@ function DocsTab({ coreApi }) {
     if (atHelp && location.search) navigate(HELP_PATH, { replace: true });
   }
 
+  // Editing: '' starts a new page. Another unsaved edit is given up only when the person agrees.
+  function onEdit(title) {
+    if (editing?.dirty && !window.confirm('Discard the wiki page you are editing?')) return;
+    setEditing(title
+      ? { title, isNew: false, loaded: false, askTitle: false, dirty: false }
+      : { title: 'MFF:Facility/', isNew: true, loaded: true, askTitle: true, dirty: false, wikitext: '', summary: '' });
+  }
+  function onSaved(title) {
+    resetEditing();
+    setIndexAsked(n => n + 1);
+    const { doc, anchor } = afterSave(title);
+    openDoc(doc, anchor);
+  }
+
   const linkTo = (doc, anchor) => `${window.location.origin}${helpHref}${linkSearch(doc)}${anchor ? `#${anchor}` : ''}`;
   const toggle = id => setOpen(prev => (prev.includes(id) ? prev.filter(m => m !== id) : [...prev, id]));
 
   return (
     <div>
+      {wikiMode && wiki.reachable === false && (
+        <p style={noticeStyle} role="status">
+          The facility wiki cannot be reached just now. You are reading MFF's copy{wiki.lastRefresh ? ` from ${dates.formatDateTime(wiki.lastRefresh)}` : ''}.
+        </p>
+      )}
       <div style={toolbarStyle}>
         <input type="search" style={{ ...inputStyle, width: '24em', maxWidth: '100%' }} aria-label="Search the documentation"
           placeholder="Search the documentation" value={find.q} onChange={e => search(e.target.value)} />
@@ -184,18 +219,29 @@ function DocsTab({ coreApi }) {
         {query && !find.open && (
           <button type="button" style={buttonStyle} onClick={() => search(find.q)}>Back to the results</button>
         )}
+        {wiki?.mayEdit && (
+          <button type="button" style={buttonStyle} onClick={() => onEdit('')}>New wiki page</button>
+        )}
+        {wiki?.mayEdit && <HelpTip module="help" tab="read" tipKey="new_page" />}
       </div>
       <div ref={frameRef} style={{ ...frameStyle, height }}>
         <div style={sideStyle}>
-          <DocsTree coreApi={coreApi} modules={modules} articles={articles} current={current} open={open} onToggle={toggle} onOpen={openDoc} />
+          <DocsTree coreApi={coreApi} modules={modules} articles={articles} wikiIndex={wikiMode ? wikiIndex : null}
+            current={current} open={open} onToggle={toggle} onOpen={openDoc} />
         </div>
         <div ref={mainRef} data-reader style={mainStyle} onScroll={onScroll}>
-          {searching && <DocsSearch coreApi={coreApi} query={query} moduleLabel={moduleLabel} onOpen={openDoc} />}
-          {!searching && missing === key && <p style={mutedStyle}>Pick a page from the contents, or search the documentation.</p>}
-          {!searching && missing !== key && (
+          {editing && wiki?.mayEdit && (
+            <div style={readingStyle}>
+              <WikiEditor key={editing.askTitle ? 'new' : editing.title} coreApi={coreApi} state={editing} setState={setEditing}
+                onDone={onSaved} onCancel={resetEditing} />
+            </div>
+          )}
+          {!(editing && wiki?.mayEdit) && searching && <DocsSearch coreApi={coreApi} query={query} moduleLabel={moduleLabel} onOpen={openDoc} wikiMode={wikiMode} />}
+          {!(editing && wiki?.mayEdit) && !searching && missing === key && <p style={mutedStyle}>Pick a page from the contents, or search the documentation.</p>}
+          {!(editing && wiki?.mayEdit) && !searching && missing !== key && (
             <div style={readingStyle}>
               <DocsPage coreApi={coreApi} doc={current} moduleLabel={moduleLabel} onOpen={openDoc}
-                onLoaded={onLoaded} onGone={onGone} linkTo={linkTo} />
+                onLoaded={onLoaded} onGone={onGone} linkTo={linkTo} wiki={wiki} onEdit={onEdit} />
             </div>
           )}
         </div>

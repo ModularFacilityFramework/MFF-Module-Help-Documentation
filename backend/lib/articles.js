@@ -67,10 +67,12 @@ function withoutStaffText(body) {
 
 // All articles this reader may see, with their text. `q` keeps those where
 // every word is in the title or in the text this reader may see.
-async function list(pool, { staff, q = '' }) {
+// `unmovedOnly` leaves out those already moved to the wiki.
+async function list(pool, { staff, q = '', unmovedOnly = false }) {
+  const where = [!staff && "audience = 'all'", unmovedOnly && 'wiki_title IS NULL'].filter(Boolean);
   const rows = await pool.query(
     `SELECT id, title, body, category, audience, version, updated_at FROM help_articles
-     ${staff ? '' : "WHERE audience = 'all'"} ORDER BY title, id`
+     ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY title, id`
   );
   const words = String(q).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
   const found = rows

@@ -27,6 +27,16 @@ To set it up:
 The modules installed on this system and their versions.
 
 <!-- staff -->
+## Work done after the update {#update-steps}
+Some modules have more to do once their new version is running. The Help & documentation module, for example, writes the documentation to the wiki.
+
+- **Update all**, **Update** and **Install** are not finished until this work is done. It can take several minutes.
+- The result is shown for each module: **done**, or **not everything was done** with a list of what failed.
+- The modules are updated even when this work fails. Run it again from the module itself (Help & documentation has **Write again**).
+- After reading the result, reload the page.
+<!-- /staff -->
+
+<!-- staff -->
 ## For administrators {#admin}
 - [Access](core/access): who may see which page and module.
 - [Modules, database and testers](core/modules).

@@ -4,6 +4,14 @@ audience: all
 updated: 07/12/2026
 ---
 
+## 07/12/2026 (version 0.1.605)
+- The facility wiki in MFF: once it is connected, all help and the facility's articles come from the wiki, and MFF keeps a copy for when the wiki cannot be reached.
+- Documentation lists the facility wiki's pages by category, and the developer documentation for staff. Pages marked Staff only are shown to staff only.
+- Help pages can end with **At this facility**: notes written by the facility's staff, also shown in the **?** help.
+- Staff with **Edit wiki** can change wiki pages, start new ones and add facility notes from Documentation. Saving is refused if someone changed the page meanwhile.
+- Update all now also writes MFF's documentation to the wiki. Staff see how it went, and can **Write again**, on the new **Wiki** tab.
+- Write articles goes once the wiki is connected: its articles move to the wiki.
+
 ## 07/12/2026 (version 0.1.16)
 - Help & documentation now fills the page: contents by part of MFF on the left, the whole page on the right, search, and a link to any section.
 - It remembers the page you were reading and how far down you were.

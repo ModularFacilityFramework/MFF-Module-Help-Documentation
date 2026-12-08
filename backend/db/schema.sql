@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS help_articles (
   created_by BIGINT NOT NULL,
   updated_by BIGINT NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- The wiki page the article was moved to (MFF:Facility/<title>), once moved.
+  wiki_title VARCHAR(255) NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- The modules an article is tagged with. No row means a general article.
@@ -84,4 +86,44 @@ CREATE TABLE IF NOT EXISTS help_session_outcomes (
   particles_average DECIMAL(10,2) NOT NULL,
   resolution DECIMAL(10,3) NOT NULL,        -- angstrom
   version INT NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- The facility wiki. Pages this module wrote from the docs in this repo: it
+-- writes, moves and deletes only these.
+CREATE TABLE IF NOT EXISTS help_wiki_owned (
+  file VARCHAR(300) NOT NULL PRIMARY KEY,   -- docs/help/lab/benches.md
+  title VARCHAR(255) NOT NULL,              -- MFF:Lab/benches
+  source_hash CHAR(64) NOT NULL,
+  written_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY help_wiki_owned_title (title)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- The last commit written, the last run's result.
+CREATE TABLE IF NOT EXISTS help_wiki_state (
+  name VARCHAR(64) NOT NULL PRIMARY KEY,
+  value MEDIUMTEXT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- MFF's copy of the wiki pages it shows, so help still shows when the wiki is
+-- down. Refilled from the wiki; safe to empty.
+CREATE TABLE IF NOT EXISTS help_wiki_pages (
+  title VARCHAR(255) NOT NULL PRIMARY KEY,
+  page_id BIGINT NOT NULL,
+  revid BIGINT NOT NULL,
+  touched VARCHAR(30) NOT NULL DEFAULT '',  -- the last change, ISO, from the wiki
+  categories TEXT NOT NULL,                 -- JSON list
+  html MEDIUMTEXT NOT NULL,
+  fetched_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Edits saved through MFF's editor: who saved what, and when.
+CREATE TABLE IF NOT EXISTS help_wiki_edits (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  revid BIGINT NULL DEFAULT NULL,
+  summary VARCHAR(500) NOT NULL DEFAULT '',
+  created_page TINYINT(1) NOT NULL DEFAULT 0,
+  user_id BIGINT NOT NULL,
+  saved_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY help_wiki_edits_title (title)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

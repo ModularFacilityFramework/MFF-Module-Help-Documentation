@@ -33,6 +33,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     notify,                               // (userIdOrIds, { title, message, link, cc, extraTo }) - tell people something happened, see "Projects"
     hasPage, listPageUsers,               // the module's own declared pages: who may open them, see "Projects"
     getModuleConfig,                      // () => Record<string, string> - see below
+    registerUpdateStep,                   // (step) - work a module does once its new version runs (core v0.1.322), see "Work after an update: `registerUpdateStep`"
     docs,                                 // { available, list, read } - read-only shared documentation, see "Documentation"
     dates,                                // day-month-year date formatting - see "Dates" (core v0.1.247)
     serverFolders: { route, list, check }, // pick a folder on the server, under /home - see "Server folders under /home" (core v0.1.244)
@@ -347,6 +348,19 @@ Behavior worth knowing:
 - **Returns `{}` if nothing is set**, never `null`/`undefined`/an exception — check for the specific keys you need (`cfg.APP_URL === undefined` means unset), same "never throws" convention as `callModule`/`getUserWorkspacePath`.
 - **Read at the moment you call it, not cached at module load** — but since it reads `process.env`, which is only populated once at process startup (`dotenv.config()`), a value added to `App_backend/.env` still needs a backend restart before a call to `getModuleConfig()` sees it. This removes the "wrong file" class of error, not the "needs a restart" one.
 
+### Work after an update: `registerUpdateStep(step)` (every module, core v0.1.322)
+
+Test with `typeof coreApi.registerUpdateStep === 'function'`.
+
+```js
+coreApi.registerUpdateStep(async ({ from, to, log }) => ({ message: 'Wiki: 3 updated.', failed: [{ item, error }] }));
+```
+
+- Register it when the module loads. Core calls it after the restart that follows Install, Update or Update all that touched the module (a restart done by hand too), once the server is listening.
+- `from` / `to`: the module's commit before and after; `from` is null on an install or when unknown. Keep your own record of what you last processed: a hand `git pull` runs no step.
+- The module job has status `finishing` until the step answers (30 minutes at most). `log(text)` adds a job log line.
+- Entries in `failed` (500 kept), or a thrown error, mark the step failed. The module's update is not marked failed and nothing is rebuilt; core does not run a step again, so offer your own retry (Help & documentation: **Write again**).
+
 ### Nucleo jobs: `coreApi.nucleo` (backend, core v0.1.242; changed in v0.1.245; quick requests added in v0.1.246; training records added in v0.1.261; `result` added in v0.1.269)
 A module asks Nucleo (the facility's job service, 0.10.0 or later) to run a job, reads its state and cancels it. Only core knows Nucleo's address and token. Feature test: `typeof coreApi.nucleo?.submit === 'function'`.
 - Manifest (required): `"nucleoTasks": [{ "app": "guidamx", "task": "rawscan" }]`. Any other app/task is refused. App and task are letters, digits, `_ - .`.
@@ -435,11 +449,13 @@ Read-only access to these shared docs for a module that needs their text (core v
 - `list()` returns `[{ name, size, modified }]` sorted by name; `size` is in bytes, `modified` an ISO 8601 string (an API value). `[]` when not available.
 - `read(name)` returns `{ name, size, modified, text }` (UTF-8), or `null` (the name is not in the list, or the docs are not available). `name` is a plain file name from `list()`, never a path.
 
-Only regular `*.md` files up to 2 MB directly in the folder are offered: no sub-folders, no symlinks, no names starting with a dot. The folder is the core repo's `docs` link (`../MFF-docs/docs`), so it exists only where MFF-docs is checked out beside the deployment. Core neither fetches nor updates that checkout, so the text is only as new as the checkout. Core applies **no access rule**: the docs include installation and administration material, so the module decides who may read what. On an older core, check that `coreApi.docs` exists.
+Only regular `*.md` files up to 2 MB directly in the folder are offered: no sub-folders, no symlinks, no names starting with a dot. The folder is the core repo's `docs` link (`../MFF-Module-Help-Documentation/docs`), so it exists only where that repo is checked out beside the deployment. Core neither fetches nor updates that checkout, so the text is only as new as the checkout. Core applies **no access rule**: the docs include installation and administration material, so the module decides who may read what. On an older core, check that `coreApi.docs` exists.
 
 ### User help in the app (core v0.1.303, not deployed)
 
-Modules need no code for the Help tab: write `docs/help/<module id>/` (send the text to `mff-docs`) and the tab appears. Format: `docs/help/README.md`.
+Modules need no code for the Help tab: write `docs/help/<module id>/` (send the text to `mff-help-documentation`) and the tab appears. Format: `docs/help/README.md`.
+
+From core v0.1.322 core no longer reads `<core>/docs/help`: the module `help` gives it every page through `registerHelpProvider({ source })` (below), from its own `docs/help/` or from MFF's copy of the facility wiki. Without the module `help` there is no help. Production order: update core, then Update all.
 
 - **Help tab:** last in the Dashboard tab row for the module shown, on a menu page too. The sub-tab row of a hosting page has no Help: Help is the last tab of the Dashboard row and shows the open part's help. The page stays mounted underneath. It opens at the page named after the registered tab key, else `overview`.
 - **`coreApi.ui.HelpIcon`:** `<HelpIcon module="lab" page="benches" anchor="booking" label="Booking" />` is a "?" next to a title or section heading. It opens a side panel at that page and anchor (from core v0.1.321 showing only that section; see "The help panel" below). `page` defaults to `overview`; `anchor` and `label` are optional. It draws nothing while there is no such page, so it can be placed before the text is written.
@@ -463,7 +479,16 @@ Modules need no code for the Help tab: write `docs/help/<module id>/` (send the 
 - From core v0.1.304 the module `help` gets no Help tab or Help row from core (`HelpIcon` and `HelpTip` still work).
 - Only the allowed Markdown is drawn; anything else (raw HTML) is shown as plain text. Tables get the sort buttons.
 
-**Backend: `coreApi.registerHelpProvider` (core v0.1.305; given to the module `help` only)**
+**Backend: `coreApi.registerHelpProvider` (core v0.1.305; `source` from v0.1.322; given to the module `help` only)**
+
+From v0.1.322: `registerHelpProvider({ source, list, feedback })`. `source` gives core the help; `list(user)` (articles) is optional.
+- `source.modules()` -> module ids with help; `source.pages(moduleId)` -> pages; `source.tips(moduleId)` -> tips.md text or null. May return promises; 5 s at most, and an error gives "The help could not be read just now" (not "no help").
+- A page is `{ page, markdown }` (the file format, front matter and staff blocks as before, 100 KB at most) or `{ page, title, updated, audience, parts: [{ anchor, level, title, audience, html }] }` (8 MB at most).
+- `parts`: the page cut at its headings, the heading in its part's html; level 0 = no heading (it belongs to the section before it). A "?" shows the part with the anchor and what follows that is deeper or level 0.
+- `audience` other than `all` (page or part) = staff only; a staff-only heading takes its sub-sections with it.
+- Html in parts is rebuilt by core from an allowlist: headings, paragraphs, lists, tables, code, emphasis, quotes, figures, links and pictures. Scripts, styles, forms, frames and svg are left out; no other attributes are kept (colspan, rowspan, ol start, abbr title, img alt/width). Elements with class mw-editsection are left out. Pictures: data:image/png|jpeg|gif|webp, or a path on the same server. Links: `help:<module>/<page>#<anchor>`, `wiki:<URL-encoded title>#<anchor>`, `#<anchor>`, http(s), mailto. A table whose first row is all headings and has no joined cells gets sort buttons.
+
+Before v0.1.322:
 
 Test with `typeof coreApi.registerHelpProvider === 'function'`.
 
@@ -505,6 +530,7 @@ The paths are under the API base (`/api`). Not `/api/help`: a module may be moun
 - `coreApi.openHelp(module, page, anchor)` opens any result, articles included (`openHelp('core', 'article-12')`).
 - `coreApi.ui.HelpMarkdown({ text })`: preview of an article, drawn as the viewer draws it. From core v0.1.321: `HelpMarkdown({ text, module, page, onLink(module, page, anchor) })`; test with `!!coreApi.ui.helpMarkdownOnLink`. Without `onLink` a help link opens the panel. Headings with `{#x}` get `data-anchor="x"`, no `id`.
 - `coreApi.refreshHelp()`: call after saving, so the change shows at once (otherwise within 5 minutes).
+- `coreApi.ui.HelpContent({ module, page, data, onLink, onWikiLink })` (v0.1.322): draws the body (not the title) of `GET /user-help/<module>/page/<page>`, Markdown or parts. A caller may build `parts` itself (module `'wiki'`, page = the title). `onLink(module, page, anchor)` defaults to opening the help panel. Without `onWikiLink`, a wiki link goes to `/help?wiki=<title>#<anchor>` for people who have that page, else plain text.
 - The module `help` gets no Help tab or Help row from core; HelpIcon, HelpTip and the panel work for it.
 
 **For every module (`HelpIcon` / `HelpTip`)**

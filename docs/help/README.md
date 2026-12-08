@@ -2,13 +2,13 @@
 
 Every module gets user help, written for **facility users** in plain language. It is not developer documentation.
 
-**Status (04/12/2026):** core v0.1.303 has the help viewer (pushed, not deployed); it reads these files. For developers: `docs/MFF-Core_module-core-api.md`, "User help in the app". (`coreApi.docs` lists only files directly in `docs/`, not these folders.)
+**Status (07/12/2026):** from core v0.1.322 core reads these files through the module Help & documentation (`help`), which serves them as they are, or from MFF's copy of the facility wiki once it has written them there. For developers: `docs/MFF-Core_module-core-api.md`, "User help in the app", and `docs/MFF-Module-Help_wiki.md`. (`coreApi.docs` lists only files directly in `docs/`, not these folders.)
 
 **This repository is public.** "Staff only" will hide text inside MFF only, never on GitHub. Put no addresses, host names, account names, server paths, passwords or security details in help.
 
 ## Who writes what
 - The help of a module belongs to the module's own session; core's help (`core/`) belongs to `mff-core`.
-- Send the text to `mff-docs`, which adds, commits and pushes it. Only `mff-docs` edits files here.
+- Send the text to `mff-help-documentation`, which adds, commits and pushes it. Only `mff-help-documentation` edits files here.
 
 ## Folders and files
 One folder per module: `docs/help/<module id>/`. Core's own help is in `docs/help/core/`. No deeper folders. Start from `docs/help/template.md`.
@@ -84,6 +84,12 @@ One `## <key>` heading per tab or inner tab, plus `## common`. Headings are matc
 
 ## `whats-new.md`
 Newest first, one heading per release: `## dd/MM/yyyy (version x.y.z)`.
+
+## On the facility wiki
+When a wiki is connected, Update all writes every page here to the wiki: `docs/help/<module>/<page>.md` becomes `MFF:<Module>/<page>`, and each file directly in `docs/` becomes `MFF:Developer/<file>` (staff only). `tips.md` and `template.md` are not written. So:
+- never change a published anchor: the wiki and "?" find sections by it;
+- renaming a file moves its wiki page (with a redirect); deleting a file deletes its page;
+- facility staff add their own notes on `MFF:<Module>/<page>/Notes`, shown under the page as "At this facility". Nothing here changes them.
 
 ## Dates
 Every date a user reads is day month year (`dd/MM/yyyy`, `dd/MM/yyyy HH:mm` or `dd MMM yyyy`).

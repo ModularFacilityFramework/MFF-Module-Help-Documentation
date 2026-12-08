@@ -9,20 +9,24 @@
 // (Preferences/File Upload) exactly, so this stays visually native.
 //
 // Who sees what is set on core's Access page: the module itself, then the
-// "cryoem", "write" and "feedback" pages declared in module.manifest.json.
-import React, { useEffect } from 'react';
+// "cryoem", "write", "feedback" and "editwiki" pages declared in
+// module.manifest.json. With a wiki set up, "Write articles" is gone (its
+// articles moved to the wiki) and staff get the "Wiki" tab.
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DocsTab from './DocsTab';
 import CryoemTab from './CryoemTab';
 import WriteTab from './WriteTab';
 import FeedbackTab from './FeedbackTab';
+import WikiTab from './WikiTab';
 import { HELP_PATH, readLink } from './docs';
 
 const TABS = [
   { key: 'read', label: 'Documentation', component: DocsTab },
   { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
-  { key: 'write', label: 'Write articles', page: 'write', component: WriteTab },
-  { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab }
+  { key: 'write', label: 'Write articles', page: 'write', noWiki: true, component: WriteTab },
+  { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab },
+  { key: 'wiki', label: 'Wiki', staffWiki: true, component: WikiTab }
 ];
 
 // Colours are core's theme variables (docs/MFF-Core_module-ui-guide.md,
@@ -66,6 +70,12 @@ function Dashboard({ coreApi }) {
   const location = useLocation();
   const navigate = useNavigate();
   const linked = location.pathname === HELP_PATH && !!readLink(location.search, location.hash);
+  const { api } = coreApi;
+  const [wiki, setWiki] = useState(undefined); // the wiki status; null when it could not be read
+
+  useEffect(() => {
+    api.get('/help/wiki/status').then(res => setWiki(res.data)).catch(() => setWiki(null));
+  }, [api]);
 
   // Leaving the documentation takes the page name off the address.
   function pickTab(key) {
@@ -78,9 +88,11 @@ function Dashboard({ coreApi }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);
 
-  if (loading) return <div style={loadingStyle}>Loading...</div>;
+  if (loading || wiki === undefined) return <div style={loadingStyle}>Loading...</div>;
 
-  const visibleTabs = TABS.filter(tab => !tab.page || pages === null || pages.includes(tab.page));
+  const wikiOn = !!wiki?.enabled;
+  const visibleTabs = TABS.filter(tab => (!tab.page || pages === null || pages.includes(tab.page))
+    && !(tab.noWiki && wikiOn) && !(tab.staffWiki && !(wikiOn && wiki.staff)));
   // A link to a documentation page shows it, whichever tab was open before.
   const currentTab = visibleTabs.find(t => t.key === (linked ? 'read' : activeTab)) || visibleTabs[0];
   const ActiveComponent = currentTab.component;
@@ -103,7 +115,7 @@ function Dashboard({ coreApi }) {
         </span>
       </div>
       <div style={contentPanelStyle}>
-        <ActiveComponent coreApi={coreApi} />
+        <ActiveComponent coreApi={coreApi} wiki={wiki} />
       </div>
     </div>
   );

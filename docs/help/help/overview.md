@@ -4,7 +4,7 @@ audience: all
 updated: 07/12/2026
 ---
 
-The facility's documentation, at full page: the help pages of every part of MFF you use, and the facility's articles, such as procedures and policies.
+The facility's documentation, at full page: the help pages of every part of MFF you use, and the facility's articles, such as procedures and policies. Once the facility wiki is connected, all of it comes from the wiki, and staff can edit the wiki here.
 
 ## How to open it {#open}
 - Use the **Help & documentation** entry in the left-hand menu, or the **Help & documentation** tab on the Dashboard.
@@ -14,4 +14,5 @@ The facility's documentation, at full page: the help pages of every part of MFF 
 ## What is where {#where}
 - [Documentation](help/read): contents by part of MFF, full pages, search and links to any section.
 - **CryoEM reference**, if you have been given it: magnifications, hole sizes and session outcomes.
+- [Wiki](help/wiki), for staff once the wiki is connected: how the documentation was written to it.
 - An article about a particular part of MFF is also in that part's **Help**.
