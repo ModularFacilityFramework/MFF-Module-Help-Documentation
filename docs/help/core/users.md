@@ -1,7 +1,7 @@
 ---
 title: Users
 audience: staff
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 Open **Users & Groups**, then **Users**.
@@ -19,6 +19,7 @@ Nobody can register, be added or be approved with the name of a system account o
 
 ## Existing accounts {#edit}
 - **Edit** changes a person's details and role.
+- **Username**, in Edit user: administrators and developers can change a user name. It is 1 to 50 letters, digits, '.', '_' or '-', with at least one letter, not starting with '.' or '-', and no other account may have it (capitals do not make it different). System and blocked names are refused. You are asked to confirm. The person signs in with the new name from then on; their files, projects and settings stay theirs. If a change is refused, the reason is shown beside the Save button.
 - **Make inactive** stops them signing in. Their work is kept.
 - **Job position** and **group** can be set in the table.
 - **Server Storage** gives the person their own folder on the server, used by modules that work with files.

@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.327)
+<!-- staff -->
+- You can now change a user name from Edit user.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.325)
 <!-- staff -->
 - Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
