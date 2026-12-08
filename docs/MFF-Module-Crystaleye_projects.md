@@ -3,9 +3,9 @@
 Module `crystaleye`. Needs core v0.1.227 or later and `"requires": ["science"]`. A plate is linked to a Science project (see "Plate links"). Not deployed.
 
 ## Page
-- `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`, `moduleId="crystaleye"`) is at the top, with the module's sub-tabs (Plates, called Overview before v0.1.26; staff also see Setup, then Page Access) below it. The chosen project and sub-tab are kept per user.
-- The Plates tab shows the plates of the chosen project (see `MFF-Module-Crystaleye_views.md`). Nothing project-specific shows until the tabs are ready. Page Access is not per project.
-- Page Access is applied by the server as well as by the screen (module 0.1.40): the plate routes (`/plates`, `/view/*`) need the Plates tab (page key `overview`). Facility staff (`developer`, `administrator`, `facility_manager`, `facility_staff`) always pass; anyone else needs a role ticked for it. `PUT /setup/scoring` needs one of the staff roles, and the tools still decide who may save (`backend/services/pageAccess.js`).
+- `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`, `moduleId="crystaleye"`) is at the top, with the module's sub-tabs (Plates, called Overview before v0.1.26; then Setup for those given the `setup` page) below it. The chosen project and sub-tab are kept per user.
+- The Plates tab shows the plates of the chosen project (see `MFF-Module-Crystaleye_views.md`). Nothing project-specific shows until the tabs are ready. Page access is not per project.
+- Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `setup` and `rockmaker_users`, and every route checks `coreApi.requirePage`. `/plates` and `/view/*` need `plates` (`GET /view/setup` accepts `plates` or `setup`); the plate-link and setup routes and `PUT /setup/scoring` need `setup`; `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist.
 - With an older core the page says "Project tabs need core v0.1.227 or later."
 - There are no create forms yet. When there are, they go inside `coreApi.ui.ProjectTask` and follow `selection.canCreate`.
 
@@ -27,11 +27,11 @@ Columns: `barcode`, `rockmaker_plate_id`, `project_id` (MFF project id, not the 
 
 **Which link replaces which:** a folder link (bulk) never replaces a plate or mx_request link to another project. A plate link (by hand) replaces any link to another project. An mx_request link replaces folder and plate links, never another request's.
 
-**Routes for facility staff** (`developer`, `administrator`, `facility_manager`, `facility_staff`), who also need write access to the target project and to the project a plate is moved or removed from:
+**Routes for people with the `setup` page**, who also need write access to the target project and to the project a plate is moved or removed from:
 - `GET /crystaleye/plate-links?projectId=&source=`
 - `POST /crystaleye/plate-links` `{projectId, source: "folder"|"plate", folder: {id, path} (folder only), plates: [{barcode, rockmakerPlateId?}]}`, at most 500 plates
 - `DELETE /crystaleye/plate-links/:barcode`
-- Further staff routes for the web setup screen: see "Plate links setup screen (web)".
+- Further `setup` routes for the web setup screen: see "Plate links setup screen (web)".
 
 Links to archived projects and to the Project template are refused.
 
@@ -43,7 +43,7 @@ Links to archived projects and to the Project template are refused.
 Answers: `{linked: [barcode], skipped: [{barcode, reason, projectId}], itemsNotUpdated}`. Reasons: `linked_individually`, `in_another_request`, `no_write_access_to_current_project`.
 
 ## Plate links setup screen (web) (v0.1.20, not deployed)
-CrystalEye module, "Setup" tab, page "Plate links". Shown to facility staff (`developer`, `administrator`, `facility_manager`, `facility_staff`). It does not follow the project tabs at the top.
+CrystalEye module, "Setup" tab, page "Plate links". Shown to people with the `setup` page. It does not follow the project tabs at the top.
 
 From v0.1.26 the folders and plates are read live from RockMaker. A user whom CrystalEye's tools do not count as staff is listed their own plates only (staff: see "Who sees a plate's details" in `MFF-Module-Crystaleye_views.md`). If RockMaker cannot be read, linked plates are still shown.
 
@@ -53,7 +53,7 @@ From v0.1.26 the folders and plates are read live from RockMaker. A user whom Cr
 - Kept per user: chosen folder, open folders, the three searches, ticked plates, chosen project, and the sort of both tables.
 - Dates are shown `dd/MM/yyyy` through core's `coreApi.dates` (core 0.1.247 or later); on an older core the screen leaves dates blank and says so.
 
-Routes (staff):
+Routes (page `setup`):
 - `GET /crystaleye/setup/plate-links` -> `{ folders:[{id,parentId,name,path}], plates:[{barcode,rockmakerPlateId,name,ownerName,folderId,folderPath,createdAt,link|null}], listedAt, listError, seesAllPlates, projects:[{id,number,title,ownerLabel,takesPlates}] }`. From v0.1.26: `listedAt` is the time RockMaker was read for this answer (an API value, ISO 8601 UTC). It is null when RockMaker could not be read, and `listError` `{error, reason}` then says why; `listError` is null otherwise. `listedAt` can also be null if the tools' answer carries no read time. `seesAllPlates` is true only when the list was read and CrystalEye's tools count the caller as staff; otherwise false.
 - `POST /crystaleye/plate-links/folder` `{ projectId, folderId }` -> `{ linked, skipped, itemsNotUpdated, itemsPending? }`. Links every plate in the folder and its subfolders, as listed live from RockMaker (v0.1.26), as a folder link; plates linked one by one or by an MX request keep their project (reason `linked_individually`); barcodes that cannot be linked are skipped (`invalid_barcode`). 404 unknown folder; 400 no plates or more than 5000.
 - `POST /crystaleye/plate-links/unlink` `{ barcodes: 1-500 }` -> `{ unlinked, skipped:[{barcode,reason,projectId}], itemsNotUpdated, itemsPending? }`. Reasons: `not_linked`, `no_write_access_to_current_project`, `changed_meanwhile`.

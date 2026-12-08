@@ -41,7 +41,7 @@ A drop's colour is the mean of the ticked models' counted results on the 0-9 sca
 The Setup tab has three pages.
 - **Plate links:** see "Plate links setup screen (web)" in `MFF-Module-Crystaleye_projects.md`.
 - **Scoring:** the one scoring setup, shared with the desktop window: the score list (0-9, descriptions and colours), the colour threshold and the mapping of each model's classes. It is read and saved through `setup.saved` / `setup.save`, and CrystalEye's tools decide who may save: not all facility staff, but the same staff as for "All".
-- **RockMaker users** (v0.1.28; developers and administrators): which RockMaker user an MFF user is. Read and saved through `usermap.list` / `usermap.set`.
+- **RockMaker users** (v0.1.28; page `rockmaker_users` on core's Access page): which RockMaker user an MFF user is. Read and saved through `usermap.list` / `usermap.set`.
 
 v0.1.35 registers the widgets `PlateMapWidget` and `HeatLegend` for CrystalEye's generated screens; the module has no screen tab yet.
 
@@ -54,7 +54,7 @@ v0.1.35 registers the widgets `PlateMapWidget` and `HeatLegend` for CrystalEye's
 | `GET /view/conditions?projectId&barcode` | |
 | `GET /view/location?projectId&barcode` | |
 | `GET /view/setup` | Any user of the module |
-| `PUT /setup/scoring` | Body `{ setup, basedOn }`. Staff as decided by CrystalEye's tools (see "Setup tab"). `409` if the setup was changed meanwhile |
-| `GET /user-map`, `PUT /user-map` | The "RockMaker users" page (v0.1.28). Developers and administrators |
+| `PUT /setup/scoring` | Body `{ setup, basedOn }`. Page `setup`; CrystalEye's tools still decide who may save (see "Setup tab"). `409` if the setup was changed meanwhile |
+| `GET /user-map`, `PUT /user-map` | The "RockMaker users" page (v0.1.28). Page `rockmaker_users`; CrystalEye's tools still decide who may save |
 
 `POST /plate-links/folder` now uses the plate list read live from RockMaker.
