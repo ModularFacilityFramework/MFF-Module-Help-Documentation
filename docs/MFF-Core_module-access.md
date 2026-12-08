@@ -12,8 +12,8 @@ The exact same model also applies *inside* a module, to one of its own declared 
 - **Once anything is granted, only those are allowed:** the granted users, every user whose group (`setup_users.group_id`) is granted, every user holding a granted role, and **developers/administrators always** (plus the `SUPERUSER_ROLE`, if set). An admin cannot lock themselves out.
 - A user belongs to exactly one group today, so "group access" means users whose group is granted.
 - Any one match is enough (role OR group OR user). Page/tab access for *core* pages by role is Setup → Preferences → 🔐 Access → Core, with the same `developer`/`administrator`/`SUPERUSER_ROLE` always-allowed rule. A Core page with no role listed is open to everyone. `is_enabled = 0` means developer/administrator only (before v0.1.323: nobody); a row whose `allowed_roles` names only those roles means the same, and the editor shows it as not enabled.
-- **The always-allowed roles cannot be edited.** They are shown locked, and `PUT .../access`, `PUT .../pages/:pageKey/access` and `PATCH /page-access/:id` answer `400` when a save names one of them.
-- **One exception, Desk (core v0.1.325):** the manifest flag `"private": true` is honoured for the module `desk` only (ignored, and logged, for any other module). For Desk, the module's `registerAccessRestriction` rule alone decides module, page and API access: the fixed roles (developer, administrator, `SUPERUSER_ROLE`) are asked too, core's grants are ignored, and with no rule the module is closed. `PUT` on its access routes answers `400`, and the Access and Modules screens show it as Private. This is the user's decision for Desk, not a general option: do not use it in another module.
+- **The always-allowed roles cannot be edited.** They are shown locked, and `PATCH /api/modules-management/grants` and `PATCH /page-access/:id` answer `400` when a save names one of them.
+- **One exception, Desk (core v0.1.325):** the manifest flag `"private": true` is honoured for the module `desk` only (ignored, and logged, for any other module). For Desk, the module's `registerAccessRestriction` rule alone decides module, page and API access: the fixed roles (developer, administrator, `SUPERUSER_ROLE`) are asked too, core's grants are ignored, and with no rule the module is closed. A grant change for it answers `400`, and the Access and Modules screens show it as Private. This is the user's decision for Desk, not a general option: do not use it in another module.
 - **`coreApi.registerAccessRestriction` is deprecated: remove the call.** Until it is removed it still narrows access for everyone else, but developer, administrator and `SUPERUSER_ROLE` are no longer asked (core v0.1.323). See `docs/MFF-Core_module-core-api.md`, "Limiting a module or page to named accounts".
 
 A user's grant on a module decides what they can **open**, not what other modules may use. A module that lists another module in its manifest `"requires"` may call it on behalf of any user who may use the *caller* directly or through a module that (transitively) requires the caller (one-way: a user of `alphapulldown` alone is served by `abcfold` and, through it, `slurm`; a user of `abcfold` alone is not served for `alphapulldown`), even if that user has no grant on the target; the user still cannot open the target directly. From core v0.1.316 a module listed in the caller's `"optionalCalls"` is delegated to in the same way, without having to be installed; an entry with a `page` is delegated only for users who hold that page of the calling module. See `docs/MFF-Core_module-core-api.md`, "Calling a module you depend on".
@@ -47,6 +47,26 @@ A Dashboard tab remembered from an earlier visit, or requested with `?tab=`, tha
 
 Nothing, for whole-module access by grants. The access check happens in core, before the module's router. A module should **not** render its own "no access" page for this: a user without access never reaches it. (A module may still do its own finer-grained checks inside, with `req.user` and `checkRole`, exactly as before.)
 
+## Access levels: none, read, write (core v0.1.328)
+
+Every page grant has a level: `none`, `read` or `write`. A person's level on a page is decided in this order:
+1. Developer and administrator: `write`.
+2. No access to the module: `none`.
+3. The person's own grant, if there is one.
+4. Else the highest of their group's and their roles' grants.
+5. Else what the page gives everyone else: the stored value; else `none` once the page has any grant; else the page's starting value.
+
+**A module that tells read from write** sets `"accessLevels": true` in its manifest. Then:
+- Module access gives `read` on its pages. Pages marked `"admin": true` in the manifest start at `none`.
+- `requirePage(key)` wants `read` for `GET` and `write` for any other method. Someone with no `write` on any page gets `403` on every change.
+- `"readRoutes": [{ "method": "POST", "path": "/search" }]` lists a `POST`/`PUT` that only looks (it then needs `read` only).
+- `requirePage(key, { level: 'write' })` guards a `GET` that changes something.
+- When a module already in use opts in, its pages keep what they gave before.
+
+Without the flag nothing changes: a granted page is simply open.
+
+`coreApi.pageLevel(userOrId, pageKey)` gives the level on the backend (`coreApi.pageLevels === true` when the core has levels). In the browser, `coreApi.useModuleAccess(id)` also returns `levels` and `canWrite(pageKey)`; on an older core `canWrite` is missing: treat it as `true`.
+
 ## Page access within a module
 
 The same grant model, scoped to one page of one module, for a module that wants core's admin to manage *which of its own pages* a user gets, instead of rolling its own role table for that.
@@ -65,10 +85,9 @@ A page with no grants yet is for developer/administrator (and `SUPERUSER_ROLE`, 
 | `GET /api/modules-management/installed` | Every installed module (including one that restricts itself to other accounts), with `restrictedByModule` and `restrictedPages`; the Preferences → Modules and Access screens use it |
 | `GET /api/modules-management/access-summary` | `{ <moduleId>: { users, groups, roles } }` (granted name lists, not counts) for every module with grants, plus `lockedRoles` |
 | `GET /api/modules-management/:id/access` | Currently granted `users` / `groups` / `roles` for a module, plus `allRoles` (every role) and `lockedRoles` |
-| `PUT /api/modules-management/:id/access` | Body `{ userIds, groupIds, roleIds }`; replaces the module's grants (all empty = developers and administrators only) |
 | `GET /api/modules-management/:id/pages` | That module's own declared pages, plus a per-page grant summary (name lists) and `lockedRoles` |
 | `GET /api/modules-management/:id/pages/:pageKey/access` | Currently granted `users` / `groups` / `roles` for one page, plus `allRoles` and `lockedRoles` |
-| `PUT /api/modules-management/:id/pages/:pageKey/access` | Body `{ userIds, groupIds, roleIds }`; replaces that page's grants |
+| `PATCH /api/modules-management/grants` | Core v0.1.328. Body `{ keepOthers, changes: [{ moduleId, pageKey?, subjectType: 'user' \| 'group' \| 'role' \| 'everyone', subjectId, level }] }`: sets module and page grants, with their level. Every change is recorded in `core_grant_changes`. The two `PUT .../access` routes of earlier versions are gone |
 | `GET /api/page-access/:id/access` | Core-only, roles-only: currently granted `roles` for one Core page, plus `allRoles`, `lockedRoles`, `isEnabled` |
 
 Removing a module deletes its grants, module-level and page-level both.
