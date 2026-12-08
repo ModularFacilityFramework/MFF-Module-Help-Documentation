@@ -1,8 +1,10 @@
 ---
 title: Experiments
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+**Experiments: see** on MFF's Access page opens the tab; **Experiments: manage** creates and changes experiments and the facility list.
 
 ## The list {#list}
 An experiment is one visit (one microscope session) at a facility: eBIC, another facility or our own. The list shows facility, visit number, title, dates, microscope, who leads, status, number of samples and number of datasets. Search, filter by facility or status, and sort by any column. Press **Open** to see one. People who manage experiments add one with **+ New experiment**.

@@ -6,7 +6,8 @@ proposal and the eBIC session report. User help: `docs/help/cryoem/forms.md`. Pr
 
 ## Access
 The manifest page `forms` (label "Forms") guards every proposal and report route. Core's page access decides who
-has it; the module's own page-access list no longer has `proposal`.
+has it; the module has no page-access list of its own. The manifest page `sample` guards creating and changing samples;
+reading them needs `sample` or `forms`.
 
 ## Tables
 - `cryoem_session_reports` and `cryoem_session_report_images` are new.

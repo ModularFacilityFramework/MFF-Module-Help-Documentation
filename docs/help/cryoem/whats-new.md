@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.123)
+- Access to every CryoEM tab, Sample included, is now given on MFF's Access page. The module's own Page Access tab is gone. Anyone who saw Sample through it needs the Sample right given there.
 
 ## 07/12/2026 (version 0.1.121)
 

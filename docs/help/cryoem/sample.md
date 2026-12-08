@@ -1,10 +1,11 @@
 ---
 title: Sample
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Tell the facility what you are bringing.
+The tab is only there if you were given **Sample** on MFF's Access page (Setup, Preferences, Access).
 
 ## What to do {#what-to-do}
 

@@ -1,7 +1,7 @@
 ---
 title: CryoEM
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 The CryoEM module is where you tell the facility about your sample, write a request for microscope time or a session report, and follow your data from the microscope to cryoSPARC.
@@ -9,14 +9,13 @@ The CryoEM module is where you tell the facility about your sample, write a requ
 ## What is where {#what-is-where}
 | Tab | What it is for |
 |---|---|
-| **Sample** | Describe each sample you bring to the facility |
+| **Sample** | Describe each sample you bring to the facility (needs the Sample right) |
 | **Forms** | Write a BAG time request or an eBIC session report and export it as a Word file (needs the Forms right) |
 | **Experiments** | One place per visit to a facility: its samples, decisions and grid preparation (needs the Experiments right) |
 | **EPU import** | Sessions that arrived from the microscope, and copying them |
 | **Raw data** | The datasets on the facility's discs, and export to cryoSPARC |
 | **cryoSPARC** | The cryoSPARC project folders, their sizes and who they are shared with |
 | **TemControl** | Remote control of the microscope |
-| **Page Access** | Who sees the Sample tab (staff) |
 
 Each tab has its own help page. Export to cryoSPARC, a button in Raw data, has one too.
 
@@ -34,7 +33,7 @@ Samples and forms belong to a project. Pick the project in the tabs at the top; 
 3. To ask for microscope time, open **Forms**, press **+ New form** and choose **eBIC sample proposal**.
 4. To look at your data, open **Raw data** and search for your dataset.
 
-You only see the tabs you have access to. If one is missing, ask facility staff.
+You only see the tabs you have access to. Access is given on MFF's Access page (Setup, Preferences, Access); if a tab is missing, ask facility staff.
 
 ## Good to know {#good-to-know}
 - The page remembers the tab you were on, your filters and sorting, and unsaved sample, proposal, session report and export forms, also after you reload.
