@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.41)
+- The Page Access sub-tab is gone. Who may use CREMP is now set only on MFF's Access page, like every other part of MFF.
 
 ## 04/12/2026 (version 0.1.38)
 - Help: a "?" on the Overview and Page Access sub-tabs opens this help, and the Page Access columns and Save button show a short tip when you point at them.

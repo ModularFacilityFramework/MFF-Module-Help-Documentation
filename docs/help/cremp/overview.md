@@ -1,7 +1,7 @@
 ---
 title: CREMP
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 CREMP is the facility's cryo-EM program for managing projects and running jobs on microscope data, for example importing an EPU session, copying it to storage and making a report. In MFF, CREMP will appear as part of the cryoEM page, so you can use it from your browser without installing anything.
@@ -15,8 +15,7 @@ CREMP is the facility's cryo-EM program for managing projects and running jobs o
 
 ## What you see today {#what-you-see-today}
 - **Overview** sub-tab: a placeholder. It shows "No things yet." There is nothing to do on it for now.
-- **Page Access** sub-tab: only facility staff see it. See [Page Access](cremp/page-access#before-you-start).
-- If you see "You don't have access to any tab in this module.", staff have not given your role access yet. Ask facility staff.
+- If you cannot find CREMP at all, you have not been given access to it yet. Ask facility staff: access is set for all of MFF in one place, MFF's Access page.
 
 MFF remembers which sub-tab you were on, also after a reload or when you log in again.
 
