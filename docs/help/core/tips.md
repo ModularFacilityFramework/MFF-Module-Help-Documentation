@@ -21,7 +21,8 @@ updated: 08/12/2026
 - server-storage (staff): A folder on the server for the person's files. On a group or role it counts for every member, and you are asked first. Removing it deletes no files.
 - sign-in (staff): Whether the person can sign in to MFF. On: they get an e-mail with a link to set a password (7 days). Off: their password and two-factor sign-in are removed and they are signed out everywhere. Not for your own account, nor while a registration awaits approval.
 - app-pages (staff): Which of MFF's own pages the role can open. Changed under Setup, Preferences, Access.
-- linux-account (staff): An account on the facility's Linux servers under the person's user name. MFF only compares for now and changes no machine. Ticking looks on the machines first; unticking deletes nothing.
+- linux-account (staff): An account on the facility's Linux servers under the person's user name. Machines are changed only where that is switched on. Ticking looks on the machines first; unticking deletes nothing.
+- linux-change (staff): May MFF change this machine: no, compare only (the default); yes, as the test machine; or yes, only after a successful test. Keep an administrator session open on the machine; the machine itself must also allow it.
 - linux-settings (staff): Where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
 
 ## tags

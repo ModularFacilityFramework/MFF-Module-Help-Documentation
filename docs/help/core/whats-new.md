@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.332)
+<!-- staff -->
+- MFF can now make Linux accounts on a machine where that is switched on, after your yes under **Changes waiting for your yes**. See [May MFF change it](core/resources#linux-change).
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.331)
 <!-- staff -->
 - Where MFF has a module that manages machines, Resources also shows each person's Linux account, service accounts and the machines' settings. For now MFF only compares and changes no machine. See [Linux accounts](core/resources#linux).

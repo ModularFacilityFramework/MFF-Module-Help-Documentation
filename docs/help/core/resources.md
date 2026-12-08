@@ -32,7 +32,7 @@ Gives a person their own folder on the server, used by modules that work with fi
 On the **Users** list: whether the person can sign in to MFF. Switching it on sends them an e-mail with a link to set a password, valid 7 days. Switching it off removes their password and two-factor sign-in, and signs them out everywhere. You cannot change your own, nor that of someone whose registration still waits for approval.
 
 ## Linux accounts {#linux}
-Shown only where MFF has a module that manages machines. The **Linux account** column is about an account on the facility's Linux servers under the person's user name. For now MFF only compares: it changes no machine.
+Shown only where MFF has a module that manages machines. The **Linux account** column is about an account on the facility's Linux servers under the person's user name. MFF changes a machine only if that is switched on for it: see [May MFF change it](core/resources#linux-change).
 
 Ticking someone first looks on the machines:
 - if the account is already there, check it is the same person and choose **Take over**;
@@ -41,6 +41,16 @@ Ticking someone first looks on the machines:
 The button beside the tick says where things stand: ready, to be done, take over?, waiting (a machine is off), conflict, failed or not checked yet. Open it to see each server. Unticking switches the account off in MFF and deletes nothing. A tick on a group or role only lists its members as "to be added": each one is still confirmed one by one.
 
 A user name with a Linux account can no longer be changed.
+
+## May MFF change it {#linux-change}
+Each machine has a setting **May MFF change it**:
+- **no, compare only** (the default): MFF looks, and changes nothing;
+- **yes, as the test machine**: MFF may change this one machine, to try it;
+- **yes**: only after a successful test.
+
+Keep an administrator session open on the machine while you try it. The machine itself must also allow it.
+
+New accounts are listed under **Changes waiting for your yes**, with what would be done on which machine. **Make these changes** does it. **Held back** says why something is not done: for example, a conflict on one machine means nothing is made anywhere, and accounts of outside people wait for sign-in rules. Machines that were off catch up by themselves. Switching an account off needs no second yes.
 
 ## Service accounts {#service-accounts}
 Accounts nobody signs in to. Type a name, press **Look up**, then add it or take it over.
