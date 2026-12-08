@@ -31,9 +31,9 @@ Dates in MX are shown day, month, year, for example 04/12/2026 14:30.
 
 <!-- staff -->
 ## For staff {#for-staff}
-Access is given per page on core's **Access** page, the only place it is set. Administrators and developers always have every page.
-- **Raw data**: see datasets, series, folders and files.
-- **Raw data: manage folders**: add, remove and exclude folders, and start or stop scans.
-- **Register plate for imaging**: ask for plates and see the requests of projects you can read.
-- **Register plate for imaging: staff**: see all requests, then accept, decline, cancel, give barcodes and write staff notes.
+Access is given per page on core's **Access** page, the only place it is set. Each page is given as **none**, **read** or **write**: read lets a person look, write also lets them change things. Administrators and developers always have write on every page.
+- **Raw data**: see datasets, series, folders and files. Read is enough; nothing here changes data.
+- **Raw data: manage folders** (none unless given): with write, add, remove and exclude folders, and start or stop scans. Read changes nothing.
+- **Register plate for imaging**: read lets a person see the requests of projects they can read; write also lets them ask for plates and cancel their own requests.
+- **Register plate for imaging: staff** (none unless given): read shows all requests; write also lets them accept, decline, cancel, give barcodes and write staff notes. Only staff with write are e-mailed about new requests.
 <!-- /staff -->

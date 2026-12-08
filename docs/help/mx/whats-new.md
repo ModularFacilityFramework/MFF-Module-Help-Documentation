@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.32)
+- Access to each MX page can be read or write. With read you can look but not change anything: the buttons to ask, cancel, accept or manage folders are not shown.
+
 ## 08/12/2026 (version 0.1.31)
 - The Overview and Page Access tabs are gone. Who sees each MX tab is now set only on core's **Access** page.
 
