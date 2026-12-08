@@ -19,7 +19,6 @@ A machine may have a nickname (set on Settings). The cards, machine tabs, table,
   - below Reboot, a **Join fleet** button where needed (see "Join fleet"). The action history and Action log include its runs.
 - **Action log.**
 - **Settings:** the machine list (add, edit, remove) with each entry's type and section, a "Shut down on purpose" tick box, a storage device's NFS exports, "Mark checked", SSH verification, disc roles, and the traffic-light limits. Each machine has an optional "Munin address": when it is set, health is read from munin-node there. SSH always uses the machine's address.
-- **Page Access.**
 
 A Refresh button skips the short time for which a reading is reused (55 s on the Summary, 8 s on a machine tab). It never starts a second probe of a machine that is already being read: it takes that result. Pressing Refresh all while it runs, by anyone, joins the same pass. It refreshes health only, not the identity card or the usage charts. Windows and shut-down machines have no Refresh button.
 
@@ -153,13 +152,14 @@ The result gives the version and whether a reboot is needed. Fleet never reboots
 ## Access
 There are two layers:
 1. **Core's module gate:** it answers `404` to users other than developers and administrators until the module is granted at Setup → Preferences → Modules → Access.
-2. **Fleet's own Page Access tab** (`summary`, `machines`, `log`, `settings`), enforced by the server with `403`.
+2. **Core's page access** (Setup → Preferences → 🔐 Access): Fleet declares the pages `summary`, `machines`, `log` and `settings` in its manifest, and the server enforces them with core's `requirePage` and `hasPage` (`403`). Fleet keeps no access setting or table of its own (`fleet_page_access` is gone from the schema).
 
 Developers and administrators always have every page. There are no other special roles, and no machine has a special case.
 
 **What a grant allows:**
-- A role granted "Machine tabs" can press upgrade, Install NVIDIA driver and reboot.
-- A role granted "Settings" can change machine addresses and accept SSH host keys.
+- A role, group or user granted "Machine tabs" can press upgrade, Install NVIDIA driver and reboot.
+- A role, group or user granted "Settings" can change machine addresses and accept SSH host keys.
+- "Join fleet" needs both "Machine tabs" and "Settings".
 - A user without "Machine tabs" sees summary cards that do not open.
 - Refreshing needs no extra right. "Summary" allows Refresh all and the card buttons; "Machine tabs" allows the button on a machine tab.
 

@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.34)
+- Who may see each Fleet page is now set in one place for all of MFF: Setup, Preferences, Access. Fleet's own Page Access tab has gone.
 
 ## 04/12/2026 (version 0.1.30)
 - Help: **?** icons and tips on Fleet's pages.

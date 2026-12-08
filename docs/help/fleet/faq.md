@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Why is a machine grey (UNKNOWN)? {#grey}
@@ -20,7 +20,7 @@ Data storage never raises a warning. Only system (OS) and temporary (Cache) disc
 The reason is written under them. For example: the machine is not verified, it is marked as shut down, it is not a Linux machine, or another action is running on it.
 
 ## I cannot see Settings, or Join fleet is greyed out {#access}
-Your role does not include it. Ask an administrator.
+You have not been given that page. Join fleet needs both the machine tabs and Settings. Ask an administrator, who grants pages in Setup, Preferences, Access.
 
 ## Why is there no NVIDIA driver button? {#nvidia}
 It appears only where Fleet has found an NVIDIA graphics card. If the machine has one, press **Collect now** on its identity card. If the button is greyed out, the reason is written under it.
