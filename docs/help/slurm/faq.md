@@ -30,3 +30,6 @@ Jobs run under your own account on the server. Ask facility staff if you have no
 
 ## A job says it may or may not have been sent {#faq-maybe-sent}
 The cluster did not answer in time. Look for the job in the queue before you send it again.
+
+## My user name was changed and my jobs are refused {#faq-renamed}
+Jobs run under the server account and cluster user that have your current user name. Ask facility staff to set them up under the new name. Jobs already sent stay yours and carry on.
