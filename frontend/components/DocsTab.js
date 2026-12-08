@@ -185,9 +185,8 @@ function DocsTab({ coreApi, wiki = null }) {
     if (atHelp && location.search) navigate(HELP_PATH, { replace: true });
   }
 
-  // Editing: '' starts a new page. Another unsaved edit is given up only when the person agrees.
+  // Editing: '' starts a new page (no "are you sure": the click is the decision).
   function onEdit(title) {
-    if (editing?.dirty && !window.confirm('Discard the wiki page you are editing?')) return;
     setEditing(title
       ? { title, isNew: false, loaded: false, askTitle: false, dirty: false }
       : { title: 'MFF:Facility/', isNew: true, loaded: true, askTitle: true, dirty: false, wikitext: '', summary: '' });

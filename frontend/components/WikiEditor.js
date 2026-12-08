@@ -123,10 +123,7 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
     setError('');
   }
 
-  function cancel() {
-    if (dirty && !window.confirm('Discard your changes to this page?')) return;
-    onCancel();
-  }
+  const cancel = onCancel;
 
   if (!state.isNew && !(state.loaded && (state.wikitext || text))) return error ? <><ErrorText>{error}</ErrorText><button type="button" style={buttonStyle} onClick={onCancel}>Back</button></> : <Loading />;
 

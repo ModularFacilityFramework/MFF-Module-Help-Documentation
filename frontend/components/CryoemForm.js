@@ -16,17 +16,15 @@ export function useEntries(coreApi, path, draftKey, isDraft) {
     .catch(err => { setRows([]); setError(errorMessage(err)); }), [api, path]);
   useEffect(() => { load(); }, [load]);
 
-  const mayReplace = () => !draft || window.confirm('Discard the entry you are filling in?');
-
   return {
     rows, draft, error, saving,
     set: patch => setDraft(prev => ({ ...prev, ...patch })),
     open(next) {
-      if ((draft && next.id !== null && draft.id === next.id) || !mayReplace()) return;
+      if (draft && next.id !== null && draft.id === next.id) return;
       setError('');
       setDraft(next);
     },
-    cancel() { if (mayReplace()) { setError(''); resetDraft(); } },
+    cancel() { setError(''); resetDraft(); },
     save(event) {
       event.preventDefault();
       setSaving(true);
@@ -37,7 +35,9 @@ export function useEntries(coreApi, path, draftKey, isDraft) {
         .catch(err => setError(errorMessage(err)))
         .finally(() => setSaving(false));
     },
+    // A delete is permanent: the only action that asks first.
     remove(id, question) {
+      // eslint-disable-next-line no-alert
       if (!window.confirm(question)) return;
       setError('');
       api.delete(`${path}/${id}`)
