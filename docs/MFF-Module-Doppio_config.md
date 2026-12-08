@@ -8,7 +8,7 @@ For module version 0.1.80. Serves CCP-EM Doppio's own web interface inside MFF. 
 
 One `coreApi.getModuleConfig()` call in `register(coreApi)` gives the database credentials (`backend/config/database.js`), which core's provisioner writes on Install. The one other setting is `MODULE_DOPPIO_PATH` in core's `.env`: the full path of the Doppio installation (the folder holding `app/doppio-web`), for example `MODULE_DOPPIO_PATH=/path/to/doppio_1.6.0b1` (for the real path, see the internal notes). The manifest's `config` list names it as `PATH`. Restart the backend after changing it. Without it Doppio cannot be started. `MODULE_DOPPIO_LOAD_CMD` and `MODULE_DOPPIO_BIN` are no longer read. The server also needs a one-time set-up by an administrator: see the internal notes. The module never reads a config file of its own.
 
-The manifest has `"requires": ["science"]`, `"actsAsUsers": true` and `"identifiedRoutes": [{ "path": "/sessions/:id/proxy", "origin": "apps" }]` `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is no longer required.
+The manifest has `"requires": ["science"]`, `"actsAsUsers": true`, `"identifiedRoutes": [{ "path": "/sessions/:id/proxy", "origin": "apps" }]`, `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is no longer required.
 
 ## What core must provide
 
