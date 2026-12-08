@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Can I report an incident here? {#report-incident}
@@ -16,5 +16,5 @@ Not yet.
 ## Why is the page almost empty? {#empty}
 The module is still being built. See **What's new** for changes as they arrive.
 
-## Why can't I see Safety & compliance, or its tab? {#no-access}
-Access is given to your account or role. Ask facility staff.
+## Why can't I see Safety & compliance? {#no-access}
+Access is set on MFF's Access page, for you, your group or your role. Ask an administrator.
