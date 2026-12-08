@@ -87,7 +87,7 @@ coreApi.registerAccessRestriction((user) => keyHolders.includes(user.username), 
 - Several calls must all pass.
 - **Fails closed:** anything but `true`, a throw, no answer within 5 s, or no user means refused. A call core cannot understand (not a function, an option other than `page`, a page the manifest does not declare) closes the whole module and throws.
 - A refused user does not get the module (or page) in `GET /api/modules`, so there is no sidebar entry, tab or route. The module API answers `404`, including `registerIdentifiedRoute` paths, signed module-to-module calls and background calls on that user's behalf; WebSocket upgrades are refused. `getModulesForUser`, `hasPage`, `listPageUsers`, project module access and `requirePage` (`403`, also on delegated calls) follow it. The signed-out module list leaves out every restricted module and page.
-- Under "view as", the viewed identity must pass (the developer's own identity always does).
+- Under "view as", only the viewed identity is asked (the developer's own identity always passes). A viewed identity that is itself developer, administrator or `SUPERUSER_ROLE` is not asked either.
 - For what this does not cover, see the internal notes. Your frontend code is still part of the one build: the restriction hides the UI, not the code.
 - On a core older than v0.1.234 the function does not exist: check `typeof coreApi.registerAccessRestriction === 'function'` and keep your own server-side check.
 - **What it does not protect against:** whoever runs the deployment. Setup → Preferences → Modules and Access still list every installed module to developers and administrators, so they can update or remove it.
