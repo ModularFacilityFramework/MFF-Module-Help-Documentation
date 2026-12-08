@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.15)
+<!-- staff -->
+- MFF's Access page also lists **Administration** for this module. It is closed until granted, and no screen uses it yet.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.14)
 - On MFF's Access page, the Overview page can now be set to none, read or write. There is nothing to change on it yet, so read and write look the same.
 
