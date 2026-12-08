@@ -10,7 +10,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     authenticateTokenFromHeaderOrQuery,   // same, but also accepts ?token= (for <img>/<a> src, which can't send headers); on a module route, also list the route in the manifest's queryTokenRoutes, or core's access gate refuses a query-only token
     checkRole,                            // checkRole(['administrator', ...]) - middleware factory
     requirePage,                          // requirePage('run') or requirePage('run', { level: 'write' }) - middleware factory, see "Per-page access" below
-    pageLevel, pageLevels,                // core v0.1.328: pageLevel(userOrId, pageKey) -> 'none' | 'read' | 'write'; pageLevels === true when levels exist
+    pageLevel, pageLevels,                // core v0.1.328: await pageLevel(userOrId, pageKey) -> 'none' | 'read' | 'write'; pageLevels === true when levels exist
     pool,                                 // core's own MariaDB connection pool (see caveat below)
     listRoles,                            // () => Promise<string[]> - every role name that exists in this installation
     getUserRoles,                         // (req.user) => Promise<string[]> - the role names THIS user holds (see "The current user's roles")
@@ -33,7 +33,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     registerProjectsProvider,             // (provider) => void - owner module only, see "Projects"
     projects: { available, access, get, list, status, hasWritableProject, mayCreate },  // every module - see "Projects"
     notify,                               // (userIdOrIds, { title, message, link, cc, extraTo }) - tell people something happened, see "Projects"
-    hasPage, listPageUsers,               // the module's own declared pages: who may open them, see "Projects"
+    hasPage, listPageUsers,               // the module's own declared pages: who may open them; with { level: 'write' } (core v0.1.328), who may change them. See "Projects"
     getModuleConfig,                      // () => Record<string, string> - see below
     registerUpdateStep,                   // (step) - work a module does once its new version runs (core v0.1.322), see "Work after an update: `registerUpdateStep`"
     docs,                                 // { available, list, read } - read-only shared documentation, see "Documentation"
@@ -68,7 +68,7 @@ router.get('/settings', coreApi.authenticateToken, coreApi.requirePage(['setup',
 
 For a page you declared in `module.manifest.json`'s `"pages"` (`docs/MFF-Core_module-manifest.md`), this is the same idea as `checkRole`, but for "can this user use this *specific page* of my module" rather than a role check — an admin grants/restricts it per page at Setup → Preferences → 🔐 Access, same user/group/role model as whole-module access. Already bound to your own module's id — you only ever pass a page key (or an array of them), never a moduleId, so you structurally cannot gate a page in a module that isn't yours. Answers `403`, not `404` (unlike the module-level gate, the caller already knows this route exists — they're already past it). A page with no grants at all is for developers and administrators only (plus the `SUPERUSER_ROLE`, if set), unless its manifest entry says `"openByDefault": true`, which opens it to everyone who already has module-level access (`docs/MFF-Core_module-access.md`).
 
-**Levels (core v0.1.328).** A module with `"accessLevels": true` in its manifest tells read from write: `requirePage(key)` wants `read` for `GET` and `write` for anything else, `"readRoutes"` lists a `POST`/`PUT` that only looks, and `requirePage(key, { level: 'write' })` guards a `GET` that changes something. `coreApi.pageLevel(userOrId, pageKey)` gives a person's level. Without the flag nothing changes. The rules: `docs/MFF-Core_module-access.md`, "Access levels".
+**Levels (core v0.1.328, corrected in v0.1.329).** A module with `"accessLevels": true` in its manifest tells read from write: `requirePage(key)` wants `read` for `GET` and `write` for anything else (several keys: any one), `"readRoutes"` lists a `POST`/`PUT` that only looks (paths relative to the module's mount), and `requirePage(key, { level: 'write' })`, its only option, guards a `GET` that changes something. `hasPage(userOrId, key, { level: 'write' })` and `listPageUsers(key, { level: 'write' })` ask who may change; `await coreApi.pageLevel(userOrId, key)` gives a person's level. Delegated calls: page levels stand aside; service-token routes: no page checks. Without the flag nothing changes. The rules: `docs/MFF-Core_module-access.md`, "Access levels".
 
 **It does not authenticate on its own, like `checkRole`.** On your module's routes core's module gate has already required a login and set `req.user` for every request except those listed in your manifest's `publicRoutes`; keep mounting `coreApi.authenticateToken` before it anyway. On a public route there is no `req.user` unless you authenticate, so `requirePage` answers `403` to everyone. A call another module makes on the user's behalf (a declared `requires` call the gate accepted) passes `requirePage` without a page grant.
 

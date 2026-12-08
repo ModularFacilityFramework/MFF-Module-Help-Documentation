@@ -47,7 +47,7 @@ A Dashboard tab remembered from an earlier visit, or requested with `?tab=`, tha
 
 Nothing, for whole-module access by grants. The access check happens in core, before the module's router. A module should **not** render its own "no access" page for this: a user without access never reaches it. (A module may still do its own finer-grained checks inside, with `req.user` and `checkRole`, exactly as before.)
 
-## Access levels: none, read, write (core v0.1.328)
+## Access levels: none, read, write (core v0.1.328, corrected in v0.1.329)
 
 Every page grant has a level: `none`, `read` or `write`. A person's level on a page is decided in this order:
 1. Developer and administrator: `write`.
@@ -56,16 +56,17 @@ Every page grant has a level: `none`, `read` or `write`. A person's level on a p
 4. Else the highest of their group's and their roles' grants.
 5. Else what the page gives everyone else: the stored value; else `none` once the page has any grant; else the page's starting value.
 
+**Starting value of a page:** `"openByDefault": true` gives `write`; `"admin": true` (in a module with levels) gives `none`; neither gives `read` in a module with levels, `none` otherwise. The pages of a module already in use keep what they gave when it opts in to levels (`openByDefault`: `write`, else `none`).
+
 **A module that tells read from write** sets `"accessLevels": true` in its manifest. Then:
-- Module access gives `read` on its pages. Pages marked `"admin": true` in the manifest start at `none`.
-- `requirePage(key)` wants `read` for `GET` and `write` for any other method. Someone with no `write` on any page gets `403` on every change.
-- `"readRoutes": [{ "method": "POST", "path": "/search" }]` lists a `POST`/`PUT` that only looks (it then needs `read` only).
-- `requirePage(key, { level: 'write' })` guards a `GET` that changes something.
-- When a module already in use opts in, its pages keep what they gave before.
+- `requirePage(key)` wants `read` for `GET` and `write` for any other method. With several keys, any one is enough. Its only option is `{ level: 'write' }`, which guards a `GET` that changes something.
+- `"readRoutes": [{ "method": "POST", "path": "/jobs/:id/preview" }]` lists a `POST`/`PUT` that only looks (it then needs `read` only). Paths are relative to the module's mount path.
+- **Refused changes** (direct calls only): someone who may merely look, that is with `read` on a page that is not an admin page and `write` on no page, gets `403` on every change. Someone with no everyday page open uses the module as before.
+- Delegated calls from another module: page levels stand aside. Service-token routes: no page checks.
 
 Without the flag nothing changes: a granted page is simply open.
 
-`coreApi.pageLevel(userOrId, pageKey)` gives the level on the backend (`coreApi.pageLevels === true` when the core has levels). In the browser, `coreApi.useModuleAccess(id)` also returns `levels` and `canWrite(pageKey)`; on an older core `canWrite` is missing: treat it as `true`.
+**Checking a level:** `coreApi.hasPage(userOrId, key)` = may open; `coreApi.hasPage(userOrId, key, { level: 'write' })` = may change; `coreApi.listPageUsers(key, { level: 'write' })` lists who may change. `await coreApi.pageLevel(userOrId, key)` gives `'none'`, `'read'` or `'write'` (`coreApi.pageLevels === true` when the core has levels). In the browser, `coreApi.useModuleAccess(id)` also returns `levels` and `canWrite(pageKey)`; on an older core `canWrite` is missing: treat it as `true`.
 
 ## Page access within a module
 
