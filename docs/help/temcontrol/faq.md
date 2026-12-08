@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Can I break the microscope from here? {#can-i-break-it}
@@ -27,3 +27,6 @@ You need access to TemControl, given by facility staff. It is a sub-tab of CryoE
 
 ## The page says "Set up two-factor sign-in to use TemControl". Why? {#two-factor}
 MFF needs two-factor sign-in on your account before it lets you use any module. Set it up, then reload the page.
+
+## I lost control after my user name was changed {#renamed}
+When an administrator changes your user name, the control you held under the old name is given up. Press "Take control" again.

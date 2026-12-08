@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.44)
+- If an administrator changes your user name while you have control, you lose control. Take it again under your new name.
 
 ## 04/12/2026 (version 0.1.41)
 - Without two-factor sign-in set up, the page now says so, instead of saying you have no access.
