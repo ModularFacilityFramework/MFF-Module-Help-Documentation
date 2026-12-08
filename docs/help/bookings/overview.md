@@ -1,22 +1,26 @@
 ---
 title: Bookings
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Bookings is the MFF module for booking facility instruments. **Booking is not available yet:** you cannot see instruments, make a booking or change one here. This help describes what is on screen today.
 
 ## Where to find it {#where}
-Choose **Bookings** in the MFF menu (icon "Bk"). MFF remembers which Bookings tab you last used.
+Choose **Bookings** in the MFF menu (icon "Bk").
 
 ## Getting help {#help}
-Open the **Help** tab, or press a **?** on a Bookings screen to read about it beside your work.
+Open the **Help** tab, or press the **?** on the Bookings page to read about it beside your work.
 
-## The Overview tab {#overview-tab}
+## The Overview page {#overview-tab}
 Overview is a first, empty page for the module. You will normally see **No things yet.** There is nothing to fill in or press.
 
-## Tabs you see {#tabs}
-What you see depends on your roles. If none of your roles has been given a Bookings tab, you see **You don't have access to any tab in this module.** Facility staff always see the tabs, including Page Access.
+## Who can see it {#tabs}
+Developers and administrators always can. Everyone else has to be given access. If you do not see Bookings and think you should, ask facility staff.
+
+<!-- staff -->
+Access is set on MFF's **Access** page. A person needs access to the Bookings module and to its **Overview** page.
+<!-- /staff -->
 
 ## If something goes wrong {#problems}
 - **Loading...** stays on screen: reload the page in your browser.
