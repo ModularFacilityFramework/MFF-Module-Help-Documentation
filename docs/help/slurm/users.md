@@ -15,7 +15,7 @@ Who can use the cluster, in which account, and with what limits. You see this ta
 - **Add to account**: put them in another account.
 - **Default**: choose the account used when a job names none.
 - **Limits**: set limits and QOS (quality of service) for them in one account. Saved at once.
-- **Block** stops them sending new jobs. **Unblock** allows it again. Both show the change first for you to apply.
+- **Block** stops them sending new jobs. **Unblock** allows it again. Both happen at once.
 
 ## Limits {#users-limits}
 - **Group TRES** limits resources across all running jobs together, for example the number of GPUs. **Max TRES per job** limits one job.

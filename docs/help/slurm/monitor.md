@@ -33,4 +33,4 @@ These buttons are shown to people who have the Runtime tab.
 
 - **Recover** appears on a node with a problem. It checks the node, restarts what has stopped, returns the node to service and shows every step. If it fails, it shows the reason and any changes it proposes but did not make.
 - After a Recover that did not fix the node, **Restart node** and **Restart controller** may appear. Restarting the controller affects the whole cluster.
-- **Restart controls** at the bottom restart one node, all nodes, the controller, or everything. Each one asks you to confirm.
+- **Restart controls** at the bottom restart one node, all nodes, the controller, or everything. A restart starts as soon as you press the button.

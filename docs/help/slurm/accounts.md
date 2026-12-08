@@ -8,10 +8,9 @@ Cluster accounts: groups of users that share limits. You see this tab if it has 
 
 ## Create or change an account {#accounts-change}
 1. Press **Create account...**, or **Limits / QOS** on an account.
-2. Fill in the form and press **Review change**.
-3. Read what will change, then press **Apply this change**.
+2. Fill in the form and press **Create account** or **Save**. The change is made at once.
 
-If you cancel the review, you have to type the values again.
+If a change is refused, the form stays open with the reason.
 
 ## Good to know {#accounts-notes}
 - Limits on an account apply to everything under it.

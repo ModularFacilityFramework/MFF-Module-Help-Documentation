@@ -153,12 +153,12 @@ Adding a user: `POST /api/slurm/admin/users/add-to-account` takes an optional `g
 - Without `gpuQuota` and without `makeDefault`, an existing member is still refused ("already belongs to account").
 - An invalid value (negative, fractional, non-numeric, boolean) answers `400` "GPU quota must be a whole number of GPUs (0 or more)".
 
-In the Users tab, "Add to Slurm" is one form: User name, Account (defaults to the most common default account), GPU quota (default 1) and a single "Add user" button. Add user, change default account and edit limits (buttons "Add user" / "Save") apply directly: one request, no `dryRun`, no review dialog. The result is shown, or the error inside the form, which stays open, and the `slurm_admin_audit` entry is still written. Block/Unblock keep their confirmation dialog. The Accounts, Runtime and Config tabs are unchanged.
+In the Users tab, "Add to Slurm" is one form: User name, Account (defaults to the most common default account), GPU quota (default 1) and a single "Add user" button. Add user, change default account and edit limits (buttons "Add user" / "Save") apply directly: one request, no `dryRun`, no review dialog. The result is shown, or the error inside the form, which stays open, and the `slurm_admin_audit` entry is still written. From 0.1.75 Block/Unblock, Accounts and Runtime changes also apply directly (no `dryRun`); plan warnings are shown after the change. From 0.1.75 the web page has no confirmation dialogs.
 
 Every write:
 - the request body is validated against allowlists: names match `^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`; TRES are `key=value` with key in `cpu|mem|node|billing|energy|gres/<n>|license/<n>`; the node, partition, account and QOS must exist;
 - it runs with `execFile` argv (never a shell string) as `SLURM_ADMIN_USER` via `sudo -n -u`;
-- `dryRun: true` is supported on all admin POST routes: it returns the exact commands and the before-state without running anything or changing anything. The Users tab no longer uses it for add, default account and limits.
+- `dryRun: true` is supported on all admin POST routes: it returns the exact commands and the before-state without running anything or changing anything. The web page uses `dryRun` only for the Allocations Preview.
 
 HTTP routes (all under `/api/slurm`, administrator only):
 - `GET /admin/users`, `/admin/accounts`, `/admin/runtime`, `/admin/audit`
@@ -172,7 +172,7 @@ In the Users tab, people are shown as "First Last (username)" and sorted by firs
 
 ## Editing the Slurm configuration (Config tab)
 
-Edits `slurm.conf` and `gres.conf` (`SLURM_CONF_FILES`). Flow: edit, then Review, then explicit confirmation, then a backup of the previous content in table `slurm_config_change`, then write to the controller first and then every node (5 at a time, read back and hash-verified) over SSH, then make it effective, then a health check, then automatic rollback if anything fails.
+Edits `slurm.conf` and `gres.conf` (`SLURM_CONF_FILES`). Flow: edit, then **Review changes**, then **Apply to the cluster** (no confirmation dialog from 0.1.75; the API still requires `confirm: true`), then a backup of the previous content in table `slurm_config_change`, then write to the controller first and then every node (5 at a time, read back and hash-verified) over SSH, then make it effective, then a health check, then automatic rollback if anything fails.
 
 **Review** consists of:
 - the module's own semantic validation: partitions naming unknown nodes, duplicate nodes/partitions, Gres not in GresTypes, two default partitions, missing SlurmctldHost;
@@ -186,7 +186,7 @@ Edits `slurm.conf` and `gres.conf` (`SLURM_CONF_FILES`). Flow: edit, then Review
 
 The user can force "restart".
 
-**Health check:** slurmctld answers, and every node that was healthy before (and is still defined) is not DOWN/DRAIN/UNK/NOT_RESPONDING within `SLURM_HEALTH_TIMEOUT_MS`. On any failure (write, reconfigure, restart, health) the previous files are restored on every touched host, the daemons are restarted or reconfigured again, and the change ends as `rolled_back`. If even that does not recover the cluster, it ends as `rollback_failed`, with a red banner in the tab, and the previous file stays in the history. Any past change can be restored from the history. Status `interrupted` means the backend stopped mid-change: check by hand.
+**Health check:** slurmctld answers, and every node that was healthy before (and is still defined) is not DOWN/DRAIN/UNK/NOT_RESPONDING within `SLURM_HEALTH_TIMEOUT_MS`. On any failure (write, reconfigure, restart, health) the previous files are restored on every touched host, the daemons are restarted or reconfigured again, and the change ends as `rolled_back`. If even that does not recover the cluster, it ends as `rollback_failed`, with a red banner in the tab, and the previous file stays in the history. Any past change can be restored from the history; from 0.1.75 restoring a version runs at once, with mode auto. Status `interrupted` means the backend stopped mid-change: check by hand.
 
 **Safety rules:**
 - one change at a time;
@@ -250,7 +250,7 @@ Module version 0.1.42 (storage changed in 0.1.43). Every tab keeps its state, pe
 
 A saved value for something that no longer exists falls back quietly. Cancel and Save forget a form's draft (for the Users tab's typed limits, a Save does so only once it has succeeded).
 
-Automatic reload after an update (core 0.1.266, `coreApi.useHoldReload`; an older core has no automatic reload): slurm holds it off (a) while a Slurm change is open for review or its result is on screen, (b) while a config file edit is too large to be kept in page state, and (c) while the Allocations tab's daily sync setting is changed but not saved. In the Users tab, typed limits are forgotten only after the save has succeeded, so a refused save keeps them.
+Automatic reload after an update (core 0.1.266, `coreApi.useHoldReload`; an older core has no automatic reload): slurm holds it off (a) while a Slurm change or a config apply is running, (b) while a config file edit is too large to be kept in page state, and (c) while the Allocations tab's daily sync setting is changed but not saved. In the Users tab, typed limits are forgotten only after the save has succeeded, so a refused save keeps them.
 
 **Where it is stored:** by mff-core's shared helper `coreApi.usePageState` (core 0.1.205 or newer: per user, in the browser and on the server; it survives a reload and a logout), with keys of the form `slurm.<page.what>` (`docs/MFF-Core_module-core-api.md`, "`usePageState`"). On an older core without the helper, slurm falls back to the browser's `localStorage` (per user; it survives a reload only). Everything goes through `frontend/components/usePageState.js`. The Config tab's unsaved edits are one saved object for both files; an edit over 60 KB is not saved (core's limit is 64 KB per key).
 

@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.75)
+- Buttons no longer ask you to confirm: a change is made as soon as you press it.
+
 ## 08/12/2026 (version 0.1.74)
 - A tab can now be given to look only. People with that access see the information without the buttons that change it.
 

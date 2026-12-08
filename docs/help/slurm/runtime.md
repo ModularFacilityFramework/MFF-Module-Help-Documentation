@@ -11,7 +11,7 @@ Immediate changes to partitions and nodes. You see this tab if it has been given
 - **Drain** a node: running jobs finish and no new jobs start. Give a short reason.
 - **Resume** a node: return it to service.
 
-Each change is shown for you to review before you apply it.
+A change is made as soon as you save it or press the button. A message then says what was done, or why it was refused.
 
 ## Good to know {#runtime-notes}
 These changes are lost when the cluster controller restarts, unless the configuration is changed too on the **Config** tab.

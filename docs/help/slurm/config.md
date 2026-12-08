@@ -9,15 +9,15 @@ Edit the cluster's configuration files. You see this tab if it has been given to
 ## What to do {#config-change}
 1. Choose the file and make your edit.
 2. Press **Review changes**. Nothing is changed yet.
-3. Read the differences and warnings, then press **Apply to the cluster...**.
-4. Tick that you have read the change, and apply it.
-5. Keep the page open until the result appears. It can take several minutes.
+3. Read the differences and warnings. Choose **How to apply** if you want something other than Automatic, then press **Apply to the cluster**. The change starts at once.
+4. Keep the page open until the result appears. It can take several minutes.
 
 The previous file is saved first. If the cluster is not healthy afterwards, it is put back automatically.
 
 ## History {#config-history}
-**Details** shows who changed what and each step. You can restore the version from before a change. Some settings cannot be changed here.
+**Details** shows who changed what and each step. **Restore the version before this change** puts that version back at once. Some settings cannot be changed here.
 
 ## If something goes wrong {#config-problems}
 - **rolled_back**: the change failed and the previous file was restored.
 - **rollback_failed** or **interrupted**: check the cluster by hand before doing anything else.
+- "is still being applied": a change is still running. Press **Reload from controller** to see how it ends.
