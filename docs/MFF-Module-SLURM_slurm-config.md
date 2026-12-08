@@ -250,7 +250,7 @@ Module version 0.1.42 (storage changed in 0.1.43). Every tab keeps its state, pe
 
 A saved value for something that no longer exists falls back quietly. Cancel and Save forget a form's draft (for the Users tab's typed limits, a Save does so only once it has succeeded).
 
-Automatic reload after an update (core 0.1.266, `coreApi.useHoldReload`; an older core has no automatic reload): slurm holds it off (a) while a Slurm change or a config apply is running, (b) while a config file edit is too large to be kept in page state, and (c) while the Allocations tab's daily sync setting is changed but not saved. In the Users tab, typed limits are forgotten only after the save has succeeded, so a refused save keeps them.
+Automatic reload after an update (core 0.1.266, `coreApi.useHoldReload`; an older core has no automatic reload): from 0.1.80 slurm holds it off only while a config file edit is too large to be kept in page state. Running changes need no hold (core waits for them), and the Allocations tab's daily sync setting is kept as page state until saved. In the Users tab, typed limits are forgotten only after the save has succeeded, so a refused save keeps them.
 
 **Where it is stored:** by mff-core's shared helper `coreApi.usePageState` (core 0.1.205 or newer: per user, in the browser and on the server; it survives a reload and a logout), with keys of the form `slurm.<page.what>` (`docs/MFF-Core_module-core-api.md`, "`usePageState`"). On an older core without the helper, slurm falls back to the browser's `localStorage` (per user; it survives a reload only). Everything goes through `frontend/components/usePageState.js`. The Config tab's unsaved edits are one saved object for both files; an edit over 60 KB is not saved (core's limit is 64 KB per key).
 
