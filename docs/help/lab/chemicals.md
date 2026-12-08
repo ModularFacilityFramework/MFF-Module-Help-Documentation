@@ -13,7 +13,7 @@ Type in **Search by name, CAS, supplier…**. Click a short name to see storage,
 Click a short name to see all the details of the chemical and that bottle. Adding and editing buttons are not shown.
 
 ## Add a chemical {#add}
-**+ Add chemical** has four steps. The form is kept if you leave the page or reload.
+**+ Add chemical** has four steps. The form is kept if you leave the page or reload. It is also kept if you open another form; **Cancel** throws it away.
 
 1. **Search**: find the substance (below), or **Skip and fill manually**.
 2. **Chemical data**: short name and full name are required. A label shows what was filled from the supplier or from PubChem.

@@ -4,6 +4,10 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.23)
+- Buttons such as **Cancel**, **Check out** and **Archive** now act at once, without asking. Only deleting still asks, because it cannot be undone.
+- What you typed in a form is kept if you open another one.
+
 ## 08/12/2026 (version 0.1.22)
 - A Lab tab can now be given as read only: you can look and download, but not add, change or delete.
 

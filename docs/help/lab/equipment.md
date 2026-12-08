@@ -10,7 +10,7 @@ The instrument register. Each line is one piece of equipment. Use the arrows in 
 Choose **View** on a line to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
 
 ## Add or edit {#add}
-Choose **+ Add equipment**, or **Edit** on a line. Only the name is required. A barcode can belong to one item only. **Save** keeps the changes, **Cancel** closes the form (it asks first if you would lose typing).
+Choose **+ Add equipment**, or **Edit** on a line. Only the name is required. A barcode can belong to one item only. **Save** keeps the changes. **Cancel** closes the form and throws away what you typed. If you open another form instead, what you typed is kept and comes back when you open this one again (a chosen file has to be chosen again).
 
 A form you have not saved is still there if you leave the page or reload.
 
