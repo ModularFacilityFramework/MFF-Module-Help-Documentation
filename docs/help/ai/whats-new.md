@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.144)
+- No more "are you sure" steps: switching the model, running a benchmark, restoring an earlier version, going back to the default identity text and updating a ready-made skill happen as soon as you click. Earlier versions stay in History.
+
 ## 08/12/2026 (versions 0.1.141 to 0.1.143)
 - The AI can now help an instrument's camera step by step, starting with the electron microscope's screen camera: centring the beam spot, and guiding the centring of the condenser aperture. The instrument measures, the AI decides the next step, and the instrument checks every step against its own limits. Nothing runs on a real microscope until the facility switches it on.
 - Setup → Benchmark has a new part, **Live skills**, to test these camera skills on the loaded model.
