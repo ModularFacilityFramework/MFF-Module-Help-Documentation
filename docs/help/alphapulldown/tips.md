@@ -9,7 +9,7 @@ updated: 07/12/2026
 - reviewed: Reviewed (Swiss-Prot) entries were checked by a curator. Unreviewed (TrEMBL) ones are real sequences with automatic annotation.
 
 ## library
-- search: An organism name, a taxon id, or a proteome id starting with UP.
+- search: An organism name, a taxon id, or a proteome id starting with UP. All words must match. After Search UniProt, more words narrow the loaded list at once.
 - reviewed_unreviewed: Curator-checked entries, then automatically annotated ones.
 - size: On disk for a downloaded proteome; otherwise an estimate of the download.
 - status: What the library has of this proteome.

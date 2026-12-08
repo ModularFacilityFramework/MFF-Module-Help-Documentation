@@ -37,7 +37,11 @@ The table starts sorted by organism. Use the sort buttons for another order; you
 
 ## Finding a proteome {#find}
 - Type in the search box to narrow the table by organism name, strain, taxon id or proteome id.
-- Press **Search UniProt** to look further. What UniProt finds appears in the same table.
+- Press **Search UniProt** to look further. The list then shows every reference proteome that matches the words; all words must match (for example "pseudomonas" lists the 700 or more reference ones). A line says how many proteomes match, how many are loaded and how many are shown.
+- **Show 200 more** loads the other proteomes: those that are not reference proteomes, then the excluded ones.
+- Reference proteomes come first, then by name. The **Type** column (Reference, Other, Excluded) sorts them.
+- Typing more words in the search box narrows the loaded list at once, without searching again: for example search "pseudomonas", then type "pao1".
+- Your search is kept: after a reload it is asked again.
 - **Show all** clears the search.
 
 ## Warnings {#warnings}
