@@ -1,6 +1,6 @@
 # doppio module configuration
 
-For module version 0.1.82. Serves CCP-EM Doppio's own web interface inside MFF. Doppio does not run through SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
+For module version 0.1.83. Serves CCP-EM Doppio's own web interface inside MFF. Doppio does not run through SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
 
 **Not yet run on a real MFF core.** Tested on 01/12/2026 with Doppio 1.6.0b1, the module's real backend and database tables, and a stand-in for core with two web addresses on one machine.
 
@@ -23,7 +23,7 @@ One Dashboard tab, "Doppio", with its own tabs "Doppio" and "Doppio setup" (the 
 
 While Doppio is shown in the frame, the module holds off core's automatic page reload after an update (`coreApi.useHoldReload`, core 0.1.266), because MFF cannot see whether Doppio holds unsaved work; core's notice and its Reload now button still work. The hold ends when the frame is no longer shown, for example on the Doppio setup tab or once Doppio has stopped. On an older core nothing changes.
 
-The frame has no `allow-popups`, so Doppio opens no new tab or window: its own buttons and links that would do so have no effect.
+A tab opened from Doppio (a job's file, a report, a documentation link) does not inherit the frame's sandbox (`allow-popups-to-escape-sandbox`). With the sandbox inherited, the browser refused every page that sends a strict opener policy, which includes everything on core's apps address. A job's file stays sandboxed by the header on its own reply. Tested in headless Chrome with stand-in pages, not with a real mff-core.
 
 In Doppio's job results, an HTML report that loads further files from the project may show without them. Reports made by real job programs have not been tried.
 
