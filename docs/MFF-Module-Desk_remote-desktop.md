@@ -1,6 +1,6 @@
 # Desk module: Remote Desktop
 
-Module `desk` (mount `/desk`, version 0.1.28). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
+Module `desk` (mount `/desk`, version 0.1.29). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
 
 ## What the user sees
 One left-hand menu entry, "Desktop" (`registerMenuPage`, path `/desk`). It is the only way in: there is no Dashboard tab. Core orders menu entries alphabetically by label (`docs/MFF-Core_module-core-api.md`, "Dashboard tab order").
@@ -61,6 +61,7 @@ Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Con
 - "View as" and background or delegated calls from other modules are refused too. "View as" gets `404`.
 - The manifest has `"private": true`, and Desk registers its list with `coreApi.registerAccessRestriction`. On mff-core 0.1.325 or later, every account not on the list (developers, administrators and `SUPERUSER_ROLE` included) gets no "Desktop" menu entry, no page and a `404` from the API. Core honours the flag for Desk only.
 - On mff-core 0.1.234 to 0.1.322 the registration alone does the same. On 0.1.323, 0.1.324 and cores older than 0.1.234, some unlisted accounts still see the menu entry; Desk's own check still refuses them.
+- The list names accounts, so on mff-core 0.1.327 or later Desk refuses a rename that would change who can use it (a listed account renamed to an unlisted name, or an account renamed to a listed one). To rename a listed account: add the new name to `MODULE_DESK_ALLOWED_USERS`, restart the backend, rename, then remove the old name.
 
 **Limitations:**
 - Developers and administrators still see Desk under Preferences → Modules and Access, marked with a warning, and can update or remove it.
@@ -115,7 +116,7 @@ More optional keys, all `MODULE_DESK_*`:
 - If the database cannot be used, the page says so and keeps settings and history in memory until the restart.
 
 ## Verification status
-Versions 0.1.18 to 0.1.28 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
+Versions 0.1.18 to 0.1.29 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
 
 ## Setup outside the module
 - A running Guacamole (guacd and the web app), reachable from the backend.
