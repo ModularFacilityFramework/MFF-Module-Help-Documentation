@@ -1,7 +1,7 @@
 ---
 title: MX
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 MX is the macromolecular crystallography (MX) part of MFF. Use it to:
@@ -12,8 +12,6 @@ MX is the macromolecular crystallography (MX) part of MFF. Use it to:
 MX has these tabs. You see only the tabs you have been given access to.
 - **Raw data**: the diffraction data recorded by the facility, sorted by year, trip and visit. You can look through datasets and image series, browse their folders, and search for files. Nothing in this tab changes your data. See [Raw data](mx/rawdata#datasets).
 - **Register plate for imaging**: ask for crystallisation plates in one of your projects and follow your requests. Staff set up the plates and give each one a barcode, which links the plate to your project for imaging in CrystalEye. See [Register plate for imaging](mx/registerplate#ask-for-plates).
-- **Overview**: a short summary page for MX. Staff choose who sees it, in Page Access.
-- **Page Access** (staff only): who may see the Overview tab.
 
 Other MX tools, such as CrystalEye, may appear as extra tabs at the top of the MX page. Each of these has its own help.
 
@@ -33,11 +31,9 @@ Dates in MX are shown day, month, year, for example 04/12/2026 14:30.
 
 <!-- staff -->
 ## For staff {#for-staff}
-Access is given per page on core's **Access** page:
+Access is given per page on core's **Access** page, the only place it is set. Administrators and developers always have every page.
 - **Raw data**: see datasets, series, folders and files.
 - **Raw data: manage folders**: add, remove and exclude folders, and start or stop scans.
 - **Register plate for imaging**: ask for plates and see the requests of projects you can read.
 - **Register plate for imaging: staff**: see all requests, then accept, decline, cancel, give barcodes and write staff notes.
-
-The Overview tab is given per role in MX's own **Page Access** tab.
 <!-- /staff -->

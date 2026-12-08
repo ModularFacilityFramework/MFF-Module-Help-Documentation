@@ -1,7 +1,7 @@
 ---
 title: MX tips
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## common
@@ -69,6 +69,3 @@ updated: 04/12/2026
 - plate: The plate number within the request.
 - set_up_by: Who gave the plate its barcode, and when.
 - staff_filter (staff): Show open requests (Requested, Accepted) or all, and filter by project, person, barcode and more.
-
-## page-access
-- roles (staff): Tick the roles that may see the Overview tab, then save.

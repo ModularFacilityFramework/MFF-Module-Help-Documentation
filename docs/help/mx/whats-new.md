@@ -1,8 +1,11 @@
 ---
 title: What's new in MX
 audience: all
-updated: 05/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.31)
+- The Overview and Page Access tabs are gone. Who sees each MX tab is now set only on core's **Access** page.
 
 ## 05/12/2026 (version 0.1.29)
 - Register plate: MX works without CrystalEye. Barcodes are then saved but not linked, and the reason is shown.
