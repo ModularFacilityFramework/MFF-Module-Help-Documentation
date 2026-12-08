@@ -1,7 +1,7 @@
 ---
 title: Setup: your default settings
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Your own default settings for new jobs. They are the same for all projects.
@@ -14,4 +14,4 @@ Your own default settings for new jobs. They are the same for all projects.
 
 **From your core account** shows your account, e-mail and workspace folder. You cannot change them here.
 
-The **sbatch script preview** shows the kind of job script your settings produce, using an example job. It cannot be edited.
+The **sbatch script preview** shows the kind of job script your settings produce, using an example job. It cannot be edited. The preview is closed at first. Click the heading to open or close it; the page remembers your choice. Its help icon is inside the block.

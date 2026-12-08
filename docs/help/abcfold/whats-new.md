@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.142)
+- Setup: the sbatch script preview is closed until you click its heading.
+
 ## 08/12/2026 (version 0.1.141)
 - On the Run tab the sbatch script is closed until you click it.
 
