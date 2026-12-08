@@ -26,7 +26,7 @@ No. The CCP4i2 project keeps the name it was given when it was made. MFF still f
 The next time you open that MFF project, MFF makes a new, empty CCP4i2 project for it.
 
 ## Which browser should I use? {#browser}
-Chrome or Edge. Other browsers work, but for the Moorhen 3D viewer you need **Open in its own tab**.
+Chrome or Edge. Other browsers work, but without the Moorhen 3D viewer.
 
 ## Can I still use the desktop CCP4i2? {#desktop}
 Yes, on your own computer. Its projects are separate from the ones in MFF. On the facility server, use CCP4i2 through MFF, and ask facility staff before starting a desktop CCP4i2 there too, so that two programs do not change the same projects at once.

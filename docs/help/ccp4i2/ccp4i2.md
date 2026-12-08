@@ -18,12 +18,12 @@ The CCP4i2 tab shows CCP4i2 for the MFF project you chose, and lets you look aft
 
 MFF remembers where you were inside CCP4i2 for each MFF project, and opens there next time.
 
-### Open in its own tab {#open-in-own-tab}
-The **Open in its own tab** button at the right of the sub-tab row opens the same CCP4i2 in a separate browser tab, at the page you are on. Use it for more room, or when the 3D viewer does not work inside the MFF page.
-
 ### The Moorhen 3D viewer {#moorhen}
-- In Chrome and Edge the Moorhen viewer works inside the MFF page.
-- In other browsers a message says the viewer needs CCP4i2 in its own tab. Click **Open in its own tab**.
+- The Moorhen viewer inside CCP4i2 works in Chrome and Edge.
+- In other browsers a message says so. Use Chrome or Edge for the 3D viewer.
+
+### Everything stays in this page {#stays-in-page}
+CCP4i2 never opens a new browser tab or window. Its own pages that would open in a new tab (a project, a job, importing a project) open in the same place inside MFF. Links in CCP4i2 to other websites (the CCP4 documentation, task help, papers) do not open from here.
 
 ### Projects you cannot write in {#read-only-projects}
 MFF does not make a CCP4i2 project when:

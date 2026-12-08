@@ -2,8 +2,7 @@
 - project: The MFF project. You get one CCP4i2 project of your own for each MFF project.
 
 ## ccp4i2
-- open_own_tab: Opens this CCP4i2 in a separate browser tab, at the page you are on. Use it for the 3D viewer outside Chrome and Edge.
-- moorhen_notice: The Moorhen 3D viewer needs CCP4i2 in its own tab in this browser. Chrome and Edge run it inside MFF.
+- moorhen_notice: The Moorhen 3D viewer inside CCP4i2 works in Chrome and Edge only.
 - starting: Your own CCP4i2 server is starting. The first start sets up your CCP4i2 database and can take a minute.
 - read_only_notice: No CCP4i2 project is made for read-only, archived or template projects. Your other CCP4i2 projects are still there.
 - read_only_access: You have read-only access to CCP4i2, so it does not open here. Ask facility staff if you need to use it.
