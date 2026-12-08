@@ -35,6 +35,10 @@ Core's `WORKSPACE_BASE_DIR` must be set, and "workspace storage" ticked for each
 - A declared page with no grants is for developers and administrators only.
 - On Setup, limits, tools, benchmark questions and the switch list of models can be changed by administrators and developers only. These are actions within the page, not page access.
 - Removed in 0.1.139: the module's own list "Who may switch the model" (roles and people), its routes `GET`/`PUT /ai/setup/switchers`, and its stored `ai_settings` row `switchers`, which is deleted once at start-up.
+- Read and write (core 0.1.329): the module has `"accessLevels": true`. The pages `setup`, `training` and `switch`
+  are admin pages (they start at none). Read lets a person look; every change needs write. Switching the model and
+  running benchmarks check write on `switch`. Training data with read only shows records without the review
+  buttons. The chat needs no page.
 
 ## Training data page
 Module `ai` 0.1.44.
@@ -184,6 +188,76 @@ Setup -> Model (switch permission as before):
 - Tools: `cryosparc_job_types`, `cryosparc_job_plan`, `cryosparc_job_start`, `cryosparc_job_results`. They need cryoem 0.1.100 or later (`MFF-Module-CryoEM_ai-routes.md`) and core v0.1.316 or later (for cryoem's `optionalCalls`).
 - Route `GET /ai/external/clicks/:token`: only for the CryoEM module (a delegated or background call, as the same person). It returns `{userId, planId, confirmation, clickedAt, answerId}` once, within 15 minutes, then `404`.
 - New table `ai_click_confirmations`.
+
+
+## Live camera sessions (Nucleo)
+An instrument's camera and the AI, one decision per turn. The plan is `video-ai-plan-08-12-2026.md` (decided by
+master on 08/12/2026). Nucleo owns the stream, the frames and the instrument. The instrument agent alone moves the
+microscope, after its own checks.
+
+**Routes** (service token "nucleo" only, as `/internal/complete`; base `<api>/ai/internal`):
+- `POST /live` `{skill, instrument, requestedBy, operator?}` → `201 {session, image: {max_side, format, quality},
+  deadline_s, thinking, actions, limits, model, ...}`.
+  - `requestedBy` is the instrument's AI user (checked for AI access and the skill's level).
+  - `operator` is free text, logged with every turn.
+- `POST /live/{session}/turns`, body:
+  - `turn`: 1, 2, ... in order;
+  - `frames`: `[{seq, time, width, height, data}]`, 1 or 2 frames, newest last. `data` is a `data:image/...;base64`
+    URL. `width` and `height` are the frame as measured, the pixels of the measurements;
+  - `measurements`, `state`, `last_action`;
+  - `text?`, the operator's note, read by the guard;
+  - `think?`: `false`, `true` or `"low"`.
+- Reply: `{frame_id, skill, turn, observation, advice, action: {type, dx, dy, units: "px", gain}, confidence, done,
+  stop_reason, model, latency_ms}`.
+- `GET` and `DELETE /live/{session}`. A session ends after 10 minutes without a turn. At most 8 sessions are open at
+  once.
+- Errors as for `/internal/complete`: `turn_busy` and `old_turn` (409), `busy` (503), `not_live` (409), `no_skill`
+  (404), `forbidden` (403).
+
+**How a turn is answered:**
+- The model gets the skill's text, the last 6 turns as text, the newest frame (or two), and the measurements. It gets
+  no tools, documents, files or other skills.
+- The reply is forced to one JSON schema (vLLM structured output), so every model answers in the same form.
+- The model chooses an action and a gain from 0 to 1. The backend computes the step from the measured offset (the
+  skill's `moves` and `target`) and clamps it to the skill's limits:
+  - no step within `done_px`;
+  - no action below `min_confidence`;
+  - `limit` after `max_steps` or `max_total_px`.
+- An action named `*_advice` moves nothing. It is advice to the operator, with the whole offset.
+- A turn not answered within the skill's `deadline_s` (thinking: 120 s) answers `stop_reason: "timeout"` with no
+  action.
+
+**Live skills:** frontmatter `live: true` plus:
+- `actions`, `moves` (for example `beam_shift=centroid`), `target` (default `screen_centre`);
+- `image` (`1024 jpeg 90`), `measurements`;
+- `limits` (`max_step_px`, `max_steps`, `max_total_px`, `done_px`);
+- `deadline_s`, `thinking` (`off`, `plan_and_check` or `on`), `min_confidence`.
+
+A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre` and `c2-centre`,
+group Live, Advanced level.
+
+**Live-turn benchmark** (Setup → Benchmark → Live skills; running needs write on the page `switch`):
+- The synthetic cases are in `backend/live-cases/<skill>/`: invented frames, with the instrument's measurements and
+  the expected answer.
+- A case passes when the action is an expected one, a step points within 25° of the measured offset, `done` matches
+  and the stop reason is an expected one.
+- Runs are stored in `ai_live_bench_runs`.
+
+**Measured 08/12/2026 on the AI server's GPU, synthetic cases, thinking off:**
+
+| Model | beam-centre | c2-centre | Median turn |
+|---|---|---|---|
+| Qwen4-35B-A3B | 12 of 12 | 4 of 5 | 0.46–0.51 s |
+| Qwen3.6-27B | 11 of 12 | 3 of 5 | 3.4–3.6 s |
+
+- With thinking (`low` or on), Qwen4 more often answers "none" on a step, because the skills keep thinking turns for
+  planning and the final check. Steps therefore run with thinking off.
+- In a simulated closed loop on Qwen3.6-27B, beam-centre brought a spot from 230–360 px off to 4–5 px in 4 to 6
+  turns.
+
+**Data:** `ai_live_log`, one row per session open and close and per turn: session, turn, user, operator, instrument,
+skill, model, thinking, frame number, action and step, confidence, done, stop reason, tokens and times. Never the
+frames, the note or the model's text.
 
 ## Methods drafts (CryoEM's Write with AI)
 - Tools (install and switch on in Setup → Tools; read-only):
@@ -347,7 +421,7 @@ Rules:
 
 ## Data
 - Per person, in their workspace: `module-AI/chats/<id>/` (chat.json, messages.jsonl, files/), `module-AI/trash/`, `module-AI/uploads-tmp/`. Folders 0700, files 0600.
-- Database tables: `ai_settings`, `ai_usage`, `ai_storage_users`, `ai_model_switch_log`, `ai_tool_log`, `ai_benchmark_prompts`, `ai_benchmark_runs`, `ai_benchmark_models`, `ai_benchmark_results`, `ai_click_confirmations`. No chat text.
+- Database tables: `ai_settings`, `ai_usage`, `ai_storage_users`, `ai_model_switch_log`, `ai_tool_log`, `ai_benchmark_prompts`, `ai_benchmark_runs`, `ai_benchmark_models`, `ai_benchmark_results`, `ai_click_confirmations`, `ai_live_log`, `ai_live_bench_runs` (see "Live camera sessions"). No chat text.
   - `ai_skills`: skills (the whole SKILL.md, name, description, module tag, on/off).
   - `ai_skill_files`: the reference files of each skill.
   - `ai_skill_log`: one row per skill load (answer id, user, skill, file, model keyword; never any question or answer text).

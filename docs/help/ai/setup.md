@@ -22,6 +22,15 @@ Which AI model is loaded and how it is doing: what it can do, how long a convers
 ## Benchmark {#benchmark}
 A set of test questions to compare models. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. While a benchmark runs, questions from people wait.
 
+**Live skills (camera).** Tests the skills the AI uses with an instrument's live camera, for example centring the
+beam spot on the microscope screen.
+- Each case is one camera picture with the instrument's own measurements and the answer the skill should give.
+- Choose the skill and the thinking mode, then **Run on the loaded model**. Each case is asked once.
+- The table shows each run: how many cases passed, and how long an answer took (the median, and the time 95 % of
+  answers stayed within). Click a run to see each case, the AI's answer and why a case failed.
+- Running needs the same right as switching the model.
+- The skill, thinking mode and open run are remembered.
+
 ## Tools {#tools}
 The tools the AI may use: web search, files, structures, cryoSPARC, publications and others.
 - Each tool says what it does and its risk: reads only, makes new files, or reads the person's MFF data.

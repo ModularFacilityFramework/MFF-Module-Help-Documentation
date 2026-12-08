@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (versions 0.1.141 to 0.1.143)
+- The AI can now help an instrument's camera step by step, starting with the electron microscope's screen camera: centring the beam spot, and guiding the centring of the condenser aperture. The instrument measures, the AI decides the next step, and the instrument checks every step against its own limits. Nothing runs on a real microscope until the facility switches it on.
+- Setup → Benchmark has a new part, **Live skills**, to test these camera skills on the loaded model.
+- The Setup, Training data and model-switching pages can now be given read only: people with read access see Training data records but cannot review them.
+
 ## 08/12/2026 (version 0.1.140)
 - A new model can be chosen on Setup → Model: **Qwen4 35B-A3B**. It sees images, uses tools, and can think before
   answering. It answers much faster than Qwen3.6 27B, above all when it thinks, and keeps longer conversations.

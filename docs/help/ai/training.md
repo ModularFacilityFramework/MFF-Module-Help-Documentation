@@ -1,10 +1,13 @@
 ---
 title: Training data
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 The Training data sub-tab of the AI tab is for people who check images used to train and test the facility's AI. Examples: crystallisation drops with their crystal positions, loop centrings, cryo-EM atlases and squares, and beam-centring episodes. You see it only if the facility has given you the page "Training data". MFF keeps no copy of these records; every change is recorded in the facility's training-data store.
+
+If your access to the Training data page is read only, you can look at the records but not review them: the review
+buttons are not shown.
 
 ## Finding records {#training-find}
 - Filter by case, status (unchecked, validated, edited, rejected), app, who marked it, and one field of what the image shows (for example sample = ABC-1).
