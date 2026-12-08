@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Where are my CCP4i2 files? {#where-are-my-files}
@@ -30,3 +30,6 @@ Chrome or Edge. Other browsers work, but for the Moorhen 3D viewer you need **Op
 
 ## Can I still use the desktop CCP4i2? {#desktop}
 Yes, on your own computer. Its projects are separate from the ones in MFF. On the facility server, use CCP4i2 through MFF, and ask facility staff before starting a desktop CCP4i2 there too, so that two programs do not change the same projects at once.
+
+## My MFF username was changed. What happens to CCP4i2? {#username-changed}
+CCP4i2 runs as the facility server account with the same name as your MFF username. After the change, MFF stops your CCP4i2 server, and the next start uses the account with your new name. Your CCP4i2 files stay in the home folder of the old account, so if the account on the server was not renamed too, you will not see your old CCP4i2 projects. Ask facility staff to rename both, or to move your `.ccp4i2x` folder.

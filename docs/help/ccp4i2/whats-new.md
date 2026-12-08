@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.9)
+- When an administrator changes your MFF username, MFF stops the CCP4i2 server that runs as your old account. See [My MFF username was changed](ccp4i2/faq#username-changed).
 
 ## 04/12/2026 (version 0.1.4)
 - Help inside the page: a "?" next to the sub-tabs and next to each part of Settings opens this help at the right place.
