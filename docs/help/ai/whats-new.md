@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.139)
+- Who may switch the AI model and run benchmarks is now set on MFF's Access page, as the page "Switch the AI model and run benchmarks (on Setup)". The list "Who may switch the model" on Setup → Model is gone. Administrators and developers can always switch.
+- People who could switch before keep that right only once they are given the new page on the Access page.
 
 ## 07/12/2026 (version 0.1.136)
 - Methods drafts from CryoEM's **Write with AI** are tidier. They start at the first heading and always have an Acknowledgements part. Values that were not recorded are left out cleanly, or marked [to check].

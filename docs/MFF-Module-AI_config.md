@@ -28,9 +28,13 @@ Add these by hand, then restart the backend. There is no page for them.
 Core's `WORKSPACE_BASE_DIR` must be set, and "workspace storage" ticked for each person who may chat.
 
 ## Access
+- Page access is core's only (core's Access page; `requirePage` on the backend, `useModuleAccess` on the frontend). The module keeps no access list of its own.
 - Chat: core's normal module access.
-- Setup: the manifest page `setup` (Setup → Preferences → Access; developer and administrator until granted).
-- On Setup, limits, tools, benchmark questions and the switch list can be changed by administrators and developers only. Switching the model and running benchmarks: those two, plus the roles and people added under Model → "Who may switch the model" (they also need the Setup page).
+- Setup: the manifest page `setup`. Training data: the manifest page `training`.
+- Switching the model and running or cancelling a benchmark: the manifest page `switch`, labelled "Switch the AI model and run benchmarks (on Setup)". It is needed as well as `setup`.
+- A declared page with no grants is for developers and administrators only.
+- On Setup, limits, tools, benchmark questions and the switch list of models can be changed by administrators and developers only. These are actions within the page, not page access.
+- Removed in 0.1.139: the module's own list "Who may switch the model" (roles and people), its routes `GET`/`PUT /ai/setup/switchers`, and its stored `ai_settings` row `switchers`, which is deleted once at start-up.
 
 ## Training data page
 Module `ai` 0.1.44.

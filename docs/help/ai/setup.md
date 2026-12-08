@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
@@ -9,7 +9,8 @@ The Setup sub-tab of the AI tab is for the people who run the AI. Only people th
 ## Model {#model}
 Which AI model is loaded and how it is doing: what it can do, how long a conversation it accepts, memory and load.
 - **Switch** loads another model. The AI is unavailable for everyone for a few minutes while it switches; a banner tells people.
-- **Who may switch the model** and **History of switches** are below the switch.
+- **Switch** and the benchmark's **Run** are only for people the facility has given the page "Switch the AI model and run benchmarks (on Setup)" on MFF's Access page. Administrators and developers always have it. Everyone else on Setup sees the model, but cannot switch it.
+- **History of switches** is below the switch.
 - **Refresh** checks the model again.
 
 ## Benchmark {#benchmark}
