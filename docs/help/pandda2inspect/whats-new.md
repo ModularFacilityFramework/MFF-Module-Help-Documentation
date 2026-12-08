@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+<!-- staff -->
+## 08/12/2026 (version 0.1.66)
+- Who has the **pandda2.inspect setup** tab is now set only on MFF's Access page. Developers and administrators always have it.
+<!-- /staff -->
 
 ## 04/12/2026 (version 0.1.64)
 - Help on the page: **?** icons and short tips on the columns, messages and buttons.

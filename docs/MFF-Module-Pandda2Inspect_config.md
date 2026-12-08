@@ -47,20 +47,7 @@ already-known API base and id.
 
 ## Restricting the setup tab
 
-`module.manifest.json` declares one page, `setup` (the "pandda2.inspect
-setup" tab), without `openByDefault`. With nothing granted, only
-developers and administrators (plus `SUPERUSER_ROLE`, if set) can use it,
-and they keep access whatever is granted, so a grant cannot lock any of
-them out (see `MFF-Core_module-access.md`). Its routes (`/branches`,
-`/deploy`, `/deploy/status`, `/deploy/can-use`, `/decisions/download`) check
-`coreApi.requirePage('setup')` and also require the developer or
-administrator role. Granting the page to anyone else at Setup →
-Preferences → 🔐 Access → Pandda2-inspect → Pages therefore does not let
-them use those routes: the role check still refuses them. `frontend/index.js`
-registers the tab with `pageKey: 'setup'`, so core hides it from anyone
-without access to the page (needs core v0.1.144+).
-
-From version 0.1.64 the tab asks `GET /deploy/can-use` first; anyone refused sees only "Only developers and administrators can use this tab."
+`module.manifest.json` declares one page, `setup` (the "pandda2.inspect setup" tab), without `openByDefault`. Core's Access page is the only thing that decides who has it: developers and administrators always (plus `SUPERUSER_ROLE`, if set), and whoever else is granted it. Its routes (`/branches`, `/deploy`, `/deploy/status`, `/decisions/download`) check `coreApi.requirePage('setup')` and nothing about roles, and refuse a call another module makes on a user's behalf (`403`; `backend/services/setupPage.js`). Granting the page therefore lets that person rebuild the app on the server and download every project's decisions. `frontend/index.js` registers the tab with `pageKey: 'setup'`, so core hides it from anyone without the page (needs core v0.1.144+).
 
 ## Who can load the app's files
 
@@ -97,7 +84,7 @@ tab shows an error above the app.
 
 ## `GET /decisions/download`
 
-`developer`/`administrator` only — the setup tab's "Download all
+For users of the `setup` page: the setup tab's "Download all
 decisions" button. Every `.json` file in
 `MODULE_PANDDA2INSPECT_DECISIONS_DIR` in one zip
 (`pandda2inspect_decisions_<timestamp>.zip`, UTC, day first, e.g.
@@ -110,7 +97,7 @@ as it is. `404` if no decision has been saved yet,
 
 ## `POST /deploy`
 
-`developer`/`administrator` only. Starts an update in the background and
+For users of the `setup` page. Starts an update in the background and
 answers `202` straight away (`409` if one is already running, `400` if
 `MODULE_PANDDA2INSPECT_APP_DIR` isn't set at all). Runs, in order, in
 `MODULE_PANDDA2INSPECT_APP_DIR`: `git fetch` + checkout + fast-forward of
@@ -140,7 +127,7 @@ Every attempt — success or failure — is logged to
 
 ## `GET /deploy/status`
 
-`developer`/`administrator` only. The running or most recent update:
+For users of the `setup` page. The running or most recent update:
 `{ running, success, output, step, stepSeconds, totalSeconds }`, with the
 combined stdout/stderr so far, token redacted — what the setup tab's debug
 window polls. In memory only, so a backend restart clears it (`running:

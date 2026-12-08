@@ -1,7 +1,7 @@
 ---
 title: PanDDA2 Inspect
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 PanDDA2 Inspect lets you look through PanDDA2 results from crystallographic screens and record your decisions. The app runs inside MFF, and the decisions you submit are saved in MFF, under a project.
@@ -24,5 +24,5 @@ Each saved decision is one inspection and belongs to one project. The project de
 
 <!-- staff -->
 ## For staff {#for-staff}
-Developers and administrators also have the **pandda2.inspect setup** tab, to update the app and to download all saved decisions.
+The **pandda2.inspect setup** tab updates the app and downloads all saved decisions. Developers and administrators always have it, and can give it to others on MFF's Access page.
 <!-- /staff -->

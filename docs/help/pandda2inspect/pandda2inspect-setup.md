@@ -1,10 +1,10 @@
 ---
 title: Updating the app and downloading decisions
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-This tab updates the PanDDA2 Inspect app and downloads the saved decisions. It is for developers and administrators.
+This tab updates the PanDDA2 Inspect app and downloads the saved decisions. Developers and administrators always have it. They can give it to other people on MFF's Access page. Whoever has this tab can update the app for everyone and download every saved decision, so give it with care.
 
 ## Before you start {#before-you-start}
 - The app has to be set up on the server first. If the tab says **Update is not configured**, ask whoever manages the server.
@@ -24,7 +24,6 @@ Click **Download all decisions**. You get one zip file with every saved decision
 ## If something goes wrong {#problems}
 | What you see | What to do |
 |---|---|
-| **Only developers and administrators can use this tab** | Your role cannot update the app or download decisions. Ask a developer or an administrator. |
 | **Could not list branches** | The server could not reach the app's source repository. Try again later; if it stays, send the message to whoever manages the server. |
 | **Failed at** a step | Click **Copy output** and send it to whoever looks after the app. The app may be left incomplete until an update succeeds. |
 | **Could not get the update's status** | The page could not reach MFF. The update may still be running. |
