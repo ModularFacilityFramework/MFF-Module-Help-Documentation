@@ -4,9 +4,10 @@ audience: all
 updated: 08/12/2026
 ---
 
-This tab updates the PanDDA2 Inspect app and downloads the saved decisions. Developers and administrators always have it. They can give it to other people on MFF's Access page. Whoever has this tab can update the app for everyone and download every saved decision, so give it with care.
+This tab updates the PanDDA2 Inspect app and downloads the saved decisions. Developers and administrators always have it. They can give it to other people on MFF's Access page, with read or write access. With **read** access you can see the tab and download every saved decision. With **write** access you can also update the app for everyone. Give either with care.
 
 ## Before you start {#before-you-start}
+- To update the app you need write access to this tab. With read access only, the tab says so and **Update app** cannot be used.
 - The app has to be set up on the server first. If the tab says **Update is not configured**, ask whoever manages the server.
 - Choose a quiet time for an update. It can take a long time, up to some hours, and the app may not load properly for others while it runs.
 

@@ -5,6 +5,11 @@ updated: 08/12/2026
 ---
 
 <!-- staff -->
+## 08/12/2026 (version 0.1.68)
+- The **pandda2.inspect setup** tab can be given with read access (see and download) or write access (also update the app).
+<!-- /staff -->
+
+<!-- staff -->
 ## 08/12/2026 (version 0.1.67)
 - A user cannot be renamed while earlier decisions saved by them are still waiting to be added to Science.
 <!-- /staff -->
