@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.336)
+<!-- staff -->
+- A user name that belongs to a Linux account on record with no current person (a service account, or a deleted person's) can no longer be given to anyone.
+<!-- /staff -->
+
 ## 08/12/2026 (versions 0.1.333 to 0.1.335)
 <!-- staff -->
 - Resources: which workstations each person, group or role may sign in to, and a sign-in rule per machine (only report, or enforce). See [Resources](core/resources#workstations).

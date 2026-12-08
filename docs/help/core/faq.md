@@ -20,6 +20,9 @@ The system was updated. Your place and most half-typed forms are kept.
 ## Why can I not rename this person? {#cannot-rename}
 They have a Linux account, or they are in the job system. Both know them by their user name. See [Resources](core/resources#linux).
 
+## "This name belongs to a Linux account on record" {#name-on-record}
+The user name belongs to a Linux account that MFF keeps on record with no current person: a service account, or the account of someone who was deleted. It cannot be given to anyone. Choose another user name.
+
 ## Why is a Linux account not switched off yet? {#linux-off}
 The person's jobs are blocked first. If the job system cannot be read, open the job column's row on [Resources](core/resources#job-system) and choose **Switch off the Linux account without waiting**.
 <!-- /staff -->
