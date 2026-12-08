@@ -266,7 +266,7 @@ From 0.1.76 the module registers `coreApi.registerResourceProvider` (key `"slurm
 - `add`: adds the user to the account; a new membership gets a quota of 1 GPU. Refused for a blocked user.
 - `disable`: blocks (as the Users tab does), then `scancel --user=<name> --state=PENDING`, or all their jobs with `cancelRunning`. Refused for `root`, `slurm`, `SLURM_ADMIN_USER`, `SLURM_SSH_USER` and the backend's own account. The backend needs a sudo rule to run `scancel` as `SLURM_ADMIN_USER`, besides `sacctmgr` and `scontrol`.
 - `enable`: unblocks.
-- `nodeState(name)`: `null` if not a compute node, else `{ name, state, reason, drain, drained, busy, heldBy }`.
+- `nodeState(name)`: `null` if not a compute node, else `{ name, state, reason, drain, drained, busy, heldBy }`. From 0.1.78 a node name matches whatever its capitals, and a name with a domain on one side only (for example a short and a full name) matches only when just one node fits.
 - `drain(name, owner, why)` / `resume(name, owner)`: the drain's reason in Slurm is `mff(owner,...): why`. A node that is down or drained for another reason is left alone. `resume` removes only that owner's claim and returns the node when no claim is left. Both answer `{ commands, changed, note }`. From 0.1.77, `drain` answers `changed: false` only when the node is out of service for another reason; a repeated drain by the same owner answers `changed: true` with no commands.
 - The Runtime tab's Resume refuses a held node unless **Resume anyway** (`overrideHold: true`); Recover does not resume it; a manual drain reason cannot start with `mff(`.
 
