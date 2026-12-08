@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.147)
+- Links in the AI's answers open in the same tab, not a new one. Use your browser's Back button to return to the chat; it is kept as you left it.
+
 ## 08/12/2026 (version 0.1.144)
 - No more "are you sure" steps: switching the model, running a benchmark, restoring an earlier version, going back to the default identity text and updating a ready-made skill happen as soon as you click. Earlier versions stay in History.
 
