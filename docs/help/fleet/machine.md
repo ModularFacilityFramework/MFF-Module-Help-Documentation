@@ -22,10 +22,17 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 4. Press **Run it**. The output appears on the tab while it runs. You can leave the page and come back.
 
 - **Update**: installs the waiting updates without asking questions. It may remove packages. After a kernel or driver update, programs using the graphics card may stop until a restart.
-- **Reboot**: restarts the machine. Everything running on it stops at once.
+- **Reboot**: restarts the machine. Everything running on it stops at once (with Drain first, jobs of the job system are waited for).
 - **Install NVIDIA driver**: shown only on machines with an NVIDIA graphics card. It installs NVIDIA's latest driver and never restarts the machine; the result says whether a restart is needed. A job that starts using the graphics card during the installation may fail, so hold back jobs first.
 
 If the buttons are greyed out, the reason is written under them.
+
+## Drain first {#drain}
+For compute servers of the job system, if **Drain first** is ticked for the machine in Settings. Before an update, restart or driver installation Fleet asks the job system to stop giving the server new jobs, and runs it only when the jobs already there have ended. That can take days; the run shows as **Waiting** and you can leave the page. Programs started outside the job system are not waited for. Afterwards the server takes jobs again.
+- **Cancel the wait**: nothing is run and the server takes jobs again.
+- **Return to the job system**: shown when Fleet left the server out of service, for example after a failed run or a driver that needs a restart. Check the machine first.
+
+Nothing is run if the job system cannot drain the server; the reason is shown.
 
 ## Join fleet {#join-fleet}
 A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account unless you allow it (see [Linux account changes](fleet/machine#account-changes)). You need access to both the machine tabs and Settings.

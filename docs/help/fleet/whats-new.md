@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.46)
+- **Drain first**: update, restart and driver installation can wait until a compute server has no jobs left (off until ticked).
+- Removing a machine now offers to disable MFF's Linux accounts on it first, and remembers the ones left.
+- When an account is switched off, its open sessions can be ended from the Resources page.
+
 ## 08/12/2026 (version 0.1.43)
 - Where you allow it on a machine, MFF can now make, switch off and switch on Linux accounts there, and enforce who may sign in. Off until you switch it on (see [Linux account changes](fleet/machine#account-changes)).
 

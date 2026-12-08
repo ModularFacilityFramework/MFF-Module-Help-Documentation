@@ -12,4 +12,4 @@ Every update, restart, driver installation, Join fleet run and Linux account cha
 
 A **Linux accounts** line names each account and what was done to it, for example create, disable, enable, set password, refuse sign-in or allow sign-in. **Failed** means at least one was not done; the reason is written under it.
 
-Results: **Running**, **Succeeded**, **Failed**, **Refused** (it was not started) and **Result unknown** (Fleet could not tell how it ended; check the machine).
+Results: **Waiting** (for the job system to free the server), **Running**, **Succeeded**, **Failed**, **Refused** (it was not started) and **Result unknown** (Fleet could not tell how it ended; check the machine).
