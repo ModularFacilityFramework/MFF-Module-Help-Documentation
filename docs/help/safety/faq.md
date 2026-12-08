@@ -17,4 +17,4 @@ Not yet.
 The module is still being built. See **What's new** for changes as they arrive.
 
 ## Why can't I see Safety & compliance? {#no-access}
-Access is set on MFF's Access page, for you, your group or your role. Ask an administrator.
+Access is set on MFF's Access page, for you, your group or your role: none, read or write. With none you do not see it. With read you can look but not change anything. Ask an administrator.
