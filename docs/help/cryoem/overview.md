@@ -33,7 +33,7 @@ Samples and forms belong to a project. Pick the project in the tabs at the top; 
 3. To ask for microscope time, open **Forms**, press **+ New form** and choose **eBIC sample proposal**.
 4. To look at your data, open **Raw data** and search for your dataset.
 
-You only see the tabs you have access to. Access is given on MFF's Access page (Setup, Preferences, Access); if a tab is missing, ask facility staff.
+You only see the tabs you have access to. Access is given on MFF's Access page (Setup, Preferences, Access); if a tab is missing, ask facility staff. Each right can be given as **read** or **write**. Read shows the tab; changing anything on it needs write.
 
 ## Good to know {#good-to-know}
 - The page remembers the tab you were on, your filters and sorting, and unsaved sample, proposal, session report and export forms, also after you reload.

@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.126)
+- No more "are you sure" questions for ordinary actions: they happen on the click. Only deleting something for good still asks.
+
+## 08/12/2026 (version 0.1.125)
+- Access can be given as read or write. With read you can look, but the buttons that change things are off or hidden.
+
 ## 08/12/2026 (version 0.1.124)
 <!-- staff -->
 - Staff: renaming the user who is copied on export e-mails is refused, with the reason, until that setting is cleared.

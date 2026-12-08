@@ -49,7 +49,7 @@ MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, parti
 
 **Materials and methods** is the text. People who manage experiments can type it and press **Save**, or press **Write with AI**. The AI writes from what the experiment holds: facility and its acknowledgement wording, grid preparation, data collection values and the cryoSPARC jobs behind each final map. It usually takes a few minutes, longer when it is busy. You can leave the page: the draft arrives there when you next open it, and is kept 30 days if you do not.
 
-If there is already text, a new draft does not replace it: it waits above the box, and you choose **Use this draft** or **Discard draft**.
+If there is already text, a new draft does not replace it: it waits above the box, and you choose **Use this draft** or **Discard draft**. **Use this draft** replaces the text at once.
 
 A value nobody recorded appears as **[to check: …]**. Check every sentence of a draft before using it.
 

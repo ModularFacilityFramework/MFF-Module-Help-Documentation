@@ -1,7 +1,7 @@
 ---
 title: cryoSPARC
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 Shows cryoSPARC's project folders, grouped by research group.
@@ -17,7 +17,7 @@ Shows cryoSPARC's project folders, grouped by research group.
 
 ## A disc that is not coming back {#remove-disc}
 
-If a disc is not mounted, the cryoSPARC tab says "The disc at … is not mounted." and keeps the last figures of its folders. If the disc has been retired and will not come back, a cryoSPARC manager can press **Remove disc**, on the disc's row in the **Discs** table of the Dashboard or beside the warning, and confirm. MFF then forgets that those folders were on that disc, and the warning goes away. Nothing is deleted, on any disc or in cryoSPARC. Folders that cryoSPARC still has a project for stay in the list as "Unknown, not available" until the project is dealt with in cryoSPARC. If the disc is mounted again, MFF finds it at the next reading.
+If a disc is not mounted, the cryoSPARC tab says "The disc at … is not mounted." and keeps the last figures of its folders. If the disc has been retired and will not come back, a cryoSPARC manager can press **Remove disc**, on the disc's row in the **Discs** table of the Dashboard or beside the warning. MFF then forgets that those folders were on that disc, and the warning goes away. Nothing is deleted, on any disc or in cryoSPARC. Folders that cryoSPARC still has a project for stay in the list as "Unknown, not available" until the project is dealt with in cryoSPARC. If the disc is mounted again, MFF finds it at the next reading.
 
 <!-- staff -->
 ## Managing cryoSPARC projects {#cryosparc-manage}
@@ -35,6 +35,6 @@ These need the permission "cryoSPARC: manage".
 | Delete records | Records of a detached project are removed; files stay, no space is freed | No |
 
 - A greyed button says why in the opened row. Nobody should be using a project while you act on it.
-- Read the confirmation carefully; some actions ask you to type a number.
+- **Detach** is done on the click. The actions that delete something first show what will go, and may ask you to type the project's number.
 - **Outcome unknown**: look in cryoSPARC, then press **Dismiss**.
 <!-- /staff -->
