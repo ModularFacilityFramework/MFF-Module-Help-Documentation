@@ -1,14 +1,14 @@
 ---
 title: Finance questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Why can I not see a tab? {#missing-tab}
 Access is given tab by tab. Ask an administrator.
 
 ## Why are the Add, Edit or Delete buttons missing? {#missing-buttons}
-Either your role does not allow the change (see [who can do what](finance/overview#who)), or the selected year is frozen. A frozen year has a padlock.
+Your role does not allow the change (see [who can do what](finance/overview#who)), your access to the tab is read only, or the selected year is frozen. A frozen year has a padlock.
 
 ## It says the financial year is frozen {#frozen}
 Nothing in that year can be changed, including by a change made from another year that would touch it. Ask a facility manager or administrator if it needs to be unfrozen.

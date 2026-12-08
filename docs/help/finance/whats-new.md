@@ -1,8 +1,11 @@
 ---
 title: What's new in Finance
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.56)
+- A tab can be given as read only: you see it, without the buttons that change it.
 
 ## 04/12/2026 (version 0.1.54)
 - Help: "?" buttons beside tabs and sections, and tips on field names and column headings.

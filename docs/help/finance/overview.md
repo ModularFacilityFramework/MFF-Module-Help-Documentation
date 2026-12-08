@@ -1,7 +1,7 @@
 ---
 title: Finance
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Finance holds the facility's money matters: what services cost to run, what is charged for them, grants, quotes, purchases, and how much use PhD projects pay back.
@@ -32,6 +32,7 @@ The Costing Model comes first for a new year: Quotes, Usage, Recovery and the sp
 
 ## Who can do what {#who}
 - **Looking:** anyone who has been given the tab.
+- **Read or write access:** an administrator can give you a tab as read only. You then see it without the buttons that change it, whatever your role. Changing something needs write access to the tab and the role below.
 - **Adding and editing:** facility staff, facility managers and administrators.
 - **Deleting:** facility managers and administrators.
 - **Managers only:** GPU allocations, everything that changes the Usage tab, adding and editing facility profiles, and freezing a year. Only administrators delete facility profiles.
