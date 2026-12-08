@@ -1,10 +1,10 @@
 ---
 title: Audit
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-A record of the changes made through the administration tabs. Only administrators see this tab.
+A record of the changes made through the administration tabs. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## What to do {#audit-use}
 - Filter by **user**, **account**, **runtime** or **config**.

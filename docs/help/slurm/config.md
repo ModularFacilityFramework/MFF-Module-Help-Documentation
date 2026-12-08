@@ -1,10 +1,10 @@
 ---
 title: Config
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Edit the cluster's configuration files. Only administrators see this tab. A mistake here can affect every job, so read each review carefully.
+Edit the cluster's configuration files. You see this tab if it has been given to you on the Access page; administrators and developers always do. A mistake here can affect every job, so read each review carefully.
 
 ## What to do {#config-change}
 1. Choose the file and make your edit.

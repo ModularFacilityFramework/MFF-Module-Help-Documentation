@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.72)
+- Who sees each tab is now set on the facility's Access page. Ticks made on the old Page Access tab are not carried over.
 
 ## 04/12/2026 (version 0.1.65)
 - Jobs sent from MFF run under your own account on the server. There is nothing to set up.

@@ -1,7 +1,7 @@
 ---
 title: SLURM Monitor
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 SLURM Monitor shows how busy the computing cluster is: which machines are free, which are in use, and how many jobs are running or waiting.
@@ -20,8 +20,7 @@ SLURM Monitor shows how busy the computing cluster is: which machines are free, 
 You do not send jobs from here. Jobs are started from the tool you work in. They run on the cluster under your own account on the server; there is nothing to set up.
 
 ## What you can see {#overview-access}
-- Which tabs you see depends on your role. A facility administrator chooses this.
-- The cluster figures need access to the SLURM Monitor module, or a facility staff role.
+- Which tabs you see is set on the facility's Access page. Administrators and developers see them all.
 - The page remembers your tab, sorting and other choices.
 - The figures do not update by themselves. Press **Refresh** for the latest ones.
 - A **?** beside a title opens its help. Point at a field or column name with a tip to read it.

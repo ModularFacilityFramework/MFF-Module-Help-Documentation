@@ -1,10 +1,10 @@
 ---
 title: Allocations
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Sets each group's GPU quota from the allocations recorded in Finance. Only administrators see this tab.
+Sets each group's GPU quota from the allocations recorded in Finance. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## How the quota is worked out {#allocations-quota}
 A group's account gets as many GPUs as the total of its allocation lines active today. The first and last day of a line both count.

@@ -1,10 +1,10 @@
 ---
 title: Users
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Who can use the cluster, in which account, and with what limits. Only administrators see this tab.
+Who can use the cluster, in which account, and with what limits. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## Add a person {#users-add}
 1. Under **MFF users with no Slurm user**, press **Add to Slurm**. Or press **Add user...**.

@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Why is my job still waiting? {#faq-waiting}
@@ -17,10 +17,7 @@ You can log in to MFF but you have no account on the cluster yet. Ask facility s
 You are known to the cluster but cannot send jobs. Ask facility staff.
 
 ## Why do I not see a tab? {#faq-tabs}
-Tabs are shown by role. "You don't have access to any tab in this module" means none has been given to your role.
-
-## It says server information needs access {#faq-access}
-You need access to the SLURM Monitor module, or a facility staff role. Ask facility staff.
+Each tab is given on the facility's Access page. "You don't have access to any tab in this module" means none has been given to you. Ask facility staff.
 
 ## Why are the figures old? {#faq-refresh}
 Press **Refresh**. The page does not update by itself.

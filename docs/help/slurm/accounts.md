@@ -1,10 +1,10 @@
 ---
 title: Accounts
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Cluster accounts: groups of users that share limits. Only administrators see this tab.
+Cluster accounts: groups of users that share limits. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## Create or change an account {#accounts-change}
 1. Press **Create account...**, or **Limits / QOS** on an account.

@@ -1,10 +1,10 @@
 ---
 title: Runtime
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-Immediate changes to partitions and nodes. Only administrators see this tab.
+Immediate changes to partitions and nodes. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## What to do {#runtime-change}
 - **Edit** a partition: its state, longest job time or nodes.

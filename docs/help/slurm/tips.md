@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## common
@@ -38,41 +38,38 @@ updated: 04/12/2026
 - avg_pending: Average number of jobs waiting in the period.
 
 ## users
-- user_name (staff): The same name the person uses to log in.
-- account (staff): The cluster account the person is added to.
-- mff (staff): Whether the cluster user also has an MFF user, and its status.
-- limits (staff): Each account the user is in, with any limits set there.
-- admin_level (staff): The user's administration level on the cluster.
-- gpu_quota (staff): GPUs the user's running jobs may use together.
-- default_account (staff): Used when a job does not name an account.
-- block (staff): Stops new job submissions.
+- user_name: The same name the person uses to log in.
+- account: The cluster account the person is added to.
+- mff: Whether the cluster user also has an MFF user, and its status.
+- limits: Each account the user is in, with any limits set there.
+- admin_level: The user's administration level on the cluster.
+- gpu_quota: GPUs the user's running jobs may use together.
+- default_account: Used when a job does not name an account.
+- block: Stops new job submissions.
 
 ## accounts
-- account_name (staff): The name of the new account.
-- parent (staff): The account this one sits under. Its limits apply too.
-- description (staff): One word, without spaces.
+- account_name: The name of the new account.
+- parent: The account this one sits under. Its limits apply too.
+- description: One word, without spaces.
 
 ## allocations
-- account (staff): The cluster account that gets this group's quota. Automatic uses the account of the same name.
-- status (staff): Whether the group has a usable account and readable allocation lines.
-- today (staff): GPUs from the allocation lines active today.
-- now (staff): The GPU limit the account has at the moment.
-- next_change (staff): The next date on which the quota changes.
-- auto_sync (staff): Updates quotas every day at the chosen hour, server time.
+- account: The cluster account that gets this group's quota. Automatic uses the account of the same name.
+- status: Whether the group has a usable account and readable allocation lines.
+- today: GPUs from the allocation lines active today.
+- now: The GPU limit the account has at the moment.
+- next_change: The next date on which the quota changes.
+- auto_sync: Updates quotas every day at the chosen hour, server time.
 
 ## runtime
-- max_time (staff): For example INFINITE, 60, 12:00:00 or 7-00:00:00.
-- drain_reason (staff): A short note on why the node is taken out of service.
+- max_time: For example INFINITE, 60, 12:00:00 or 7-00:00:00.
+- drain_reason: A short note on why the node is taken out of service.
 
 ## config
-- result (staff): applied, rolled_back, rollback_failed or interrupted.
-- apply_mode (staff): Automatic restarts only what the change needs.
+- result: applied, rolled_back, rollback_failed or interrupted.
+- apply_mode: Automatic restarts only what the change needs.
 
 ## audit
-- target (staff): The user, account, node or file that was changed.
-
-## page-access
-- page (staff): The tab whose visibility you are setting.
+- target: The user, account, node or file that was changed.
 
 ## job-profiles
 - model (staff): The GPU model name, exactly as the cluster uses it.
