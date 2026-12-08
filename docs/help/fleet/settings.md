@@ -1,10 +1,10 @@
 ---
 title: Settings
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
-The list of machines and the limits of the traffic light. Only people given the Settings page see it.
+The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
 
 ## Machines {#machines}
 - **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.

@@ -1,7 +1,7 @@
 ---
 title: A machine's tab
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
@@ -14,7 +14,7 @@ At the top: the name, the light with its reason, the address, how long the machi
 Click a section title to fold it away or open it again.
 
 ## The action buttons {#actions}
-Linux machines have buttons labelled with exactly what they run. They need access to the machine tabs.
+Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Join fleet buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.
 
 1. Check that nobody is relying on the machine, and read its notes.
 2. Press the button. A window asks you to confirm.

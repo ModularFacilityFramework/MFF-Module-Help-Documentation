@@ -17,7 +17,7 @@ Fleet shows how the facility's computers and storage are doing, and lets people 
 2. Start on **Summary**. Machines with problems come first in each group.
 3. Click a machine card, or its tab at the top, to see the details.
 
-What you see depends on your access. Administrators grant Fleet's pages in Setup, Preferences, Access. If Fleet says you have no access to any page, ask an administrator.
+What you see depends on your access. Administrators grant Fleet's pages in Setup, Preferences, Access. Access to Fleet can be read or write. With read you can look at everything on a page and refresh readings. Changing something needs write. If Fleet says you have no access to any page, ask an administrator.
 
 ## The pages {#pages}
 Fleet has a row of pages at the top (Summary, Action log, Settings) and below it one tab per machine. You only see the ones you have access to. Fleet remembers the page you were on. The **?** icons on a page open the help for it.

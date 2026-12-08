@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.36)
+- Access to Fleet can now be read or write. With read you can look at everything on a page and refresh readings. Changing something needs write.
+
 ## 08/12/2026 (version 0.1.34)
 - Who may see each Fleet page is now set in one place for all of MFF: Setup, Preferences, Access. Fleet's own Page Access tab has gone.
 
