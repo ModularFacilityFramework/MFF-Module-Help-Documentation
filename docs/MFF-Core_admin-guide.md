@@ -111,7 +111,7 @@ The in-app help comes with the module Help & documentation, so **Update all** br
 
 ## Open pages after an update
 
-From core v0.1.266, open MFF pages reload themselves after an update; a page that has to wait shows a notice with **Reload now**. Pages opened before that version need one reload by hand. A deployment set up earlier also needs one web server setting, added by hand ("Cache setting for `index.html`" in `MFF-Core_dev-setup.md`). Details: "Open pages reload themselves" in `MFF-Core_module-install-finalize.md`.
+From core v0.1.266, open MFF pages reload themselves after an update; a page that has to wait does so silently (from core v0.1.342 there is no notice and no **Reload now** button) and reloads once nothing holds it. Pages opened before that version need one reload by hand. A deployment set up earlier also needs one web server setting, added by hand ("Cache setting for `index.html`" in `MFF-Core_dev-setup.md`). Details: "Open pages reload themselves" in `MFF-Core_module-install-finalize.md`.
 
 ## Monitoring and Logs
 - Structured logs are emitted via pino

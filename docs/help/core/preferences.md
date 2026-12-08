@@ -1,7 +1,7 @@
 ---
 title: Preferences
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Open **Setup**, then **Preferences**. Which sections you see depends on your role.
@@ -33,7 +33,7 @@ Some modules have more to do once their new version is running. The Help & docum
 - **Update all**, **Update** and **Install** are not finished until this work is done. It can take several minutes.
 - The result is shown for each module: **done**, or **not everything was done** with a list of what failed.
 - The modules are updated even when this work fails. Run it again from the module itself (Help & documentation has **Write again**).
-- After reading the result, reload the page.
+- When the update has finished, MFF reloads by itself. Other open MFF pages follow within about a minute. If something failed, the error stays on the Modules page and that page does not reload.
 <!-- /staff -->
 
 <!-- staff -->

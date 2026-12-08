@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.342)
+- After an update, MFF reloads by itself, with no message and no button. Other open MFF pages follow within about a minute. A page waits while you are typing, while something is being sent or downloaded, or while unsent work is on it.
+<!-- staff -->
+- If an update failed, the error stays on the Modules page and that page does not reload.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.341)
 - Nothing opens a new browser tab any more: web links in the help and in the supplier list open in the same tab, clicking an attached or uploaded file downloads it, and a ticket's e-mail button starts your mail program.
 

@@ -899,8 +899,8 @@ How the layout looks to a user (header, one row of tabs, menu, Focus mode) is in
 Open MFF pages reload themselves after an update (when and how: "Open pages reload themselves" in `MFF-Core_module-install-finalize.md`). Feature test: `typeof coreApi.holdReload === 'function'`.
 - `coreApi.useHoldReload(active, reason)`: a React hook. While `active` is true, the page does not reload by itself.
 - `coreApi.holdReload(reason)` → `release()`: the same without a hook.
-- `reason` is shown to the person.
-- `coreApi.onBeforeReload(async () => {})` → `unsubscribe`: runs before an automatic reload. If it throws or takes more than 15 s, the reload is put off. "Reload now" runs it too, but reloads even if it fails.
+- `reason` is kept for the log only: from core v0.1.342 it is not shown, and there is no button to override a hold. The page reloads once the hold ends. Signatures are unchanged.
+- `coreApi.onBeforeReload(async () => {})` → `unsubscribe`: runs before an automatic reload. If it throws or takes more than 15 s, the reload is put off.
 
 **A module must hold while a reload would lose work that page state does not keep:**
 - chosen files not yet sent;

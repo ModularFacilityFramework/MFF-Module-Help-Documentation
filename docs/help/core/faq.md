@@ -14,7 +14,7 @@ On the sign-in page, use the password reset link. You receive an e-mail.
 Sign in with a recovery code or a code by e-mail. Then open [Preferences](core/preferences#two-factor), press **Disable MFA** and set it up again with the new phone.
 
 ## The page reloaded by itself {#reload}
-The system was updated. Your place and most half-typed forms are kept.
+The system was updated. Your place and most half-typed forms are kept. A page waits, without a message, while you are typing, while something is being sent or downloaded, or while unsent work is on it.
 
 <!-- staff -->
 ## Why can I not rename this person? {#cannot-rename}
