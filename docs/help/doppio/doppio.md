@@ -40,6 +40,7 @@ Closing the page or signing out of MFF does not stop Doppio.
 - After a long time without use: 12 hours, unless the facility has chosen another time. It is not stopped while a job it started on the server is still running.
 - When the server or MFF is restarted, including after an update. This can also end jobs running on the server itself. Jobs sent to a cluster queue are not affected.
 - When you no longer have the Doppio module.
+- When your MFF user name is changed. Doppio then runs under the account on the server with the new name, which you [link](doppio/doppio#linking) once.
 
 Press **Start Doppio** to start it again.
 
