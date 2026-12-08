@@ -1,7 +1,7 @@
 ---
 title: guida-MX
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 guida-MX shows the results of the automatic processing of your crystallography (MX) data collection and helps you pick the best dataset results for your next steps. In MFF it opens inside the MX page, as its own sub-tab.
@@ -22,6 +22,7 @@ MFF remembers which sub-tab you had open, also after a reload.
 
 ## The page {#the-page}
 - **Overview** sub-tab: see [The guida-MX tab](guidamx/guidamx#the-tab).
-- **Page Access** sub-tab: only for staff.
+
+Who can open guida-MX is set on MFF's own Access page, like every other part of MFF.
 
 Your raw diffraction images are in MX's own **Raw data** tab, which is part of MX, not guida-MX.
