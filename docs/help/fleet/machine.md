@@ -28,7 +28,7 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 If the buttons are greyed out, the reason is written under them.
 
 ## Join fleet {#join-fleet}
-A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. You need access to both the machine tabs and Settings.
+A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account. You need access to both the machine tabs and Settings.
 
 Before you start, the machine needs:
 - Debian or Ubuntu, switched on, with remote login by password available;
