@@ -259,6 +259,17 @@ From module 0.1.72 the module has no access setting of its own: core's Access pa
 After the update, give the pages again on the Access page. The old `slurm_page_access` table is no longer used.
 From 0.1.74 the manifest sets `"accessLevels": true` (core >= 0.1.328): reading routes need read on the page, any other method needs write, except `POST /config/preview` (`"readRoutes"`), which only compares and needs read. `logs`, `users`, `accounts`, `allocations`, `runtime`, `config`, `audit` and `job_profiles` are `"admin"` pages. Calls through another module to these page routes are checked the same way. The `/external/*` routes have no page check; core itself refuses direct changes to someone who may only look.
 
+## Resource provider (core >= 0.1.335)
+From 0.1.76 the module registers `coreApi.registerResourceProvider` (key `"slurm"`), which core's Users & Groups → Resources uses for its SLURM column and for draining nodes (`docs/MFF-Core_module-core-api.md`, "Machines and the job system"). Changes are written to the Audit tab. It never deletes a Slurm user or account.
+- `status`: `ready`, `blocked`, `no_association`, `not_added`, `no_linux_account`, `unknown` (when Slurm or the account lookup cannot be read).
+- `choices`: Slurm accounts (not `root`) and each group's account (the Allocations mapping, else the account of the same name).
+- `add`: adds the user to the account; a new membership gets a quota of 1 GPU. Refused for a blocked user.
+- `disable`: blocks (as the Users tab does), then `scancel --user=<name> --state=PENDING`, or all their jobs with `cancelRunning`. Refused for `root`, `slurm`, `SLURM_ADMIN_USER`, `SLURM_SSH_USER` and the backend's own account. The backend needs a sudo rule to run `scancel` as `SLURM_ADMIN_USER`, besides `sacctmgr` and `scontrol`.
+- `enable`: unblocks.
+- `nodeState(name)`: `null` if not a compute node, else `{ name, state, reason, drain, drained, busy, heldBy }`.
+- `drain(name, owner, why)` / `resume(name, owner)`: the drain's reason in Slurm is `mff(owner,...): why`. A node that is down or drained for another reason is left alone. `resume` removes only that owner's claim and returns the node when no claim is left. Both answer `{ commands, changed, note }`.
+- The Runtime tab's Resume refuses a held node unless **Resume anyway** (`overrideHold: true`); Recover does not resume it; a manual drain reason cannot start with `mff(`.
+
 ## External API for other modules
 
 Other modules (e.g. ABCFold) reach this module's Slurm capabilities via

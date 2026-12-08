@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.76)
+<!-- staff -->
+- Nodes held out of service by MFF are marked "Held by" on the Runtime tab and are not returned by Recover.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.75)
 - Buttons no longer ask you to confirm: a change is made as soon as you press it.
 

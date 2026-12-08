@@ -15,3 +15,5 @@ A change is made as soon as you save it or press the button. A message then says
 
 ## Good to know {#runtime-notes}
 These changes are lost when the cluster controller restarts, unless the configuration is changed too on the **Config** tab.
+
+- A node marked **Held by** was taken out of service by MFF itself (for example while its accounts or software are being updated). It comes back when that is done. **Resume anyway** returns it at once.
