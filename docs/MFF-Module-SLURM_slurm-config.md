@@ -140,7 +140,7 @@ over SSH - same SSH configuration requirement as restarts.
 
 ## Admin tabs
 
-Added in module version 0.1.33 (Users-tab changes in 0.1.34). Users, Accounts, Runtime, Config and Audit are for administrators. They are not governed by Page Access, and the backend routes require the administrator role. From module 0.1.60 the page offers these tabs only when `GET /api/slurm/admin/can` passes (role `administrator`, plus core's `SUPERUSER_ROLE`), and `GET /api/slurm/page-access/can-save` (`developer`, `administrator`) does the same for saving Page Access. Both new routes need a backend restart.
+Added in module version 0.1.33 (Users-tab changes in 0.1.34). From 0.1.72 who may use them is decided only by core's Access page (see "Page access").
 
 - **Users:** every Slurm user with accounts, default account, GPU/CPU limits (GrpTRES, MaxTRES, MaxJobs, MaxSubmitJobs, GrpJobs), QOS, admin level and a blocked flag. It cross-checks against MFF users: MFF users with no Slurm user (with a one-click "Add to Slurm"), and Slurm users with no MFF user. Writes: add a user to an account (refused if the name has no Unix account according to `getent passwd`; see "Adding a user" below), change the default account, set limits and QOS, block/unblock. Block sets MaxSubmitJobs=0 on the user's associations and stores the previous values in `slurm_user_block`, so Unblock restores them. Nothing is ever deleted: there is no user, account or association deletion anywhere.
 - **Accounts:** list and create accounts, set account limits and QOS. QOS are listed, not created.
@@ -246,7 +246,6 @@ Module version 0.1.42 (storage changed in 0.1.43). Every tab keeps its state, pe
 - Runtime: the partition and drain forms;
 - Config: the selected file, the apply mode and the unsaved edit (restored only while the file on the cluster is still the version the edit was started from);
 - Audit: the category and the expanded row;
-- Page Access: the unsaved grid;
 - Job Profiles: the unsaved add rows.
 
 A saved value for something that no longer exists falls back quietly. Cancel and Save forget a form's draft (for the Users tab's typed limits, a Save does so only once it has succeeded).
@@ -255,13 +254,9 @@ Automatic reload after an update (core 0.1.266, `coreApi.useHoldReload`; an olde
 
 **Where it is stored:** by mff-core's shared helper `coreApi.usePageState` (core 0.1.205 or newer: per user, in the browser and on the server; it survives a reload and a logout), with keys of the form `slurm.<page.what>` (`docs/MFF-Core_module-core-api.md`, "`usePageState`"). On an older core without the helper, slurm falls back to the browser's `localStorage` (per user; it survives a reload only). Everything goes through `frontend/components/usePageState.js`. The Config tab's unsaved edits are one saved object for both files; an edit over 60 KB is not saved (core's limit is 64 KB per key).
 
-## Access to server information routes
-
-Since module version 0.1.47, `GET /nodes`, `/partitions`, `/stats`, `/stats/history` and `/stats/usage` (the module's own UI routes) answer only to:
-- a user with the role `developer`, `administrator`, `facility_manager` or `facility_staff`; or
-- a user who may use the slurm module themselves (their own grant, or core's superuser role), asked on every request with `coreApi.getModulesForUser`.
-
-This also applies to delegated and background calls from a module that lists `slurm` in `requires`: core's module gate lets those through for a user with no slurm grant, so slurm checks again itself. Anyone else gets `403 { error: "Not allowed", reason: "no_slurm_module_access", message }`. If the access check itself fails: `503 { error: "Access check failed", message }`. On a core without `getModulesForUser` (before 0.1.211), direct requests rely on core's module gate and calls made through another module are refused for non-staff. These routes are not an API for other modules; modules use `/external/*`. People using the slurm module's own pages are not affected.
+## Page access
+From module 0.1.72 the module has no access setting of its own: core's Access page decides, per page declared in `module.manifest.json` (`monitor`, `logs`, `stats`, `partitions`, `users`, `accounts`, `allocations`, `runtime`, `config`, `audit`, `job_profiles`). A page with no grant is for developers and administrators. Each tab is shown, and its routes answer, only to holders of that page. `monitor` or `partitions`: `/nodes`, `/partitions`, `/stats`, `/stats/history`. `stats`: `/stats/usage`. `logs`: the controller log download. `runtime`: also the Recover and restart buttons on the node tables. Granting `users`, `accounts`, `allocations`, `runtime` or `config` gives the power to change the cluster. A call through another module is also checked against the user's own module and page access (`403 { reason: "no_page_access" }`; `503` if the check fails). The roles in the `/external/*` sections below are unchanged.
+After the update, give the pages again on the Access page. The old `slurm_page_access` table is no longer used.
 
 ## External API for other modules
 
