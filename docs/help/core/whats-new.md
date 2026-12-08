@@ -4,6 +4,13 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.330)
+<!-- staff -->
+- New **Resources** tab under Users & Groups: what each person, group and role gets (modules, their pages, server storage), changed with one tick. See [Resources](core/resources).
+- Server storage can now be given to a whole group or role.
+- On the Access page, each page of a module is given as None, Look only or Change.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.327)
 <!-- staff -->
 - You can now change a user name from Edit user.

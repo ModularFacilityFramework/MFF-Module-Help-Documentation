@@ -23,7 +23,7 @@ The **Core** tab has one line for each page of the app. Press **Edit access**.
 There is one tab for each installed module. A module that is removed disappears from this page. **Module access** says who sees the module at all: roles, groups or single people. With nothing chosen, only developers and administrators see the module.
 
 ## Pages of a module {#module-pages}
-Under **Pages**, each page of the module is listed. **Pages** says who may open each one. Press **Edit access** on a page to choose. The list says whether a page with nothing chosen is open to everyone with the module, or closed.
+Under **Pages**, each page of the module is listed. **Pages** says who may open each one. Press **Edit access** on a page to choose. Each role, group or person named gets a level: **None**, **Look only** or **Change**. **Everyone else with the module** sets what all others get; **Not set** means the page's normal starting value. The same grants can be set per person, group or role on [Users & Groups, Resources](core/resources).
 
 ## "The module itself also limits who may use this" {#module-limits}
 This warning means someone you grant here may still be refused by the module. It never applies to developers or administrators.

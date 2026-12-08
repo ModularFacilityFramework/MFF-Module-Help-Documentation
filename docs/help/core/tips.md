@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## file-upload
@@ -13,10 +13,14 @@ updated: 04/12/2026
 - priority: How urgent it is. Use High when you cannot carry on working.
 
 ## users
-- server-storage (staff): Gives this person their own folder on the server, used by modules that work with files.
 - linux-account (staff): The full name of the server (Linux) account with the same user name, or "no Linux account".
 - blocked-name (staff): One user name that nobody may register or be approved with. Capital letters make no difference.
 - user-search (staff): Type a few letters of a name, user name, e-mail, group or role to show only the matching people.
+
+## resources
+- server-storage (staff): A folder on the server for the person's files. On a group or role it counts for every member, and you are asked first. Removing it deletes no files.
+- sign-in (staff): Whether the person can sign in to MFF. On: they get an e-mail with a link to set a password (7 days). Off: their password and two-factor sign-in are removed and they are signed out everywhere. Not for your own account, nor while a registration awaits approval.
+- app-pages (staff): Which of MFF's own pages the role can open. Changed under Setup, Preferences, Access.
 
 ## tags
 - name: A short word or two. Everyone who can sign in sees it.
