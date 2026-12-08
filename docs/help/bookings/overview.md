@@ -19,7 +19,7 @@ Overview is a first, empty page for the module. You will normally see **No thing
 Developers and administrators always can. Everyone else has to be given access. If you do not see Bookings and think you should, ask facility staff.
 
 <!-- staff -->
-Access is set on MFF's **Access** page. A person needs access to the Bookings module and to its **Overview** page.
+Access is set on MFF's **Access** page. A person needs access to the Bookings module and to its **Overview** page. **Read** is enough: there is nothing to change on it yet.
 <!-- /staff -->
 
 ## If something goes wrong {#problems}
