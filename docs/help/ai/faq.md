@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 ## Can anyone read my chats? {#who-reads-chats}
@@ -26,7 +26,7 @@ The AI writes only what MFF's records say about your experiment: the samples and
 It cites only what a database or literature search returned in that answer, never from memory. Still check each reference before you use it. If it found none, it writes [citation to check].
 
 ## What is a skill, and why use "Use cryoEM skills"? {#skills}
-A skill is a short set of instructions written by the facility for one kind of task, for example the standard cryoSPARC pre-processing. With "Use cryoEM skills" on, the AI reads the matching cryo-EM skill first, so it follows the facility's way of working. The answer says which skill it used.
+A skill is a short set of instructions written by the facility for one kind of task, for example the standard cryoSPARC pre-processing. With "Use cryoEM skills" on, the AI follows the cryo-EM skill that clearly matches your task, in the facility's way of working, and the answer says which skill it used. A question that is not one of those tasks gets a direct answer without a skill. To be sure a skill is used, start it with its shortcut, for example `/cryosparc` and your dataset name.
 
 ## Will it start a cryoSPARC job without asking? {#cryosparc-confirm}
 No. It first shows you a plan. Nothing is queued until you click "Yes, queue it" under that plan.

@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.149)
+- With "Use cryoEM skills" (or another skills button) on, the AI uses a skill only when your question clearly asks for that task, or when you start one with its shortcut (for example `/cryosparc`). Other questions get a direct answer, without a skill. If the AI does not know something, it says so instead of guessing.
+
 ## 08/12/2026 (version 0.1.147)
 - Links in the AI's answers open in the same tab, not a new one. Use your browser's Back button to return to the chat; it is kept as you left it.
 

@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -49,9 +49,9 @@ Use **Attach files**, drag files onto the question box, or paste them.
 
 ### Skills {#skills}
 Skills are written instructions for particular tasks, made by the facility. They sit just above the question box.
-- **Use cryoEM skills** (and similar buttons, such as MX) makes the AI read the matching skill of that group first. Use it for cryoSPARC and other cryo-EM questions.
+- **Use cryoEM skills** (and similar buttons, such as MX) puts that group's skills first: when your question clearly asks for one of their tasks, the AI follows that skill. Other questions get a direct answer without a skill. Use it for cryoSPARC and other cryo-EM work.
 - The small **General ✓** chip means the general skills are always on, for example scientific writing.
-- Under an answer, **Skill used: …** names the skill the AI followed. Click it to read the skill. If no skill fitted, it says so.
+- Under an answer, **Skill used: …** names the skill the AI followed. Click it to read the skill. An answer without a skill shows nothing.
 - Type **/** in the box to see skill shortcuts. For example `/cryosparc` followed by your dataset name starts the cryoSPARC skill.
 - Skills work only with a model that can use tools. With another model loaded, the AI answers without them.
 

@@ -34,11 +34,11 @@ A skill is a short set of written instructions for one kind of task, for example
 
 ## Skill groups
 Module `ai` 0.1.52 and later.
-- A button group (for example "Use cryoEM skills") makes that group's skill come **first**, and the backend enforces it:
-  - If the backend can tell which skill fits, it loads that skill before the model starts. That is the case when the group has only one skill, or when one skill clearly matches the words of the question. cryoSPARC numbers such as P67, W3 and J12 count as words.
-  - Otherwise, the model's first round offers only `load_skill`, `find_skill`, `no_skill` and `ask_user`. Any other tool is refused until a skill has been read, or `no_skill` says that none fits.
-  - When two skills could fit, the AI asks with clickable choices.
-- The answer shows "Skill used: <name>" (the name opens the skill, read-only). When none fits, it shows "No <group> skill matched this question."
+- A button group (for example "Use cryoEM skills") lists that group's skills first. A skill is used only when the question clearly matches it, or when the person starts it with its command; never by default (module `ai` 0.1.149, after a report that unrelated questions were answered through a cryoEM skill):
+  - The backend loads a skill before the model starts only when one skill matches the words of the question strongly and clearly (score 0.3 or more, well ahead of the next). A group with only one skill no longer has it loaded for every question. cryoSPARC numbers such as P12, W3 and J45 count as words.
+  - Otherwise nothing is forced: the model answers with all its tools, and the prompt says to ignore skills that do not clearly fit, to answer a simple question directly, and to say when it does not know instead of inventing.
+  - There is no skill-choosing round and no `no_skill` tool any more.
+- The answer shows "Skill used: <name>" (the name opens the skill, read-only) when a skill was used, and nothing otherwise.
 - If the steps of a loaded skill name a tool that is switched off for the person, the AI is told so. It says so to the person instead of getting the data another way.
 - **Always-on groups** are set on Setup -> Skills ("Groups always on", default "General"). Their skills are listed in every chat, by name and description, with no button. The chat shows a small "General ✓" chip.
 
