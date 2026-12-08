@@ -4,11 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.139)
+- The report's own links, such as the PAE plots, open in a new tab again. The "open in a new tab" link above the report stays removed.
+
 ## 08/12/2026 (version 0.1.138)
 - A job's report, logs and files are now sections that are closed until you click them. The page remembers which ones you keep open.
-
-## 08/12/2026 (version 0.1.137)
-- The report and its plots now stay inside the page; nothing opens in a new tab.
 
 ## 08/12/2026 (version 0.1.136)
 - Updating a genetic database starts as soon as you press Update, without asking first.

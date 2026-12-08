@@ -26,7 +26,7 @@ Only a few of your jobs are with the cluster at a time (4, unless the facility h
 Under a job are sections, all closed at first. Click a heading to open or close it; the page remembers which ones you keep open. More than one can be open.
 - **sbatch script**: the script that was run.
 - **stdout** and **stderr**: the messages from the job. They update by themselves while it runs.
-- **Report**: ABCFold's comparison of the predictions, when the job has finished. It shows inside the page. Its PAE plots open in the same place; your browser's Back button returns to the report.
+- **Report**: ABCFold's comparison of the predictions, when the job has finished. It shows inside the page. Its own links, such as the PAE plots, open in a new browser tab.
 - **Job definition**: the input file and the command.
 - **MSAs & methods**: where each protein's MSA came from. See "MSAs and the shared library" below.
 - **Files**: download one file, or **Download all** for the whole job as one zip file.
