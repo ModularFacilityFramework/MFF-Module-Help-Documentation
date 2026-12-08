@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.607)
+- Writing to the wiki after an update waits for the database when MFF has just restarted, instead of stopping. A run that stops is shown on the **Wiki** tab, with **Write again**.
+
 ## 08/12/2026 (version 0.1.606)
 - Code boxes on wiki pages show the code again, not HTML.
 - The **Wiki** tab shows even when the last run cannot be read, and says why **Write again** is greyed out.

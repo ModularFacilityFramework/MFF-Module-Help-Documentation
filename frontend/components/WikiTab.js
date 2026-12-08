@@ -98,6 +98,7 @@ function WikiTab({ coreApi }) {
     );
   }
   const last = status.writer?.last;
+  const failure = running ? null : status.writer?.lastFailure;
   const whyNot = running ? '' : !status.writes ? 'Writing to the wiki is turned off on this MFF (MODULE_HELP_WIKI_WRITE=off).'
     : !status.mayWrite ? 'Only staff can write again, and not while viewing as someone else.' : '';
   const counts = last && [
@@ -116,6 +117,11 @@ function WikiTab({ coreApi }) {
       {whyNot && <p style={mutedStyle}>{whyNot}</p>}
       <ErrorText>{error}</ErrorText>
       {status.writerError && <ErrorText>{status.writerError}</ErrorText>}
+      {failure && (
+        <ErrorText>
+          The run of {dates.formatDateTime(failure.finishedAt)} (by {REASONS[failure.reason] || failure.reason}{failure.by ? `, ${failure.by}` : ''}) stopped: {failure.error} Press Write again.
+        </ErrorText>
+      )}
       <h3 style={sectionTitle}>Documentation written to the wiki</h3>
       {!last ? <Empty>The documentation has not been written to the wiki yet. It is written by Update all, or now with Write again.</Empty> : (
         <>
