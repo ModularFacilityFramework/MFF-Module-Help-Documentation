@@ -1,6 +1,6 @@
 # Desk module: Remote Desktop
 
-Module `desk` (mount `/desk`, version 0.1.25). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
+Module `desk` (mount `/desk`, version 0.1.27). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
 
 ## What the user sees
 One left-hand menu entry, "Desktop" (`registerMenuPage`, path `/desk`). It is the only way in: there is no Dashboard tab. Core orders menu entries alphabetically by label (`docs/MFF-Core_module-core-api.md`, "Dashboard tab order").
@@ -55,7 +55,7 @@ The steps, in order:
 - Passwords and tokens in log lines are masked.
 
 ## Who may use it
-Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Configuration") can use it. Such an account also needs the `developer` role and core's module access.
+Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Configuration") can use it. Such an account also needs core's access to Desk: developers and administrators always have it, anyone else is granted it on core's Access page. Desk has no role check of its own (0.1.27).
 
 - Every Desk route, `/proxy` and the WebSocket tunnel answer `404` to every other account, developers and administrators included.
 - "View as" and background or delegated calls from other modules are refused too. "View as" gets `404`.
@@ -66,7 +66,7 @@ Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Con
 - Developers and administrators still see Desk under Preferences → Modules and Access, marked with a warning, and can update or remove it.
 
 ## How a session starts
-1. Opening the desktop sends `POST /api/desk/session` (`authenticateToken` and `checkRole` `developer`). It refuses "view as" identities.
+1. Opening the desktop sends `POST /api/desk/session` (`authenticateToken`). It refuses "view as" identities.
 2. The backend mints an in-memory session token (it lives as long as a desktop sign-in lasts, see "Configuration tab"; lost when the backend restarts) and a separate one-time ticket, and returns `openUrl`.
 3. The browser opens `openUrl` in a new tab, at `/api/desk/proxy/?ticket=...`. The ticket works once, within 60 seconds, only for that first page load.
 4. The proxy sets an HttpOnly, SameSite=Strict cookie `desk_rd_session` holding the session token (its path is the proxy mount; also `Secure` when the app is on HTTPS) and redirects to `/api/desk/proxy/`. The session token never appears in a URL. After that, including on reload, the cookie signs the tab in.
@@ -76,7 +76,6 @@ Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Con
 ## Proxy sign-in
 - The manifest has `"identifiedRoutes": [{"path": "/proxy"}]`. `/proxy` is signed in through `coreApi.registerIdentifiedRoute` with the one-time ticket on the first page load, or the `desk_rd_session` cookie (`docs/MFF-Core_module-core-api.md`, "Module's own sign-in").
 - Core checks module access on every request.
-- The `developer` role is required on every proxy HTTP request and on the WebSocket tunnel.
 - The desk token is no longer accepted on `/proxy` as `Authorization: Bearer`.
 
 From version 0.1.22 the proxy answers `400` to paths that could lead outside Guacamole, and files downloaded from the remote desktop are always sent to be saved, never opened as a page on MFF's address.
@@ -116,7 +115,7 @@ More optional keys, all `MODULE_DESK_*`:
 - If the database cannot be used, the page says so and keeps settings and history in memory until the restart.
 
 ## Verification status
-Versions 0.1.18 to 0.1.25 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
+Versions 0.1.18 to 0.1.27 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
 
 ## Setup outside the module
 - A running Guacamole (guacd and the web app), reachable from the backend.
@@ -127,7 +126,6 @@ Versions 0.1.18 to 0.1.25 have been run only against stand-ins: a mock core, a f
 Desk handles Guacamole's WebSocket tunnel through `coreApi.registerUpgradeHandler('/proxy/websocket-tunnel', handler, { identify })` (`docs/MFF-Core_module-core-api.md`, "WebSocket"). The manifest has `"websocket": true`, and the module depends on `ws`.
 - The `identify` callback reads the HttpOnly `desk_rd_session` cookie (the per-session token minted by `POST /session`; it expires with the desktop sign-in, which does not close an open tunnel: see "When the user's sign-in ends"). Guacamole's own `token` query parameter therefore passes through untouched.
 - Core re-checks the user's real identity and module access on every connect.
-- The tunnel also requires the `developer` role on every connect and reconnect, the same as the HTTP `/proxy` routes: `403`, or `503` if the role lookup fails.
 - The backend relays frames to Guacamole's `/websocket-tunnel` with the `guacamole` subprotocol.
 - `http-proxy-middleware`'s own `ws` option is off: it forwarded every upgrade without authentication.
 - Production needs `upgrade=websocket` on the API `ProxyPass`. From Apache 2.4.47 `mod_proxy_http` handles it; older versions need `mod_proxy_wstunnel` (`docs/MFF-Core_dev-setup.md`, "WebSockets through the web server"). Without WebSocket support, Guacamole's client is expected to fall back to its HTTP tunnel, which Desk also serves. Neither tunnel has been tested with a real Guacamole or through MFF's own virtual host.
