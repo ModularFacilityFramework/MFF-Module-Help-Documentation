@@ -154,14 +154,18 @@ function createReader({ pool, wiki, getConfig }) {
     }
   }
 
-  function start() {
+  // `ready`: a promise that settles once the database takes connections.
+  function start(ready = Promise.resolve()) {
     const minutes = Math.max(1, Number(getConfig().WIKI_READ_MINUTES) || DEFAULT_MINUTES);
-    load().catch(err => console.error('help wiki: could not load the copy:', err.message)).finally(() => {
-      if (!wiki.enabled()) return;
-      refresh();
-      timer = setInterval(refresh, minutes * 60 * 1000);
-      if (timer.unref) timer.unref();
-    });
+    ready.then(load)
+      .then(() => console.log(`help wiki: copy loaded (${pages.size} pages).`))
+      .catch(err => console.error('help wiki: could not load the copy:', err.message))
+      .finally(() => {
+        if (!wiki.enabled()) return;
+        refresh();
+        timer = setInterval(refresh, minutes * 60 * 1000);
+        if (timer.unref) timer.unref();
+      });
   }
 
   // --- reading the copy ---------------------------------------------------

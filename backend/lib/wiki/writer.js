@@ -19,6 +19,7 @@ const path = require('path');
 const { execFile } = require('child_process');
 const convert = require('./convert');
 const state = require('./state');
+const { whenDatabaseReady } = require('../dbReady');
 
 const REPO = path.resolve(__dirname, '../../..');
 const DOCS = path.join(REPO, 'docs');
@@ -80,23 +81,6 @@ const escapeAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
 const hashOf = (file, text) => crypto.createHash('sha256').update(`${convert.CONVERTER_VERSION}\0${file}\0${text}`).digest('hex');
 
-// Right after a restart the database may not take connections yet (seen on
-// production: "pool failed to retrieve a connection"). Try a few times.
-const DB_TRIES = 6;
-const DB_WAIT_MS = 10000;
-async function whenDatabaseReady(pool, log, wait = ms => new Promise(r => setTimeout(r, ms))) {
-  for (let i = 1; ; i += 1) {
-    try {
-      await pool.query('SELECT 1');
-      return;
-    } catch (err) {
-      if (i >= DB_TRIES) throw new Error(`The database could not be reached: ${err.message}`);
-      log(`Wiki: the database is not ready (${err.message}); trying again in ${DB_WAIT_MS / 1000} s.`);
-      await wait(DB_WAIT_MS);
-    }
-  }
-}
-
 function createWriter({ pool, wiki, getConfig = () => ({}), onWritten = () => {}, wait }) {
   let running = null;
   // A run that failed before it could record itself (kept until the next run).
@@ -132,7 +116,7 @@ function createWriter({ pool, wiki, getConfig = () => ({}), onWritten = () => {}
 
   async function work({ reason, by, log }) {
     const startedAt = new Date().toISOString();
-    await whenDatabaseReady(pool, log, wait);
+    await whenDatabaseReady(pool, { log: line => log(`Wiki: ${line}`), ...(wait ? { wait } : {}) });
     const head = ((await git(['rev-parse', 'HEAD'])) || '').trim() || null;
     const subject = ((await git(['log', '-1', '--format=%h %s'])) || '').trim();
     const summary = subject ? `MFF docs ${subject}`.slice(0, 250) : 'MFF docs';

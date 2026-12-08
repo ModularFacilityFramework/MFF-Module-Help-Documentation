@@ -13,6 +13,7 @@ const { createClient } = require('./lib/wiki/client');
 const { createReader } = require('./lib/wiki/reader');
 const { createWriter, describe } = require('./lib/wiki/writer');
 const { createEditor } = require('./lib/wiki/editor');
+const { whenDatabaseReady } = require('./lib/dbReady');
 const { createSource } = require('./lib/wiki/source');
 
 // "Write articles" is gone: articles live on the wiki only. Its two tables are
@@ -20,7 +21,7 @@ const { createSource } = require('./lib/wiki/source');
 async function dropOldArticleTables(pool) {
   try {
     const found = await pool.query("SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'help_articles'");
-    if (!Number(found[0].n)) return;
+    if (!Number(found[0].n)) { console.log('help: the old article tables are gone.'); return; }
     const rows = await pool.query('SELECT COUNT(*) AS n FROM help_articles');
     if (Number(rows[0].n)) {
       console.warn(`help: help_articles still has ${rows[0].n} rows; it is left in place and no longer used.`);
@@ -52,8 +53,12 @@ module.exports = function register(coreApi) {
   });
   const editor = createEditor({ pool, wiki, reader });
   const source = createSource({ wiki, reader, dates: coreApi.dates });
-  reader.start();
-  dropOldArticleTables(pool);
+  // Start-up database work waits until the database takes connections.
+  const dbReady = whenDatabaseReady(pool, { log: line => console.warn(`help: ${line}`) })
+    .then(tries => { console.log(`help: database ready${tries > 1 ? ` after ${tries} tries` : ''}.`); });
+  dbReady.catch(err => console.error(`help: ${err.message}; start-up work skipped.`));
+  reader.start(dbReady);
+  dbReady.then(() => dropOldArticleTables(pool)).catch(() => {});
 
   // Update all (and Install / Update) writes the docs to the wiki once this
   // module's new code is running.
