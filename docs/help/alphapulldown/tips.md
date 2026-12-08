@@ -38,6 +38,7 @@ updated: 07/12/2026
 - filters: A protein must pass every filter that is switched on.
 - operon_gap: The most bases allowed between two neighbouring genes of one predicted operon.
 - reviewed_only: Keep only entries checked by UniProt curators (Swiss-Prot).
+- chromosome: Keep only proteins encoded on the ticked chromosomes or plasmids. The number is how many proteins the other filters leave on each.
 - locus_tag: The gene's systematic name in the genome annotation.
 - position: Where the gene is, its strand, and how far it is from the bait gene.
 - why: The filter or action that put this protein in the list.

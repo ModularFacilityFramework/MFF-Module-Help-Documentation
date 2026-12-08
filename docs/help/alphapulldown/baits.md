@@ -1,7 +1,7 @@
 ---
 title: Candidates
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Candidates are the proteins that will be screened against your bait. A whole genome costs too much to screen, so this tab narrows the bait's genome to a shorter list.
@@ -33,6 +33,13 @@ Type words, or search for keywords, GO terms, InterPro or Pfam entries and add t
 
 ## Subcellular location {#location}
 Tick places, transmembrane helices or signal peptide. Any ticked one is enough.
+
+## Chromosome or plasmid {#chromosome}
+Shown only when the genome annotation of the proteome has more than one chromosome or plasmid; a genome with a single one shows nothing here. Tick one or more: only proteins encoded on the ticked ones stay.
+
+Each line shows the name, its size in bp (and whether it is circular), the number of genes, and **N of the proteins now**: how many proteins the other filters leave on it, so you can see what ticking it would give. **Not placed on the genome** appears when some proteins have no gene on the annotation; tick it to keep them.
+
+It works together with every other filter, the search and pasted ids. Switched on alone, it gives every protein on the ticked chromosomes. The names come from the genome annotation, not from UniProt. Your choice is kept with your other filters; a remembered chromosome the genome no longer has is ignored. The methods text and the CSV description name the chromosomes or plasmids chosen.
 
 ## Name or gene; reviewed only {#name}
 Search the protein or gene name, or keep only reviewed entries.

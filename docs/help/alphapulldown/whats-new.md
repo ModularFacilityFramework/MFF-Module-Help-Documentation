@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.85)
+- Candidates has a new filter, **Chromosome or plasmid**, for genomes with more than one: keep only the proteins encoded on the ones you tick.
+
 ## 08/12/2026 (version 0.1.84)
 - Who sees which tab is now set only in Setup → Preferences → Access (core). The AlphaPulldown Page Access tab is gone. Developers and administrators always see every tab.
 
