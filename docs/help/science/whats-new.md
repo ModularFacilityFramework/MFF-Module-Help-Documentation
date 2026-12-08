@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.31)
+- No more "are you sure?" questions: removing or lowering a share, handing a project over and making a project your ALL place happen as soon as you click. Only deleting a project, a material or a sample declaration still asks first, because it cannot be undone.
+
 ## 08/12/2026 (version 0.1.30)
 - An administrator can now make each Science tab hidden, read-only or open for you. Nothing has changed until they do.
 

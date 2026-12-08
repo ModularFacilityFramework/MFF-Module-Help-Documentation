@@ -45,7 +45,7 @@ The sample declarations of this project: the same list and form as the **Sample 
 - Shows the owner and everyone the project is shared with, directly or through a group, with their level.
 - The owner, administrators and developers can add a user or a group, change a level or remove someone. Each change applies at once and is recorded on the History tab.
 - Access adds up: if someone has Read directly and Write through their group, they have Write.
-- If removing someone leaves them with no project at all, Science warns you first, because they would then have to ask for a new one.
+- If removing someone, or lowering them to Read, leaves them with no project at all, a note afterwards says who: they will have to ask for a new one.
 - **Hand the project over**: the owner can give the project to someone else. You stay on it with Write access.
 
 ## Inside a project: History {#history}
