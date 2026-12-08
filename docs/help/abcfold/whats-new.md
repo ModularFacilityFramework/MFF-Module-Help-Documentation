@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.136)
+- Updating a genetic database starts as soon as you press Update, without asking first.
+
 ## 08/12/2026 (version 0.1.135)
 - A tab can now be given to you as read only: you can look and download, and the buttons that change things are off or hidden.
 

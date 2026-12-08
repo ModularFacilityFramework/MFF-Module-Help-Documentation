@@ -1,13 +1,13 @@
 ---
 title: Genetic databases: the data the searches use
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 The sequence searches read large databases kept on the facility's computers. This tab lists them. Anyone who can open the tab can look at the databases, the history and the logs. Only staff can update, check, stop or resume them. The same list and the same updates appear in AlphaPulldown.
 
 ## The list {#table}
-Each row is one database: what it is, what uses it, its size, number of files, release, data date, when it was last updated and its status. Every column can be sorted. Statuses: Up to date; Update available; Updating; Failed; Stopped; Missing; Unknown. For staff, **Check** looks for a newer release and **Update** downloads it, after asking you to confirm. Where neither button appears, the reason is written instead. The two PDB rows (structures and sequences) are updated together.
+Each row is one database: what it is, what uses it, its size, number of files, release, data date, when it was last updated and its status. Every column can be sorted. Statuses: Up to date; Update available; Updating; Failed; Stopped; Missing; Unknown. For staff, **Check** looks for a newer release and **Update** downloads it. It starts as soon as you press it and can take hours; the old file stays in use until the new one is whole, and **Stop** on the card above the list stops it. Where neither button appears, the reason is written instead. The two PDB rows (structures and sequences) are updated together.
 
 Who can open the tab: developers and administrators, and people granted ABCFold's "Genetic databases" page. If you are not staff, a line above the list says that you can only look.
 
