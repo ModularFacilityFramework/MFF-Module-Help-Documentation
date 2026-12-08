@@ -21,6 +21,7 @@ You do not send jobs from here. Jobs are started from the tool you work in. They
 
 ## What you can see {#overview-access}
 - Which tabs you see is set on the facility's Access page. Administrators and developers see them all.
+- A tab can be given to look only, or to look and change. If you may only look, the buttons and forms that change things are not shown, and on the Config tab the file cannot be edited. The Restart and Recover buttons need permission to change on Runtime.
 - The page remembers your tab, sorting and other choices.
 - The figures do not update by themselves. Press **Refresh** for the latest ones.
 - A **?** beside a title opens its help. Point at a field or column name with a tip to read it.

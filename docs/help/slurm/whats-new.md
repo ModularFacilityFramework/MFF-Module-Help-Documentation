@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.74)
+- A tab can now be given to look only. People with that access see the information without the buttons that change it.
+
 ## 08/12/2026 (version 0.1.72)
 - Who sees each tab is now set on the facility's Access page. Ticks made on the old Page Access tab are not carried over.
 

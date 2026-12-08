@@ -33,3 +33,6 @@ The cluster did not answer in time. Look for the job in the queue before you sen
 
 ## My user name was changed and my jobs are refused {#faq-renamed}
 Jobs run under the server account and cluster user that have your current user name. Ask facility staff to set them up under the new name. Jobs already sent stay yours and carry on.
+
+## I can open a tab but there are no buttons to change anything {#faq-look-only}
+Your access to that tab is to look only. Ask facility staff if you need to make changes.
