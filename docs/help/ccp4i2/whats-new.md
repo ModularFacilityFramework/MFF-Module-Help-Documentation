@@ -4,8 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.16)
+- Links in CCP4i2 to other websites (CCP4 documentation, task help, papers) open in the MFF page in place of CCP4i2, with **Copy** and **Back to CCP4i2**. A website that does not allow this shows its address to copy instead. See [Pages on other websites](ccp4i2/ccp4i2#other-sites).
+
 ## 08/12/2026 (version 0.1.15)
-- CCP4i2 stays inside the MFF page: the **Open in its own tab** button is gone, and nothing opens a new tab or window. CCP4i2's own pages open in the same place; links to other websites do not open. The Moorhen 3D viewer needs Chrome or Edge. See [Everything stays in this page](ccp4i2/ccp4i2#stays-in-page).
+- CCP4i2 stays inside the MFF page: the **Open in its own tab** button is gone, and nothing opens a new tab or window. CCP4i2's own pages open in the same place; links to other websites open beside CCP4i2 (version 0.1.16). The Moorhen 3D viewer needs Chrome or Edge. See [Everything stays in this page](ccp4i2/ccp4i2#stays-in-page).
 
 ## 08/12/2026 (version 0.1.12)
 - **Stop** in Settings stops your server at once, without asking first, even while jobs run. Your jobs carry on.

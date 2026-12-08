@@ -23,7 +23,14 @@ MFF remembers where you were inside CCP4i2 for each MFF project, and opens there
 - In other browsers a message says so. Use Chrome or Edge for the 3D viewer.
 
 ### Everything stays in this page {#stays-in-page}
-CCP4i2 never opens a new browser tab or window. Its own pages that would open in a new tab (a project, a job, importing a project) open in the same place inside MFF. Links in CCP4i2 to other websites (the CCP4 documentation, task help, papers) do not open from here.
+CCP4i2 never opens a new browser tab or window. Its own pages that would open in a new tab (a project, a job, importing a project) open in the same place inside MFF.
+
+### Pages on other websites {#other-sites}
+When you click a link in CCP4i2 to another website (the CCP4 documentation, task help, a paper), a bar at the top shows the page's address with **Copy** and **Back to CCP4i2**.
+- If the website allows it, the page is shown here, in place of CCP4i2. Click **Back to CCP4i2** to return; CCP4i2 is still where you left it.
+- Some websites do not allow being shown inside another site. Then the bar says so and CCP4i2 stays below it: click **Copy** and paste the address into your browser to open it yourself.
+
+MFF remembers the page you had open if you leave and come back.
 
 ### Projects you cannot write in {#read-only-projects}
 MFF does not make a CCP4i2 project when:

@@ -3,6 +3,7 @@
 
 ## ccp4i2
 - moorhen_notice: The Moorhen 3D viewer inside CCP4i2 works in Chrome and Edge only.
+- external_page: A page on another website that CCP4i2 links to. Copy copies its address; Back to CCP4i2 returns to CCP4i2.
 - starting: Your own CCP4i2 server is starting. The first start sets up your CCP4i2 database and can take a minute.
 - read_only_notice: No CCP4i2 project is made for read-only, archived or template projects. Your other CCP4i2 projects are still there.
 - read_only_access: You have read-only access to CCP4i2, so it does not open here. Ask facility staff if you need to use it.
