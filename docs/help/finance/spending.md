@@ -28,7 +28,7 @@ Click a REQ number to see its items and files, and to add notes. Items are read 
 - **Exclude** stops a REQ counting. **Include** brings it back.
 - **Split by vendor** makes one copy of the REQ for each vendor. The original is greyed and marked (split).
 - A REQ linked to a PO cannot be excluded, split or deleted. Change or remove the link on **Reconcile** first.
-- Opening a file needs a staff role (facility staff, facility manager or administrator). Others see the file names only.
+- Click a file name to download it. This needs a staff role (facility staff, facility manager or administrator); others see the file names only.
 
 ## Transactions {#spending-transactions}
 Click **Import SAP export (.xlsx)** and choose the file (25 MB at most). It must have a sheet whose name contains "transaction". Only rows posted in the selected year are taken, and rows already imported are skipped. The message afterwards says how many of each.

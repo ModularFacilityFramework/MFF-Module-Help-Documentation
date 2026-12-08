@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.60)
+- Nothing opens in a new browser tab: **Print / PDF** goes straight to the print window, and clicking a requisition file downloads it.
+
 ## 08/12/2026 (version 0.1.59)
 - No more "are you sure" questions: freezing, applying rules, splitting, replacing and undoing happen as soon as you click. Only deleting still asks.
 
