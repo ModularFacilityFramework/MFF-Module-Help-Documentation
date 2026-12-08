@@ -1,10 +1,10 @@
 ---
 title: The Doppio page
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
-Here you start and stop your own Doppio and work in it. The page has two tabs: **Doppio** and **Doppio setup**.
+Here you start and stop your own Doppio and work in it. People who have been given **Doppio setup** also see a second tab of that name.
 
 ## Before you start {#before-you-start}
 - You need the Doppio module and your own account on the facility's server. See [what you need](doppio/overview#what-you-need).
@@ -56,12 +56,11 @@ While Doppio is shown, MFF does not reload the page by itself. It shows a notice
 - "Missing, invalid or expired ticket", "Open Doppio from its start page" or "Doppio is not running": go back to the Doppio page in MFF.
 
 ## Doppio setup {#setup}
-The **Doppio setup** tab explains how Doppio is run. Most users do not need to change anything there.
+The **Doppio setup** tab explains how Doppio is run. It is shown only to people who have been given it on MFF's Access page; developers and administrators always have it. Most users do not need it.
 
 <!-- staff -->
 ## Setup for staff {#setup-staff}
-- **Who can use Doppio** is set in Setup → Preferences → Modules → Access.
-- **Stop an unused Doppio** (developers only) sets how long Doppio may be unused before it is stopped. Choose the time and press **Save**. **Discard changes** drops an unsaved choice.
-- **Page access** is a table of ticks by role. Only developers and administrators can change and save it; others see it read-only. Who can use and start Doppio is set in the module's Access screen.
+- **Who can use Doppio**, and who sees **Doppio setup**, is set on MFF's Access page (Setup → Preferences → Access).
+- **Stop an unused Doppio** sets how long Doppio may be unused before it is stopped. Choose the time and press **Save**. **Discard changes** drops an unsaved choice.
 - Doppio cannot be started, stopped or opened while you view MFF as another user.
 <!-- /staff -->

@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## common
@@ -16,4 +16,3 @@ updated: 04/12/2026
 - started: When this Doppio was started.
 - ended: When your last Doppio stopped.
 - idle_stop (staff): How long Doppio may be unused before it is stopped. It is not stopped while a job it started on the server is still running.
-- page_access (staff): Who can use and start Doppio is set in Setup, Preferences, Modules, Access.

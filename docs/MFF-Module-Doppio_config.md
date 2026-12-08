@@ -1,6 +1,6 @@
 # doppio module configuration
 
-For module version 0.1.77. Serves CCP-EM Doppio's own web interface inside MFF. Doppio does not run through SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
+For module version 0.1.79. Serves CCP-EM Doppio's own web interface inside MFF. Doppio does not run through SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
 
 **Not yet run on a real MFF core.** Tested on 01/12/2026 with Doppio 1.6.0b1, the module's real backend and database tables, and a stand-in for core with two web addresses on one machine.
 
@@ -8,7 +8,7 @@ For module version 0.1.77. Serves CCP-EM Doppio's own web interface inside MFF. 
 
 One `coreApi.getModuleConfig()` call in `register(coreApi)` gives the database credentials (`backend/config/database.js`), which core's provisioner writes on Install. The one other setting is `MODULE_DOPPIO_PATH` in core's `.env`: the full path of the Doppio installation (the folder holding `app/doppio-web`), for example `MODULE_DOPPIO_PATH=/path/to/doppio_1.6.0b1` (for the real path, see the internal notes). The manifest's `config` list names it as `PATH`. Restart the backend after changing it. Without it Doppio cannot be started. `MODULE_DOPPIO_LOAD_CMD` and `MODULE_DOPPIO_BIN` are no longer read. The server also needs a one-time set-up by an administrator: see the internal notes. The module never reads a config file of its own.
 
-The manifest has `"requires": ["science"]`, `"actsAsUsers": true` and `"identifiedRoutes": [{ "path": "/sessions/:id/proxy", "origin": "apps" }]`. `slurm` is no longer required.
+The manifest has `"requires": ["science"]`, `"actsAsUsers": true` and `"identifiedRoutes": [{ "path": "/sessions/:id/proxy", "origin": "apps" }]` and `"pages": [{ "key": "setup", "label": "Doppio setup" }]`. `slurm` is no longer required.
 
 ## What core must provide
 
@@ -16,10 +16,10 @@ A separate web address for Doppio's pages: `coreApi.appsOrigin` and manifest `"o
 
 ## The Doppio window
 
-One Dashboard tab, "Doppio", with its own tabs "Doppio" and "Doppio setup" (the chosen one is saved per user, `doppio.view`). Doppio setup is not an entry in core's menu.
+One Dashboard tab, "Doppio", with its own tabs "Doppio" and "Doppio setup" (the chosen one is saved per user, `doppio.view`). The "Doppio setup" tab is shown only to users who have the module's `setup` page (core's Access page; developers and administrators always); others see no tab bar. Doppio setup is not an entry in core's menu.
 
 - **Doppio:** the state of your own Doppio, **Start Doppio** or **Stop Doppio**, and, once running, Doppio's interface in a frame, with **Reload Doppio** and **Open Doppio in a new tab**.
-- **Doppio setup:** how Doppio is run, the one setting (when an unused one stops), then page ticks. Only developers see and change the setting. If the server is not set up for Doppio, the Doppio tab says why. Unsaved edits are kept per user (`doppio.settings.draft`). The page ticks do not limit who can use Doppio; that is core's module access (Setup → Preferences → Modules → Access).
+- **Doppio setup:** how Doppio is run and the one setting (when an unused one stops). If the server is not set up for Doppio, the Doppio tab says why. Unsaved edits are kept per user (`doppio.settings.draft`). Who can use Doppio is core's module access.
 
 While Doppio is shown in the frame, the module holds off core's automatic page reload after an update (`coreApi.useHoldReload`, core 0.1.266), because MFF cannot see whether Doppio holds unsaved work; core's notice and its Reload now button still work. The hold ends when the frame is no longer shown, for example on the Doppio setup tab or once Doppio has stopped. On an older core nothing changes. Doppio opened in a new tab is not an MFF page, so this does not apply to it.
 
@@ -63,13 +63,13 @@ Table `doppio_servers` (one row for each start); 0.1.69 adds three columns to it
 | `POST /server/stop` | Stops the caller's Doppio |
 | `POST /sessions/:id/proxy-ticket` | `:id` is the server's number. Owner only, server running. `{ ticket, expiresAt, url }`; `url` is on the separate address |
 | `ALL /sessions/:id/proxy/*` | Doppio's interface and API, on the separate address only. Signed in by the module's ticket through core's identified route; `409` if Doppio is not running. Further rules: see the internal notes |
-| `GET`/`PUT /settings` | `GET`: `{ settings, canEdit }`; users other than developers get empty `settings`. `PUT { settings: { idleStopHours } }` (developer) returns `{ settings }`; `400` for a value that is not offered |
-| `GET`/`PUT /page-access` | Unchanged; `PUT` is for developers and administrators |
-| `GET /page-access/can-save` | `{ canSave: true }` for those who may `PUT /page-access`; `403` for others. The setup tab shows the ticks read-only to them. Needs a backend restart |
+| `GET`/`PUT /settings` | `GET`: `{ settings }`. `PUT { settings: { idleStopHours } }` returns `{ settings }`; `400` for a value that is not offered. Both need the `setup` page (`403` without it) |
 
 `POST /server/start`, `POST /server/stop` and `POST /sessions/:id/proxy-ticket` work only for the user themselves: not while viewing as another user. Routes removed: `GET /live-view`, `POST /sessions`, `GET /sessions`, `GET /sessions/:id`.
 
 How the proxy and the sign-in to Doppio protect users: see the internal notes.
+
+A database set up by an earlier version still has a `doppio_page_access` table. Nothing reads it; it can be dropped.
 
 ## Dates
 
@@ -85,6 +85,8 @@ The proxy also rewrites dates in log text (`logs`, `get-package-logs`, `project-
 Tested (01/12/2026): start of the real `doppio-web` through the module's launcher (ready in about 3 s), including on an empty home folder, its interface and API on the second address, stop, the unused-time limit, and the refusals above; with a stand-in for core and for the server's account switching, on one account only.
 
 The reload hold was tested in a headless browser with a stand-in for core's hook: held only while the frame is shown, released on the setup tab and after Stop, and the tab works without the hook. Core's real hook has not been tried.
+
+Page access (08/12/2026): tested with a stand-in for core's `requirePage` and `useModuleAccess`, not a real core.
 
 Not tested: a real MFF core, HTTPS and a second computer, the server's real account switching, a second user's account, running a Doppio job, stopping while a job runs, uploads and downloads, job reports, a production Doppio installation.
 
