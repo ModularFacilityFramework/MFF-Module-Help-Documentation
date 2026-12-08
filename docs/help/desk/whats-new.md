@@ -4,6 +4,9 @@ audience: staff
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.30)
+- Renaming an account that can use Desk keeps its access.
+
 ## 08/12/2026 (version 0.1.28)
 - Desk is hidden from every account that has not been given access, administrators and developers included.
 
