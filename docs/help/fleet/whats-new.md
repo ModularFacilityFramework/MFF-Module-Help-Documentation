@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.43)
+- Where you allow it on a machine, MFF can now make, switch off and switch on Linux accounts there, and enforce who may sign in. Off until you switch it on (see [Linux account changes](fleet/machine#account-changes)).
+
 ## 08/12/2026 (version 0.1.39)
 - In Settings, accepting a blocked machine's new security key now happens as soon as you press Accept, with no extra confirmation window.
 

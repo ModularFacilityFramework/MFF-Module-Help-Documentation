@@ -21,6 +21,7 @@
 - light: The traffic light of this check.
 - collect_now: Reads the machine's hardware details again. Nothing on it is changed.
 - reboot_name: Type the machine's name exactly, so that the wrong machine is not restarted.
+- account_changes: Lets MFF make and change Linux accounts on this machine. Unticked, MFF only compares. Try it on a spare test machine first.
 - status: Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
 - account: An account on that machine that is allowed to administer it. This is not your MFF login.

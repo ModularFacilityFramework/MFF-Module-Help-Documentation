@@ -28,7 +28,7 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 If the buttons are greyed out, the reason is written under them.
 
 ## Join fleet {#join-fleet}
-A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account. You need access to both the machine tabs and Settings.
+A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account unless you allow it (see [Linux account changes](fleet/machine#account-changes)). You need access to both the machine tabs and Settings.
 
 Before you start, the machine needs:
 - Debian or Ubuntu, switched on, with remote login by password available;
@@ -42,3 +42,14 @@ Steps:
 4. Follow the output. It ends with the result, including a line for Munin (the usage graphs).
 
 The passwords are used for this run only and are not saved. Running Join fleet again is safe.
+
+## Linux account changes {#account-changes}
+MFF can make and manage Linux accounts on a machine, from the **Resources** page. Nothing is changed unless two switches are on; both are off to start with:
+1. on the machine: tick **Let MFF change Linux accounts on this machine** in Join fleet. On a machine that already has Fleet's current software, the grey **Linux account changes** button opens the same form;
+2. on the Resources page: **May MFF change it** for that machine.
+
+Try it on a spare test machine first, and keep an administrator session open on it while you try.
+
+MFF can then make an account, switch it off and on again, set the password of an outside person (the same as in MFF) and, where the machine's **Sign-in rule** is **enforce**, refuse sign-in to people who are not allowed on it. It never deletes an account or its files, never gives administrator rights and leaves administrators' accounts alone.
+
+Unticking the box stops further changes; it does not undo those already made. To let refused people in again, first set the sign-in rule back to **only report** and make the changes listed on the Resources page, then untick.
