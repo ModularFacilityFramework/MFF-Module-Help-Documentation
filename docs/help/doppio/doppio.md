@@ -21,7 +21,7 @@ Run only the command shown on your own Doppio page, never one that somebody send
 ## Starting and stopping {#start-and-stop}
 1. Press **Start Doppio**. Starting can take a minute or two.
 2. When the page says "Doppio is running.", Doppio appears below, with the time it was started.
-3. When you have finished, press **Stop Doppio** and confirm. Jobs that Doppio has already started keep running.
+3. When you have finished, press **Stop Doppio**. Jobs that Doppio has already started keep running.
 
 Closing the page or signing out of MFF does not stop Doppio.
 

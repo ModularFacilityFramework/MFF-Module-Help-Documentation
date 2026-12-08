@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.81)
+- **Stop Doppio** stops straight away, without asking you to confirm.
+
 ## 08/12/2026 (version 0.1.80)
 - Someone given read access to Doppio setup can now see its setting without being able to change it.
 
