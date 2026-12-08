@@ -11,7 +11,7 @@ Pick a project with the **Project** button at the top, and Moorhen opens in it a
 
 While Moorhen starts, one line under the bars says what it is doing, for example "Starting Coot (WebAssembly, about 40 MB the first time)…". The line goes away when Moorhen is ready.
 
-While Moorhen is open, MFF does not reload the page by itself after an update, so you do not lose unsaved work.
+After an MFF update, the page reloads by itself once your latest change is kept, and Moorhen comes back as you left it. See [Your session is kept in the project](moorhen/moorhen#session-kept).
 
 ## Opening files from the server {#open-from-server}
 1. In Moorhen, open the **File** menu and choose **Open from server…**.
