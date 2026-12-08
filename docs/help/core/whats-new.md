@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.341)
+- Nothing opens a new browser tab any more: web links in the help and in the supplier list open in the same tab, clicking an attached or uploaded file downloads it, and a ticket's e-mail button starts your mail program.
+
 ## 08/12/2026 (version 0.1.340)
 <!-- staff -->
 - Resources: a switched-off Linux account that is still signed in somewhere shows where, with **End their open sessions**. Jobs in the job system are not touched.
