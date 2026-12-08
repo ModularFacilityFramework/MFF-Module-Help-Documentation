@@ -1,13 +1,13 @@
 ---
 title: Remote desktop
 audience: staff
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Desk opens a remote desktop in your web browser. You do not need to install anything or sign in a second time.
 
 ## Before you start {#before-you-start}
-- Desk is private. The "Desktop" entry in the left menu appears only for accounts that have been given access. Ask whoever runs MFF if you need it.
+- Desk is private: only accounts that have been given access can use it. Ask whoever runs MFF if you need it.
 - Allow pop-ups for MFF in your browser, because the desktop opens in a new tab.
 
 ## Opening your desktop {#opening}

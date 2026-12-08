@@ -59,7 +59,7 @@ Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Con
 
 - Every Desk route, `/proxy` and the WebSocket tunnel answer `404` to every other account, developers and administrators included.
 - "View as" and background or delegated calls from other modules are refused too. "View as" gets `404`.
-- Desk registers its allowed-user check with `coreApi.registerAccessRestriction` (`docs/MFF-Core_module-core-api.md`, "Limiting a module or page to named accounts"). On mff-core 0.1.234 or later, every account not on the list (developers, administrators, `SUPERUSER_ROLE` and "view as" included) gets no "Desktop" menu entry, and a `404`.
+- Desk also registers its list with `coreApi.registerAccessRestriction`, which mff-core 0.1.323 deprecates. On mff-core 0.1.234 to 0.1.322, every account not on the list gets no "Desktop" menu entry, and a `404`. From 0.1.323 core no longer applies the list to developers, administrators or `SUPERUSER_ROLE`: they see the "Desktop" entry, but Desk's own check still answers `404`, so they cannot open the remote desktop. Core's rule is that developers and administrators always have access; whether Desk drops its own list is not decided yet.
 - On an older core those accounts still see the menu entry; Desk still refuses them itself.
 
 **Limitations:**
