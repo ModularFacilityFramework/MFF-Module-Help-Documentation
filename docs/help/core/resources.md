@@ -48,7 +48,9 @@ Accounts of outside people can be made on machines that keep them to a password 
 How many workstations a person, group or role may sign in to. Click the number and tick the workstations. A greyed tick comes from their group or role. A new tick waits under **Changes waiting for your yes**.
 
 ## Sign-in rule {#sign-in-rule}
-In the machines table, each machine has a sign-in rule. **only report** lists who would be let in or refused, and changes nothing. **enforce** applies it. Try it on the test machine first, with an administrator session kept open there. MFF's own server lets in everyone with an account; compute servers only administrators; workstations only those ticked.
+In the machines table, each machine has a sign-in rule. **only report** lists who would be let in or refused, and changes nothing. **enforce** applies it, but choosing it shuts nobody out by itself: who would be refused is listed under **Changes waiting for your yes**, and happens only on **Make these changes**. Try it on the test machine first, with an administrator session kept open there. MFF's own server lets in everyone with an account; compute servers only administrators; workstations only those ticked.
+
+To undo, set the rule back to **only report**: MFF then lists "let them sign in" for those it refused, and making that change lifts it. Do this before switching off the machine's own permission to be changed, which lifts nothing by itself.
 
 ## May MFF change it {#linux-change}
 Each machine has a setting **May MFF change it**:
