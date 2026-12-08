@@ -71,9 +71,6 @@ CREATE TABLE IF NOT EXISTS help_wiki_owned (
   title VARCHAR(255) NOT NULL,              -- MFF:Lab/benches
   source_hash CHAR(64) NOT NULL,
   written_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  -- The page revision MFF saved last. A later revision is a person's edit,
-  -- which the writer never overwrites.
-  written_revid BIGINT NULL DEFAULT NULL,
   UNIQUE KEY help_wiki_owned_title (title)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

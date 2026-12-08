@@ -10,7 +10,7 @@
 - summary: A few words on what you changed. Your name is added for you.
 
 ## wiki
-- write_again: Write MFF's documentation to the wiki now: what failed, and anything changed since. Pages someone changed on the wiki are left as they are.
+- write_again: Write MFF's documentation to the wiki now: what failed, and anything changed since.
 
 
 ## feedback

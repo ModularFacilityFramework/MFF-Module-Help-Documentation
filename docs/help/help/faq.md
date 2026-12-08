@@ -14,7 +14,7 @@ They are given separately by an administrator. Ask one if you need them.
 Your account has not been given this module. Ask facility staff.
 
 ## Why can I not edit this help page? {#cannot-edit}
-Editing needs the facility wiki to be connected, and **Edit wiki** given to you on MFF's Access page. Then every page, MFF's own help included, has **Edit this page**. See [Editing the wiki](help/editwiki).
+MFF's own help pages come from the MFF documentation and are replaced at each update. People given **Edit wiki** can add **facility notes** under them instead, and can edit every other page of the facility wiki. See [Editing the wiki](help/editwiki#notes).
 
 ## The note says the wiki cannot be reached. Is the help out of date? {#wiki-down}
 You are reading MFF's copy, taken at the time shown. It is up to date unless someone changed the wiki since then.

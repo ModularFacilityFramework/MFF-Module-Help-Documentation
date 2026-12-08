@@ -6,8 +6,7 @@ updated: 08/12/2026
 
 ## 08/12/2026 (version 0.1.632)
 - **Write articles** is gone. Articles are pages of the facility wiki only, written and changed with **Edit wiki**.
-- Every wiki page can be edited in MFF with **Edit wiki**, MFF's own help pages included. No page is locked.
-- A change made on the wiki is never lost: updates leave such a page as it is and list it on the **Wiki** tab, under **Edited on the wiki**.
+- People given **Edit wiki** can edit every facility page of the wiki. MFF's own help pages and developer documentation come from the MFF documentation and stay read-only; facility notes can be added under them.
 - Changing the CryoEM reference now needs the page **CryoEM reference: change** on MFF's Access page.
 
 ## 08/12/2026 (version 0.1.608)

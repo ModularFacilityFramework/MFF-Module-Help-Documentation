@@ -3,7 +3,8 @@
 // - Help pages come from core (GET /user-help/<module>/page/<page>): Markdown
 //   from the docs, or parts from MFF's copy of the wiki (with its Notes).
 // - Facility wiki pages (not MFF help) come from this module (GET /help/wiki/page).
-// With a wiki, every page can be edited by people with "Edit wiki".
+// With a wiki, people with "Edit wiki" can edit the facility's pages; the pages
+// that come from MFF's documentation are read-only (their Notes page is not).
 import React, { useEffect, useState } from 'react';
 import PageFeedback from './PageFeedback';
 import WikiContent from './WikiContent';
@@ -25,7 +26,8 @@ function request(api, doc, wikiMode) {
         data.updated && `Updated ${data.updated}`,
         data.staff && 'Staff only'
       ],
-      editTitle: data.title,
+      editTitle: data.locked ? null : data.title,
+      fromDocs: !!data.locked,
       notesTitle: data.title.startsWith('MFF:Developer/') ? `${data.title}/${NOTES}` : null
     }));
   }
@@ -33,13 +35,14 @@ function request(api, doc, wikiMode) {
   const article = articleId(page); // a wiki article tagged for a module, or null
   // An article's wiki title, to edit it (none if it cannot be found).
   const articleTitle = wikiMode && article !== null
-    ? api.get('/help/wiki/title', { params: { pageid: article } }).then(res => res.data.title).catch(() => null)
+    ? api.get('/help/wiki/title', { params: { pageid: article } }).then(res => (res.data.locked ? null : res.data.title)).catch(() => null)
     : Promise.resolve(null);
   return Promise.all([api.get(`/user-help/${module}/page/${page}`), articleTitle]).then(([{ data }, title]) => ({
     title: data.title,
     data,
     about: () => [data.updated && `Updated ${data.updated}`, data.staff && 'Staff only'],
-    editTitle: !wikiMode ? null : article === null ? helpWikiTitle(module, page) : title,
+    editTitle: wikiMode && article !== null ? title : null,
+    fromDocs: wikiMode && article === null,
     notesTitle: wikiMode && article === null ? `${helpWikiTitle(module, page)}/${NOTES}` : null
   }));
 }
@@ -105,6 +108,9 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
       <p style={mutedStyle}>
         {[where, ...loaded.about(moduleLabel)].filter(Boolean).join(' · ')} {copyButton('', 'Copy a link to this page')}
       </p>
+      {mayEdit && loaded.fromDocs && (
+        <p style={mutedStyle}>This page comes from the MFF documentation and is replaced at each update, so it cannot be edited here. Facility notes can be added below it.</p>
+      )}
       {mayEdit && (loaded.editTitle || loaded.notesTitle) && (
         <div style={actionsStyle}>
           {loaded.editTitle && <button type="button" style={buttonStyle} onClick={() => onEdit(loaded.editTitle)}>Edit this page</button>}

@@ -4,7 +4,7 @@ audience: all
 updated: 08/12/2026
 ---
 
-People given the **Edit wiki** page on MFF's Access page (developers and administrators always) can change the facility wiki without leaving MFF. Everyone with Help & documentation can read it.
+People given the **Edit wiki** page on MFF's Access page (developers and administrators always) can change the facility's wiki pages without leaving MFF, articles such as procedures and policies included. Everyone with Help & documentation can read it.
 
 ## Change a page {#edit}
 1. Open the page in [Documentation](help/read).
@@ -28,10 +28,10 @@ The tick boxes add or remove category lines at the end of the text, such as `[[C
 
 A staff-only page must not be included in another page: its text would then show there.
 
-## MFF's own help pages {#notes}
-The help pages of MFF and the developer documentation are written to the wiki by MFF from its documentation. They can be edited like any other page, and **your change is kept**: when a page has been changed since MFF wrote it, updates leave it as it is. It is listed for staff on the **Wiki** tab, so the change can be brought into MFF's documentation.
+## Notes on MFF's own help {#notes}
+The help pages of MFF and the developer documentation are written by MFF from its documentation. They cannot be edited, here or on the wiki: the next update would replace any change.
 
-To add what is particular to this facility, you can also press **Add facility notes** (or **Edit the facility notes**) on that page. The notes show under the page as **At this facility**, also in the **?** help. Updates never change them.
+To add what is particular to this facility, press **Add facility notes** (or **Edit the facility notes**) on that page. The notes show under the page as **At this facility**, also in the **?** help. Updates never change them.
 
 ## Someone else changed the page {#conflict}
 If the page was changed since you opened it, saving is refused and both texts are shown: yours stays in the box above, theirs below it.

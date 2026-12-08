@@ -1,10 +1,10 @@
 // Editing the wiki inside MFF, for people with the "Edit wiki" page on core's
 // Access page. Saves go through the service account; the edit summary names
 // the person. A save is refused when the page changed since it was opened.
-// Every page can be edited, the pages MFF writes from its docs included (the
-// writer never overwrites a person's edit). Not here: the wiki's own software
-// settings (the MediaWiki: namespace) and script or style pages, which would
-// run in the wiki's browser pages.
+// Every facility page can be edited. Locked: the pages the writer makes from
+// MFF's documentation (MFF:<Module>/<page>, MFF:Developer/...) and the rest of
+// MFF: except MFF:Facility/... and the /Notes pages; also the wiki's own
+// settings (the MediaWiki: namespace) and script or style pages.
 const convert = require('./convert');
 const { readPage } = require('./html');
 
@@ -30,6 +30,17 @@ function createEditor({ pool, wiki, reader }) {
     return { ns: page.ns, title: convert.norm(page.title || title), exists: !page.missing };
   }
 
+  // Why this title cannot be edited in MFF, or '' when it can.
+  async function lockReason(title) {
+    const owned = await pool.query('SELECT file FROM help_wiki_owned WHERE title = ?', [title]);
+    if (owned.length) return 'This page comes from the MFF documentation and is replaced at each update. Add your notes on its Notes page instead.';
+    if (!title.startsWith('MFF:')) return '';
+    if (title.startsWith('MFF:Facility/') && !title.endsWith(`/${convert.NOTES}`)) return '';
+    const parent = title.endsWith(`/${convert.NOTES}`) ? title.slice(0, -(convert.NOTES.length + 1)) : '';
+    if (parent && (convert.helpPageOf(parent) || parent.startsWith('MFF:Developer/'))) return '';
+    return 'Pages under MFF: are written by MFF. Facility articles go under MFF:Facility/, notes on a help page go on its Notes page.';
+  }
+
   async function check(rawTitle) {
     const title = convert.norm(rawTitle);
     if (!title || title.length > MAX_TITLE) throw new EditError(400, 'Give the page a title.');
@@ -37,6 +48,8 @@ function createEditor({ pool, wiki, reader }) {
     if (found.ns < 0 || found.ns === MEDIAWIKI_NS || SCRIPT_PAGE.test(found.title)) {
       throw new EditError(403, 'This is part of the wiki\'s own settings, not a page. Change it on the wiki itself.');
     }
+    const reason = await lockReason(found.title);
+    if (reason) throw new EditError(403, reason, { locked: true });
     return found;
   }
 
@@ -135,7 +148,7 @@ function createEditor({ pool, wiki, reader }) {
     return { title: found.title, revid: answer.edit.newrevid || null, nochange: !!answer.edit.nochange };
   }
 
-  return { open, preview, save };
+  return { open, preview, save, lockReason };
 }
 
 module.exports = { createEditor, EditError };
