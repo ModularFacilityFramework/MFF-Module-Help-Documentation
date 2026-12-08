@@ -1,13 +1,13 @@
 ---
 title: The TemControl page
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 The page has four parts, from top to bottom: the connection, control, sending a command, and the list of replies and events.
 
 ## Before you start {#before-you-start}
-- Access to TemControl, given by facility staff.
+- Access to TemControl, given by facility staff. Read access lets you watch; write access also lets you take control and send commands.
 - Training on the microscope. Commands sent from here act on the real instrument, unless the page shows **SIMULATED**.
 
 ## The connection {#connection}
@@ -52,6 +52,9 @@ The live list of what happens at the microscope, newest first: the commands sent
 - **Show** on a row opens the whole entry; **Hide** closes it.
 - The list keeps the latest 500 entries and the latest 20 state snapshots.
 
+## Read access {#read-only}
+With read access you see the connection, who has control, and the list of replies and events. The Take control button and the "Send a command" part are not shown, and the page says "You can watch only: you have read access to TemControl." Ask facility staff for write access if you need to use the microscope.
+
 ## If something goes wrong {#problems}
 - **"Take control first."** The command changes the microscope. Press Take control, then send.
 - **"Local operator has control. The command was not sent."** The person at the microscope is using it. Wait, or talk to them.
@@ -66,7 +69,7 @@ The live list of what happens at the microscope, newest first: the commands sent
 
 <!-- staff -->
 ## For staff {#for-staff}
-- Access is the page **TemControl** of the TemControl module. Give it at Setup → Preferences → Access. Access given to the old TemControl tab of CryoEM (before 03/12/2026) does not carry over.
+- Access is the page **TemControl** of the TemControl module, on core's Access page. Read lets a person watch; write lets them take control and send commands. Nobody but administrators and developers has it until it is given. Access given to the old TemControl tab of CryoEM (before 03/12/2026) does not carry over.
 - The settings are `MODULE_TEMCONTROL_NUCLEO_URL` and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` in core's settings file, then restart the backend. Without an instrument name the page uses the practice microscope (SIMULATED).
 - Control is held by the instrument service (Nucleo 0.22.0 or later). It decides who holds control, for how long (two minutes unless set otherwise), and refuses commands from anyone else.
 - Every command sent is logged on the MFF server with the user's name and the command's request number.

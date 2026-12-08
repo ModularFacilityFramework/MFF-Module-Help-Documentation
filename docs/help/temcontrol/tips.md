@@ -8,6 +8,7 @@
 - take_control: Gives you remote control, if nobody has it. Only one person at a time can have it.
 - release_control: Gives control up so someone else can use the microscope. Leaving the page or signing out does this too.
 - idle_warning: After 10 minutes without use your control is no longer renewed. Move the mouse to keep it.
+- read_only: You have read access: you can watch the microscope and the list, but not take control or send commands.
 - command: The commands the microscope offers. Under the arguments you see what it does and whether it needs control.
 - arguments: The command's arguments as JSON, for example {"value": 5000}. Leave empty for none. Kept per command until sent.
 - send: Sends the command once. It is grey, with the reason next to it, while the command cannot be sent.

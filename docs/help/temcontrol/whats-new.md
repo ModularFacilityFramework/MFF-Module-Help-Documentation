@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.46)
+- Access to TemControl can now be read or write. With read access you can watch the microscope and the list, but not take control or send commands.
+
 ## 08/12/2026 (version 0.1.44)
 - If an administrator changes your user name while you have control, you lose control. Take it again under your new name.
 

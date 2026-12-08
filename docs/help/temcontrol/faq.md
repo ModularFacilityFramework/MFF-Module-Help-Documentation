@@ -17,7 +17,7 @@ Either you left the page or signed out, you did not use the page for 10 minutes,
 Yes. After a reload the page finds your control again. If you close the tab, your control ends by itself after about two minutes.
 
 ## Can I read the microscope's state without control? {#read-without-control}
-Yes. Commands marked "No control needed" can be sent by anyone with access, and everyone sees the list of replies and events.
+Yes. With write access, commands marked "No control needed" can be sent without taking control. With read access you cannot send commands, but you see the list of replies and events, which includes the microscope's state.
 
 ## I pressed Send and saw "It is not known whether the command was sent". What now? {#outcome-unknown}
 Look for your command in the list below. If it is there, it was sent: do not send it again. If it is not there after a few seconds, send it again.
