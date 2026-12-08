@@ -27,6 +27,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     registerIdentifiedRoute,              // (path, { identify, page? }) - the module's own sign-in for a proxied application, see "Module's own sign-in"
     registerAccessRestriction,            // DEPRECATED (core v0.1.323): remove the call. See "Limiting a module or page to named accounts"
     onUserSignOut,                        // (handler) - be told when a user's sign-in ends, see "When a user's sign-in ends: `onUserSignOut(handler)`"
+    onShutdown, isShuttingDown,           // core v0.1.343: stop your own work when the backend stops, see "When the backend stops: `onShutdown(handler)`"
     onUsernameChange,                     // (handler) - core v0.1.327: follow a changed user name, see "When a user name changes: `onUsernameChange(handler)`"
     serviceTokens, findServiceUser,       // serviceTokens (true) and findServiceUser(req, { username } | { id }): another program's calls to a module's internal routes (core v0.1.238). See MFF-Core_service-tokens.md
                                           // findServiceUser(req, who, { moduleAccess: false }) (core v0.1.301): returns the account if it may sign in, even without a grant to the module; the module then decides what that person may see. Without the option nothing changes.
@@ -132,6 +133,18 @@ if (coreApi.onUsernameChange) coreApi.onUsernameChange(async ({ userId, from, to
 - Core first calls every handler with `dryRun: true`: change nothing; return `{ refuse: 'why' }`, or throw, if your module cannot follow the change. The rename is then refused, and the reason is shown beside the Save button.
 - Then core calls every handler with `dryRun: false`: follow the change. If a handler throws, the old name is put back, and the modules already told are called again with `from` and `to` swapped.
 - 15 s per call.
+
+### When the backend stops: `onShutdown(handler)`, `isShuttingDown()`
+
+Core v0.1.343. Backend only; absent on older cores: test `typeof coreApi.onShutdown === 'function'`.
+
+```js
+if (coreApi.onShutdown) coreApi.onShutdown(async ({ reason }) => { await stopMyWorkers(); });
+if (coreApi.isShuttingDown?.()) return; // do not start anything new
+```
+
+- All handlers together get 3 s. Then core sends SIGTERM, and after 2 s SIGKILL, to every process left: its descendants and its service's cgroup.
+- Once stopping, a module starts nothing again: check `coreApi.isShuttingDown()` before starting a job, a timer or a child process.
 
 ### When a user's sign-in ends: `onUserSignOut(handler)`
 

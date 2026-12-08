@@ -7,10 +7,10 @@ Installing, updating or removing a module changes what must be compiled into the
 After the git/database/config steps succeed, the backend starts a background job (`App_backend/src/core/services/moduleFinalizeJob.js`):
 
 1. **Build** — `scripts/build.js` (the same entry point as the root `npm run build`) builds the frontend into `App_frontend/build.next/`, **not** `build/`. The live site keeps serving the old build the whole time.
-2. **Swap** — only if the build succeeded and `build.next/index.html` exists, `build.next` replaces `build/` (two renames; the old build is deleted last).
-3. **Restart** — the backend exits and systemd starts it again, so it loads the new set of modules.
+2. **Swap** — only if the build succeeded and its entry files are checked (from core v0.1.343; before, only `build.next/index.html`), `build.next` replaces `build/` (two renames; the old build is deleted last).
+3. **Restart** — the backend exits and systemd starts it again, so it loads the new set of modules. From core v0.1.343 the restart comes 5 s after the swap, so the page sees the step, and modules' `onShutdown` handlers run first (`MFF-Core_module-core-api.md`).
 
-The admin page shows progress (with the build log) and reloads itself when the backend is back.
+The admin page shows progress (with the build log) and reloads itself when the backend is back. From core v0.1.343 it shows each step with how long it has taken, and says so while the server does not answer.
 
 ## Safety rules
 
@@ -74,7 +74,7 @@ Clicking "Update all" starts the job at once: there is no confirmation dialog, a
 
 The job does these steps:
 1. **Database backup** of every module being updated, to `backups/modules/<id>/`. A module whose database cannot be backed up is not touched.
-2. **`git pull`** of each module, the modules in its manifest `requires` first. Its `npm ci` runs only if `package.json` or `package-lock.json` changed (or `node_modules` is missing), or the module is being retried (dependencies are then installed again). A pull blocked by local changes, or a required module that is now missing, fails that module. A diverged branch: see "A module's history replaced on origin".
+2. **`git pull`** of each module, the modules in its manifest `requires` first. From core v0.1.343 these `npm` runs no longer block the server. Its `npm ci` runs only if `package.json` or `package-lock.json` changed (or `node_modules` is missing), or the module is being retried (dependencies are then installed again). A pull blocked by local changes, or a required module that is now missing, fails that module. A diverged branch: see "A module's history replaced on origin".
 3. **Schema sync and config check** of each module, in dependency order: what Update and Apply Schema do (new tables, new columns). There is no second backup.
 4. **ONE frontend build and ONE backend restart**, only if at least one module's code, schema or config changed, or a module is being retried.
 

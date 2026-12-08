@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.343)
+<!-- staff -->
+- While Update all runs, the page shows each step (installing each module, building the frontend, switching the site, restarting the backend, reloading) with how long it has taken. If the server does not answer for a moment, the page says so and keeps trying.
+- An update no longer sits for a minute and a half before the server comes back.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.342)
 - After an update, MFF reloads by itself, with no message and no button. Other open MFF pages follow within about a minute. A page waits while you are typing, while something is being sent or downloaded, or while unsent work is on it.
 <!-- staff -->

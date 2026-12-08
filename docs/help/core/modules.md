@@ -8,7 +8,7 @@ Under **Setup**, **Preferences**. These actions are for developers and administr
 
 ## Modules {#modules}
 - **Sync** reads the list again.
-- **Update all** updates every module that has a new version or an unfinished update, with a database backup first, then one rebuild and one restart. When the update has finished, MFF reloads by itself; other open MFF pages follow within about a minute. If something failed, the error stays on the Modules page and that page does not reload.
+- **Update all** updates every module that has a new version or an unfinished update, with a database backup first, then one rebuild and one restart. While it runs, the page shows each step: which module is being installed, building the frontend, switching the site, restarting the backend, reloading, with how long the step has taken. If the server does not answer for a moment, the page says so and keeps trying. When the update has finished, MFF reloads by itself; other open MFF pages follow within about a minute. If something failed, the error stays on the Modules page and that page does not reload.
 - If an update reports local changes, ask whoever looks after the server.
 - **Edit access** says who may use a module: see [Access](core/access). Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
 - **Available to install** lists modules that can be added.
