@@ -1,10 +1,10 @@
 ---
 title: Setup
-audience: staff
-updated: 04/12/2026
+audience: all
+updated: 08/12/2026
 ---
 
-For facility staff. It has three pages: **Plate links**, **Scoring** and **RockMaker users**.
+For people given the Setup page on MFF's Access page. It has three pages: **Plate links**, **Scoring** and **RockMaker users**.
 
 ## Plate links {#plate-links}
 Links RockMaker plates to MFF projects, so that they appear in the project. A plate is in one project at a time. This page does not follow the project chosen at the top.
@@ -35,7 +35,7 @@ One scoring setup, shared by everyone and by the CrystalEye desktop program. Fac
 Press **Save** to apply. **Discard changes** drops your edits, and **Use the built-in values** fills in the standard setup (press Save to keep it). Unsaved edits are kept until you save or discard them. If someone else saved meanwhile, you are asked whether to show theirs or keep yours.
 
 ## RockMaker users {#rockmaker-users}
-For administrators; other staff do not see this page. Use this when a person sees no plates because MFF has not matched them to their RockMaker user.
+Shown only to people given the RockMaker users page. CrystalEye may still refuse a change. Use this when a person sees no plates because MFF has not matched them to their RockMaker user.
 
 1. Find the person (use **Search users**).
 2. Type their RockMaker user name and press **Save** on that row.

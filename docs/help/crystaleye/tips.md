@@ -13,15 +13,13 @@
 - best-score: The plate's best score with the built-in scoring setup.
 
 ## setup
-- folder (staff): Choose a RockMaker folder to see its plates.
-- project (staff): The project the plates will be linked to.
-- link-folder (staff): Links the plates in this folder now.
-- link-selected (staff): Links the ticked plates to the chosen project.
-- unlink (staff): Removes the project from the ticked plates.
-- how-linked (staff): By folder, as a single plate, or by an MX request.
-- threshold (staff): Drops below this value are not coloured.
-- scaled (staff): Counts 9 times the model's own value instead of the chosen score.
-- rockmaker-user (staff): The person's RockMaker user name, when MFF has not matched them.
+- folder: Choose a RockMaker folder to see its plates.
+- project: The project the plates will be linked to.
+- link-folder: Links the plates in this folder now.
+- link-selected: Links the ticked plates to the chosen project.
+- unlink: Removes the project from the ticked plates.
+- how-linked: By folder, as a single plate, or by an MX request.
+- threshold: Drops below this value are not coloured.
+- scaled: Counts 9 times the model's own value instead of the chosen score.
+- rockmaker-user: The person's RockMaker user name, when MFF has not matched them.
 
-## page-access
-- roles (staff): Roles that can open the Plates tab.

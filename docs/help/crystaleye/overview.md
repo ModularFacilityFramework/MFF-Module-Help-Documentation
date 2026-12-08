@@ -1,7 +1,7 @@
 ---
 title: CrystalEye
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 CrystalEye shows your crystallisation plates from RockMaker inside MFF: where your drops are, how they were scored, the screen in each well and where the plate is now.
@@ -22,7 +22,5 @@ CrystalEye shows your crystallisation plates from RockMaker inside MFF: where yo
 ## Your choices are remembered {#remembered}
 The project, plate, view, inspection, drop, ticked models, searches and table sorting are kept for you, also after you reload the page or sign out.
 
-<!-- staff -->
-## For staff {#for-staff}
-Staff also have a **Setup** tab (plate links, scoring, RockMaker user names) and a **Page Access** tab.
-<!-- /staff -->
+## Other tabs {#for-staff}
+Some people also have a **Setup** tab (plate links, scoring, RockMaker user names). An administrator chooses on MFF's Access page who gets the Plates, Setup and RockMaker users pages; administrators and developers always have all of them.
