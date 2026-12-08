@@ -18,38 +18,32 @@ A skill is a short set of written instructions for one kind of task, for example
 - Module tag (optional): a label such as slurm or bookings, used to filter the list.
 - Level: Standard (everyone) or Advanced (administrators and developers); default Standard. See `docs/MFF-Module-AI_safety.md`, "Who is who".
 - Optional frontmatter fields (module `ai` 0.1.52 and later):
-  - `groups`: a comma list, for example "cryoEM, MX" (at most 5). Each group gives the chat one "Use <group> skills" button. A group marked "always on" gets no button (see "Skill groups").
   - `command`: for example "cryosparc". Typing "/cryosparc Example_ABC_010126" in the chat starts that skill. Typing "/" lists the commands.
   - `when`: in which situations to use the skill.
   - `examples`: a "- " list of example requests.
 - A "## Defaults" section in the body (optional): values the AI uses for whatever the person does not say.
 
 ## How the AI uses skills
-- Every answer from a model that can use tools gets, in its system prompt, the name and description of each skill that is on and meant for the asker's level (an Advanced skill is offered at the Advanced level only). At most 40 skills are listed (by name); each description is cut to 300 characters there.
+- Every answer from a model that can use tools gets, in its system prompt, each switched-on skill meant for the asker's level (an Advanced skill is offered at the Advanced level only): its name, its description (cut to 300 characters), its "when to use" and up to 4 example requests. At most 40 skills are listed. The AI chooses a skill only when the question clearly asks for its task, or the person starts one with its /command; otherwise it answers directly, and says when it does not know instead of inventing. Live camera skills are never listed in the chat.
 - When a question matches a description, the AI calls the tool load_skill(name), gets the steps, and follows them. If the steps say so, it reads a reference file with read_skill_file(skill, file, start).
 - These two tools come with skills. They need no install on the Tools tab, and they work even if no other tool is installed.
 - Models that cannot use tools (Mistral, DeepSeek) never see skills and answer as before.
 - The chat shows a skill load like any other tool use ("Used 2 tools: Load skill, Read skill file").
 - A skill loaded in an earlier answer shows up shortened in later questions; the AI is told to load it again when it needs the steps.
 
-## Skill groups
-Module `ai` 0.1.52 and later.
-- A button group (for example "Use cryoEM skills") lists that group's skills first. A skill is used only when the question clearly matches it, or when the person starts it with its command; never by default (module `ai` 0.1.149, after a report that unrelated questions were answered through a cryoEM skill):
-  - The backend loads a skill before the model starts only when one skill matches the words of the question strongly and clearly (score 0.3 or more, well ahead of the next). A group with only one skill no longer has it loaded for every question. cryoSPARC numbers such as P12, W3 and J45 count as words.
-  - Otherwise nothing is forced: the model answers with all its tools, and the prompt says to ignore skills that do not clearly fit, to answer a simple question directly, and to say when it does not know instead of inventing.
-  - There is no skill-choosing round and no `no_skill` tool any more.
-- The answer shows "Skill used: <name>" (the name opens the skill, read-only) when a skill was used, and nothing otherwise.
-- If the steps of a loaded skill name a tool that is switched off for the person, the AI is told so. It says so to the person instead of getting the data another way.
-- **Always-on groups** are set on Setup -> Skills ("Groups always on", default "General"). Their skills are listed in every chat, by name and description, with no button. The chat shows a small "General ✓" chip.
+## No skill groups (module `ai` 0.1.151)
+- The chat has no "Use … skills" buttons, no "General ✓" chip and no "Groups always on" setting any more; a skill's `groups` field is gone. The AI picks skills itself from the list above; /commands stay.
+- On the first start of 0.1.151 the stored setting `skills.alwaysOn` is deleted, and the chat forgets the buttons' saved state (`ai.chat.skillGroups`).
+- Tested 08/12/2026 on the test stub with the real models: one task per ready-made skill (14), worded as a person would without the skill's name, and 6 simple questions. Qwen3.6-27B and Qwen4-35B-A3B both chose the right skill for 14 of 14 tasks and no skill for 6 of 6 simple questions. With only production's two skills on (cryosparc-standard-pipeline, pdb-structure-gif), both models found them and used no skill for the simple questions.
 
 ## Ready-made skills
 - The module ships these skills. An administrator adds each one with one click in the banner of Setup -> Skills:
-  - `cryosparc-standard-pipeline` (group cryoEM, command /cryosparc);
-  - `pdb-structure-gif` (groups MX and cryoEM, command /pdbgif);
-  - `mff-database` (group General, Advanced only);
-  - `structural-biology-writing` (group General);
+  - `cryosparc-standard-pipeline` (command /cryosparc);
+  - `pdb-structure-gif` (command /pdbgif);
+  - `mff-database` (Advanced only);
+  - `structural-biology-writing`;
   - `cryosparc-picking-2d` (command /pick), `cryosparc-ab-initio-refine` (command /refine) and `cryosparc-validation` (command /validate). They compare a run with what is usual for the sample and voltage (`processing-rules.md`); they ship no reference numbers of real data;
-  - `cryoem-methods` (groups cryoEM and General, command /methods): the Materials and methods text of a cryo-EM experiment, single particle or tomography, from the experiment's records and its cryoSPARC jobs only. Reference files: `templates.md` (paragraph templates, maker names) and `citations.md` (checked software references; nothing else is cited). Missing values become "[to check: …]", listed again under **To check** at the end. No web search, no job plans, no questions back. It needs the tools `cryoem_methods_facts`, `cryosparc_job_chain` and `cryosparc_job_results`;
+  - `cryoem-methods` (command /methods): the Materials and methods text of a cryo-EM experiment, single particle or tomography, from the experiment's records and its cryoSPARC jobs only. Reference files: `templates.md` (paragraph templates, maker names) and `citations.md` (checked software references; nothing else is cited). Missing values become "[to check: …]", listed again under **To check** at the end. No web search, no job plans, no questions back. It needs the tools `cryoem_methods_facts`, `cryosparc_job_chain` and `cryosparc_job_results`;
   - `structure-literature-check` (command /literature).
 - When the stored text differs from the module's version, the banner shows "Update". Update saves the module's text and files as a **new version**; History keeps the old one.
 - `mff-database` is about MFF's MariaDB:
@@ -75,7 +69,7 @@ The tool `db_query_mariadb` (Advanced only):
   - "Skills loaded in answers": the last 50 loads, with when, person ("First Last (username)"), skill, file (SKILL.md or the reference file), model, and the first 8 characters of the answer id;
   - "History of changes": create, edit, rename, enable, disable, delete; who did it and when.
   - "History of saved versions" (module 0.1.52 and later): show a version, or restore one as a **new** version (table `ai_skill_versions`).
-  - in the editor, the fields Groups, Command, When to use and Example requests.
+  - in the editor, the fields Command, When to use and Example requests.
 - Page state kept per user: the sub-tab, the filter, the open sections, the file open in the editor, and the unsaved draft. Unchanged reference files are not copied into the draft. A draft larger than about 60 KB is kept only while the page is open, and the page says so.
 - If the skill being edited is deleted meanwhile, the draft is kept as a new skill, with a notice.
 

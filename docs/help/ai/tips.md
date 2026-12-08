@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 06/12/2026
+updated: 08/12/2026
 ---
 
 ## common
@@ -16,7 +16,6 @@ updated: 06/12/2026
 - attach: Add PDF, Word, Excel, PowerPoint, text, images, MTZ, mmCIF or PDB files. You can also drag or paste them.
 - think_first: Slower but more careful, for hard questions. Click the thinking to read it.
 - skill_group: Makes the AI read this group's matching skill first, for example for cryoSPARC questions.
-- general_chip: The general skills, such as scientific writing, are always on.
 - slash: Type / to see skill shortcuts, for example /cryosparc and your dataset name.
 - skill_used: The skill the AI followed for this answer. Click to read it.
 - choices: Click an answer to reply to the AI's question, or type your own.
@@ -48,7 +47,6 @@ updated: 06/12/2026
 ## setup
 - switch: Loads another model. The AI is unavailable for everyone for a few minutes.
 - identity: Text put into every chat: who the AI is, its field and what to decline. Every save is a version.
-- always_on: Skill groups offered in every chat without a button. General by default.
 - tool_risk: What a tool can do: read only, make new files, or read the person's MFF data.
 - limits: Changes apply to everyone at once. Each limit has a default and a range.
 - skill_tools_missing: This skill needs tools that are not installed or are switched off, so the AI cannot follow all its steps and tells people so. Install and switch them on in Setup → Tools.

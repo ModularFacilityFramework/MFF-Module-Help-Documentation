@@ -25,8 +25,8 @@ The AI writes only what MFF's records say about your experiment: the samples and
 ## Can I trust its references? {#references}
 It cites only what a database or literature search returned in that answer, never from memory. Still check each reference before you use it. If it found none, it writes [citation to check].
 
-## What is a skill, and why use "Use cryoEM skills"? {#skills}
-A skill is a short set of instructions written by the facility for one kind of task, for example the standard cryoSPARC pre-processing. With "Use cryoEM skills" on, the AI follows the cryo-EM skill that clearly matches your task, in the facility's way of working, and the answer says which skill it used. A question that is not one of those tasks gets a direct answer without a skill. To be sure a skill is used, start it with its shortcut, for example `/cryosparc` and your dataset name.
+## What is a skill? {#skills}
+A skill is a short set of instructions written by the facility for one kind of task, for example the standard cryoSPARC pre-processing. When your question asks for one of those tasks, the AI follows that skill, in the facility's way of working, and the answer says which skill it used. Other questions get a direct answer without a skill. To be sure a skill is used, start it with its shortcut, for example `/cryosparc` and your dataset name.
 
 ## Will it start a cryoSPARC job without asking? {#cryosparc-confirm}
 No. It first shows you a plan. Nothing is queued until you click "Yes, queue it" under that plan.

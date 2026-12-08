@@ -58,11 +58,10 @@ The text that tells the AI who it is, what its field is, what to decline and the
 
 ## Skills {#skills}
 Skills are short written instructions the AI follows for one kind of task.
-- Write a new skill, or edit, test, switch on or off an existing one. A skill can belong to groups (for example cryoEM, MX), have a shortcut command, and say when to use it.
+- Write a new skill, or edit, test, switch on or off an existing one. A skill can have a shortcut command and say when to use it, with example requests; the AI reads these to choose skills.
 - **Add** brings in a ready-made skill that comes with the module. **Update** appears when the module has a newer text of a skill you already have.
 - A yellow note above the list, and "n tools missing" under a skill's state, show when a skill that is on needs tools that are not installed or are switched off. Install and switch them on in **Setup → Tools**: a skill never switches tools on by itself.
 - **History** keeps every saved version of a skill, and can restore one.
-- **Groups always on** lists the skill groups offered in every chat without a button. "General" by default.
 - Only a model that can use tools uses skills.
 - Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine) and cryosparc-validation (/validate), which compare your run with what is usual for the sample and microscope voltage; structure-literature-check (/literature); and cryoem-methods (/methods), which writes the Materials and methods text for CryoEM's **Write with AI**. Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
 

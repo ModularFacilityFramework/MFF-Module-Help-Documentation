@@ -27,8 +27,7 @@ The AI works at one of two levels, shown beside the model name: Standard (everyo
 
 ## Skills
 Your facility writes skills: short instructions for particular tasks. Under the question box:
-- "Use cryoEM skills" (and similar buttons) makes the AI use that group's skills first, for example for cryoSPARC questions. The answer says which skill it used, or that none matched.
-- A small "General ✓" chip means the general skills (scientific writing, and for developers the database) are always available.
+- The AI chooses a skill by itself when your question asks for one of the facility's tasks, for example cryoSPARC processing, and says which skill it used. Other questions get a direct answer.
 - Type "/" to see skill shortcuts, for example "/cryosparc Example_ABC_010126".
 
 Skills are written by administrators and developers on Setup -> Skills. Only a model that can use tools (Qwen) uses skills; with another model loaded, the AI answers without them.

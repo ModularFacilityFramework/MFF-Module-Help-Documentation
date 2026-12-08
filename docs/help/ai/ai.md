@@ -49,14 +49,13 @@ Use **Attach files**, drag files onto the question box, or paste them.
 
 ### Skills {#skills}
 Skills are written instructions for particular tasks, made by the facility. They sit just above the question box.
-- **Use cryoEM skills** (and similar buttons, such as MX) puts that group's skills first: when your question clearly asks for one of their tasks, the AI follows that skill. Other questions get a direct answer without a skill. Use it for cryoSPARC and other cryo-EM work.
-- The small **General ✓** chip means the general skills are always on, for example scientific writing.
+- The AI chooses a skill by itself when your question asks for one of the facility's tasks, for example running the standard cryoSPARC pre-processing or writing materials and methods. Other questions get a direct answer without a skill.
 - Under an answer, **Skill used: …** names the skill the AI followed. Click it to read the skill. An answer without a skill shows nothing.
 - Type **/** in the box to see skill shortcuts. For example `/cryosparc` followed by your dataset name starts the cryoSPARC skill.
 - Skills work only with a model that can use tools. With another model loaded, the AI answers without them.
 
 ### cryoSPARC from the chat {#cryosparc}
-With **Use cryoEM skills** on, the AI can work in cryoSPARC for you, always with your own rights:
+The AI can work in cryoSPARC for you, always with your own rights:
 - **Read:** your projects, workspaces and jobs, and a job's results: particles, resolution, FSC, B-factor, 2D classes, local resolution.
 - **Pre-process a dataset:** `/cryosparc` and the dataset name (import, motion correction, CTF, curate, denoise).
 - **Pick and classify:** `/pick` (blob picker, extract, 2D classes, select 2D classes).
@@ -87,7 +86,7 @@ Ask which microscope or camera recorded a dataset or a cryoSPARC workspace, or t
 The AI does this before writing materials and methods, pipelines or anything that depends on the microscope. If it cannot tell, it writes [to check: microscope] or [to check: detector].
 
 ### Help with cryo-EM processing {#cryoem-help}
-With **Use cryoEM skills** on, ask about your own cryoSPARC jobs or a processing problem:
+Ask about your own cryoSPARC jobs or a processing problem:
 - `/diagnose` and the project and job (for example `/diagnose P67 J84`): reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
 - `/params`: box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
 - `/assess`: whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.

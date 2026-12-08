@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.151)
+- The "Use … skills" buttons and the "General ✓" chip are gone from the chat. The AI now chooses a skill by itself when your question asks for one of the facility's tasks, and answers other questions directly. A shortcut such as `/cryosparc` still starts a skill for sure.
+
 ## 08/12/2026 (version 0.1.149)
 - With "Use cryoEM skills" (or another skills button) on, the AI uses a skill only when your question clearly asks for that task, or when you start one with its shortcut (for example `/cryosparc`). Other questions get a direct answer, without a skill. If the AI does not know something, it says so instead of guessing.
 
