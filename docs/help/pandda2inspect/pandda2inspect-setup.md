@@ -29,3 +29,4 @@ Click **Download all decisions**. You get one zip file with every saved decision
 | **Could not get the update's status** | The page could not reach MFF. The update may still be running. |
 | **The backend has no record of this update** | MFF restarted during the update. Run the update again. |
 | **No decisions have been saved yet** | There is nothing to download. |
+| **PanDDA2 Inspect has not yet added ... earlier decision(s)** (when renaming a user) | Old decisions are still being put into Science under that name. Try again in 15 minutes. If it stays, tell whoever manages the server. |

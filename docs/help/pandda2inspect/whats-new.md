@@ -5,6 +5,11 @@ updated: 08/12/2026
 ---
 
 <!-- staff -->
+## 08/12/2026 (version 0.1.67)
+- A user cannot be renamed while earlier decisions saved by them are still waiting to be added to Science.
+<!-- /staff -->
+
+<!-- staff -->
 ## 08/12/2026 (version 0.1.66)
 - Who has the **pandda2.inspect setup** tab is now set only on MFF's Access page. Developers and administrators always have it.
 <!-- /staff -->
