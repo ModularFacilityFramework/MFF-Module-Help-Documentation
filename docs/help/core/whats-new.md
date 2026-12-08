@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.331)
+<!-- staff -->
+- Where MFF has a module that manages machines, Resources also shows each person's Linux account, service accounts and the machines' settings. For now MFF only compares and changes no machine. See [Linux accounts](core/resources#linux).
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.330)
 <!-- staff -->
 - New **Resources** tab under Users & Groups: what each person, group and role gets (modules, their pages, server storage), changed with one tick. See [Resources](core/resources).
