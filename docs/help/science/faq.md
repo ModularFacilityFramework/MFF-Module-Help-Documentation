@@ -1,7 +1,7 @@
 ---
 title: Science questions
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## Why can't I create a project? {#cannot-create}
@@ -39,3 +39,6 @@ You need Write access to a project that is not archived and is not the Project t
 
 ## What happens to sample declarations when a project is deleted? {#samples-deleted-project}
 They are kept, in no project. The person who made each one, the people named on it, administrators and developers still see it. The maker can move it to another project with **Edit**.
+
+## Why can't I add or change anything in a Science tab? {#read-only-tab}
+Your access to that tab is read-only. Ask an administrator for more access on core's Access page. See [If a tab is missing or read-only](science/science#page-access).

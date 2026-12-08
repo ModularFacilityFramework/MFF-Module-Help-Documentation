@@ -1,8 +1,11 @@
 ---
 title: What's new in Science
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.30)
+- An administrator can now make each Science tab hidden, read-only or open for you. Nothing has changed until they do.
 
 ## 04/12/2026 (version 0.1.26)
 - New **Sample declarations**: say what a sample is (name, function, source and expression organism), with its PIs and users, inside a project. There is a new tab, and a **Samples** tab on each project.

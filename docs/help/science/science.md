@@ -105,3 +105,11 @@ People who approve projects see **Requests to decide**, and a count on the tab.
 - An administrator or developer can make one project they own, shared with nobody, their **ALL place**: Overview tab, **Make this my ALL place**. It is renamed "ALL", shown without its number, and cannot be shared, handed over, archived or deleted while it is an ALL place.
 - On the Project template, the Sharing tab also offers **Everyone**, to let every user read or write it.
 <!-- /staff -->
+
+## If a tab is missing or read-only {#page-access}
+An administrator decides, on core's Access page, which Science tabs you can use: **Projects**, **Materials**, **Sample declarations**, **Project requests** and **Approve project requests**. Each one can be hidden, read-only or open.
+- A hidden tab does not appear.
+- On a read-only tab you can look, search and sort, but the buttons that add, change or delete are not shown.
+- On a read-only **Projects** tab, a project's tabs are read-only too, but its **Samples** tab follows **Sample declarations**.
+- Administrators and developers can always use every tab.
+- Your access to a project still decides which projects and records you see and can change.
