@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.12)
+- **Stop** in Settings stops your server at once, without asking first, even while jobs run. Your jobs carry on.
+
 ## 08/12/2026 (version 0.1.10)
 - Read-only access: administrators can now give someone read-only access to CCP4i2 or its facility settings on the Access page. With read-only access you can look, but not open CCP4i2, start or stop servers, or change settings. See [Read-only access to CCP4i2](ccp4i2/ccp4i2#read-only-access).
 

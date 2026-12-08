@@ -44,7 +44,7 @@ If you have read-only access to CCP4i2, the CCP4i2 sub-tab says so and does not 
 
 Buttons:
 - **Start**: starts your server. You do not normally need it: opening the CCP4i2 sub-tab starts it for you.
-- **Stop**: stops your server. If jobs are still running or queued, MFF asks first. Stopping the server **does not stop your jobs**: they carry on, and you see their progress again when the server runs.
+- **Stop**: stops your server at once. Stopping the server **does not stop your jobs**: they carry on, and you see their progress again when the server runs.
 - **Show log** / **Hide log**: what your server wrote while it ran. Useful when it does not start; staff may ask you for it.
 
 Your server stops by itself after a set time without use (the text above the table says how long), but never while a job is queued or running.
