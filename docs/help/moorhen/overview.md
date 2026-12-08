@@ -24,7 +24,7 @@ Moorhen is a molecular graphics program for building and checking protein models
 
 ## Your work is kept {#your-work-is-kept}
 - Models you save are new files on the server, owned by you. Moorhen never replaces or deletes a file.
-- When you leave Moorhen (another MFF tab or page, another browser tab or another window), your session is kept in the project. The next time you open Moorhen in that project, it comes back by itself.
+- Your session is kept in the project as you work: when Moorhen starts, after each change, and when you leave Moorhen. The next time you open Moorhen in that project, it comes back by itself.
 - Moorhen also keeps its own automatic backups of your session on the MFF server, for you and for that project. You can restore them from Moorhen's own backup menu, even after closing the window.
 - Each Moorhen session in which you open or save a server file, and each saved model, is added to the project's items, so the project shows what was done in Moorhen.
 

@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.23)
+- When MFF is updated while Moorhen is open, the page reloads by itself as soon as your latest change is kept, and Moorhen comes back as you left it.
+
+## 08/12/2026 (version 0.1.22)
+- Your Moorhen session is now also kept when Moorhen starts and after each change you make, not only when you leave Moorhen.
+
 ## 08/12/2026 (version 0.1.20)
 - MFF's own screens open nothing in a new browser tab: the Moorhen documentation opens from the Settings tab in the same tab, and MFF's entry in Moorhen's **Help** menu is gone. Moorhen's own menus and links work as before.
 

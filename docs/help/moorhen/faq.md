@@ -23,7 +23,7 @@ Moorhen needs a browser feature that only Chromium-based browsers (Chrome, Edge 
 Stable is the released Moorhen. Dev is the newest test version, with new features that may still change or have bugs. Choose on the Settings tab; it affects only you.
 
 ## I closed the window by mistake. Is my work lost? {#lost-work}
-Probably not. When you leave Moorhen, your session is kept in the project and comes back the next time you open Moorhen there. If you closed the browser straight from Moorhen, the last changes may be missing: Moorhen also keeps automatic backups on the server, which you can restore from Moorhen's backup menu.
+No. Your session is kept in the project after each change and when you leave Moorhen, and it comes back the next time you open Moorhen there. Only a change made in the last second before closing may be missing.
 
 ## Can I use Moorhen without a project? {#no-project}
 No. Moorhen always works in a project, so your sessions and saved models are recorded with the right work.
