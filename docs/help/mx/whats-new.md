@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.33)
+- **Remove** (folder), **Stop scan** and **Cancel request** happen as soon as you click. MX no longer asks "are you sure".
+
 ## 08/12/2026 (version 0.1.32)
 - Access to each MX page can be read or write. With read you can look but not change anything: the buttons to ask, cancel, accept or manage folders are not shown.
 
