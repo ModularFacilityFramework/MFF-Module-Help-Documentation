@@ -1,7 +1,7 @@
 ---
 title: Bait
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 Here you say what your protein or complex of interest is, check which organism it comes from, and confirm it.
@@ -32,7 +32,8 @@ The genome is the UniProt proteome your bait comes from. The candidates are pick
 
 - It is taken automatically from the **first chain started from a UniProt ID**, and the page says why that proteome was chosen.
 - If the library does not have it and you are staff, it is downloaded at once. The button shows **Downloading…**, then **Up to date**. Otherwise you see "Only staff can download a proteome into the shared library. Ask staff to add it."
-- To choose another, search by organism name, taxon id or proteome id (**Search genomes**), or press **Suggest from my chains**, then **Use**. Your choice is never changed for you. **Use that proteome** goes back to the automatic one.
+- To choose another, search by organism name, taxon id or proteome id (**Search genomes**), or press **Suggest from my chains**, which puts the organism's taxon id in the box and searches it. Then press **Use**. Your choice is never changed for you. **Use that proteome** goes back to the automatic one.
+- The search works like the Library search: it lists every matching proteome (all words must match), reference proteomes first, and says how many match. **Show 200 more** loads more. The **Type** column (Reference, Other, Excluded) sorts them. Typing more words in the box narrows the list at once, without searching again. The search is kept for each bait and asked again after a reload.
 - If UniProt lists no proteome for your entry, the page says so: choose by hand.
 
 ## What the check says {#check}
