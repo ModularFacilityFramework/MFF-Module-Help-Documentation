@@ -4,6 +4,12 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.340)
+<!-- staff -->
+- Resources: a switched-off Linux account that is still signed in somewhere shows where, with **End their open sessions**. Jobs in the job system are not touched.
+- Resources: **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.336)
 <!-- staff -->
 - A user name that belongs to a Linux account on record with no current person (a service account, or a deleted person's) can no longer be given to anyone.

@@ -104,8 +104,9 @@ coreApi.registerAccessRestriction((user) => keyHolders.includes(user.username), 
 All of these are absent on an older core: test `typeof coreApi.<name> === 'function'` before calling. Core records and decides (Users & Groups → Resources); it never changes a machine itself.
 
 **`coreApi.registerLinuxAccountsProvider({ key, machines(), check(machineId), plan(machineId, wanted), apply?(machineId, wanted, { actor }) })`**, for the one module that manages machines.
-- `machines()` → `[{ id, name, role: 'mff' | 'server' | 'workstation', state, reason, applyEnabled, wantedVersion?: 2, outsideRule?: boolean }]`.
-- `plan` and `apply` answer `{ accounts: [{ name, result: 'ok' | 'change' | 'take-over' | 'conflict' | 'refused' | 'directory', reason, actions: [{ do }] }], signIn?: [{ name, allowed, allowedNow, reason }] }`; `apply` adds `done` and `error` per account.
+- `machines()` → `[{ id, name, role: 'mff' | 'server' | 'workstation', state, reason, applyEnabled, wantedVersion?: 2, outsideRule?: boolean, canEndSessions?: boolean }]` (`canEndSessions` from core v0.1.340).
+- Optional `removed()` (v0.1.340) → `[{ name, removedAt, accounts: [{ name, uid, enabled }] }]`: machines taken out of the module that still hold accounts. `removedAt` is ISO.
+- `plan` and `apply` answer `{ accounts: [{ name, result: 'ok' | 'change' | 'take-over' | 'conflict' | 'refused' | 'directory', reason, actions: [{ do }] }], signIn?: [{ name, allowed, allowedNow, reason }] }`; `apply` adds `done` and `error` per account. From v0.1.340 a plan entry may carry `sessions: N` (only for a disabled account); only on the **End their open sessions** button does `apply` get that one account with `enabled: false, endSessions: true`.
 - `wanted`, version 1: `{ version, protected, managedGroups, accounts: [{ name, uid, kind, group: { name, gid }, groups, enabled, takeOver, reopen, fullName, shell, home, makeHome }] }`.
 - Version 2 adds `signInRule: 'report' | 'enforce'`, and per account `signIn` and `passwordHash` (only for outside people who may sign in).
 
@@ -115,7 +116,7 @@ All of these are absent on an older core: test `typeof coreApi.<name> === 'funct
 - With `dryRun`, `add`, `disable` and `enable` answer `{ commands: [] }` and change nothing.
 - `nodeState(name)` answers `null` for a machine that is not a compute node; `resume` lifts only that owner's drain.
 
-**`coreApi.computeNodeState(name)`, `coreApi.drainComputeNode(name, why)`, `coreApi.resumeComputeNode(name)`**: for a module that needs a compute server free. The owner of the drain is the calling module. They answer `null` when there is no job system.
+**`coreApi.computeNodeState(name)`, `coreApi.drainComputeNode(name, why)`, `coreApi.resumeComputeNode(name)`**: for a module that needs a compute server free. The owner of the drain is the calling module. They answer `null` when there is no job system. `computeNodeState` passes the job module's answer through: `null` with no job system or for a machine that is not a node; it throws if the job module cannot be asked within 30 s.
 
 ### When a user name changes: `onUsernameChange(handler)`
 

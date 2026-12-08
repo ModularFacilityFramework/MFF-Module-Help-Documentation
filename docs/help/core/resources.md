@@ -38,7 +38,7 @@ Ticking someone first looks on the machines:
 - if the account is already there, check it is the same person and choose **Take over**;
 - if not, choose **University person** and type their university number, or **Outside person** and MFF picks the number.
 
-The button beside the tick says where things stand: ready, to be done, take over?, waiting (a machine is off), conflict, failed or not checked yet. Open it to see each server. Unticking switches the account off in MFF and deletes nothing. A tick on a group or role only lists its members as "to be added": each one is still confirmed one by one.
+The button beside the tick says where things stand: ready, to be done, take over?, waiting (a machine is off), conflict, failed or not checked yet. Open it to see each server. Unticking switches the account off in MFF and deletes nothing. When a switched-off account is still signed in somewhere, its details show where, with **End their open sessions**: programs running in those sessions are stopped; jobs in the job system are not touched. A tick on a group or role only lists its members as "to be added": each one is still confirmed one by one.
 
 A user name with a Linux account can no longer be changed.
 
@@ -78,7 +78,7 @@ What the button says:
 Accounts nobody signs in to. Type a name, press **Look up**, then add it or take it over.
 
 ## Machines and settings {#machines}
-**Machines and settings** shows what each machine last said; **Check machines now** asks them again. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
+**Machines and settings** shows what each machine last said; **Check machines now** asks them again. **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
 
 ## The app's own pages {#app-pages}
 On the **Roles** list: which of MFF's own pages each role can open. This is changed under **Setup**, **Preferences**, **Access**: see [Access](core/access).
