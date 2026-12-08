@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 ## Can I run a pulldown yet? {#can-i-run}
@@ -18,6 +18,8 @@ Other versions of the protein from the same gene. Including them adds nearly ide
 
 ## Why is my tab locked? {#locked}
 A tab opens when the step before it is done. Candidates, AlphaPulldown, Modelling and Summary open once the bait is confirmed.
+
+A tab you cannot see at all has not been granted to you: an administrator grants each tab on MFF's Access page (Setup → Preferences → Access).
 
 ## Why can't I download or edit? {#read-only}
 You need write access to a project. Editing a bait needs write access to its project. The Project template is read-only. Only staff download proteomes and change the genetic databases.

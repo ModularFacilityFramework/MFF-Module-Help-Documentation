@@ -1,12 +1,12 @@
 ---
 title: Genetic databases
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 Anyone with access to this tab can look at the databases, the history and the logs. Only staff can update, check, stop or resume.
 
-This tab lists the sequence and structure databases that predictions search and shows how old they are. Staff see it; other people only when granted on Page Access (the **databases** role there gives the right to look). Others see the line "You can look at the databases, the history and the logs. Only staff can update, check, stop or resume them.", and the Actions column says "Only staff can update or check the databases."
+This tab lists the sequence and structure databases that predictions search and shows how old they are. Who sees it is granted on MFF's Access page (Setup → Preferences → Access); developers and administrators always do. Others see the line "You can look at the databases, the history and the logs. Only staff can update, check, stop or resume them.", and the Actions column says "Only staff can update or check the databases."
 
 ABCFold shows the same databases; who may look at them there is set by ABCFold's own access to its Genetic databases page, and changing them is for staff there too.
 

@@ -78,9 +78,6 @@ updated: 07/12/2026
 ## speed
 - confidence (staff): No estimate under 5 finished jobs, Low from 5 to 29, Good from 30.
 
-## page-access
-- roles (staff): Tick to let a role see a tab. Only developers and administrators can change it.
-
 ## databases
 - name: The database, what it holds and where it is in the database folder.
 - usedBy: Which step of a prediction reads it.

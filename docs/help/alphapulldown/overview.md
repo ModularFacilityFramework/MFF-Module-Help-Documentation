@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown: overview
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 AlphaPulldown screens one protein or complex of interest, the **bait**, against a list of other proteins, the **candidates**, to predict which of them may interact with it.
@@ -18,9 +18,9 @@ AlphaPulldown screens one protein or complex of interest, the **bait**, against 
 | Modelling (ABCFold) | Shortlisting folds and modelling them further | Opens once the bait is confirmed |
 | Summary | The ranked results | Opens once the bait is confirmed |
 | Setup | Your own job settings, used by your feature runs and by later steps | Yes |
-| Genetic databases | The sequence and structure databases predictions search: their age, updates and checks | Yes, for staff and granted roles |
+| Genetic databases | The sequence and structure databases predictions search: their age, updates and checks | Yes |
 
-Facility staff decide which tabs you see. A tab shown as **(locked)** opens when the step before it is done.
+An administrator grants each tab on MFF's Access page (Setup → Preferences → Access). **Candidates** is open to everyone with the module; the other tabs start closed until granted. Developers and administrators always see every tab. A tab shown as **(locked)** opens when the step before it is done.
 
 ## How to start {#start}
 1. Pick a project with the project tabs at the top, or ask for one. Projects belong to the Science module.

@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -94,7 +94,7 @@ For a proteome that is in the library, its ID card also shows each release held,
 <!-- /staff -->
 
 ## Precompute features {#precompute}
-Computes the input features (sequence search, MSA, and templates) for **every protein** of a downloaded proteome into the shared library, so that nobody has to compute them again. Press **Precompute features** in the proteome's row, or open its ID window. Only staff, and roles given this right on **Page Access**, see it.
+Computes the input features (sequence search, MSA, and templates) for **every protein** of a downloaded proteome into the shared library, so that nobody has to compute them again. Press **Precompute features** in the proteome's row, or open its ID window. Only people given **Library: precompute features** on MFF's Access page (Setup → Preferences → Access) see it; developers and administrators always do.
 
 Before you start you see how many proteins there are, how many are already done, and an **estimate** of time and disk space. A "rough guess" means nothing has been measured here yet. Choose **all proteins** or **reviewed only**. **Timing test (20 proteins)** runs 20 proteins of different lengths, to get real figures first.
 

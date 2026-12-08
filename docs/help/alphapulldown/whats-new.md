@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.84)
+- Who sees which tab is now set only in Setup → Preferences → Access (core). The AlphaPulldown Page Access tab is gone. Developers and administrators always see every tab.
 
 ## 07/12/2026 (version 0.1.82)
 - New Summary tab: the finished folds of a screen ranked, with the modelling results, flags, filters and CSV download.
