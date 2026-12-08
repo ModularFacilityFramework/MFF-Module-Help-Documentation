@@ -49,7 +49,7 @@ From v0.1.26 the folders and plates are read live from RockMaker. A user whom Cr
 
 - Left: the RockMaker folder tree with a search box. Each folder shows its number of plates (subfolders included) and its project(s): "P-0007", "P-0007 (2 of 3)" or "2 projects".
 - Right: the plates of the chosen folder and its subfolders (all plates when none is chosen), searchable over every column and sortable: barcode, name, owner, folder, created, MFF project, how linked ("Folder", "This plate", "MX request"). At most 1000 rows are drawn; search or choose a folder to see the rest.
-- Bottom: a searchable, sortable list of the projects that take plates (writable by you, not archived, not the Project template) and the buttons "Link folder", "Link selected plates", "Unlink". The last two act only on ticked plates that are in the table. The screen asks for confirmation before a folder link, before moving plates from another project and before unlinking.
+- Bottom: a searchable, sortable list of the projects that take plates (writable by you, not archived, not the Project template) and the buttons "Link folder", "Link selected plates", "Unlink". The last two act only on ticked plates that are in the table. No confirmation is asked.
 - Kept per user: chosen folder, open folders, the three searches, ticked plates, chosen project, and the sort of both tables.
 - Dates are shown `dd/MM/yyyy` through core's `coreApi.dates` (core 0.1.247 or later); on an older core the screen leaves dates blank and says so.
 

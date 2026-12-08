@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.45)
+- Plate links acts as soon as you click, without asking you to confirm.
+
 ## 08/12/2026 (version 0.1.44)
 - Setup and RockMaker users can be given as read only on MFF's Access page.
 

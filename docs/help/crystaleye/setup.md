@@ -22,7 +22,7 @@ Links RockMaker plates to MFF projects, so that they appear in the project. A pl
 5. Read the message under the buttons: it says how many plates were changed and why any were skipped.
 
 - Linking a folder does not move plates that were linked one by one or by an MX request.
-- You are asked to confirm before plates are moved from another project.
+- Link selected plates moves a plate that is already in another project, including one linked by an MX request.
 - Plates cannot be added to the Project template or to an archived project, and you need write access to each project concerned.
 - Only the first 1000 plates are listed: search or choose a folder to see the others.
 - One folder link can hold at most 5000 plates.
