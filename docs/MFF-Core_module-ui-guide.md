@@ -100,6 +100,8 @@ The page has **no title**: the tab already names it, so no big `h1` or `h2` page
 
 **Error text** uses `var(--danger)` (and only errors do).
 
+**No new tabs or windows** (user's rule, 08/12/2026, every module). Nothing opens in a new browser tab or window: no `target="_blank"`, no `window.open`, no "Open in a new tab" button. Links and buttons open in the same tab. The only exception is Desk (the remote desktop). Also build only what the user asked for: no extra features, buttons or behaviours of your own; propose them instead.
+
 **No "are you sure" popups** (user's rule, 08/12/2026, every module). When someone clicks Save, Rename, Run, Apply, Cancel or any other ordinary action, do it at once: no confirmation popup, no "are you sure". Show an error only when the server really refuses. The only exceptions, which may ask first: a permanent delete (data that cannot be recovered), and a reboot, upgrade or driver install of a machine that other people may be using. Remove any other confirmation you find.
 
 ## What not to bring in

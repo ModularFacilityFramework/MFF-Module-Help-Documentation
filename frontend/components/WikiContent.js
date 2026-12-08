@@ -27,10 +27,7 @@ function WikiContent({ coreApi, module, page, data, onLink, onWikiLink }) {
     const a = event.target.closest?.('a');
     if (!a) return;
     const target = linkFrom(a.getAttribute('href') || '');
-    if (!target) {
-      if (/^https?:/i.test(a.getAttribute('href') || '')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      return;
-    }
+    if (!target) return; // other links open in this tab (no new tabs: user's rule)
     event.preventDefault();
     if (target.help) onLink(target.help.module, target.help.page, target.help.anchor);
     else onWikiLink(target.wiki.title, target.wiki.anchor);

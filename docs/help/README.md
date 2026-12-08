@@ -91,6 +91,9 @@ When a wiki is connected, Update all writes every page here to the wiki: `docs/h
 - renaming a file moves its wiki page (with a redirect); deleting a file deletes its page;
 - facility staff add their own notes on `MFF:<Module>/<page>/Notes`, shown under the page as "At this facility". Nothing here changes them.
 
+## No new tabs
+Nothing in MFF opens in a new browser tab or window, except Desk (user's rule, 08/12/2026). Help never tells people to open something in a new tab; when a module still does, its session removes it and sends the new text.
+
 ## No "are you sure"
 MFF does not ask for confirmation of ordinary actions (user's rule, 08/12/2026): Save, Rename, Run, Apply, Cancel and the like happen on the click. Only a permanent delete, and a reboot, upgrade or driver install of a machine that other people may be using, may ask first. So help never says "you are asked to confirm" for anything else; when a module still asks, its session removes the popup and sends the new text.
 
