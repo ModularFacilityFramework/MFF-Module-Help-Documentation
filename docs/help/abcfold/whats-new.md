@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.137)
+- The report and its plots now stay inside the page; nothing opens in a new tab.
+
 ## 08/12/2026 (version 0.1.136)
 - Updating a genetic database starts as soon as you press Update, without asking first.
 
