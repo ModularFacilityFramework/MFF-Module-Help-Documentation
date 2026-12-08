@@ -10,9 +10,6 @@ Your browser blocked it. Allow pop-ups for MFF, then use the **Open Remote Deskt
 ## I cannot see "Desktop" in the menu {#no-menu}
 Your account has not been given access to Desk. Ask whoever runs MFF.
 
-## "Desktop" is in the menu but will not open {#not-allowed}
-If you see an error ending in 404, your account has not been given the remote desktop, even though the menu shows it. Ask whoever runs MFF.
-
 ## The tab says "Authentication required" {#authentication}
 The desktop sign-in has run out, or the link was used too late. Close the tab and click **Desktop** again. A sign-in also ends when you sign out of MFF or when the server restarts.
 

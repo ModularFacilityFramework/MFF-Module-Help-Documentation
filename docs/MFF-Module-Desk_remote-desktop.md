@@ -1,6 +1,6 @@
 # Desk module: Remote Desktop
 
-Module `desk` (mount `/desk`, version 0.1.27). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
+Module `desk` (mount `/desk`, version 0.1.28). It gives a Remote Desktop session through an existing Apache Guacamole, without the user ever seeing Guacamole's login. It is private: see "Who may use it".
 
 ## What the user sees
 One left-hand menu entry, "Desktop" (`registerMenuPage`, path `/desk`). It is the only way in: there is no Dashboard tab. Core orders menu entries alphabetically by label (`docs/MFF-Core_module-core-api.md`, "Dashboard tab order").
@@ -55,12 +55,12 @@ The steps, in order:
 - Passwords and tokens in log lines are masked.
 
 ## Who may use it
-Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Configuration") can use it. Such an account also needs core's access to Desk: developers and administrators always have it, anyone else is granted it on core's Access page. Desk has no role check of its own (0.1.27).
+Only the accounts on Desk's own list of allowed users (`ALLOWED_USERS`, see "Configuration") can see or use it. This is the one exception to core's access rule: developers and administrators not on the list are refused too, and grants on core's Access page are ignored for Desk. Desk has no role check of its own.
 
 - Every Desk route, `/proxy` and the WebSocket tunnel answer `404` to every other account, developers and administrators included.
 - "View as" and background or delegated calls from other modules are refused too. "View as" gets `404`.
-- Desk also registers its list with `coreApi.registerAccessRestriction`, which mff-core 0.1.323 deprecates. On mff-core 0.1.234 to 0.1.322, every account not on the list gets no "Desktop" menu entry, and a `404`. From 0.1.323 core no longer applies the list to developers, administrators or `SUPERUSER_ROLE`: they see the "Desktop" entry, but Desk's own check still answers `404`, so they cannot open the remote desktop. Core's rule is that developers and administrators always have access; whether Desk drops its own list is not decided yet.
-- On an older core those accounts still see the menu entry; Desk still refuses them itself.
+- The manifest has `"private": true`, and Desk registers its list with `coreApi.registerAccessRestriction`. On mff-core 0.1.325 or later, every account not on the list (developers, administrators and `SUPERUSER_ROLE` included) gets no "Desktop" menu entry, no page and a `404` from the API. Core honours the flag for Desk only.
+- On mff-core 0.1.234 to 0.1.322 the registration alone does the same. On 0.1.323, 0.1.324 and cores older than 0.1.234, some unlisted accounts still see the menu entry; Desk's own check still refuses them.
 
 **Limitations:**
 - Developers and administrators still see Desk under Preferences → Modules and Access, marked with a warning, and can update or remove it.
@@ -115,7 +115,7 @@ More optional keys, all `MODULE_DESK_*`:
 - If the database cannot be used, the page says so and keeps settings and history in memory until the restart.
 
 ## Verification status
-Versions 0.1.18 to 0.1.27 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
+Versions 0.1.18 to 0.1.28 have been run only against stand-ins: a mock core, a fake Guacamole, a scratch MariaDB and, for the page, a simulated browser with a mock coreApi. They have not been run on a real core, with a real Guacamole desktop session or in a real browser. The date rewriting has not been checked against real log files.
 
 ## Setup outside the module
 - A running Guacamole (guacd and the web app), reachable from the backend.

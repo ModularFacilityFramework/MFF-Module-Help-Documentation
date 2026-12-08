@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: staff
-updated: 04/12/2026
+updated: 08/12/2026
 ---
+
+## 08/12/2026 (version 0.1.28)
+- Desk is hidden from every account that has not been given access, administrators and developers included.
 
 ## 04/12/2026 (version 0.1.25)
 - Help is built in: a Help tab, "?" buttons by headings and tips on fields and column names.
