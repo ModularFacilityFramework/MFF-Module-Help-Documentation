@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.43)
+- When a user is renamed in MFF, CrystalEye's records follow the new name.
+
 ## 08/12/2026 (version 0.1.42)
 - Who can open CrystalEye's pages is now set on MFF's Access page; CrystalEye's own Page Access tab is gone. Plates is open to everyone who has CrystalEye unless an administrator limits it. Setup and RockMaker users are for administrators and developers until granted to others.
 

@@ -43,6 +43,8 @@ Shown only to people given the RockMaker users page. CrystalEye may still refuse
 
 A person with no match sees no plates.
 
+If someone's MFF user name is changed and it used to be the same as their RockMaker user name, type their RockMaker user name here, or they will see no plates.
+
 ## If something goes wrong {#problems}
 - **You may not change the scoring setup**: ask a facility manager or administrator.
 - **The saved setup could not be read**: the built-in one is used; saving replaces the unreadable one.
