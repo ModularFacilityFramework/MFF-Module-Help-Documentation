@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.82)
+- Doppio runs inside MFF only. **Open Doppio in a new tab** is gone, and Doppio can no longer open new tabs or windows.
+
 ## 08/12/2026 (version 0.1.81)
 - **Stop Doppio** stops straight away, without asking you to confirm.
 

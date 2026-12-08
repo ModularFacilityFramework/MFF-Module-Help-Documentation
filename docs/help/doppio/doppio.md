@@ -32,9 +32,7 @@ Closing the page or signing out of MFF does not stop Doppio.
 - Moorhen, Doppio's 3D viewer, does not work here yet.
 - Some job reports may appear without all their pictures or data.
 - Dates are shown as day/month/year. Downloaded files and some job reports keep dates as the programs wrote them.
-
-## Opening Doppio in its own tab {#new-tab}
-**Open Doppio in a new tab** gives Doppio a whole browser tab. If that tab stops answering, for example after a long pause or after you signed out, go back to the Doppio page in MFF and open it again.
+- Links and buttons inside Doppio that would open a new tab or window do nothing here. This includes some report, documentation and download buttons.
 
 ## When Doppio stops by itself {#stopping}
 - After a long time without use: 12 hours, unless the facility has chosen another time. It is not stopped while a job it started on the server is still running.

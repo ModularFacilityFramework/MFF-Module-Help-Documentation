@@ -12,7 +12,6 @@ updated: 08/12/2026
 - start: Starts your own Doppio on the server. This can take a minute or two.
 - stop: Stops your Doppio. Jobs it has already started keep running.
 - reload: Loads Doppio's screen again. Anything typed in Doppio and not saved is lost.
-- new_tab: Opens your Doppio in a browser tab of its own.
 - started: When this Doppio was started.
 - ended: When your last Doppio stopped.
 - idle_stop (staff): How long Doppio may be unused before it is stopped. It is not stopped while a job it started on the server is still running.
