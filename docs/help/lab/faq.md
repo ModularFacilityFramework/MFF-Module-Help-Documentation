@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## How do I check an item back in? {#check-in}
@@ -32,3 +32,6 @@ They need both the Lab module and at least one Lab tab, given by an administrato
 ## Files or Cloud browse say they have not been set up. {#folders}
 An administrator has to set Lab's two file folders in the server's settings and restart the app's server.
 <!-- /staff -->
+
+## Why can't I see the Add or Edit buttons? {#read-only}
+You have read access to that tab. Ask facility staff if you need to make changes.

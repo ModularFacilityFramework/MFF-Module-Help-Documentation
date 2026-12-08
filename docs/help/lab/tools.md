@@ -1,10 +1,13 @@
 ---
 title: Tools
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, an add button and a form. Only the name is required, and a barcode can belong to one item only.
+
+## With read access {#read-only}
+Choose **View** on a line to see all of an item's details, including notes; **Close** shuts them. Adding and changing buttons are not shown.
 
 ## The buttons on a line {#actions}
 - **Edit**: change the item.

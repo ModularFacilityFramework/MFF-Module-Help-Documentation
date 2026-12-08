@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.22)
+- A Lab tab can now be given as read only: you can look and download, but not add, change or delete.
+
 ## 04/12/2026 (version 0.1.17)
 - **Equipment** works: the register, with manual and SOP files and a browser for shared files.
 - **Tools** works: X-ray PUCKs, CryoEM PUCKs, PUCK shelves and dry shippers.

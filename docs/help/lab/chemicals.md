@@ -1,13 +1,16 @@
 ---
 title: Chemicals
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 A chemical is a substance (one for each CAS number). Each bottle of it has its own line, with supplier, catalogue number, location, lot, expiry date and quantity. An expiry date in the past is shown in the warning colour.
 
 ## Find and open {#list}
 Type in **Search by name, CAS, supplier…**. Click a short name to see storage, structure codes, GHS hazards, notes on that bottle and links to the supplier and PubChem.
+
+## With read access {#read-only}
+Click a short name to see all the details of the chemical and that bottle. Adding and editing buttons are not shown.
 
 ## Add a chemical {#add}
 **+ Add chemical** has four steps. The form is kept if you leave the page or reload.
