@@ -100,7 +100,7 @@ The page has **no title**: the tab already names it, so no big `h1` or `h2` page
 
 **Error text** uses `var(--danger)` (and only errors do).
 
-**No "are you sure" popups** (user's rule, 08/12/2026, every module). When someone clicks Save, Rename, Run, Apply, Cancel or any other ordinary action, do it at once: no confirmation popup, no "are you sure". Show an error only when the server really refuses. The one exception is a permanent delete (data that cannot be recovered), which may ask first. Remove any other confirmation you find.
+**No "are you sure" popups** (user's rule, 08/12/2026, every module). When someone clicks Save, Rename, Run, Apply, Cancel or any other ordinary action, do it at once: no confirmation popup, no "are you sure". Show an error only when the server really refuses. The only exceptions, which may ask first: a permanent delete (data that cannot be recovered), and a reboot, upgrade or driver install of a machine that other people may be using. Remove any other confirmation you find.
 
 ## What not to bring in
 

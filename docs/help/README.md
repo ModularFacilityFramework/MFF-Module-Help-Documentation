@@ -92,7 +92,7 @@ When a wiki is connected, Update all writes every page here to the wiki: `docs/h
 - facility staff add their own notes on `MFF:<Module>/<page>/Notes`, shown under the page as "At this facility". Nothing here changes them.
 
 ## No "are you sure"
-MFF does not ask for confirmation of ordinary actions (user's rule, 08/12/2026): Save, Rename, Run, Apply, Cancel and the like happen on the click. Only a permanent delete may ask first. So help never says "you are asked to confirm" for anything else; when a module still asks, its session removes the popup and sends the new text.
+MFF does not ask for confirmation of ordinary actions (user's rule, 08/12/2026): Save, Rename, Run, Apply, Cancel and the like happen on the click. Only a permanent delete, and a reboot, upgrade or driver install of a machine that other people may be using, may ask first. So help never says "you are asked to confirm" for anything else; when a module still asks, its session removes the popup and sends the new text.
 
 ## Dates
 Every date a user reads is day month year (`dd/MM/yyyy`, `dd/MM/yyyy HH:mm` or `dd MMM yyyy`).
