@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.44)
+- Setup and RockMaker users can be given as read only on MFF's Access page.
+
 ## 08/12/2026 (version 0.1.43)
 - When a user is renamed in MFF, CrystalEye's records follow the new name.
 

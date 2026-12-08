@@ -6,6 +6,8 @@ updated: 08/12/2026
 
 For people given the Setup page on MFF's Access page. It has three pages: **Plate links**, **Scoring** and **RockMaker users**.
 
+With read access only, you can look at these pages but not change anything: Plate links says "You can see the plate links but not change them.", Scoring has no Save buttons, and RockMaker users says "You can see this page but not change it."
+
 ## Plate links {#plate-links}
 Links RockMaker plates to MFF projects, so that they appear in the project. A plate is in one project at a time. This page does not follow the project chosen at the top.
 
@@ -26,7 +28,7 @@ Links RockMaker plates to MFF projects, so that they appear in the project. A pl
 - One folder link can hold at most 5000 plates.
 
 ## Scoring {#scoring}
-One scoring setup, shared by everyone and by the CrystalEye desktop program. Facility managers and administrators may change it. Others see it read-only, without the Save buttons.
+One scoring setup, shared by everyone and by the CrystalEye desktop program. Changing it needs write access to Setup on MFF's Access page, and CrystalEye allowing you (facility managers and administrators). Others see it read-only, without the Save buttons.
 
 - **Score list**: a description and colour for each score 0 to 9. These colours mark single scores; the plate map colours are fixed.
 - **Colour threshold**: drops below this value are not coloured on the plate map.
