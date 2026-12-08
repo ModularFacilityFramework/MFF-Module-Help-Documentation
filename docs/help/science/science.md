@@ -1,7 +1,7 @@
 ---
 title: Science
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Proteins, complexes & ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
@@ -100,7 +100,7 @@ People who approve projects see **Requests to decide**, and a count on the tab.
 
 <!-- staff -->
 ## For staff {#for-staff}
-- Who may approve requests is set in core under Preferences, Access: the page "Approve project requests". Administrators and developers always may.
+- Who may approve requests is set on core's Access page: the page "Approve project requests". Administrators and developers always may.
 - Administrators and developers have full access to every project. Facility managers and facility staff have the access they are given, like everyone else, but can create projects without asking.
 - An administrator or developer can make one project they own, shared with nobody, their **ALL place**: Overview tab, **Make this my ALL place**. It is renamed "ALL", shown without its number, and cannot be shared, handed over, archived or deleted while it is an ALL place.
 - On the Project template, the Sharing tab also offers **Everyone**, to let every user read or write it.
