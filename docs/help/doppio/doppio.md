@@ -42,7 +42,7 @@ Closing the page or signing out of MFF does not stop Doppio.
 Press **Start Doppio** to start it again.
 
 ## When MFF is updated {#updates}
-While Doppio is shown, MFF does not reload the page by itself. It shows a notice with **Reload now** instead. Save your work in Doppio before you press it.
+While Doppio is shown, MFF does not reload the page after an update, so your work in Doppio is not lost. The page reloads by itself once Doppio is no longer shown, for example when you go to another page.
 
 ## If something goes wrong {#problems}
 - "Doppio cannot be started or opened on this server yet", or a message that Doppio is not set up: tell facility staff.
