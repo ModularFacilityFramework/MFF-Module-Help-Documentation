@@ -1,7 +1,7 @@
 ---
 title: Spending
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 ## What it is for {#spending}
@@ -17,7 +17,7 @@ The usual order of work is:
 Costing items on this tab are the **Non-Salary** items of the year's Costing Model.
 
 ## Requisitions {#spending-requisitions}
-**Import PDF:** choose the requisition PDF and any attachments (up to 10 files, 30 MB each), then click **Import**. The REQ goes into the financial year of its date of request. If that REQ is already there you can **Replace existing** or **Only add the files**.
+**Import PDF:** choose the requisition PDF and any attachments (up to 10 files, 30 MB each), then click **Import**. The REQ goes into the financial year of its date of request. If that REQ is already there you can **Replace existing** or **Only add the files**. Replacing removes the old items and anything entered on the old one.
 
 **Email inbox** lists requisitions waiting there. Choose what to do with each and click **Process**.
 
@@ -44,7 +44,7 @@ A rule says: when a field (name, company, PO or cost element) matches a text, se
 Rules run in their **Order** number; if several match, the later one wins. Capital letters make no difference. Reconciled transactions are never changed.
 
 ## Reconcile {#spending-reconcile}
-- **Open POs:** the button is off until every transaction of the PO has a costing item and a service. Click **Reconcile**, pick the requisition (or none), add a note and confirm. A number in square brackets before a requisition shows how well it matches, from its amount and date; check it yourself.
+- **Open POs:** the button is off until every transaction of the PO has a costing item and a service. Click **Reconcile**, pick the requisition (or none), add a note and click **Reconcile**. A number in square brackets before a requisition shows how well it matches, from its amount and date; check it yourself.
 - **Transactions without a PO:** tick the ones that belong together, then click **Reconcile selected**.
 - **Reconciled:** click a PO to see its transactions. **Change REQ** links a different requisition. **Undo** opens the transactions again.
 

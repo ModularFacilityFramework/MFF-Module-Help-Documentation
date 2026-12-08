@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.59)
+- No more "are you sure" questions: freezing, applying rules, splitting, replacing and undoing happen as soon as you click. Only deleting still asks.
+
 ## 08/12/2026 (version 0.1.56)
 - A tab can be given as read only: you see it, without the buttons that change it.
 

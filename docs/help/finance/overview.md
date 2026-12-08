@@ -51,5 +51,6 @@ Developers can do everything an administrator can.
 - **Your place is remembered.** The year, tab, filters, search text and most half-filled forms are still there when you come back or reload.
 - **Cancel** or **x** on an add or edit form throws away what you typed in it. Notes typed in a requisition window are kept until you save them.
 - **Sorting:** the two small buttons in a column heading sort it up or down. Click the active one again to return to the usual order. Total lines stay at the bottom.
+- **Buttons act at once.** There is no "are you sure" question, except before something is deleted.
 - **Dates** are always day, month, year (dd/mm/yyyy). Type them or use the calendar. A date that does not exist is marked red and cannot be saved.
 - **Focus mode:** press **F**, or use the button in the page header, to give the page more room.
