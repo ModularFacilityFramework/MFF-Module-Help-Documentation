@@ -4,6 +4,11 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.124)
+<!-- staff -->
+- Staff: renaming the user who is copied on export e-mails is refused, with the reason, until that setting is cleared.
+<!-- /staff -->
+
 ## 08/12/2026 (version 0.1.123)
 - Access to every CryoEM tab, Sample included, is now given on MFF's Access page. The module's own Page Access tab is gone. Anyone who saw Sample through it needs the Sample right given there.
 

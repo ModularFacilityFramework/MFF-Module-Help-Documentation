@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
@@ -60,3 +60,8 @@ Where the AI chat is installed it can queue one cryoSPARC job at a time for you,
 
 ## Can the AI chat tell which microscope my data came from? {#ai-microscope}
 It reads what the data's own files say and tells you what it found. It does not guess.
+
+<!-- staff -->
+## Why can I not change this user name? {#rename-refused}
+CryoEM copies its export e-mails to that user name (setting EXPORT_MAIL_COPY). Clear the setting, change the name, then set the new one. After a rename, the person is matched to their cryoSPARC account by the new user name, or else by e-mail address.
+<!-- /staff -->
