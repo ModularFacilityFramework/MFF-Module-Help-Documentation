@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.39)
+- In Settings, accepting a blocked machine's new security key now happens as soon as you press Accept, with no extra confirmation window.
+
 ## 08/12/2026 (version 0.1.38)
 - Where the facility has set it up, **Join fleet** also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account.
 - After this update, machines show an older copy of Fleet's software until **Join fleet** is pressed again on each.
