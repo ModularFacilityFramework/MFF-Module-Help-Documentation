@@ -275,7 +275,7 @@ function createReader({ pool, wiki, getConfig }) {
 
   return {
     start, refresh, refreshTitles, status: () => ({ ...status }), size: () => pages.size,
-    get, helpPage, taggedFor, partsFor, shownTitle, updated, isStaffPage, isHelp, isNotes, isDeveloper, index, page, search
+    get, byPageId: id => [...pages.values()].find(p => p.pageId === Number(id)) || null, helpPage, taggedFor, partsFor, shownTitle, updated, isStaffPage, isHelp, isNotes, isDeveloper, index, page, search
   };
 }
 

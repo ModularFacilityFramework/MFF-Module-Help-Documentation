@@ -1,5 +1,5 @@
 // CryoEM reference. Reading needs the "cryoem" page on core's Access page;
-// adding, changing and deleting need "write" as well.
+// adding, changing and deleting need "cryoemedit" as well.
 const express = require('express');
 const cryoem = require('../lib/cryoem');
 
@@ -7,7 +7,7 @@ module.exports = function buildRouter(coreApi) {
   const router = express.Router();
   const { pool, authenticateToken, tags } = coreApi;
   const maySee = [authenticateToken, coreApi.requirePage('cryoem')];
-  const mayWrite = [...maySee, coreApi.requirePage('write')];
+  const mayWrite = [...maySee, coreApi.requirePage('cryoemedit')];
 
   const handle = fn => async (req, res) => {
     try {

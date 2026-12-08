@@ -1,7 +1,7 @@
 ---
 title: CryoEM reference
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 Reference numbers for cryoEM data collection, typed in by staff. Nothing here is calculated. Press a section title to fold or unfold it.
@@ -9,7 +9,7 @@ Reference numbers for cryoEM data collection, typed in by staff. Nothing here is
 ## Magnification reference {#magnifications}
 One block for each magnification, with one line for each hole size: shots and movies per hour at the centre and at the sides.
 
-To add or change one (people who can write):
+To add or change one (people given **CryoEM reference: change** on MFF's Access page):
 1. Press **Add magnification**, or **Edit** on its block.
 2. Fill in the magnification (in thousands), pixel size (Å), field of view (nm²) and total dose (e/Å²). A tag is optional.
 3. For each hole size, fill in all five boxes. **Add hole size** adds a row, **Remove** takes one out; an empty row is ignored. 0 is allowed.

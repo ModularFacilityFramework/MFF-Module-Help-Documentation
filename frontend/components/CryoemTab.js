@@ -14,9 +14,9 @@ const NoHelp = () => null;
 function CryoemTab({ coreApi }) {
   const { usePageState, useModuleAccess } = coreApi;
   const HelpIcon = coreApi.ui.HelpIcon || NoHelp;
-  // The server accepts changes only with the "write" page, so offer them only then.
+  // The server accepts changes only with the "cryoemedit" page, so offer them only then.
   const { pages } = useModuleAccess('help');
-  const canWrite = pages === null || pages.includes('write');
+  const canWrite = pages === null || pages.includes('cryoemedit');
   const [closed, setClosed] = usePageState('help.cryoem.closed', [], isClosed);
 
   return (

@@ -16,23 +16,24 @@ Three values in core's one `App_backend/.env` (written by whoever runs the deplo
 
 Restart core's backend after changing them. The server needs `pandoc` (3.x) and `git`; the module folder must be a git checkout.
 
-The service account needs the grants to read, edit, create, move (with subpages), delete and protect pages, and to edit protected pages (`editprotected`). The `MFF:` namespace needs subpages on. The module deletes and moves only the pages it wrote (below); the editor in MFF offers no delete, move or upload.
+The service account needs the grants to read, edit, create, move (with subpages), delete and protect pages (protect only to unlock the pages older versions locked). The `MFF:` namespace needs subpages on. The module deletes and moves only the pages it wrote (below); the editor in MFF offers no delete, move or upload.
 
 ## The writer (Update all and "Write again")
 
 `coreApi.registerUpdateStep` runs it once the module's new code runs after Install, Update or Update all. People with the page `wiki` can run it again with **Write again** (the Wiki tab). One run at a time.
 
 - **Which files:** every `docs/<file>.md` → `MFF:Developer/<file>` (category `Staff only`); `docs/help/README.md` → `MFF:Developer/User-help-writing-guide`; every `docs/help/<module>/<page>.md` except `tips.md` → `MFF:<Module>/<page>` (the module id with a capital first letter; underscores are spaces on the wiki).
-- **What it writes:** it keeps `help_wiki_owned` (file, title, hash of the source and converter version). A file whose hash is unchanged is skipped. A new file is created with `createonly` and then protected (edit and move: administrators). If a page with that title already exists, it is taken over only when it carries the writer's own mark for the same file (`<div class="mff-meta" data-source="<file>">`: written by another MFF, or before the list was lost), and protected if it is not; otherwise the file fails with a message and nothing is overwritten. A file no longer present deletes its page. A file renamed since the last commit written (`git diff -M`) moves its page with a redirect and its subpages (so its `/Notes` page moves too).
+- **What it writes:** it keeps `help_wiki_owned` (file, title, hash of the source and converter version, and `written_revid`, the revision it saved last). A file whose hash is unchanged is skipped. A new file is created with `createonly`. If a page with that title already exists, it is taken over only when it carries the writer's own mark for the same file (`<div class="mff-meta" data-source="<file>">`: written by another MFF, or before the list was lost); otherwise the file fails with a message and nothing is overwritten. No page is protected; pages protected by versions before 0.1.609 are unprotected (`edit=all|move=all`) on the next run. A file no longer present deletes its page. A file renamed since the last commit written (`git diff -M`) moves its page with a redirect and its subpages (so its `/Notes` page moves too).
+- **A person's edit is never lost:** each run reads the latest revision of every page on the list (50 titles per query). When it is not `written_revid` (or, for a row written before 0.1.609 with no `written_revid`, when it is not the service account's own outside MFF's editor), the page was edited by a person, on the wiki or through MFF's editor: it is not updated, moved or deleted. It is listed in `last_run.edited` (`file, title, revid, at, by, fileGone`) and on the Wiki tab as "Edited on the wiki, differs from the docs". It becomes MFF's again when the converted file equals the page's text (the change was brought into `docs/`), or when someone with the page `wiki` presses **Write the docs over it** (`POST /help/wiki/write-again { file }`).
 - **Never written:** pages not on that list, `/Notes` pages, facility pages.
 - **Edit summary:** `MFF docs <short hash> <commit subject>`, marked as a bot edit.
 - **Result:** saved in `help_wiki_state` (`last_run`, and `last_commit` when nothing failed); returned to core as `{ message, failed: [{ item, error }] }`. The first run writes every file (about 250 pages, a few minutes).
-- **Articles of "Write articles":** each run also moves the articles not moved yet to `MFF:Facility/<title>` (categories: `Procedures` or `Policies`, `MFF module <id>` per module, `MFF module core` when none, `Staff only` for staff articles; staff blocks stay staff blocks). The row keeps the title in `help_articles.wiki_title`. With a wiki, the tab is hidden.
+- **Articles:** the facility wiki is the only place for articles. "Write articles" and its tables were removed in 0.1.609; at start-up the module drops `help_articles` and `help_article_modules` if they are still there and empty (a non-empty one is left and logged).
 
 ### Conversion
 
 `pandoc -f markdown-auto_identifiers-raw_html-smart+lists_without_preceding_blankline -t mediawiki`, then:
-- the front matter is read, not converted: title, `updated` and audience go into a hidden `<div class="mff-meta" data-...>`; a visible "written by MFF, do not edit" notice follows;
+- the front matter is read, not converted: title, `updated` and audience go into a hidden `<div class="mff-meta" data-...>`; a visible "written by MFF; a change made here is kept" notice follows;
 - `{#anchor}` headings keep their anchor as `<span id="anchor">` inside the heading;
 - `<!-- staff -->` blocks become `<div class="mff-staff">`;
 - links `module/page#anchor` and `<file>.md#anchor` become wiki links to the matching titles;
@@ -59,7 +60,7 @@ For people with the page `editwiki` ("Edit wiki") on core's Access page (no role
 
 - Saves go through the service account with the summary `<First Last> (<username>) via MFF: <what changed>`, and are recorded in `help_wiki_edits` (shown on the Wiki tab).
 - A save is refused (`409`, the person's text kept, the current text shown) if the page changed, was created or was deleted since it was opened. The wiki does not count an edit by the same account as a conflict, and every MFF save is the same account, so the module compares the page's latest revision time with the one opened, and saves to one page one at a time; `basetimestamp` and `starttimestamp` are sent too, for edits made on the wiki itself.
-- Editable: main-namespace pages, `MFF:Facility/...`, and the `/Notes` page of a help page or developer doc. Locked: every page the writer owns, everything else under `MFF:`, and other namespaces.
+- Editable: every page, including those the writer owns (see "A person's edit is never lost"). Refused: the `MediaWiki:` namespace and titles ending in `.js`, `.css` or `.json` (the wiki's own settings and scripts).
 - The tick boxes add or remove `[[Category:Staff only]]` and `[[Category:MFF module <id>]]`.
 
 ## Routes
@@ -68,14 +69,16 @@ For people with the page `editwiki` ("Edit wiki") on core's Access page (no role
 |---|---|---|
 | `GET /help/wiki/status` | module users | `{ enabled, reachable, lastRefresh, pages, wikiPage, mayEdit, mayWrite, writes }`; with the page `wiki` also `error` and `writer` (`running`, `last`, `lastFailure`, `lastCommit`) |
 | `GET /help/wiki/index` | module users | `{ developer: [{ title, name }], facility: [{ category, pages }] }` for that person |
-| `GET /help/wiki/page?title=` | module users | a facility or developer page: `{ title, name, updated, staff, categories, modules, generated, locked, parts }` |
+| `GET /help/wiki/page?title=` | module users | a facility or developer page: `{ title, name, updated, staff, categories, modules, generated, parts }` |
+| `GET /help/wiki/title?pageid=` | module users | `{ title }` of a page core shows as `article-<page id>`, if that person may read it (for **Edit this page**) |
 | `GET /help/wiki/search?q=` | module users | `{ results: [{ title, name, heading, anchor, snippet }] }` (at most 100) |
 | `GET /help/wiki/edit?title=`, `POST /help/wiki/preview`, `POST /help/wiki/save` | page `editwiki` | the editor |
-| `POST /help/wiki/write-again` | page `wiki` | starts the writer; `202`, or `409` while it runs |
+| `POST /help/wiki/write-again` | page `wiki` | starts the writer; `202`, or `409` while it runs. Body `{ file }` (optional): also write that doc file over a person's edit |
+| `GET /help/modules` | module users | the parts of MFF this user has, `[{ id, label }]`, with `core` first |
 | `GET /help/wiki/edits` | page `wiki` | the edits saved through MFF |
 
 All answer `404` while no wiki is set up, except `status`.
 
 ## Tables
 
-`help_wiki_owned`, `help_wiki_state`, `help_wiki_pages` (the copy; safe to empty, it is read again), `help_wiki_edits`, and the column `help_articles.wiki_title`. See `backend/db/schema.sql`.
+`help_wiki_owned`, `help_wiki_state`, `help_wiki_pages` (the copy; safe to empty, it is read again) and `help_wiki_edits`. See `backend/db/schema.sql`.

@@ -5,8 +5,8 @@ const express = require('express');
 const manifest = require('../module.manifest.json');
 const createModulePool = require('./config/database');
 const registerHelpProvider = require('./lib/helpProvider');
-const buildArticleRouter = require('./routes/articleRoutes');
 const buildFeedbackRouter = require('./routes/feedbackRoutes');
+const buildModulesRouter = require('./routes/modulesRoutes');
 const buildCryoemRouter = require('./routes/cryoemRoutes');
 const buildWikiRouter = require('./routes/wikiRoutes');
 const { createClient } = require('./lib/wiki/client');
@@ -14,7 +14,25 @@ const { createReader } = require('./lib/wiki/reader');
 const { createWriter, describe } = require('./lib/wiki/writer');
 const { createEditor } = require('./lib/wiki/editor');
 const { createSource } = require('./lib/wiki/source');
-const { moveArticlesStep } = require('./lib/wiki/articles');
+
+// "Write articles" is gone: articles live on the wiki only. Its two tables are
+// no longer in schema.sql; drop them here once, but only while they are empty.
+async function dropOldArticleTables(pool) {
+  try {
+    const found = await pool.query("SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'help_articles'");
+    if (!Number(found[0].n)) return;
+    const rows = await pool.query('SELECT COUNT(*) AS n FROM help_articles');
+    if (Number(rows[0].n)) {
+      console.warn(`help: help_articles still has ${rows[0].n} rows; it is left in place and no longer used.`);
+      return;
+    }
+    await pool.query('DROP TABLE IF EXISTS help_article_modules');
+    await pool.query('DROP TABLE IF EXISTS help_articles');
+    console.log('help: dropped the empty tables of "Write articles".');
+  } catch (err) {
+    console.warn('help: could not drop the old article tables:', err.message);
+  }
+}
 
 module.exports = function register(coreApi) {
   // backend/index.js shadows coreApi.pool with this module's own pool.
@@ -30,12 +48,12 @@ module.exports = function register(coreApi) {
     pool,
     wiki,
     getConfig,
-    onWritten: titles => reader.refreshTitles(titles),
-    extraSteps: [moveArticlesStep({ pool, wiki })]
+    onWritten: titles => reader.refreshTitles(titles)
   });
   const editor = createEditor({ pool, wiki, reader });
   const source = createSource({ wiki, reader, dates: coreApi.dates });
   reader.start();
+  dropOldArticleTables(pool);
 
   // Update all (and Install / Update) writes the docs to the wiki once this
   // module's new code is running.
@@ -43,9 +61,9 @@ module.exports = function register(coreApi) {
     coreApi.registerUpdateStep(async ({ log = () => {} } = {}) => describe(await writer.run({ reason: 'update', log })));
   }
 
-  registerHelpProvider(coreApi, moduleApi, { wiki, source });
+  registerHelpProvider(coreApi, moduleApi, { source });
   const router = express.Router();
-  router.use(buildArticleRouter(moduleApi));
+  router.use(buildModulesRouter(moduleApi));
   router.use(buildFeedbackRouter(moduleApi));
   router.use(buildCryoemRouter(moduleApi));
   router.use(buildWikiRouter(moduleApi, { wiki, reader, writer, editor }));

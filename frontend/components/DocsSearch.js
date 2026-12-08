@@ -1,8 +1,7 @@
-// Search results: core's help pages (by section), and the facility's articles
-// (without a wiki) or the facility wiki's pages (with one).
+// Search results: core's help pages (by section, with the wiki's articles
+// tagged for a module), and the facility wiki's pages (with a wiki).
 import React, { useEffect, useState } from 'react';
 import { wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, linkButtonStyle, mutedStyle, ErrorText, errorMessage } from './ui';
-import { articleId } from './docs';
 
 function Results({ coreApi, rows, moduleLabel, onOpen }) {
   const { useSortedRows } = coreApi;
@@ -52,15 +51,11 @@ function DocsSearch({ coreApi, query, moduleLabel, onOpen, wikiMode }) {
       Promise.all([
         // An older core has no help search.
         api.get('/user-help/_search', { params: { q: query } }).then(res => res.data.results).catch(() => []),
-        wikiMode
-          ? api.get('/help/wiki/search', { params: { q: query } }).then(res => res.data.results)
-          : api.get('/help/articles', { params: { q: query } }).then(res => res.data)
+        wikiMode ? api.get('/help/wiki/search', { params: { q: query } }).then(res => res.data.results) : Promise.resolve([])
       ]).then(([pages, found]) => live && setRows([
-        // With a wiki, articles are wiki pages tagged for a module: core finds them.
-        ...pages.filter(r => wikiMode || articleId(r.page) === null),
-        ...(wikiMode
-          ? found.map(w => ({ wiki: w.title, where: wikiWhere(w.title), title: w.name, heading: w.heading, anchor: w.anchor, snippet: w.snippet }))
-          : found.map(a => ({ module: a.modules[0] || 'core', page: `article-${a.id}`, title: a.title, heading: '', snippet: '' })))
+        // Articles are wiki pages tagged for a module: core finds them too.
+        ...pages,
+        ...found.map(w => ({ wiki: w.title, where: wikiWhere(w.title), title: w.name, heading: w.heading, anchor: w.anchor, snippet: w.snippet }))
       ])).catch(err => live && setError(errorMessage(err)));
     }, 300);
     return () => { live = false; clearTimeout(wait); };

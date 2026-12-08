@@ -17,9 +17,8 @@ const categoryStyle = { ...moduleStyle, fontWeight: 'normal' };
 export const DEVELOPER_GROUP = 'wiki:developer';
 export const categoryGroup = name => `wiki:category:${name}`;
 
-// `articles`: this module's own articles (no wiki); `wikiIndex`: the wiki's
-// contents ({ developer, facility }) or null.
-function DocsTree({ coreApi, modules, articles, wikiIndex, current, open, onToggle, onOpen }) {
+// `wikiIndex`: the wiki's contents ({ developer, facility }) or null.
+function DocsTree({ coreApi, modules, wikiIndex, current, open, onToggle, onOpen }) {
   const { api } = coreApi;
   const [pages, setPages] = useState({}); // module id -> its help pages
 
@@ -61,12 +60,8 @@ function DocsTree({ coreApi, modules, articles, wikiIndex, current, open, onTogg
       {modules.map(({ id, label }) => group(id, label, moduleStyle, () => {
         const all = pages[id] || [];
         const own = all.filter(p => articleId(p.page) === null);
-        // Articles: with a wiki, the facility pages tagged for this module (from
-        // core); without, this module's own. An article with no module is general.
-        const about = wikiIndex
-          ? all.filter(p => articleId(p.page) !== null).map(p => ({ page: p.page, title: p.title }))
-          : articles.filter(a => a.modules.includes(id) || (id === 'core' && a.modules.length === 0))
-            .map(a => ({ page: `article-${a.id}`, title: a.title }));
+        // Articles: the facility's wiki pages tagged for this module (from core).
+        const about = all.filter(p => articleId(p.page) !== null).map(p => ({ page: p.page, title: p.title }));
         return (
           <>
             {!pages[id] && <div style={groupStyle}>Loading...</div>}

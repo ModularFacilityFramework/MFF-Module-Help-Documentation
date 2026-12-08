@@ -1,10 +1,10 @@
 ---
 title: Help & documentation
 audience: all
-updated: 07/12/2026
+updated: 08/12/2026
 ---
 
-The facility's documentation, at full page: the help pages of every part of MFF you use, and the facility's articles, such as procedures and policies. Once the facility wiki is connected, all of it comes from the wiki, and staff can edit the wiki here.
+The facility's documentation, at full page: the help pages of every part of MFF you use, and the facility's articles, such as procedures and policies. Once the facility wiki is connected, all of it comes from the wiki, and people given **Edit wiki** can change any page of it here.
 
 ## How to open it {#open}
 - Use the **Help & documentation** entry in the left-hand menu, or the **Help & documentation** tab on the Dashboard.

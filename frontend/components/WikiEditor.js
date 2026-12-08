@@ -72,7 +72,7 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
   }, [api, state.title, state.loaded, state.isNew]);
 
   useEffect(() => {
-    api.get('/help/article-modules').then(res => setModules(res.data)).catch(() => {});
+    api.get('/help/modules').then(res => setModules(res.data)).catch(() => {});
   }, [api]);
 
   function change(next) {

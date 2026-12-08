@@ -4,8 +4,8 @@
 // the writer's report is set on core's Access page only: the pages "editwiki"
 // and "wiki". Nothing is saved while viewing as someone else.
 const express = require('express');
-const { isStaff } = require('../lib/articles');
-const { describe } = require('../lib/wiki/writer');
+const { isStaff } = require('../lib/staff');
+const { describe, docFiles } = require('../lib/wiki/writer');
 const { EditError } = require('../lib/wiki/editor');
 
 module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor }) {
@@ -17,7 +17,7 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
       await fn(req, res);
     } catch (err) {
       if (err instanceof EditError) {
-        return res.status(err.status).json({ error: err.message, locked: !!err.locked, conflict: !!err.conflict, current: err.current || null });
+        return res.status(err.status).json({ error: err.message, conflict: !!err.conflict, current: err.current || null });
       }
       console.error('help wiki:', err.message);
       res.status(502).json({ error: wiki.enabled() ? `The wiki could not be reached or refused: ${err.message}` : 'No wiki is set up.' });
@@ -80,8 +80,15 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
   router.get('/wiki/page', authenticateToken, needWiki, handle(async (req, res) => {
     const page = reader.page(String(req.query.title || ''), staffOf(req), dates);
     if (!page) return res.status(404).json({ error: 'This page is not there, or not for you.' });
-    const reason = await editor.lockReason(page.title);
-    res.json({ ...page, locked: !!reason });
+    res.json(page);
+  }));
+
+  // The wiki title of an article core shows as "article-<page id>".
+  router.get('/wiki/title', authenticateToken, needWiki, handle(async (req, res) => {
+    const found = reader.byPageId(req.query.pageid);
+    const page = found && reader.page(found.title, staffOf(req), dates);
+    if (!page) return res.status(404).json({ error: 'This page is not there, or not for you.' });
+    res.json({ title: page.title });
   }));
 
   router.get('/wiki/search', authenticateToken, needWiki, handle(async (req, res) => {
@@ -105,8 +112,11 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
   router.post('/wiki/write-again', authenticateToken, needWiki, needWikiPage, notViewingAs, handle(async (req, res) => {
     if (!writer.enabled()) return res.status(409).json({ error: 'This MFF does not write the documentation to the wiki (MODULE_HELP_WIKI_WRITE=off).' });
     if (writer.isRunning()) return res.status(409).json({ error: 'The wiki is being written already.' });
+    // With `file`: write that doc file over a person's edit of its page.
+    const file = req.body?.file;
+    if (file !== undefined && (typeof file !== 'string' || !docFiles().includes(file))) return res.status(400).json({ error: 'No such documentation file.' });
     const by = await personName(req.user.id);
-    writer.run({ reason: 'write-again', by, log: line => console.log(`help ${line}`) })
+    writer.run({ reason: file ? 'write-over' : 'write-again', by, force: file ? [file] : [], log: line => console.log(`help ${line}`) })
       .then(result => console.log(`help: write again by ${by}: ${describe(result).message}`))
       .catch(err => console.error('help: write again failed:', err.message));
     res.status(202).json({ started: true });

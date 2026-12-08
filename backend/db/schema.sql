@@ -8,30 +8,6 @@
 -- Install/Update time. User ids point into core's database, so no foreign keys
 -- to them.
 
--- Articles written by staff in the app (procedures, policies).
-CREATE TABLE IF NOT EXISTS help_articles (
-  id BIGINT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(200) NOT NULL,
-  body MEDIUMTEXT NOT NULL,
-  category VARCHAR(20) NOT NULL DEFAULT 'other',
-  audience VARCHAR(10) NOT NULL DEFAULT 'all',
-  version INT NOT NULL DEFAULT 1,
-  created_by BIGINT NOT NULL,
-  updated_by BIGINT NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  -- The wiki page the article was moved to (MFF:Facility/<title>), once moved.
-  wiki_title VARCHAR(255) NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- The modules an article is tagged with. No row means a general article.
-CREATE TABLE IF NOT EXISTS help_article_modules (
-  article_id BIGINT NOT NULL,
-  module_id VARCHAR(64) NOT NULL,
-  PRIMARY KEY (article_id, module_id),
-  CONSTRAINT help_article_modules_article FOREIGN KEY (article_id) REFERENCES help_articles (id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- "Was this useful?" answers and "Report a problem" messages on help pages.
 CREATE TABLE IF NOT EXISTS help_feedback (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -95,6 +71,9 @@ CREATE TABLE IF NOT EXISTS help_wiki_owned (
   title VARCHAR(255) NOT NULL,              -- MFF:Lab/benches
   source_hash CHAR(64) NOT NULL,
   written_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- The page revision MFF saved last. A later revision is a person's edit,
+  -- which the writer never overwrites.
+  written_revid BIGINT NULL DEFAULT NULL,
   UNIQUE KEY help_wiki_owned_title (title)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

@@ -3,19 +3,19 @@
 // - Help pages come from core (GET /user-help/<module>/page/<page>): Markdown
 //   from the docs, or parts from MFF's copy of the wiki (with its Notes).
 // - Facility wiki pages (not MFF help) come from this module (GET /help/wiki/page).
-// - Articles not yet moved to the wiki come from this module (GET /help/articles/<id>).
+// With a wiki, every page can be edited by people with "Edit wiki".
 import React, { useEffect, useState } from 'react';
 import PageFeedback from './PageFeedback';
 import WikiContent from './WikiContent';
 import { articleId, headings, partHeadings, docKey, helpWikiTitle, NOTES } from './docs';
-import { CATEGORY_LABELS, linkButtonStyle, buttonStyle, mutedStyle, Loading, ErrorText, errorMessage, ArticleText } from './ui';
+import { linkButtonStyle, buttonStyle, mutedStyle, Loading, ErrorText, errorMessage, ArticleText } from './ui';
 
 const tocStyle = { border: '1px solid var(--line)', borderRadius: '4px', padding: '8px 12px', marginBottom: '12px', fontSize: '13px' };
 const tocRow = level => ({ display: 'flex', gap: '8px', alignItems: 'baseline', padding: `2px 0 2px ${Math.max(0, level - 2) * 14}px` });
 const copyStyle = { ...buttonStyle, padding: '0 6px', fontSize: '11px', color: 'var(--ink-muted)' };
 const actionsStyle = { display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '0 0 12px' };
 
-function request(api, dates, doc, wikiMode) {
+function request(api, doc, wikiMode) {
   if (doc.wiki) {
     return api.get('/help/wiki/page', { params: { title: doc.wiki } }).then(({ data }) => ({
       title: data.name,
@@ -25,32 +25,22 @@ function request(api, dates, doc, wikiMode) {
         data.updated && `Updated ${data.updated}`,
         data.staff && 'Staff only'
       ],
-      editTitle: data.locked ? null : data.title,
+      editTitle: data.title,
       notesTitle: data.title.startsWith('MFF:Developer/') ? `${data.title}/${NOTES}` : null
     }));
   }
   const { module, page } = doc;
-  const id = articleId(page);
-  if (id === null || wikiMode) {
-    return api.get(`/user-help/${module}/page/${page}`).then(({ data }) => ({
-      title: data.title,
-      data,
-      about: () => [data.updated && `Updated ${data.updated}`, data.staff && 'Staff only'],
-      editTitle: null,
-      notesTitle: wikiMode && id === null ? `${helpWikiTitle(module, page)}/${NOTES}` : null
-    }));
-  }
-  return api.get(`/help/articles/${id}`).then(({ data }) => ({
+  const article = articleId(page); // a wiki article tagged for a module, or null
+  // An article's wiki title, to edit it (none if it cannot be found).
+  const articleTitle = wikiMode && article !== null
+    ? api.get('/help/wiki/title', { params: { pageid: article } }).then(res => res.data.title).catch(() => null)
+    : Promise.resolve(null);
+  return Promise.all([api.get(`/user-help/${module}/page/${page}`), articleTitle]).then(([{ data }, title]) => ({
     title: data.title,
-    data: { markdown: data.body },
-    about: label => [
-      CATEGORY_LABELS[data.category],
-      data.modules.map(label).join(', ') || 'General',
-      `Updated ${dates.formatDate(data.updated_at)}`,
-      data.audience === 'staff' && 'Staff only'
-    ],
-    editTitle: null,
-    notesTitle: null
+    data,
+    about: () => [data.updated && `Updated ${data.updated}`, data.staff && 'Staff only'],
+    editTitle: !wikiMode ? null : article === null ? helpWikiTitle(module, page) : title,
+    notesTitle: wikiMode && article === null ? `${helpWikiTitle(module, page)}/${NOTES}` : null
   }));
 }
 
@@ -58,7 +48,7 @@ function request(api, dates, doc, wikiMode) {
 // there is no such page for this person. `wiki` is the wiki status (or null),
 // `onEdit(title)` opens the editor.
 function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo, wiki, onEdit }) {
-  const { api, dates } = coreApi;
+  const { api } = coreApi;
   const key = docKey(doc);
   const wikiMode = !!wiki?.enabled;
   const [loaded, setLoaded] = useState(null); // { key, title, data, about, editTitle, notesTitle }
@@ -69,7 +59,7 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
     let live = true;
     setError('');
     setCopied(null);
-    request(api, dates, doc, wikiMode)
+    request(api, doc, wikiMode)
       .then(result => live && setLoaded({ ...result, key }))
       .catch(err => {
         if (!live) return;
@@ -78,7 +68,7 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
     return () => { live = false; };
     // `doc` is described by `key`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [api, dates, key, wikiMode, onGone]);
+  }, [api, key, wikiMode, onGone]);
 
   const ready = loaded?.key === key;
   const contents = !ready ? [] : (loaded.data.parts ? partHeadings(loaded.data.parts) : headings(loaded.data.markdown));

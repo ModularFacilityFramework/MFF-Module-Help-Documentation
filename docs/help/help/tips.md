@@ -10,14 +10,8 @@
 - summary: A few words on what you changed. Your name is added for you.
 
 ## wiki
-- write_again: Write MFF's documentation to the wiki now: what failed, and anything changed since.
+- write_again: Write MFF's documentation to the wiki now: what failed, and anything changed since. Pages someone changed on the wiki are left as they are.
 
-## write
-- title: A short name people will search for. Up to 200 characters.
-- kind: Procedure, policy or other. It is shown in the list.
-- audience: Everyone who can open the help it appears in, or staff only.
-- modules: The modules the article is about. Leave all unticked for a general article.
-- text: Up to 40000 characters. Headings start with ##, list lines with - or 1.
 
 ## feedback
 - show: Problems still to deal with, all problems, or every answer.

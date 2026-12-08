@@ -2,8 +2,6 @@
 // (docs/MFF-Core_module-ui-guide.md, "Theme and layout"), never hex.
 import React from 'react';
 
-export const CATEGORY_LABELS = { procedure: 'Procedure', policy: 'Policy', other: 'Other' };
-export const AUDIENCE_LABELS = { all: 'Everyone', staff: 'Staff only' };
 // Module id of the general articles in core's help.
 export const GENERAL = 'core';
 

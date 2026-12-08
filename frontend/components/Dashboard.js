@@ -9,14 +9,13 @@
 // (Preferences/File Upload) exactly, so this stays visually native.
 //
 // Who sees what is set on core's Access page: the module itself, then the
-// "cryoem", "write", "feedback", "editwiki" and "wiki" pages declared in
-// module.manifest.json. With a wiki set up, "Write articles" is gone (its
-// articles moved to the wiki) and the "Wiki" tab shows to those given it.
+// "cryoem", "cryoemedit", "feedback", "editwiki" and "wiki" pages declared
+// in module.manifest.json. Articles live on the facility wiki only; the "Wiki"
+// tab shows, once a wiki is set up, to those given it.
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DocsTab from './DocsTab';
 import CryoemTab from './CryoemTab';
-import WriteTab from './WriteTab';
 import FeedbackTab from './FeedbackTab';
 import WikiTab from './WikiTab';
 import { HELP_PATH, readLink } from './docs';
@@ -24,7 +23,6 @@ import { HELP_PATH, readLink } from './docs';
 const TABS = [
   { key: 'read', label: 'Documentation', component: DocsTab },
   { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
-  { key: 'write', label: 'Write articles', page: 'write', noWiki: true, component: WriteTab },
   { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab },
   { key: 'wiki', label: 'Wiki', page: 'wiki', wikiOnly: true, component: WikiTab }
 ];
@@ -92,7 +90,7 @@ function Dashboard({ coreApi }) {
 
   const wikiOn = !!wiki?.enabled;
   const visibleTabs = TABS.filter(tab => (!tab.page || pages === null || pages.includes(tab.page))
-    && !(tab.noWiki && wikiOn) && !(tab.wikiOnly && !wikiOn));
+    && !(tab.wikiOnly && !wikiOn));
   // A link to a documentation page shows it, whichever tab was open before.
   const currentTab = visibleTabs.find(t => t.key === (linked ? 'read' : activeTab)) || visibleTabs[0];
   const ActiveComponent = currentTab.component;

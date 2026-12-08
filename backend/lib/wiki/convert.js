@@ -9,7 +9,7 @@ const { execFile } = require('child_process');
 const path = require('path');
 
 // Bump when the conversion changes, so the next run writes every page again.
-const CONVERTER_VERSION = '1';
+const CONVERTER_VERSION = '2'; // 2: the notice no longer says "do not edit"
 const PANDOC_TIMEOUT_MS = 30000;
 const MODULE = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
 const PAGE = /^[a-z0-9][a-z0-9_.-]{0,149}$/;
@@ -135,8 +135,8 @@ async function convert(file, text) {
   const updated = /^\d{2}\/\d{2}\/\d{4}$/.test(meta.updated || '') ? meta.updated : '';
   const converted = protect(await pandoc(prepare(body)));
   const notice = developer
-    ? 'This page is written by MFF from its developer documentation. Do not edit it here: the next update replaces it.'
-    : `This page is written by MFF from its user help. Do not edit it here: the next update replaces it. Facility notes go on [[${title}/${NOTES}]].`;
+    ? 'This page is written by MFF from its developer documentation. A change made here is kept: updates leave the page as it is until the documentation says the same.'
+    : `This page is written by MFF from its user help. A change made here is kept: updates leave the page as it is until the help says the same. Notes about how things are done at this facility go on [[${title}/${NOTES}]].`;
   const wikitext = [
     `<div class="mff-meta" data-title="${escapeAttr(shownTitle)}" data-updated="${updated}" data-audience="${staff ? 'staff' : 'all'}" data-source="${escapeAttr(file)}"></div>`,
     `<div class="mff-generated">${notice}</div>`,

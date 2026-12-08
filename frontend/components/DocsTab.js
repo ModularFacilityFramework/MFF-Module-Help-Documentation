@@ -63,7 +63,6 @@ function DocsTab({ coreApi, wiki = null }) {
   const query = find.q.trim();
   const searching = !!query && find.open;
 
-  const [articles, setArticles] = useState([]);
   const [wikiIndex, setWikiIndex] = useState(null);
   const [names, setNames] = useState({});
   const [helpModules, setHelpModules] = useState([]);
@@ -79,13 +78,11 @@ function DocsTab({ coreApi, wiki = null }) {
   useEffect(() => {
     if (wikiMode) {
       api.get('/help/wiki/index').then(res => setWikiIndex(res.data)).catch(() => setWikiIndex({ developer: [], facility: [] }));
-    } else {
-      api.get('/help/articles').then(res => setArticles(res.data)).catch(() => {});
     }
   }, [api, wikiMode, indexAsked]);
 
   useEffect(() => {
-    api.get('/help/article-modules')
+    api.get('/help/modules')
       .then(res => setNames(Object.fromEntries(res.data.map(m => [m.id, m.label]))))
       .catch(() => {}); // modules then show as their ids
     api.get('/user-help')
@@ -96,7 +93,7 @@ function DocsTab({ coreApi, wiki = null }) {
   const moduleLabel = useCallback(id => (id === GENERAL ? 'General' : names[id] || id), [names]);
   const modules = [
     GENERAL,
-    ...[...new Set([...helpModules, ...(wikiMode ? [] : articles.flatMap(a => a.modules))])]
+    ...[...new Set(helpModules)]
       .filter(id => id !== GENERAL)
       .sort((a, b) => moduleLabel(a).localeCompare(moduleLabel(b), undefined, { sensitivity: 'base', numeric: true }))
   ].map(id => ({ id, label: moduleLabel(id) }));
@@ -226,7 +223,7 @@ function DocsTab({ coreApi, wiki = null }) {
       </div>
       <div ref={frameRef} style={{ ...frameStyle, height }}>
         <div style={sideStyle}>
-          <DocsTree coreApi={coreApi} modules={modules} articles={articles} wikiIndex={wikiMode ? wikiIndex : null}
+          <DocsTree coreApi={coreApi} modules={modules} wikiIndex={wikiMode ? wikiIndex : null}
             current={current} open={open} onToggle={toggle} onOpen={openDoc} />
         </div>
         <div ref={mainRef} data-reader style={mainStyle} onScroll={onScroll}>
