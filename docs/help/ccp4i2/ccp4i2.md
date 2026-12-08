@@ -1,7 +1,7 @@
 ---
 title: CCP4i2 tab
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 The CCP4i2 tab shows CCP4i2 for the MFF project you chose, and lets you look after your own CCP4i2 server. It has two sub-tabs: **CCP4i2** and **Settings**.
@@ -32,6 +32,9 @@ MFF does not make a CCP4i2 project when:
 - you chose the Project template.
 
 A message at the top says which one it is. CCP4i2 then opens on your list of CCP4i2 projects, and you can still open your other projects from there.
+
+### Read-only access to CCP4i2 {#read-only-access}
+If you have read-only access to CCP4i2, the CCP4i2 sub-tab says so and does not open CCP4i2, because opening it starts your own server and can change your CCP4i2 projects. In **Settings** you can still see your server and its log, but **Start** and **Stop** are greyed out. Ask facility staff if you need to use CCP4i2.
 
 ## The Settings sub-tab {#settings-tab}
 **Your CCP4i2** shows your own server:

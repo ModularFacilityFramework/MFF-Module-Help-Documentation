@@ -1,13 +1,14 @@
 ---
 title: Facility settings
 audience: all
-updated: 04/12/2026
+updated: 08/12/2026
 ---
 
 The facility part of the **Settings** sub-tab of CCP4i2. Only people given the module's `admin` page (on the Access page) see it.
 
 ## Facility settings {#facility-settings}
 Below **Your CCP4i2**, the Settings sub-tab shows three more parts: **Facility setup**, **Settings in core's .env** and **Running servers**.
+With read-only access to this page you see everything, but you cannot save the idle stop or stop servers.
 
 ## Facility setup {#facility-setup}
 Each part CCP4i2 needs on the server is marked **OK** or **Missing**, with the reason:

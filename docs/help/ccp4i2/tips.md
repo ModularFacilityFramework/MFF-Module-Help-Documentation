@@ -6,6 +6,7 @@
 - moorhen_notice: The Moorhen 3D viewer needs CCP4i2 in its own tab in this browser. Chrome and Edge run it inside MFF.
 - starting: Your own CCP4i2 server is starting. The first start sets up your CCP4i2 database and can take a minute.
 - read_only_notice: No CCP4i2 project is made for read-only, archived or template projects. Your other CCP4i2 projects are still there.
+- read_only_access: You have read-only access to CCP4i2, so it does not open here. Ask facility staff if you need to use it.
 - server_state: running, starting, stopped or error. An error shows its reason next to it.
 - version: The CCP4i2 version the facility runs, and the version of its server part.
 - started: When your CCP4i2 server last started.

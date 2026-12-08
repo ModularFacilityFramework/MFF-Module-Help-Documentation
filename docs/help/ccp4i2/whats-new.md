@@ -4,6 +4,9 @@ audience: all
 updated: 08/12/2026
 ---
 
+## 08/12/2026 (version 0.1.10)
+- Read-only access: administrators can now give someone read-only access to CCP4i2 or its facility settings on the Access page. With read-only access you can look, but not open CCP4i2, start or stop servers, or change settings. See [Read-only access to CCP4i2](ccp4i2/ccp4i2#read-only-access).
+
 ## 08/12/2026 (version 0.1.9)
 - When an administrator changes your MFF username, MFF stops the CCP4i2 server that runs as your old account. See [My MFF username was changed](ccp4i2/faq#username-changed).
 
