@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.151)
+- Administrators and developers see every user's jobs on the Results tab, with the owner's name. They can read and download them, but only the owner can change a job. Other users see only their own jobs, as before.
+
 ## 09/12/2026 (version 0.1.150)
 - Chain ids are always made by ABCFold (A, B, C …, in the order of the entries). The first box of each entry is now **Name (optional)**: what you type there is only a label. A name such as "CdQ" no longer makes AlphaFold 3 refuse the job.
 - Boltz and Chai-1 start in jobs again; before, they stopped with "micromamba binary not found".

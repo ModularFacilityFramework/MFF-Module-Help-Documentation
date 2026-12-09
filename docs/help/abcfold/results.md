@@ -7,7 +7,13 @@ updated: 09/12/2026
 Follow your jobs, read the report and get the files.
 
 ## Your jobs {#results}
-Each card is one job, with its number (J1, J2 and so on), name, status, project, programs and date. Click a card to open it, and use **Back to list** to return.
+Each card is one job, with its number (J1, J2 and so on), name, status, project, programs and date. Click a card to open it, and use **Back to list** to return. If the chosen project has none of your jobs, the page says "No jobs of yours in this project."
+
+<!-- staff -->
+**Administrators and developers** see every user's ABCFold jobs here, not only their own. Each card and each open job shows **Owner:** with the person's name and username. An empty project reads "No jobs in this project." A job in a project you cannot open shows "A project you cannot open" instead of the project name.
+
+You can read anyone's job, open its report, read its logs and download its files, but only its owner can change it. On another user's job there are no **Edit**, **Cancel**, **Resubmit**, **Rerun** or **Delete** buttons, and the page says "This is another user's job: you can read it, but only its owner can change it." **Clone** still works and makes a new job of your own.
+<!-- /staff -->
 
 | Status | What it means |
 |---|---|

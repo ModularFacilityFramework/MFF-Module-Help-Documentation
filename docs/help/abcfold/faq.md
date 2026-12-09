@@ -37,7 +37,7 @@ Slurm itself was down or not answering. While that lasts, the job waits in your 
 Jobs made before projects existed are under "Project template" in the Project picker. You can also check that the right project is chosen.
 
 ## Can other people see my jobs? {#who-sees}
-In ABCFold only you see your jobs. Their number, name and status appear as items in the Science project.
+In ABCFold only you, and administrators and developers, see your jobs. They can read them but only you can change them. Their number, name and status appear as items in the Science project.
 
 If the facility has a shared MSA library, your protein sequences and their MSAs are added to it and other users of the library can read and reuse them. Your name and job name are not stored there.
 
