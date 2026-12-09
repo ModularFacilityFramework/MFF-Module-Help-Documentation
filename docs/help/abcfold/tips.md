@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 ## common
