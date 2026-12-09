@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
+
+## 09/12/2026 (version 0.1.49)
+- The page uses the real microscope by itself when the instrument service has it; before, it needed a server setting.
+- Administrators can choose the microscope in a new Setup part of the page.
 
 ## 08/12/2026 (version 0.1.46)
 - Access to TemControl can now be read or write. With read access you can watch the microscope and the list, but not take control or send commands.

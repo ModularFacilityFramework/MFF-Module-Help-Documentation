@@ -4,6 +4,7 @@
 ## temcontrol
 - connection: Green: connected and online. Amber: the microscope program is offline. Red: no connection. Grey: not set up yet.
 - instrument: The name of the microscope MFF is connected to.
+- instrument_choice (staff): Which microscope the page uses. Automatic picks the real one when the instrument service has it, else the practice one. Saved as soon as you choose.
 - control: Who has remote control now: you, someone else, the person at the microscope, or nobody.
 - take_control: Gives you remote control, if nobody has it. Only one person at a time can have it.
 - release_control: Gives control up so someone else can use the microscope. Leaving the page or signing out does this too.

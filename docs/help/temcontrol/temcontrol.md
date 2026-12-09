@@ -55,6 +55,18 @@ The live list of what happens at the microscope, newest first: the commands sent
 ## Read access {#read-only}
 With read access you see the connection, who has control, and the list of replies and events. The Take control button and the "Send a command" part are not shown, and the page says "You can watch only: you have read access to TemControl." Ask facility staff for write access if you need to use the microscope.
 
+<!-- staff -->
+## Setup {#setup}
+Administrators see a Setup part under the connection, with one choice, **Microscope**:
+- **Automatic** (the default): the real microscope when the instrument service has it, otherwise the practice microscope. It says which one it uses now.
+- **temcontrol**: always the real microscope. If the instrument service does not have it, the choice says "not in Nucleo".
+- **temcontrol-sim**: always the practice microscope (the page shows SIMULATED).
+
+The choice is saved as soon as you make it, for everyone. If the server has its own setting for the microscope, the choice is greyed out and the page says which microscope the server uses.
+
+Who sees Setup is the page **TemControl setup** on core's Access page: administrators and developers, and nobody else until it is given.
+<!-- /staff -->
+
 ## If something goes wrong {#problems}
 - **"Take control first."** The command changes the microscope. Press Take control, then send.
 - **"Local operator has control. The command was not sent."** The person at the microscope is using it. Wait, or talk to them.
@@ -70,7 +82,7 @@ With read access you see the connection, who has control, and the list of replie
 <!-- staff -->
 ## For staff {#for-staff}
 - Access is the page **TemControl** of the TemControl module, on core's Access page. Read lets a person watch; write lets them take control and send commands. Nobody but administrators and developers has it until it is given. Access given to the old TemControl tab of CryoEM (before 03/12/2026) does not carry over.
-- TemControl uses MFF's own Nucleo address. The settings `MODULE_TEMCONTROL_NUCLEO_URL` (an address for TemControl only) and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` are optional; change them in core's settings file, then restart the backend. Without an instrument name the page uses the practice microscope (SIMULATED).
+- TemControl uses MFF's own Nucleo address, and the microscope chosen in Setup (Automatic by default). The settings `MODULE_TEMCONTROL_NUCLEO_URL` (an address for TemControl only) and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` (a fixed microscope, which wins over Setup) are optional; change them in core's settings file, then restart the backend.
 - Control is held by the instrument service (Nucleo 0.22.0 or later). It decides who holds control, for how long (two minutes unless set otherwise), and refuses commands from anyone else.
 - Every command sent is logged on the MFF server with the user's name and the command's request number.
 <!-- /staff -->

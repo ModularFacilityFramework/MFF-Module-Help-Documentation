@@ -64,14 +64,14 @@ any time. Nucleo's lease API is in its `docs/instruments.md` §4.1.
 | Key | Meaning |
 |---|---|
 | `MODULE_TEMCONTROL_NUCLEO_URL` | Optional override of Nucleo's address. Without it the module uses core's `NUCLEO_URL` through `coreApi.nucleo.address()` (core v0.1.346, module v0.1.48). With neither, the page says "Not set up". Dev service address: see the internal notes |
-| `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` | The instrument's name in Nucleo. Default `temcontrol-sim` (the simulator), so nothing reaches a real microscope unless this is set. The real one is `temcontrol` |
+| `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` | Optional override of the instrument's name in Nucleo; it wins over Setup. Without it: the administrators' choice in the page's Setup section (table `temcontrol_settings`, routes `GET`/`PUT /setup`, manifest page `setup` with `"admin": true`), default Automatic: `temcontrol` when Nucleo has it, `temcontrol-sim` only when Nucleo answers 404 for `temcontrol` (asked at most once a minute; module v0.1.49) |
 
 - Move the values from the old `MODULE_CRYOEM_NUCLEO_*` keys when installing the module (meanings and defaults are unchanged).
 - Authentication to Nucleo is MUNGE: the backend runs `munge -n` for every request. The Unix user the MFF backend
   runs as must be in that instrument's `controllers` list in Nucleo (or be a Nucleo administrator).
 - Core's `NUCLEO_TOKEN` is not used: Nucleo (up to 0.27.0) refuses service tokens on instrument routes. The production MFF server therefore needs `munge`, and the backend's Unix user in the instrument's `controllers` list.
 - **Before the real microscope is connected:** see the internal notes.
-- Needs `munge` on the MFF server, Node 20.3 or later, and Nucleo 0.22.0 or later (module v0.1.38). No tables.
+- Needs `munge` on the MFF server, Node 20.3 or later, and Nucleo 0.22.0 or later (module v0.1.38). One table, `temcontrol_settings` (the Setup choice; created by the module's Update).
 - The dev service runs from the `nucleo` session.
 
 ## Module API (under `/api/temcontrol`, login and page `temcontrol` needed)
