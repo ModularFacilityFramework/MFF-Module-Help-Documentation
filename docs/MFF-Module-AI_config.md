@@ -233,14 +233,86 @@ microscope, after its own checks.
 - `limits` (`max_step_px`, `max_steps`, `max_total_px`, `done_px`);
 - `deadline_s`, `thinking` (`off`, `plan_and_check` or `on`), `min_confidence`.
 
-A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre` and `c2-centre`,
-group Live, Advanced level.
+A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre`, `c2-centre` and
+`loop-locate` (from ai 0.1.152), group Live, Advanced level.
+
+**Live skill frontmatter, reply kind (ai 0.1.152):**
+- `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
+  one picture and keeps no session (see "One-picture locate" below).
+- `kinds:` the loop kinds the model may name; `problems:` the problems the model may report;
+  `over_exposed_above:` the fraction of pure-white pixels above which the module adds `over_exposed` (default 0.5).
+- Opening a live session (`POST /live`) with a locate skill gives 409 `not_step`. Calling `POST /locate` with a step
+  skill gives 409 `not_locate`.
+
+**One-picture locate** (`POST /locate`, ai 0.1.152; service token "nucleo" only, as the other routes). Used by
+Scouteum's sample centring: ROYALE sends to Nucleo, and Nucleo forwards to MFF.
+
+```
+POST <api>/ai/internal/locate
+{
+  "skill": "loop-locate",
+  "instrument": "<instrument name>",          // 1-200 of A-Z a-z 0-9 . _ : @ / -
+  "requestedBy": "<the instrument's AI user>", // a real MFF user at the Advanced level
+  "operator": "<name>",                        // optional, logged only
+  "picture": { "data": "data:image/jpeg;base64,...", "id": "<record or frame id>" },  // JPEG, PNG or WebP; full size is fine
+  "angles": { "omega": 90.0, "kappa": 0.0, "phi": 0.0 },   // optional, degrees, up to 8 names
+  "scale_um_per_px": 1.44,                     // micrometres per pixel of the picture AS SENT; without it size_um is null
+  "measurements": { ... }                      // optional: OpenCV's own result, passed to the model as context
+}
+```
+- One call per picture, no session. Send the full picture (for example 1624 × 1234). The module reads its size,
+  measures the over-exposure and makes a 1024-px copy for the model. The positions returned are in the pixels of the
+  picture as sent.
+- `think` must be left out (or false): with thinking, Qwen3.6 takes more than 120 s, so the skill does not allow it.
+
+Answer:
+```
+{ "found": true,
+  "loop":    { "x": 810.4, "y": 613.3, "width": 289.1, "height": 259.1, "confidence": 0.9 },   // box centre + size, px
+  "crystal": { "x": 787.6, "y": 629.3, "confidence": 0.9 },                                    // or null
+  "kind": "nylon_loop",            // nylon_loop | microloop | micromount | mesh | litholoop | other | unknown; null when not found
+  "size_um": 391,                  // the opening's diameter: its box's longer side × scale; null without a scale
+  "problems": [],
+  "picture": { "width": 1624, "height": 1234, "id": "rec-17", "white_fraction": 0.0 },
+  "model": "qwen", "latency_ms": 4260 }
+```
+- `loop` is the loop head only (the ring or film around the opening; not the stem or pin). For a micromount it is
+  the whole film head, and `size_um` comes from the aperture.
+- The model gives boxes on a 0–1000 scale. The module converts them to pixels of the picture as sent, and works out
+  `size_um` from `scale_um_per_px`.
+- The model's answer is forced into compact one-line JSON by a regular expression. With a JSON schema the model padded
+  its answer with whitespace, which took 6 to 12 s instead of about 3 s.
+- Problems reported by the model: `out_of_focus`, `loop_edge_on`, `washed_out`, `too_dark`, `ice`, `bubble`,
+  `several_objects`. Problems the module adds itself:
+  - `over_exposed`: more than `over_exposed_above` (default 50 %) of the pixels are pure white, every channel at 250
+    or more;
+  - `loop_cut_by_edge`;
+  - `crystal_not_seen`;
+  - `no_loop`;
+  - `low_confidence`: the loop's confidence is below 0.5;
+  - `timeout`: no answer within 10 s;
+  - `error`: the reply could not be read.
+- Errors:
+  - 400 `bad_request`, with `details.field`;
+  - 401 without Nucleo's token;
+  - 403 unknown user;
+  - 404 `no_skill`: the skill is not added or is switched off, or the user is below Advanced;
+  - 409 `not_locate`, or `model_unavailable` when the loaded model has no vision;
+  - 413 `too_large`;
+  - 502 `model_error`;
+  - 503 `busy`, with Retry-After.
+- Measured 09/12/2026 on Qwen3.6-27B (9 synthetic pictures): median 3.3 s per picture, 95th percentile 4.2 s, range
+  2.5 to 4.5 s (about 80 output tokens, plus about 0.5 s to read the picture). Not yet measured on Qwen4-35B-A3B.
 
 **Live-turn benchmark** (Setup → Benchmark → Live skills; running needs write on the page `switch`):
 - The synthetic cases are in `backend/live-cases/<skill>/`: invented frames, with the instrument's measurements and
   the expected answer.
 - A case passes when the action is an expected one, a step points within 25° of the measured offset, `done` matches
   and the stop reason is an expected one.
+- A `loop-locate` case (9 invented pictures, ai 0.1.152) passes when: `found` is as expected; the loop centre is within
+  15 px or 15 % of the loop's width; the size is within 25 %; the kind is right; the crystal is within 25 px; and the
+  expected problems are reported. Thinking cannot be chosen for loop-locate. First run on Qwen3.6-27B: 8 of 9 (the miss
+  was the loop cut by the left edge, whose kind came back "other").
 - Runs are stored in `ai_live_bench_runs`.
 
 **Measured 08/12/2026 on the AI server's GPU, synthetic cases, thinking off:**
@@ -258,6 +330,8 @@ group Live, Advanced level.
 **Data:** `ai_live_log`, one row per session open and close and per turn: session, turn, user, operator, instrument,
 skill, model, thinking, frame number, action and step, confidence, done, stop reason, tokens and times. Never the
 frames, the note or the model's text.
+A locate call adds one row with event `locate`: `action_type` is the loop kind (or `none`), `dx`/`dy` the loop
+centre, `done` whether the loop was found. Never the picture.
 
 ## Methods drafts (CryoEM's Write with AI)
 - Tools (install and switch on in Setup → Tools; read-only):

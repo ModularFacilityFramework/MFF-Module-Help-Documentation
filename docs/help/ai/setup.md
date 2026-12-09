@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
@@ -30,6 +30,18 @@ beam spot on the microscope screen.
   answers stayed within). Click a run to see each case, the AI's answer and why a case failed.
 - Running needs the same right as switching the model.
 - The skill, thinking mode and open run are remembered.
+
+**loop-locate** finds the mounting loop and the crystal in one picture from the sample camera (Scouteum). It has 9
+test pictures. They are invented, not taken on a real instrument.
+- A case passes when:
+  - the loop is found (or not found) as expected;
+  - its centre is within 15 pixels, or 15 % of the loop's width;
+  - its size is within 25 %;
+  - the kind of loop is right;
+  - the crystal is within 25 pixels;
+  - the expected problems are reported.
+- For these cases the Answer column shows the kind of loop, its position and size, the crystal, and the problems.
+- Thinking cannot be used with loop-locate: it takes too long.
 
 ## Tools {#tools}
 The tools the AI may use: web search, files, structures, cryoSPARC, publications and others.

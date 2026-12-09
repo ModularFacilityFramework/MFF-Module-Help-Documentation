@@ -44,7 +44,11 @@ A skill is a short set of written instructions for one kind of task, for example
   - `structural-biology-writing`;
   - `cryosparc-picking-2d` (command /pick), `cryosparc-ab-initio-refine` (command /refine) and `cryosparc-validation` (command /validate). They compare a run with what is usual for the sample and voltage (`processing-rules.md`); they ship no reference numbers of real data;
   - `cryoem-methods` (command /methods): the Materials and methods text of a cryo-EM experiment, single particle or tomography, from the experiment's records and its cryoSPARC jobs only. Reference files: `templates.md` (paragraph templates, maker names) and `citations.md` (checked software references; nothing else is cited). Missing values become "[to check: …]", listed again under **To check** at the end. No web search, no job plans, no questions back. It needs the tools `cryoem_methods_facts`, `cryosparc_job_chain` and `cryosparc_job_results`;
-  - `structure-literature-check` (command /literature).
+  - `structure-literature-check` (command /literature);
+  - live camera skills (group Live, Advanced level, tag live), never offered in the chat: `beam-centre`, `c2-centre`, and
+    `loop-locate` (ai 0.1.152), which finds the mounting loop and the crystal in a back-lit sample-camera picture
+    (Scouteum): their positions, the loop's kind and size, and what is wrong with the picture. See
+    `MFF-Module-AI_config.md`, "Live camera sessions".
 - When the stored text differs from the module's version, the banner shows "Update". Update saves the module's text and files as a **new version**; History keeps the old one.
 - `mff-database` is about MFF's MariaDB:
   - production databases are `MFF_core` and `mff_module_<id>`; development databases are `*_dev` and `nucleodev_*`; the old app's databases are named separately;
