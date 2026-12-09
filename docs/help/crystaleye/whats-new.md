@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.50)
+- Plate owners get an e-mail when a new imaging of their plate is completed. The new **Sent e-mails** tab lists them (administrators and developers, and people given it on the Access page).
+
 ## 09/12/2026 (version 0.1.47)
 - The page is now exactly the CrystalEye window; Plates and Setup tabs replaced by it.
 

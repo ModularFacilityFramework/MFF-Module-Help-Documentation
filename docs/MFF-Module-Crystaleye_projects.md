@@ -80,6 +80,11 @@ Three tables for the CrystalEye desktop window, which is to write them through N
 
 Each mapping of a model's result also says whether it is scaled. For the heat map and a drop's best score, a scaled result counts as 9 x the model's own score value (kept within 0-9); otherwise it counts as the mapped level, which also gives the colour of a single result. In the desktop window the heat map is a continuous ramp over 0-9 (`#ffffb2`, `#fecc5c`, `#fd8d3c`, `#f03b20`, `#bd0026`), with no colour below the threshold. This is as reported by the desktop window's session. For the module's own plate map, see "Plate map" in `MFF-Module-Crystaleye_views.md`.
 
+## Imaging e-mails (v0.1.50)
+- Job `backend/services/inspectionMail.js`: a timer every 5 minutes, first run 60 s after start. It asks Nucleo for completed imagings (manifest `nucleoQuick`: `inspections.completed`) and e-mails the plate owner at the owner's address in RockMaker (no MFF matching), one e-mail per imaging: plate name and barcode, imaging date and time, number of images, link to the CrystalEye page.
+- Tables: `crystaleye_mail_state` (where the job has got to; it starts from the day it was switched on, so older imagings are not sent) and `crystaleye_mail_log` (one row per e-mail: sent, imaged, plate, barcode, images, to, state Sent or Failed with the reason). An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab.
+
 ## User names in the tables
 The tables name people by MFF username. With core v0.1.327 a rename updates them all (`backend/services/userRename.js`); a new name over 64 characters is refused.
 

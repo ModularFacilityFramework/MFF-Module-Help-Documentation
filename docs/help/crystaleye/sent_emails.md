@@ -1,0 +1,20 @@
+---
+title: Sent e-mails
+audience: all
+updated: 09/12/2026
+---
+
+Administrators and developers always have this tab. An administrator chooses on MFF's Access page who else gets it.
+
+## How the e-mails work {#how}
+MFF e-mails the owner of a plate when a new imaging of the plate has been completed. The address is the owner's address in RockMaker; MFF does not match it to an MFF account.
+
+- MFF checks every 5 minutes and sends one e-mail per imaging, with the plate name and barcode, the imaging date and time, the number of images and a link to the CrystalEye page.
+- It starts from the day it was switched on: older imagings are not sent.
+- A plate whose owner has no e-mail address in RockMaker is logged as **Failed**.
+- A failed e-mail is not tried again.
+
+## The list {#list}
+The page lists every e-mail: when it was sent, when the plate was imaged, plate, barcode, images, to, and the state (**Sent**, or **Failed** with the reason). Dates are day month year.
+
+Click a column's arrows to sort. Your sorting is kept for you, also after you reload the page or sign out.
