@@ -4,13 +4,12 @@ audience: all
 updated: 09/12/2026
 ---
 
-The **CrystalEye** tab looks and works like the CrystalEye desktop window. It uses the same projects, plate choice and scoring as that program. **Plates** and **Setup**, next to it, are the earlier pages.
+The CrystalEye page is the CrystalEye window, with the same layout as the CrystalEye desktop program. It uses the same projects, plate choice and scoring as that program. It shows your crystallisation plates from RockMaker: where your drops are, how they were scored, the screen in each well and where the plate is now.
 
-CrystalEye shows your crystallisation plates from RockMaker inside MFF: where your drops are, how they were scored, the screen in each well and where the plate is now.
-
-## What you can and cannot do here {#what}
-- You can look at plates, their imaging dates, scores, screen conditions and location.
-- Drop **pictures are not shown in MFF yet**. To see pictures, score drops or mark crystals, use the CrystalEye desktop program.
+## The window {#window}
+- **Left panel**: the project, the plate, the view, the inspections (each time the plate was imaged) and the scoring models.
+- **Views**: **Plate map**, **Whole plate picture**, **Drop**, **Imaging history**, **Drop information**, **Plate list** and **Location**.
+- **Tools > Setup**: **Plate links** (which plates belong to which project) and **Scoring** (the score list and how each model's results count).
 
 ## Before you start {#before-you-start}
 - You need a project that you can see in MFF, with plates linked to it.
@@ -18,11 +17,7 @@ CrystalEye shows your crystallisation plates from RockMaker inside MFF: where yo
 
 ## How to start {#start}
 1. Open **CrystalEye**. It is inside the MX page; if you do not have MX, it has its own entry.
-2. Choose a project at the top.
-3. Choose a plate on the left. The plate map appears.
-
-## Your choices are remembered {#remembered}
-The project, plate, view, inspection, drop, ticked models, searches and table sorting are kept for you, also after you reload the page or sign out.
+2. Choose a project and a plate in the left panel.
 
 ## Other tabs {#for-staff}
-Some people also have a **Setup** tab (plate links, scoring, RockMaker user names). An administrator chooses on MFF's Access page who gets the Plates, Setup and RockMaker users pages; administrators and developers always have all of them.
+Administrators also have a **RockMaker users** tab. An administrator chooses on MFF's Access page who gets it; administrators and developers always have it.

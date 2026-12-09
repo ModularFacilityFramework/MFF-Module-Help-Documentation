@@ -2,6 +2,8 @@
 
 Module `crystaleye`, v0.1.26 (not deployed). For project tabs, plate links and the other routes see `MFF-Module-Crystaleye_projects.md`.
 
+**Removed in module 0.1.47.** The Plates and Setup tabs below, and the routes `GET /plates`, `GET /view/*` and `PUT /setup/scoring`, no longer exist: the page is now CrystalEye's own window (see "Page" in `MFF-Module-Crystaleye_projects.md`). Only the RockMaker users tab and `GET`/`PUT /user-map` remain. This page is kept as a record of the old tabs.
+
 **Not in MFF yet:** pictures, manual scoring and crystal marking. These are in the desktop window only.
 
 ## Needs

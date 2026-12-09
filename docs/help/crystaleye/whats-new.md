@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.47)
+- The page is now exactly the CrystalEye window; Plates and Setup tabs replaced by it.
+
 ## 09/12/2026 (version 0.1.46)
 - New CrystalEye tab: the CrystalEye window as in the desktop program.
 

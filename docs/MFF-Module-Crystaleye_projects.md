@@ -3,11 +3,11 @@
 Module `crystaleye`. Needs core v0.1.227 or later and `"requires": ["science"]`. A plate is linked to a Science project (see "Plate links"). Not deployed.
 
 ## Page
-- `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`, `moduleId="crystaleye"`) is at the top, with the module's sub-tabs (Plates, called Overview before v0.1.26; then Setup for those given the `setup` page) below it. The chosen project and sub-tab are kept per user.
-- The Plates tab shows the plates of the chosen project (see `MFF-Module-Crystaleye_views.md`). Nothing project-specific shows until the tabs are ready. Page access is not per project.
-- Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `setup` and `rockmaker_users`, and every route checks `coreApi.requirePage`. `/plates` and `/view/*` need `plates` (`GET /view/setup` accepts `plates` or `setup`); the plate-link and setup routes and `PUT /setup/scoring` need `setup`; `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist. From module 0.1.44 (core v0.1.328) the manifest has `"accessLevels": true` and `setup` and `rockmaker_users` are `"admin": true`: `GET` routes need read, all others write, and the screens hide edit controls when `useModuleAccess().canWrite(page)` is false (`frontend/components/access.js`).
-- The **CrystalEye** tab (module 0.1.46) comes first: core's ScreenHost with app `crystaleye`, screen `mainwindow`, the desktop program's own window drawn from its screens. The manifest's `nucleoScreens` lists the 12 screens (`mainwindow`, `setupwindow`, `leftpanel`, `platemapview`, `wholeplateview`, `dropview`, `historyview`, `dropinfoview`, `platelistview`, `locationview`, `platelinksview`, `scoringview`) for the page `plates`. It needs a core with ScreenHost and Nucleo grants for all 12 screens. Plates and Setup stay next to it for now.
-- With an older core the page says "Project tabs need core v0.1.227 or later."
+- From module 0.1.47 the page is only CrystalEye's own window: core's ScreenHost with app `crystaleye`, screen `mainwindow`, the desktop program's window drawn from its screens (left panel; views Plate map, Whole plate picture, Drop, Imaging history, Drop information, Plate list, Location; Tools > Setup with Plate links and Scoring). The manifest's `nucleoScreens` lists the 12 screens (`mainwindow`, `setupwindow`, `leftpanel`, `platemapview`, `wholeplateview`, `dropview`, `historyview`, `dropinfoview`, `platelistview`, `locationview`, `platelinksview`, `scoringview`) for the page `plates`. It needs a core with ScreenHost and Nucleo grants for all 12 screens. The tab came in 0.1.46.
+- "RockMaker users" stays as a second tab, for administrators (page `rockmaker_users`).
+- Removed in 0.1.47: the hand-built (React) Plates and Setup tabs, and with them `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`) on this page. `MFF-Module-Crystaleye_views.md` describes them as they were.
+- Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `setup` and `rockmaker_users`, and every route checks `coreApi.requirePage`. The plate-link routes need `setup`; `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist. From module 0.1.44 (core v0.1.328) the manifest has `"accessLevels": true` and `setup` and `rockmaker_users` are `"admin": true`: `GET` routes need read, all others write, and the screens hide edit controls when `useModuleAccess().canWrite(page)` is false (`frontend/components/access.js`).
+- Routes deleted in 0.1.47: `GET /crystaleye/plates`, `GET /crystaleye/view/plate`, `/view/conditions`, `/view/location`, `/view/setup` and `PUT /crystaleye/setup/scoring`. `GET /crystaleye/setup/plate-links`, `POST /crystaleye/plate-links/folder` and `POST /crystaleye/plate-links/unlink` are no longer used by any screen but stay for now.
 - There are no create forms yet. When there are, they go inside `coreApi.ui.ProjectTask` and follow `selection.canCreate`.
 
 ## Menu
@@ -43,8 +43,8 @@ Links to archived projects and to the Project template are refused.
 
 Answers: `{linked: [barcode], skipped: [{barcode, reason, projectId}], itemsNotUpdated}`. Reasons: `linked_individually`, `in_another_request`, `no_write_access_to_current_project`.
 
-## Plate links setup screen (web) (v0.1.20, not deployed)
-CrystalEye module, "Setup" tab, page "Plate links". Shown to people with the `setup` page. It does not follow the project tabs at the top.
+## Plate links setup screen (web) (v0.1.20 to v0.1.46; screen removed in 0.1.47, routes kept for now)
+CrystalEye module, "Setup" tab, page "Plate links" (removed in 0.1.47; plate links are now in the window's Tools > Setup). Shown to people with the `setup` page. It does not follow the project tabs at the top.
 
 From v0.1.26 the folders and plates are read live from RockMaker. A user whom CrystalEye's tools do not count as staff is listed their own plates only (staff: see "Who sees a plate's details" in `MFF-Module-Crystaleye_views.md`). If RockMaker cannot be read, linked plates are still shown.
 
@@ -84,7 +84,7 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 The tables name people by MFF username. With core v0.1.327 a rename updates them all (`backend/services/userRename.js`); a new name over 64 characters is refused.
 
 ## Backend
-- `GET /api/crystaleye/plates?projectId=N` (signed in) returns `{ projectId, project, canWrite, plates }` (`plates`: the linked plates; from v0.1.26 with facts for each plate, and the answer also has `factsError`). 400 for a bad id; 404 when the user cannot read the project (`coreApi.projects.access`); 503 when projects are not available.
+- Deleted in 0.1.47: `GET /api/crystaleye/plates?projectId=N` (signed in) returns `{ projectId, project, canWrite, plates }` (`plates`: the linked plates; from v0.1.26 with facts for each plate, and the answer also has `factsError`). 400 for a bad id; 404 when the user cannot read the project (`coreApi.projects.access`); 503 when projects are not available.
 - When plate creation is added, the server must check: `access.can_write`, the project is neither `is_template` nor archived, and `coreApi.projects.hasWritableProject(req.user)`. In the Project template a person must see only their own plates, unless they own it or are an administrator or developer.
 
 ## Project items
