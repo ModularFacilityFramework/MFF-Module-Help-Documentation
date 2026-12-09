@@ -47,7 +47,7 @@ Open **MSAs & methods**. The library is used only for an exact sequence or an ex
 Updating the PDB databases does not make stored MSAs old. A job that uses templates keeps the stored MSA and searches only for new templates; if that cannot be done, it searches in full.
 
 ## Why is my AlphaFold 3 job refused with "The model parameters folder is not set in Setup; ask an administrator"? {#model-params}
-AlphaFold 3 needs its model parameters. The folder is set once for the whole site on the Setup tab, by an administrator or developer. Until it is set, AlphaFold 3 jobs are refused before they are sent, so no computing time is used. Jobs with other programs only are not affected. A job made earlier that is still waiting says to **Resubmit** or **Rerun** it once the folder is set.
+AlphaFold 3 needs its model parameters when the job searches the local database or uses the shared MSA library. The folder is set once for the whole site on the Setup tab, by an administrator or developer. Until it is set, such jobs are refused before they are sent, so no computing time is used. A job that uses MMseqs2 without the library, or other programs only, is not affected.
 
 ## Why can't I see or use the Genetic databases tab? {#databases-access}
 It is closed until granted. Ask facility staff for ABCFold's Genetic databases page. If the tab says AlphaPulldown is not installed or did not answer, tell facility staff.

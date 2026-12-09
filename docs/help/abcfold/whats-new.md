@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.146)
+- A job using the shared MSA library now passes the model parameters folder on both of its ABCFold lines.
+
 ## 09/12/2026 (version 0.1.145)
 - AlphaFold 3 model parameters folder is now a setting on the Setup tab (administrators and developers). AlphaFold 3 jobs are refused with a clear message while it is not set.
 
