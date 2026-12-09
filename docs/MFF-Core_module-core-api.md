@@ -506,8 +506,15 @@ Read-only access to these shared docs for a module that needs their text (core v
 - `available()` returns a boolean: is there a docs folder here.
 - `list()` returns `[{ name, size, modified }]` sorted by name; `size` is in bytes, `modified` an ISO 8601 string (an API value). `[]` when not available.
 - `read(name)` returns `{ name, size, modified, text }` (UTF-8), or `null` (the name is not in the list, or the docs are not available). `name` is a plain file name from `list()`, never a path.
+- `describe()` (core v0.1.345) returns the start-up log line below as text. It is for core's own use; modules need not call it.
 
-Only regular `*.md` files up to 2 MB directly in the folder are offered: no sub-folders, no symlinks, no names starting with a dot. The folder is the core repo's `docs` link (`../MFF-Module-Help-Documentation/docs`), so it exists only where that repo is checked out beside the deployment. Core neither fetches nor updates that checkout, so the text is only as new as the checkout. Core applies **no access rule**: the docs include installation and administration material, so the module decides who may read what. On an older core, check that `coreApi.docs` exists.
+Only regular `*.md` files up to 2 MB directly in the folder are offered: no sub-folders, no symlinks, no names starting with a dot.
+
+Where the docs are read from (core v0.1.345):
+1. the `docs/` folder of the installed `help` module, wherever the module loader put it (`App_frontend/src/core/help/docs` in every deployment);
+2. only if that has no `.md` file, the core checkout's own `docs` link (`../MFF-Module-Help-Documentation/docs`), which exists in development checkouts only.
+
+The folder is chosen again on every call, so a help module installed while the backend runs is noticed. After all modules are loaded, the start-up log says once `docs: using <place> (<folder>)`, or `docs: no documentation found, coreApi.docs is not available. Looked in: ...`. Before v0.1.345 only the checkout link was used, so in production `available()` was false (the AI said "The MFF docs are not available on this server"). Core neither fetches nor updates either folder, so the text is as new as the installed help module (or the checkout). Core applies **no access rule**: the docs include installation and administration material, so the module decides who may read what. On an older core, check that `coreApi.docs` exists.
 
 ### User help in the app (core v0.1.303, not deployed)
 
