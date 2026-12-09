@@ -1,7 +1,7 @@
 ---
 title: Setup: your default settings
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 Your own default settings for new jobs. They are the same for all projects.
@@ -11,6 +11,9 @@ Your own default settings for new jobs. They are the same for all projects.
 2. Check the **Resource request**: partition (which group of computers), CPUs per task, memory and wall time (the longest the job may run).
 3. Choose whether new jobs use MMseqs2 and templates by default.
 4. Press **Save settings**. You see "Settings saved."
+
+## For the whole site {#site}
+Administrators and developers see the field **AlphaFold 3 model parameters folder** with its own **Save folder** button (separate from **Save settings**). Type the full path and save; an unsaved edit is kept if you leave the page. Everyone else sees only whether the folder is set. Leaving it empty removes it.
 
 **From your core account** shows your account, e-mail and workspace folder. You cannot change them here.
 
