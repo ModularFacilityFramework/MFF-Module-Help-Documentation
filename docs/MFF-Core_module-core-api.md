@@ -424,7 +424,7 @@ For a password or key that an administrator sets on one of the module's own page
 - Key: letters, digits, `_`, `-` and `.`, up to 64 characters. Value: 1 to 8192 characters.
 - **No browser route.** The module's own route sets a secret and tells its page only `has()`. `get` is for the module's backend only: never send a value to the browser.
 - Removing a module leaves its secrets.
-- Use this, not page state or `.env` values the module writes, for a secret entered in the app. Config set by an administrator in `App_backend/.env` still comes through `getModuleConfig()`.
+- Use this, not page state, for a secret entered in the app. Config set by an administrator in `App_backend/.env` still comes through `getModuleConfig()`.
 
 ### Work after an update: `registerUpdateStep(step)` (every module, core v0.1.322)
 
