@@ -4,6 +4,12 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.155)
+- Setup → Tools is now one short row per tool, with only the buttons that apply; details open under the row.
+
+## 09/12/2026 (version 0.1.153)
+- The camera-skill benchmark can run loop-locate on saved sample-centring pictures, comparing with the operator's clicks.
+
 ## 09/12/2026 (version 0.1.152)
 - New ready-made camera skill **loop-locate**, for Scouteum's sample centring. It finds the loop and the crystal in one picture in about 3 seconds.
 

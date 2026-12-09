@@ -43,10 +43,38 @@ test pictures. They are invented, not taken on a real instrument.
 - For these cases the Answer column shows the kind of loop, its position and size, the crystal, and the problems.
 - Thinking cannot be used with loop-locate: it takes too long.
 
+**loop-locate on saved pictures.** The skill list also offers "loop-locate (saved loop_centring records from the
+training-data store)". It runs the AI on the newest 50 sample-centring pictures that the instrument saved, with the
+operator's clicks as the right answer. Rejected records are left out.
+- A picture passes when the AI's crystal (or the loop's centre, if it saw no crystal) is within 25 pixels, or a tenth
+  of the loop's width, of the operator's point.
+- Each case shows how far it was from the operator's point.
+- The runs table marks runs on saved records.
+- This needs MFF to be connected to the training-data store.
+
 ## Tools {#tools}
 The tools the AI may use: web search, files, structures, cryoSPARC, publications and others.
-- Each tool says what it does and its risk: reads only, makes new files, or reads the person's MFF data.
-- Switch each tool on or off. A tool that works with MFF data always works with the asking person's own rights.
+
+Setup → Tools lists one row per tool:
+- its name;
+- its status: on, installed but off, not installed, or planned;
+- what it does: reads only, makes new files, reads your MFF data, or reaches the internet;
+- its level: Standard for everyone, or Advanced for developers and administrators. You can change it in the row once the tool is installed.
+
+Each row shows only the buttons that fit:
+- **Install**, for a tool that is not installed;
+- **Switch off** and **Remove**, for one that is on;
+- **Switch on** and **Remove**, for one that is installed but off.
+
+Nothing asks "are you sure". Install downloads nothing.
+
+Click a tool's name to open its details under the row: what it does, an example question, what it can see, what it needs, whether it is a service or direct access, and which roles may use it (tick roles to restrict it).
+
+Every column sorts up or down with its two buttons. The search, the filters, the sort and the rows you opened are kept for you.
+
+"What the AI can do" at the top starts closed: click it to see what is tested, done or planned.
+
+- A tool that works with MFF data always works with the asking person's own rights.
 - Below: the MFF documents the AI can read, and who may read each.
 - The cryoSPARC job tools (job types, plan, start, results) need the CryoEM module 0.1.100 or later. The start tool queues jobs only after the person's click.
 - **Cryo-EM: which microscope** and **Cryo-EM: which camera** read the data's own records through the CryoEM module (0.1.103 or later). They match them against the facility's microscopes, set in the CryoEM module's MICROSCOPES setting.

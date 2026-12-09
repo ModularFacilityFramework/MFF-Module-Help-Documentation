@@ -261,7 +261,7 @@ POST <api>/ai/internal/locate
 }
 ```
 - One call per picture, no session. Send the full picture (for example 1624 × 1234). The module reads its size,
-  measures the over-exposure and makes a 1024-px copy for the model. The positions returned are in the pixels of the
+  measures the over-exposure and makes a 1280-px copy for the model (JPEG q90, from ai 0.1.153; 1024 px before). The positions returned are in the pixels of the
   picture as sent.
 - `think` must be left out (or false): with thinking, Qwen3.6 takes more than 120 s, so the skill does not allow it.
 
@@ -301,8 +301,8 @@ Answer:
   - 413 `too_large`;
   - 502 `model_error`;
   - 503 `busy`, with Retry-After.
-- Measured 09/12/2026 on Qwen3.6-27B (9 synthetic pictures): median 3.3 s per picture, 95th percentile 4.2 s, range
-  2.5 to 4.5 s (about 80 output tokens, plus about 0.5 s to read the picture). Not yet measured on Qwen4-35B-A3B.
+- Measured 09/12/2026 on the 9 synthetic pictures at 1280 px, median time per picture: Qwen4-35B-A3B 0.6 s,
+  Qwen3.6-27B 3.4 s (about 80 output tokens, plus about 0.5 s to read the picture).
 
 **Live-turn benchmark** (Setup → Benchmark → Live skills; running needs write on the page `switch`):
 - The synthetic cases are in `backend/live-cases/<skill>/`: invented frames, with the instrument's measurements and
@@ -313,7 +313,21 @@ Answer:
   15 px or 15 % of the loop's width; the size is within 25 %; the kind is right; the crystal is within 25 px; and the
   expected problems are reported. Thinking cannot be chosen for loop-locate. First run on Qwen3.6-27B: 8 of 9 (the miss
   was the loop cut by the left edge, whose kind came back "other").
-- Runs are stored in `ai_live_bench_runs`.
+- Runs are stored in `ai_live_bench_runs`, with the column `source` (`module` or `saved`).
+- `POST /setup/live-bench` takes `source: "module" | "saved"` (default `"module"`). `module` runs the synthetic cases
+  above.
+- `saved` (ai 0.1.153, loop-locate only): the newest 50 complete `loop_centring` records from the training-data store,
+  read through core (`coreApi.nucleo.training`) as the person running the benchmark. Rejected records are left out.
+  It needs MFF connected to the training-data store.
+  - The picture is the image the operator marked.
+  - Expected answer, from the marks: the `loop` box gives the loop centre; the `crystal` point gives the crystal; the
+    `centre` point (else the `click` point) is the operator's point.
+  - A case passes when the AI's crystal (or the loop centre, if it saw no crystal) is within max(25 px, 10 % of the
+    loop width) of the operator's point. Kind and size are checked when the record has `data.loop_kind` /
+    `data.loop_size_um` (or the same names in `subject`).
+  - Scale from the image meta `um_per_px` (or `data.um_per_px` / `data.calibration.um_per_px`); angles from the image
+    meta `omega`/`kappa`/`phi`/`chi`, or `meta.angles`.
+  - Each case shows its distance in px from the operator's point.
 
 **Measured 08/12/2026 on the AI server's GPU, synthetic cases, thinking off:**
 
