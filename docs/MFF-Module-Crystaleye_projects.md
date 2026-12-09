@@ -80,22 +80,17 @@ Three tables for the CrystalEye desktop window, which is to write them through N
 
 Each mapping of a model's result also says whether it is scaled. For the heat map and a drop's best score, a scaled result counts as 9 x the model's own score value (kept within 0-9); otherwise it counts as the mapped level, which also gives the colour of a single result. In the desktop window the heat map is a continuous ramp over 0-9 (`#ffffb2`, `#fecc5c`, `#fd8d3c`, `#f03b20`, `#bd0026`), with no colour below the threshold. This is as reported by the desktop window's session. For the module's own plate map, see "Plate map" in `MFF-Module-Crystaleye_views.md`.
 
-## Imaging e-mails (v0.1.50)
-- Job `backend/services/inspectionMail.js`: a timer every 5 minutes, first run 60 s after start. From v0.1.52 it reads completed imagings directly from the Formulatrix databases, read-only (`backend/services/rockmakerSource.js`, package `mssql`), so CrystalEye need not be running. Completed means the imager finished the imaging normally, at least 3 minutes ago. (v0.1.50 and v0.1.51 asked Nucleo through the manifest's `nucleoQuick` `inspections.completed`; that entry is gone.) It e-mails the plate owner at the owner's address in RockMaker (no MFF matching), one e-mail per imaging: plate name and barcode, imaging date and time, number of images, link to the CrystalEye page.
-- `crystaleye_mail_state`: one row, name `cursor`. It holds the completion time (UTC, ISO) up to which the job has listed inspections. It is set to the time of the first run, so older imagings are not sent, then moves to the newest inspection seen. Each check starts 1 hour before the cursor, so an imaging written late is still found.
-- `crystaleye_mail_state` row `test_to` (v0.1.51): the test address. Missing means the e-mail of the first active developer account; `''` means the plate owners. With an address, every e-mail goes only there, with the subject starting "[TEST for <owner's address>]" and the text saying who it would have gone to.
-- `crystaleye_mail_log`: one row per e-mail (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state Sent or Failed with the reason). Its unique inspection id stops a repeat. An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
-- Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab. From v0.1.51 it also returns `test: { address, isDefault }`.
+## Imaging e-mails (v0.1.50; from Nucleo's signal since v0.1.53)
+- Nucleo watches the Formulatrix database and calls MFF once for each newly completed imaging, so CrystalEye need not be running. MFF does no checking of its own. (v0.1.50 to v0.1.51 asked Nucleo every 5 minutes; v0.1.52 read the Formulatrix databases directly. Both are gone, with the Setup tab, `mssql`, the `formulatrix` routes, the `formulatrix_password` secret and the `cursor`, `fx_*` and `last_run` rows.)
+- Manifest `serviceRoutes`: `[{ "path": "/internal", "service": "nucleo" }]`.
+- Route `POST /api/crystaleye/internal/imaging-completed`, service token only (core v0.1.238+, `MFF-Core_service-tokens.md`). Body: `{ inspection_id, barcode, plate_name, completed_at, image_count, owner_email, owner_name? }`; `completed_at` is UTC ISO ending in `Z`. Answers `200 { ok, duplicate }`, `400` for a bad body, `503` when it cannot record it. MFF records the imaging, answers, then sends the e-mail.
+- The token is issued with `service-token.js issue --service nucleo --module crystaleye` and kept by Nucleo.
+- One e-mail per imaging to the plate owner at the owner's address in RockMaker (no MFF matching): plate name and barcode, imaging date and time, number of images, link to the CrystalEye page. The unique inspection id in `crystaleye_mail_log` means a signal sent twice gives `duplicate: true` and no second e-mail. Older imagings are not sent.
+- A sweep every 2 minutes sends rows stuck in `sending`.
+- `crystaleye_mail_state` now holds only the row `test_to` (v0.1.51): the test address. Missing means the e-mail of the first active developer account; `''` means the plate owners. With an address, every e-mail goes only there, with the subject starting "[TEST for <owner's address>]" and the text saying who it would have gone to.
+- `crystaleye_mail_log`: one row per imaging (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state, Sent or Failed with the reason). An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab, with `test: { address, isDefault }`.
 - Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51): sets the test address; `''` sends to the plate owners.
-
-### Formulatrix connection (v0.1.52)
-- Routes `GET` and `PUT /api/crystaleye/formulatrix` (page `setup`): the connection settings for the **Setup** tab, with the last check.
-- Settings: rows `fx_host`, `fx_port`, `fx_user`, `fx_rockmaker_db`, `fx_imager_db` and `last_run` in `crystaleye_mail_state` (`backend/services/formulatrixSettings.js`).
-- Password: `coreApi.secrets` key `formulatrix_password` (core v0.1.350). Never sent to the browser; an empty password on save keeps the current one.
-- The login needs SELECT only:
-  - RockMaker: `Plate`, `Experiment`, `TreeNode`, `ExperimentPlate`, `ImagingTask`, `ImageBatch`, `CaptureResult`, `Users` (`ID`, `Name`, `EmailAddress`).
-  - RockImager: `ImagingLog`.
-- Dependency: `mssql` (under `"dependencies"` in `package.json`).
 
 ## User names in the tables
 The tables name people by MFF username. With core v0.1.327 a rename updates them all (`backend/services/userRename.js`); a new name over 64 characters is refused.

@@ -23,5 +23,3 @@ The CrystalEye page is the CrystalEye window, with the same layout as the Crysta
 Administrators also have a **RockMaker users** tab. An administrator chooses on MFF's Access page who gets it; administrators and developers always have it.
 
 The **Sent e-mails** tab lists the e-mails MFF sends to plate owners when an imaging is completed. It is given the same way. See [Sent e-mails](crystaleye/sent_emails#how).
-
-The **Setup** tab holds the connection to the Formulatrix databases that those e-mails are read from. It is given the same way. See [Setup](crystaleye/setup#formulatrix).

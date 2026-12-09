@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.53)
+- Imaging e-mails now start from Nucleo's signal; the Setup tab is gone.
+
 ## 09/12/2026 (version 0.1.52)
 - Imaging e-mails are read directly from the Formulatrix databases (RockMaker and RockImager), so the CrystalEye program need not be running. An imaging counts as completed when the imager finished it normally, at least 3 minutes ago.
 - New **Setup** tab (administrators and developers, and people given it on the Access page) for the database connection, with the last check and whether it worked.

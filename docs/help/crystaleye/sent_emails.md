@@ -7,12 +7,12 @@ updated: 09/12/2026
 Administrators and developers always have this tab. An administrator chooses on MFF's Access page who else gets it.
 
 ## How the e-mails work {#how}
-MFF e-mails the owner of a plate when a new imaging of the plate has been completed, that is when the imager finished it normally, at least 3 minutes ago. The address is the owner's address in RockMaker; MFF does not match it to an MFF account.
+MFF e-mails the owner of a plate when a new imaging of the plate has been completed. The address is the owner's address in RockMaker; MFF does not match it to an MFF account.
 
-MFF reads the imagings directly from the Formulatrix databases (RockMaker and RockImager), read only, so the CrystalEye program need not be running. The databases are set on the [Setup](crystaleye/setup#formulatrix) tab.
+Nucleo watches the Formulatrix database and sends MFF a signal for each newly completed imaging, so the CrystalEye program need not be running. MFF records it, then sends the e-mail.
 
-- MFF checks every 5 minutes and sends one e-mail per imaging, with the plate name and barcode, the imaging date and time, the number of images and a link to the CrystalEye page.
-- It starts from the day it was switched on: older imagings are not sent.
+- One e-mail per imaging, with the plate name and barcode, the imaging date and time, the number of images and a link to the CrystalEye page. A signal sent twice never gives two e-mails.
+- Older imagings are not sent.
 - A plate whose owner has no e-mail address in RockMaker is logged as **Failed**.
 - A failed e-mail is not tried again.
 
