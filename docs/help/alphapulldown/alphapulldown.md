@@ -30,6 +30,16 @@ If two choices give the same fold, it is made once.
 
 **Options:** seeds (1 unless changed), samples per seed (5) and recycles (10).
 
+**The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
+
+**Time estimate.** Under "N folds to run" a line gives the time, for example "Estimated 3.2 hours with 4 jobs side by side (slow case 6 hours), about 12 GPU-hours. From 85 timed folds".
+- It may add a caution: "some folds are longer or shorter than any timed, so read it as a minimum", or "few folds were timed or on other cards".
+- Until at least 5 folds have been timed with the same settings (seeds, samples per seed, recycles) and size class, it says "No estimate of the time yet: N folds timed on these settings and cards, 5 are needed."
+- The estimate is per size class: small folds on the normal cards and large folds on the big cards, if the site has both.
+- It assumes every job of the screen runs at once. The real time can be longer when the cluster is busy: the wait in the queue is not included.
+
+**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
+
 ## Predictor {#predictor}
 Under **Show size limit and prediction options**, **Predictor** is **AlphaFold 3** (the default) or **AlphaFold-Multimer (experimental)**.
 
@@ -47,16 +57,6 @@ It needs the site's AlphaFold 2 parameters. If they are not set, the planner say
 <!-- staff -->
 Administrators set the AlphaFold 2 parameters with `MODULE_ALPHAPULLDOWN_AF2_WEIGHTS_DIR`, the folder that holds `params/`.
 <!-- /staff -->
-
-**The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
-
-**Time estimate.** Under "N folds to run" a line gives the time, for example "Estimated 3.2 hours with 4 jobs side by side (slow case 6 hours), about 12 GPU-hours. From 85 timed folds".
-- It may add a caution: "some folds are longer or shorter than any timed, so read it as a minimum", or "few folds were timed or on other cards".
-- Until at least 5 folds have been timed with the same settings (seeds, samples per seed, recycles) and size class, it says "No estimate of the time yet: N folds timed on these settings and cards, 5 are needed."
-- The estimate is per size class: small folds on the normal cards and large folds on the big cards, if the site has both.
-- It assumes every job of the screen runs at once. The real time can be longer when the cluster is busy: the wait in the queue is not included.
-
-**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
 
 ## Screens of this bait {#results}
 Each screen lists its name, when it started (dd/MM/yyyy HH:mm), how many folds are done of those to run, and how many are running, failed (including out of memory) and stopped. A screen that is still going also shows the time left for the folds still waiting or running, for example "about 2.1 hours left (slow case 4 hours)".
