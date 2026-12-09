@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.110)
+- Administrators and developers see every user's screens, folds, logs, shortlists, summaries and modelling runs, marked "made by" with the person's name. They can look but not change them. Everyone else still sees only their own.
+
 ## 09/12/2026 (version 0.1.108)
 - Library, precompute: one protein failing no longer marks its whole job as failed; the other proteins are searched as usual.
 - A precompute run that stopped with proteins left starts again by itself within about ten minutes, searching only the proteins still missing. The log shows "auto-resumed".

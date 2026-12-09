@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown: overview
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 AlphaPulldown screens one protein or complex of interest, the **bait**, against a list of other proteins, the **candidates**, to predict which of them may interact with it.
@@ -36,6 +36,8 @@ You can also visit **Library** first to get the proteome you need.
 
 ## Projects {#projects}
 Baits belong to a project, and one project can hold several baits. Everyone with write access to the project can change them. The **Project template** only shows older work, which can be read but not changed. The Library is not tied to a project.
+
+You see only your own screens and modelling runs. Administrators and developers see everyone's (a bait's screens, a screen's folds, logs, shortlist and summary, and modelling runs), marked **made by** with the person's name, but cannot change them: only the owner can stop, continue, delete, model the shortlist, edit the shortlist or retry.
 
 ## Leaving and coming back {#your-place}
 The page remembers, for you, the tab, the project, the bait, your searches, your sorting and your unsaved changes. You can leave or reload without losing them.
