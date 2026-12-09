@@ -1,7 +1,7 @@
 ---
 title: Speed statistics
 audience: staff
-updated: 04/12/2026
+updated: 09/12/2026
 ---
 
 Only developers and administrators see this tab.
@@ -15,4 +15,7 @@ What past jobs took, used to estimate how long new ones will take. The records a
 - **Typical**, **Slow** and **Queue**: the usual run time, a slow run time, and the usual wait before starting.
 - Click a row for the times by size.
 
-New jobs cannot be started from the current tabs, so the numbers come from earlier ones. **Refresh** reads them again.
+## Screen folds (GPU) {#screen-folds}
+A third row, **Screen folds (GPU)**, with its own tile, its own table and a **Screen fold** colour in the samples-per-day chart. Its method reads like "AlphaFold 3: 1 seed, 5 samples per seed, 10 recycles", and its hardware like "GPU a100 1". The folds of a screen are added once all the screen's jobs have ended, and give the time estimates on the AlphaPulldown tab.
+
+**Refresh** reads the numbers again.

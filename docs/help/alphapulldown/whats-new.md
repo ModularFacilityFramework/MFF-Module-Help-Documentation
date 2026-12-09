@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.99)
+- Screens now show how long they will take, and how long is left, from the folds earlier screens timed.
+
 ## 09/12/2026 (version 0.1.98)
 - Candidates from outside the genome: add a UniProt entry or your own sequence to a list.
 
