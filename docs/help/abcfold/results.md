@@ -1,7 +1,7 @@
 ---
 title: Results: your jobs
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -21,6 +21,10 @@ Each card is one job, with its number (J1, J2 and so on), name, status, project,
 
 ## Waiting jobs {#queue}
 Only a few of your jobs are with the cluster at a time (4, unless the facility has set another number). Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it or **Cancel (leave the queue)**. A job that has already been sent cannot be cancelled from ABCFold.
+
+If the AlphaFold 3 model parameters folder set in Setup is missing or wrong, a queued job that needs it waits and shows **Waiting to be sent to Slurm:** with the reason. It is sent by itself once an administrator puts the folder right.
+
+If Slurm refuses the job, for example because your account is not a Slurm user or you have no access to the Slurm module, the job goes back to a **draft** at once and shows **Failed to submit to Slurm:** with the reason. If Slurm itself is down or not answering, the job stays in the queue and is tried again; after 60 minutes it goes back to a draft. See the questions page.
 
 ## Looking inside a job {#job-tabs}
 Under a job are sections, all closed at first. Click a heading to open or close it; the page remembers which ones you keep open. More than one can be open.

@@ -4,6 +4,11 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.148)
+- Setup checks the AlphaFold 3 model parameters folder. If it does not exist or holds neither af3.bin nor af3.bin.zst, Setup shows it in red and AlphaFold 3 jobs that need it are refused when you press Run.
+- A queued job whose model parameters folder is missing waits with "Waiting to be sent to Slurm" and the reason, and is sent by itself once the folder is put right.
+- If Slurm refuses a job (for example no Slurm access), it goes back to a draft at once with "Failed to submit to Slurm" and the reason, instead of being tried again and again. If Slurm is down, the job is tried again for up to one hour, then goes back to a draft.
+
 ## 09/12/2026 (version 0.1.146)
 - A job using the shared MSA library now passes the model parameters folder on both of its ABCFold lines.
 

@@ -27,6 +27,12 @@ Open the job and read **Why it failed** and the **stderr** tab. If it ran out of
 
 A job that was waiting in your queue during an update may ask you to **Resubmit** or **Rerun** it.
 
+## My job says "Failed to submit to Slurm" {#slurm-refused}
+Slurm refused the job, for example because your account is not a Slurm user or you have no access to the Slurm module. The job fails at once and goes back to a **draft**; it is not tried again. Ask an administrator to give you Slurm access, then use **Resubmit**.
+
+## My job says "Slurm has not taken the job for 60 minutes" {#slurm-down}
+Slurm itself was down or not answering. While that lasts, the job waits in your queue and is tried again. After one hour it is given up and goes back to a **draft**. Use **Resubmit** later, when Slurm is working again.
+
 ## Where did my old jobs go? {#old-jobs}
 Jobs made before projects existed are under "Project template" in the Project picker. You can also check that the right project is chosen.
 
@@ -46,8 +52,13 @@ Open **MSAs & methods**. The library is used only for an exact sequence or an ex
 
 Updating the PDB databases does not make stored MSAs old. A job that uses templates keeps the stored MSA and searches only for new templates; if that cannot be done, it searches in full.
 
-## Why is my AlphaFold 3 job refused with "The model parameters folder is not set in Setup; ask an administrator"? {#model-params}
-AlphaFold 3 needs its model parameters when the job searches the local database or uses the shared MSA library. The folder is set once for the whole site on the Setup tab, by an administrator or developer. Until it is set, such jobs are refused before they are sent, so no computing time is used. A job that uses MMseqs2 without the library, or other programs only, is not affected.
+## Why is my AlphaFold 3 job refused because of the model parameters folder? {#model-params}
+AlphaFold 3 needs its model parameters when the job searches the local database or uses the shared MSA library. The folder is set once for the whole site on the Setup tab, by an administrator or developer. When you press **Run**, the job is refused with one of these messages:
+- "The model parameters folder is not set in Setup; ask an administrator."
+- "The model parameters folder set in Setup does not hold the AlphaFold 3 model file (af3.bin or af3.bin.zst); ask an administrator."
+- "The model parameters folder set in Setup does not exist on the server; ask an administrator."
+
+The job is refused before it is sent, so no computing time is used. Ask an administrator to fix the folder on the Setup tab. A job that was already waiting in your queue shows **Waiting to be sent to Slurm:** with the same message, and is sent by itself once the folder is right. A job that uses MMseqs2 without the library, or other programs only, is not affected.
 
 ## Why can't I see or use the Genetic databases tab? {#databases-access}
 It is closed until granted. Ask facility staff for ABCFold's Genetic databases page. If the tab says AlphaPulldown is not installed or did not answer, tell facility staff.
