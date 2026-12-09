@@ -16,6 +16,6 @@ What past jobs took, used to estimate how long new ones will take. The records a
 - Click a row for the times by size.
 
 ## Screen folds (GPU) {#screen-folds}
-A third row, **Screen folds (GPU)**, with its own tile, its own table and a **Screen fold** colour in the samples-per-day chart. Its method reads like "AlphaFold 3: 1 seed, 5 samples per seed, 10 recycles", and its hardware like "GPU a100 1". The folds of a screen are added once all the screen's jobs have ended, and give the time estimates on the AlphaPulldown tab.
+A third row, **Screen folds (GPU)**, with its own tile, its own table and a **Screen fold** colour in the samples-per-day chart. Its method reads like "AlphaFold 3: 1 seed, 5 samples per seed, 10 recycles", and its hardware like "GPU a100 1". AlphaFold-Multimer folds are listed apart, for example "AlphaFold-Multimer: 1 prediction per model, 3 recycles". The folds of a screen are added once all the screen's jobs have ended, and give the time estimates on the AlphaPulldown tab.
 
 **Refresh** reads the numbers again.

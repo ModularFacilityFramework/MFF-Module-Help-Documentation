@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.101)
+- Screens can optionally use AlphaFold-Multimer (experimental), made from the AlphaFold 3 searches you already have.
+
 ## 09/12/2026 (version 0.1.99)
 - Screens now show how long they will take, and how long is left, from the folds earlier screens timed.
 

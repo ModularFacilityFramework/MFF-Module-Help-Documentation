@@ -30,6 +30,24 @@ If two choices give the same fold, it is made once.
 
 **Options:** seeds (1 unless changed), samples per seed (5) and recycles (10).
 
+## Predictor {#predictor}
+Under **Show size limit and prediction options**, **Predictor** is **AlphaFold 3** (the default) or **AlphaFold-Multimer (experimental)**.
+
+AlphaFold-Multimer is the older AlphaFold 2 complex predictor.
+- It needs AlphaFold 2 features. The module makes them by itself from the AlphaFold 3 searches already stored for the proteins: nothing is searched again, and no templates are used.
+- It runs all five models for each fold, so each fold takes longer.
+- **Predictions per model** replaces **Seeds**, and **Samples per seed** is not used. Recycles still apply (AlphaFold-Multimer usually uses 3).
+- In the results, the table shows the ranking score (0.8 × ipTM + 0.2 × pTM of the best model) and the AlphaJudge numbers. The interface scores that AlphaFold 3 gives (best and mean interface ipTM, minimum interface PAE) are left empty for AlphaFold-Multimer folds.
+- A screen run with it says **AlphaFold-Multimer** in its row.
+
+**This is experimental.** The converted features have not yet been compared with AlphaFold 2 run on its own searches. Treat the results as a second opinion, not a replacement for AlphaFold 3.
+
+It needs the site's AlphaFold 2 parameters. If they are not set, the planner says so and the screen does not start.
+
+<!-- staff -->
+Administrators set the AlphaFold 2 parameters with `MODULE_ALPHAPULLDOWN_AF2_WEIGHTS_DIR`, the folder that holds `params/`.
+<!-- /staff -->
+
 **The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
 
 **Time estimate.** Under "N folds to run" a line gives the time, for example "Estimated 3.2 hours with 4 jobs side by side (slow case 6 hours), about 12 GPU-hours. From 85 timed folds".
