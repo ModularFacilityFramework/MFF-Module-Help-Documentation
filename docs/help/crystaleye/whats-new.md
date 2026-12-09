@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
+
+## 09/12/2026 (version 0.1.46)
+- New CrystalEye tab: the CrystalEye window as in the desktop program.
 
 ## 08/12/2026 (version 0.1.45)
 - Plate links acts as soon as you click, without asking you to confirm.

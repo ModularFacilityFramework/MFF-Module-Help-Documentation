@@ -1,8 +1,10 @@
 ---
 title: CrystalEye
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
+
+The **CrystalEye** tab looks and works like the CrystalEye desktop window. It uses the same projects, plate choice and scoring as that program. **Plates** and **Setup**, next to it, are the earlier pages.
 
 CrystalEye shows your crystallisation plates from RockMaker inside MFF: where your drops are, how they were scored, the screen in each well and where the plate is now.
 
