@@ -82,13 +82,14 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 
 ## Imaging e-mails (v0.1.50; from Nucleo's signal since v0.1.53)
 - Nucleo watches the Formulatrix database and calls MFF once for each newly completed imaging, so CrystalEye need not be running. MFF does no checking of its own. (v0.1.50 to v0.1.51 asked Nucleo every 5 minutes; v0.1.52 read the Formulatrix databases directly. Both are gone, with the Setup tab, `mssql`, the `formulatrix` routes, the `formulatrix_password` secret and the `cursor`, `fx_*` and `last_run` rows.)
+- Files: `backend/services/inspectionMail.js` (record, send, sweep, test address), `backend/routes/signalRoutes.js` (the service route), `backend/routes/mailLogRoutes.js` (log and test address routes).
 - Manifest `serviceRoutes`: `[{ "path": "/internal", "service": "nucleo" }]`.
 - Route `POST /api/crystaleye/internal/imaging-completed`, service token only (core v0.1.238+, `MFF-Core_service-tokens.md`). Body: `{ inspection_id, barcode, plate_name, completed_at, image_count, owner_email, owner_name? }`; `completed_at` is UTC ISO ending in `Z`. Answers `200 { ok, duplicate }`, `400` for a bad body, `503` when it cannot record it. MFF records the imaging, answers, then sends the e-mail.
 - The token is issued with `service-token.js issue --service nucleo --module crystaleye` and kept by Nucleo.
 - One e-mail per imaging to the plate owner at the owner's address in RockMaker (no MFF matching): plate name and barcode, imaging date and time, number of images, link to the CrystalEye page. The unique inspection id in `crystaleye_mail_log` means a signal sent twice gives `duplicate: true` and no second e-mail. Older imagings are not sent.
-- A sweep every 2 minutes sends rows stuck in `sending`.
+- A sweep every 2 minutes sends rows left in `sending` (for example by a restart).
 - `crystaleye_mail_state` now holds only the row `test_to` (v0.1.51): the test address. Missing means the e-mail of the first active developer account; `''` means the plate owners. With an address, every e-mail goes only there, with the subject starting "[TEST for <owner's address>]" and the text saying who it would have gone to.
-- `crystaleye_mail_log`: one row per imaging (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state, Sent or Failed with the reason). An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- `crystaleye_mail_log`: one row per imaging (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state, Sent or Failed with the reason). A failed e-mail (the mail server refused it, or the owner has no address in RockMaker) is logged as Failed and never tried again; only a row left in `sending` is sent again by the sweep.
 - Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab, with `test: { address, isDefault }`.
 - Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51): sets the test address; `''` sends to the plate owners.
 
