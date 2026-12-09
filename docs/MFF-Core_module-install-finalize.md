@@ -22,7 +22,7 @@ The admin page shows progress (with the build log) and reloads itself when the b
 
 ## Install and Update never leave tracked files modified
 
-- **Dependencies:** Install and Update install a module's dependencies with `npm ci --omit=dev --omit=peer`, so the module's committed `package-lock.json` is never rewritten. If the lockfile does not match `package.json`, or there is none, `npm install --omit=dev --omit=peer --no-package-lock` is used instead and a warning is shown. Module maintainers: commit a correct `package-lock.json` (`npm ci` requires it to match `package.json`).
+- **Dependencies:** Install and Update install a module's dependencies with `npm ci --omit=dev --omit=peer`, so the module's committed `package-lock.json` is never rewritten. If the lockfile does not match `package.json`, or there is none, `npm install --omit=dev --omit=peer --no-package-lock` is used instead and a warning is shown. Module maintainers: commit a correct `package-lock.json` (`npm ci` requires it to match `package.json`). Because dev and peer dependencies are left out, every package a module needs at run time (for example `mssql`) must be under `"dependencies"` in its `package.json`.
 - **Hiding an installed module from core's git:** core hides an installed module's folder (`App_frontend/src/core/<id>/`) through its own `.git/info/exclude`, **not** by editing the tracked `.gitignore`.
 - **Update repairs a dirty checkout first** (left over from earlier installs):
   - It restores `package-lock.json`. The discarded change is saved as `backups/modules/<id>/discarded-package-lock.json-<ts>.patch`.

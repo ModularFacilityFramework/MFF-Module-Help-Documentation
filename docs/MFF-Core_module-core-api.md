@@ -38,6 +38,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     notify,                               // (userIdOrIds, { title, message, link, cc, extraTo }) - tell people something happened, see "Projects"
     hasPage, listPageUsers,               // the module's own declared pages: who may open them; with { level: 'write' } (core v0.1.328), who may change them. See "Projects"
     getModuleConfig,                      // () => Record<string, string> - see below
+    secrets: { set, get, has, delete, keys }, // core v0.1.350: the module's own secrets, encrypted at rest - see "A module's own secrets: `coreApi.secrets`"
     registerUpdateStep,                   // (step) - work a module does once its new version runs (core v0.1.322), see "Work after an update: `registerUpdateStep`"
     registerLinuxAccountsProvider,        // core v0.1.331+: the one module that manages machines, see "Machines and the job system"
     registerResourceProvider,             // core v0.1.334+: the one module that runs a job system, see "Machines and the job system"
@@ -406,6 +407,25 @@ Behavior worth knowing:
 - **Returns `{}` if nothing is set**, never `null`/`undefined`/an exception — check for the specific keys you need (`cfg.APP_URL === undefined` means unset), same "never throws" convention as `callModule`/`getUserWorkspacePath`.
 - **Read at the moment you call it, not cached at module load** — but since it reads `process.env`, which is only populated once at process startup (`dotenv.config()`), a value added to `App_backend/.env` still needs a backend restart before a call to `getModuleConfig()` sees it. This removes the "wrong file" class of error, not the "needs a restart" one.
 
+### A module's own secrets: `coreApi.secrets` (core v0.1.350)
+
+For a password or key that an administrator sets on one of the module's own pages. Feature test: `typeof coreApi.secrets?.get === 'function'`.
+
+| Call | Returns |
+|---|---|
+| `set(key, value)` | `true` when saved |
+| `get(key)` | the value, or `null` |
+| `has(key)` | `true` when the key is set |
+| `delete(key)` | `true` when removed |
+| `keys()` | the module's keys, `string[]` |
+
+- All are async and none throws.
+- Stored encrypted at rest with `DATA_ENCRYPTION_KEY` in core's table `core_module_secrets`. Each module has its own namespace and cannot read another module's. Values are never logged.
+- Key: letters, digits, `_`, `-` and `.`, up to 64 characters. Value: 1 to 8192 characters.
+- **No browser route.** The module's own route sets a secret and tells its page only `has()`. `get` is for the module's backend only: never send a value to the browser.
+- Removing a module leaves its secrets.
+- Use this, not page state or `.env` values the module writes, for a secret entered in the app. Config set by an administrator in `App_backend/.env` still comes through `getModuleConfig()`.
+
 ### Work after an update: `registerUpdateStep(step)` (every module, core v0.1.322)
 
 Test with `typeof coreApi.registerUpdateStep === 'function'`.
@@ -626,7 +646,7 @@ You get core's raw connection pool because some things (like the two functions a
     useHoldReload, holdReload, onBeforeReload, // hold off, or act before, the automatic page reload after an update - see "Automatic reload after an update" (core v0.1.266)
     registerProjectsProvider,                  // (provider) => void - owner module only (Science); fallback when the server has no provider, see "Projects"
     useProjectStatus, notifyProjectsChanged,   // does this person have a project; tell core's project components something changed - see "Projects"
-    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, UserPicker, GroupPicker, JobPositionPicker, SortHeader, ServerFolderPicker, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
+    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
     dates,                                     // day-month-year date formatting - see "Dates" (core v0.1.247)
     useSortedRows, sortRows, naturalCompare,   // natural table sorting - see "Sortable tables"
     getAllRoles,                               // () => Promise<string[]>
@@ -838,6 +858,13 @@ ProjectPicker is for dialogs; the layer at the top of a module page is `ProjectT
 
 **`<coreApi.ui.ShareDialog title levels=[{ value, label }] loadGrants() onGrant({ type, id, level }) onRevoke({ type, id }) onClose />`.** Generic: the owner module supplies what a grant is. `loadGrants()` returns `[{ type: 'user' | 'group', id, label, level }]`. Candidates come from `GET /directory` (`docs/MFF-Core_api.md`).
 
+Core v0.1.349:
+- The grants it lists may be any `{ type, id, label, level }`, but **Add** offers MFF people and groups only.
+- `candidateFilter(type, candidate) => boolean` (optional; `type` is `'user'` or `'group'`): who is offered under **Add**. People already shared with stay listed.
+- `showGroups` (default `true`): `false` offers no groups.
+- `inline` (default `false`): `true` shows it as a panel in the page (role `group`), with no overlay and no close button.
+- If the module's own `onGrant` or `onRevoke` throws an `Error`, its message is shown. Before, only a failed request's message showed, and anything else showed "The change was not saved."
+
 ### People, group and job position pickers: `UserPicker`, `GroupPicker`, `JobPositionPicker`
 
 Core v0.1.213. Use these instead of writing your own drop-down; they follow the sorting and label rules in "UI rule for modules" under `listUsers()`.
@@ -859,6 +886,12 @@ For both selects, a stored id that is no longer offered shows "(not available: i
 **Pick or type (`allowFreeText`), core v0.1.214.** `UserPicker` (single mode), `GroupPicker` and `JobPositionPicker` also take `allowFreeText`, `text` and `onTextChange(text)`, for a person, group or position that is not in the app. Typed text has no id and core never validates it; the module stores the id (when set) plus the text.
 - `UserPicker`: typing in the search box adds a last row `Use "<text>" (not in the app)`. Choosing it calls `onChange(null, null)` and `onTextChange(text)`, and shows a chip "<text> (not in the app)". Choosing a person calls `onChange(id, user)` and `onTextChange('')`. `text` is the typed name (controlled); with `rememberAs` and no `text` prop it is remembered under `<rememberAs>.text`. Multi mode ignores `allowFreeText`.
 - `GroupPicker` and `JobPositionPicker`: a last option "Other (type a name)" shows a text box (placeholder from the `textPlaceholder` prop). Picking a core value clears the text (`onTextChange('')`); choosing Other after a core value calls `onChange(null, null)`; a given `text` with no id opens on Other.
+
+**`<coreApi.ui.PeopleAndEmails value onChange label peopleLabel emailLabel includeNoLogin disabled placeholder maxEmails rememberAs />`** (core v0.1.349): core's person picker (several) plus typed e-mail addresses, for people with and without an account.
+- `value` is `{ userIds: number[], emails: string[] }`; `onChange(wholeValue)` gets the whole new value.
+- An address is added on Enter, comma, semicolon, space, leaving the box or pasting. Text that is not an address stays in the box with a message. Each address is kept once, ignoring capitals. Same rule as `coreApi.notify`'s `extraTo`.
+- `maxEmails` defaults to 20.
+- Send with `coreApi.notify(userIds, { title, message, extraTo: emails })`.
 
 The pickers and `ShareDialog` have no row cap (core v0.1.216): `UserPicker` and `ShareDialog` send no `limit`, so every matching user and group is offered, A to Z.
 
@@ -889,7 +922,7 @@ coreApi.clearPageState('mymodule.jobs.draft');
 ```
 `coreApi.usePageState(key, defaultValue, validate?)` returns `[value, setValue(next | fn), reset]`. It keeps the value per user on the server, so it survives leaving the page, a reload and a logout. `validate` is an array of allowed values, a function `(value) => boolean`, or `{ validate }`; a saved value that fails it silently falls back to the default. `coreApi.clearPageState(key)` forgets a key.
 
-**Keys:** named `moduleId.page.what[:id]`, using the characters `A-Za-z0-9 _ . : -`, at most 120. A value is JSON, at most 64 KB. At most 1000 keys per user. Never store secrets.
+**Keys:** named `moduleId.page.what[:id]`, using the characters `A-Za-z0-9 _ . : -`, at most 120. A value is JSON, at most 64 KB. At most 1000 keys per user. Never store secrets: use `coreApi.secrets` (backend, core v0.1.350).
 
 **Rule:** every page and tab of a module persists the selected tab or sub-tab; the selected year, project, target, job or item; filters, search, sort and columns; open and collapsed sections; and unsaved drafts (call `reset()` after saving a draft). A module must use `coreApi.usePageState` for this and test leave, return and reload. The HTTP routes behind it are in `docs/MFF-Core_api.md` (`/page-state`).
 

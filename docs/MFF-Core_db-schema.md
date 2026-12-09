@@ -355,6 +355,9 @@ Created by `schema.sql`; on an existing deployment it is created at backend star
 
 Indexes: `idx_user_id (user_id)`, `idx_token (token)`.
 
+### core_module_secrets (core v0.1.350)
+Each module's own secrets (`docs/MFF-Core_module-core-api.md`, "A module's own secrets: `coreApi.secrets`"). Values are encrypted at rest with `DATA_ENCRYPTION_KEY`, one namespace per module. Removing a module leaves its rows.
+
 ### core_module_background_audit
 One row per `coreApi.callModuleAsUser` call and per `coreApi.getUserWorkspacePathForUserId` call, allowed or refused (`docs/MFF-Core_module-core-api.md`, "Background identity"). Kept 180 days. Created at backend startup on existing deployments, and also in `schema.sql`.
 - id BIGINT AUTO_INCREMENT PK
