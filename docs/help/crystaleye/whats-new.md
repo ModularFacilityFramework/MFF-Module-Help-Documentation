@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.51)
+- Sent e-mails: a test address can receive every imaging e-mail instead of the plate owners. It starts as a developer's address; clear it when the test is good. The list has a new **Owner** column next to **To**.
+
 ## 09/12/2026 (version 0.1.50)
 - Plate owners get an e-mail when a new imaging of their plate is completed. The new **Sent e-mails** tab lists them (administrators and developers, and people given it on the Access page).
 

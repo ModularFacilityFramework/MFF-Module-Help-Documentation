@@ -83,9 +83,11 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 ## Imaging e-mails (v0.1.50)
 - Job `backend/services/inspectionMail.js`: a timer every 5 minutes, first run 60 s after start. It asks Nucleo for completed imagings (manifest `nucleoQuick`: `inspections.completed`) and e-mails the plate owner at the owner's address in RockMaker (no MFF matching), one e-mail per imaging: plate name and barcode, imaging date and time, number of images, link to the CrystalEye page.
 - `crystaleye_mail_state`: one row, name `cursor`. It holds the completion time (UTC, ISO) up to which the job has listed inspections. It is set to the time of the first run, so older imagings are not sent, then moves to the newest inspection seen. Each check starts 1 hour before the cursor, so an imaging written late is still found.
-- `crystaleye_mail_log`: one row per e-mail (sent, imaged, plate, barcode, images, to, state Sent or Failed with the reason). Its unique inspection id stops a repeat. An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- `crystaleye_mail_state` row `test_to` (v0.1.51): the test address. Missing means the e-mail of the first active developer account; `''` means the plate owners. With an address, every e-mail goes only there, with the subject starting "[TEST for <owner's address>]" and the text saying who it would have gone to.
+- `crystaleye_mail_log`: one row per e-mail (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state Sent or Failed with the reason). Its unique inspection id stops a repeat. An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
 - Not sending yet: the job needs the CrystalEye program's `inspections.completed` action (crystaleye session) and a Nucleo grant first.
-- Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab.
+- Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab. From v0.1.51 it also returns `test: { address, isDefault }`.
+- Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51): sets the test address; `''` sends to the plate owners.
 
 ## User names in the tables
 The tables name people by MFF username. With core v0.1.327 a rename updates them all (`backend/services/userRename.js`); a new name over 64 characters is refused.
