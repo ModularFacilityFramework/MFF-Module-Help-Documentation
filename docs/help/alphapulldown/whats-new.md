@@ -4,6 +4,18 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.108)
+- Library, precompute: one protein failing no longer marks its whole job as failed; the other proteins are searched as usual.
+- A precompute run that stopped with proteins left starts again by itself within about ten minutes, searching only the proteins still missing. The log shows "auto-resumed".
+- A protein that failed three times is not tried again by itself; it stays in **Failed proteins** with the reason, and **Resume** tries it once more.
+- After three automatic restarts in a row with no new protein, the run waits for **Resume**. A run somebody stopped is never restarted by itself.
+
+## 09/12/2026 (version 0.1.107)
+- Candidate lists saved before the chromosome filter, and other older lists, open and export again. Filters they did not have count as "not used".
+
+## 09/12/2026 (version 0.1.106)
+- Screens: every fold failed with "not found in the feature folders". Fixed. Restart the screen after Update all; nothing else to do.
+
 ## 09/12/2026 (version 0.1.104)
 - The AlphaFold 2 parameters folder for AlphaFold-Multimer is set in Setup (administrators) and checked before a run.
 

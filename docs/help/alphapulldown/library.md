@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -111,9 +111,15 @@ A finished feature file is never deleted, so a protein's searches are not comput
 **Templates up to** is filled in with the date of the proteome's existing set of features (the one with most features) if there is one, otherwise with today (not the date in your Setup). Change it before starting if you need another; another date starts a separate set of features. Resume keeps the run's date.
 
 - **Stop** cancels the jobs. Finished proteins are kept; half-done ones are thrown away.
-- **Resume** does only the missing and failed proteins. Use it after a stop, a failure or a restart.
+- **Resume** does only the missing and failed proteins, including ones that failed three times. Use it after a stop, or when the run has stopped restarting by itself.
 - A protein already done with the same databases is skipped.
 - If the cluster does not accept the job, you see why and nothing is started. Ask staff.
+
+**Starting again by itself.** If a run stops with proteins left (jobs killed, a computer lost, a job out of time, a failed search), it starts again by itself within about ten minutes and searches only the proteins that do not have features yet. The log shows **auto-resumed** with how many proteins were left. It does not do this:
+- for a run somebody stopped: that one waits for **Resume**;
+- after three automatic restarts in a row that brought no new protein: it then waits for somebody to press **Resume**.
+
+One protein failing does not fail the rest: the other proteins of the same job are searched as usual, and the job ends as completed.
 
 Updating the PDB structures does not stop a precompute run from continuing or being resumed. Features made before the update can have their templates redone on the [Genetic databases](alphapulldown/databases#redo-templates) tab.
 
@@ -121,5 +127,8 @@ Updating the PDB structures does not stop a precompute run from continuing or be
 The row and the ID window show two counts. **Proteins**: done, in progress, waiting (or left, once the run is not going) and failed; each protein is counted once. **SLURM jobs** (while the run is going): how many are running and queued, and about how many proteins each job does. A job works through its proteins one after another, so the number of proteins in progress is about the number of running jobs, including jobs that are still starting up. The window also shows times per protein (average, median, slowest, by length), CPU-hours, disk used, failed proteins with their reason, every protein with its job, and who started, stopped or resumed. **Download the log (CSV)** keeps all of it.
 
 When jobs have given way to other work, the SLURM jobs line ends with **put back in the queue N times** and the statistics show **Gave way**. In the list of proteins, one that was cut off and waits to be searched again shows **requeued**. None of these count as failed. The **Estimated end** moves later while jobs are waiting.
+
+### Failed proteins {#failed}
+A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). The run tries it again by itself when it restarts. After three failures it shows **Failed 3 times; it is not tried again by itself**; press **Resume** to try it once more. If it keeps failing, tell staff and give them the reason shown.
 
 While a run is going the window shows **Running for** (since it was last started or resumed) and **Estimated end**, with the time left. The estimate adds up the proteins each job still has to do, with as many jobs at once as are running now, and moves as jobs and proteins finish. Once 10 proteins are done it uses this run's own times (the median for each length group). Before that it says it is still an initial estimate (from earlier searches here) or an initial guess (15 minutes per protein). Early estimates are rough: short proteins finish first. The cluster being busier or freer later also changes it.
