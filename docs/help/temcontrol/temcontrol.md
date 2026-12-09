@@ -1,7 +1,7 @@
 ---
 title: The TemControl page
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 The page has four parts, from top to bottom: the connection, control, sending a command, and the list of replies and events.
@@ -70,7 +70,7 @@ With read access you see the connection, who has control, and the list of replie
 <!-- staff -->
 ## For staff {#for-staff}
 - Access is the page **TemControl** of the TemControl module, on core's Access page. Read lets a person watch; write lets them take control and send commands. Nobody but administrators and developers has it until it is given. Access given to the old TemControl tab of CryoEM (before 03/12/2026) does not carry over.
-- The settings are `MODULE_TEMCONTROL_NUCLEO_URL` and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` in core's settings file, then restart the backend. Without an instrument name the page uses the practice microscope (SIMULATED).
+- TemControl uses MFF's own Nucleo address. The settings `MODULE_TEMCONTROL_NUCLEO_URL` (an address for TemControl only) and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` are optional; change them in core's settings file, then restart the backend. Without an instrument name the page uses the practice microscope (SIMULATED).
 - Control is held by the instrument service (Nucleo 0.22.0 or later). It decides who holds control, for how long (two minutes unless set otherwise), and refuses commands from anyone else.
 - Every command sent is logged on the MFF server with the user's name and the command's request number.
 <!-- /staff -->
