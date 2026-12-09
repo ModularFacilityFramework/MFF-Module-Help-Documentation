@@ -92,7 +92,20 @@ All are under `/api/screens/<module>/<app>/`. The browser's `ScreenHost` uses th
 | `GET file` | `screen`, `root`, `path`, `max?` (256, 512, 1024 or 2048) | A JPEG, PNG, WebP, GIF or PDF. |
 | `GET events` | `screen` | A stream of `events`, `reset` or `unavailable` messages for this user's open screen. If it is unavailable the page asks again every 15 seconds. |
 
+| `POST /api/screens/stats` | a small batch of finished actions | Nothing for the screen. Core appends one JSON line per action to the timing log (see "Timing log"). |
+
 **Answers.** Every screen request answers `{ ok, message, errors, result, events }`. A screen reads only inside `result`. With `ok: false` the message is shown, each entry of `errors` appears under the widget of that name, and the remaining steps stop. A read that fails shows its message.
+
+### Timing log (core v0.1.348)
+
+Every Nucleo app screen writes a timing log. No `coreApi` change, and nothing changes on the page.
+
+- **In the browser.** Every user action on a screen (a click, a key, a changed value) is timed: the milliseconds from the action to the request being sent, the answer received and the picture drawn, with the bytes.
+- **On the server.** The `quick` and `file` answers carry a `Server-Timing` header: `core` (core's own time), `nucleo` (time waiting for Nucleo) and `screen` (fetching the screen description, on a cache miss).
+- **Sending.** The browser sends finished actions in small batches to `POST /api/screens/stats`. Core appends one JSON line per action to `App_backend/logs/screen-stats-DDMMYYYY.jsonl`. `SCREEN_STATS_DIR` in `App_backend/.env` moves the folder (optional; see `MFF-Core_configuration.md`).
+- **A line.** `at`, `user`, `userId`, `module`, `app`, `screen`, `action`, `event`, `totalMs`; `steps[]` with `kind` (`step` or `read`), `name`, `sentMs`, `replyMs`, `ok`, `bytes`, `coreMs`, `nucleoMs`, `screenMs`; `images[]` with `drawnMs`, `ok`, `bytes`, `cached`, `coreMs`, `nucleoMs`.
+- **Never written:** tokens, addresses, paths, arguments, answers.
+- **Limits.** 300 entries a minute per user and 50 MB a day. A log that cannot be written never affects the screen.
 
 ### Access and what a screen may ask
 

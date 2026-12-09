@@ -73,6 +73,7 @@ Modules
   events, jobs or training records. When `false` no header is sent and roles are not read. Set it to `true` only with
   Nucleo 0.21.0 or later **and** after Nucleo has been set to accept roles from this deployment (see the internal
   notes); otherwise Nucleo refuses the requests. Restart the backend after a change.
+- `SCREEN_STATS_DIR` (optional, core v0.1.348) — the folder for the Nucleo screens' timing log, `screen-stats-DDMMYYYY.jsonl` (default `App_backend/logs/`). See "Timing log" in `MFF-Core_screens.md`.
 - `SYSTEMD_SERVICE_NAME` (default `mff-core-backend.service`) — the systemd unit name used only in the manual restart command (`sudo systemctl restart <SYSTEMD_SERVICE_NAME>`) shown when the backend cannot restart itself after a module Install/Update/Remove (status `needs_manual_restart`). The automatic restart does not use it (it detects the unit). Set it to the real unit name if it is not the default; the installer writes it. See `docs/MFF-Core_module-install-finalize.md`.
 - `MODULE_<ID>_*` — per-module values (module id upper-cased), added to this same `.env`, either by an admin or written by core itself (for example `MODULE_<ID>_DB_HOST`/`_USER`/`_PASSWORD`/`_NAME`). A module reads its own namespace through `coreApi.getModuleConfig()`. See `docs/MFF-Core_env-policy.md`.
 
