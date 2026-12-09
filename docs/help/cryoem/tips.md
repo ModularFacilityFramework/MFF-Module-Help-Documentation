@@ -51,7 +51,8 @@
 - trial: Process only this many movies as a quick test. Empty means all.
 - cutoff: Micrographs with a CTF fit resolution worse than this are left out. Empty means 7 Å.
 - lane: The cluster queue the cryoSPARC jobs run on.
-- sharing: For a new project only, and done after the last job has finished. Nobody is chosen for you.
+- sharing: Who has access to the destination project, and who can be added. For a new project, access is given after the last job has finished; for an existing project, at once. Access is only ever added.
+- notify: People and e-mail addresses who get an e-mail when the export is finished or has failed.
 
 ## cryosparc
 - shared_with: A warning sign marks people who are not in the project's group.

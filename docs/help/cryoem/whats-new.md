@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
+
+## 09/12/2026 (version 0.1.130)
+- The export window shows the destination project, who it is shared with and lets you share it from there, also for a project that already exists. You can name people and e-mail addresses to be e-mailed when the export ends.
 
 ## 08/12/2026 (version 0.1.126)
 - No more "are you sure" questions for ordinary actions: they happen on the click. Only deleting something for good still asks.

@@ -1,7 +1,7 @@
 ---
 title: Export to cryoSPARC
 audience: all
-updated: 07/12/2026
+updated: 09/12/2026
 ---
 
 One click makes a cryoSPARC project or workspace for a dataset, imports the movies and queues the processing.
@@ -18,8 +18,9 @@ One click makes a cryoSPARC project or workspace for a dataset, imports the movi
 4. **Where**: a new project (choose its folder) or a new workspace in an existing project. Check the titles.
 5. **Import Movies**: check pixel size, total dose, voltage and Cs. Fill in any that are empty.
 6. **Processing**: leave the jobs ticked, or untick those you do not want.
-7. **Sharing** (new project only): choose who gets **Full** access, or **Read-only** where it can be chosen. If the form says that cryoSPARC cannot share read-only, only full access can be given. Nobody is chosen for you.
-8. Press **Export to cryoSPARC** at the bottom. If it is off, the reasons are listed under it.
+7. **Destination and sharing**: see which project the export goes to (an existing project, or the new one with its folder), who it is shared with, and add people with the sharing panel (it is the same panel used elsewhere in MFF). Only people who have a cryoSPARC user can be added. Choose **Full** or **Read-only** (read-only only where cryoSPARC can do it).
+8. **E-mail when it ends**: add people (and, if you like, any e-mail address) who are to get an e-mail when the export is finished or has failed. You always get it yourself.
+9. Press **Export to cryoSPARC** at the bottom. If it is off, the reasons are listed under it.
 
 The window closes when the export is accepted. Open it again to follow progress under **Exports of this dataset**.
 
@@ -43,11 +44,18 @@ Import Movies, Patch Motion Correction, Patch CTF Estimation, Curate Exposures, 
 - The number of GPUs per job follows your cluster limit, at most 4.
 - **Queue the jobs at once** is ticked. Untick it to have the jobs built but not started.
 
-## Sharing and e-mails {#export-sharing}
-- A new project is shared **after** the last job has finished, not when it is made.
-- When all is done, one e-mail goes to you and to everyone given access.
-- If a job fails, you are e-mailed and the project is not shared by itself. In the export's history, **Share now** shares it.
-- **Send the finished e-mail again** is in the history of a finished export, for the person who made it, administrators and developers. Others do not see the button.
+## Destination and sharing {#export-sharing}
+- The list shows who has access to the project: for an existing project, as cryoSPARC says right now; for a new project, the people you chose, who are given access after the last job has finished (not when it is made).
+- For a project that is there already, a person you add in the panel is given access at once. MFF only ever adds access: to take access away, use cryoSPARC. Someone who has full access is never changed to read-only.
+- People in the list with no MFF account are shown but can only be changed in cryoSPARC.
+- If a job fails, the project is not shared by itself. In the export's history, **Share now** shares it.
+- **Send the finished e-mail again** is in the history of a finished export, for the person who made it, administrators and developers.
+
+## E-mail when it ends {#export-notify}
+- Add MFF people and/or e-mail addresses (up to 10 addresses). Type an address and press Enter, comma, semicolon or space.
+- When the export is finished, or has failed, they get one e-mail with the project, its folder, where the export went and the result. People given access get it too. You also get it.
+- The list is kept with the export: it is also used if the finished e-mail is sent again.
+- An address with no MFF account only gets the e-mail if the facility's MFF-core can send to such addresses; otherwise the history says it was not sent.
 
 ## If something goes wrong {#export-problems}
 | In the history | What to do |
