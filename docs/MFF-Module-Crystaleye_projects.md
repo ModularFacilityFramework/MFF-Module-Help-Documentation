@@ -82,7 +82,9 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 
 ## Imaging e-mails (v0.1.50)
 - Job `backend/services/inspectionMail.js`: a timer every 5 minutes, first run 60 s after start. It asks Nucleo for completed imagings (manifest `nucleoQuick`: `inspections.completed`) and e-mails the plate owner at the owner's address in RockMaker (no MFF matching), one e-mail per imaging: plate name and barcode, imaging date and time, number of images, link to the CrystalEye page.
-- Tables: `crystaleye_mail_state` (where the job has got to; it starts from the day it was switched on, so older imagings are not sent) and `crystaleye_mail_log` (one row per e-mail: sent, imaged, plate, barcode, images, to, state Sent or Failed with the reason). An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- `crystaleye_mail_state`: one row, name `cursor`. It holds the completion time (UTC, ISO) up to which the job has listed inspections. It is set to the time of the first run, so older imagings are not sent, then moves to the newest inspection seen. Each check starts 1 hour before the cursor, so an imaging written late is still found.
+- `crystaleye_mail_log`: one row per e-mail (sent, imaged, plate, barcode, images, to, state Sent or Failed with the reason). Its unique inspection id stops a repeat. An owner with no address in RockMaker is logged as Failed. A failed e-mail is not tried again.
+- Not sending yet: the job needs the CrystalEye program's `inspections.completed` action (crystaleye session) and a Nucleo grant first.
 - Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab.
 
 ## User names in the tables
