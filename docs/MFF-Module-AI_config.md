@@ -225,7 +225,7 @@ microscope, after its own checks.
 **How a turn is answered:**
 - The model gets the skill's text, the last 6 turns as text, the newest frame (or two), and the measurements. It gets
   no tools, documents, files or other skills.
-- The reply is forced to one JSON schema (vLLM structured output), so every model answers in the same form.
+- The reply is forced to one form (vLLM structured output: a JSON schema, or a compact regex form with `reply_form: regex`), so every model answers in the same form.
 - The model chooses an action and a gain from 0 to 1. The backend computes the step from the measured offset (the
   skill's `moves` and `target`) and clamps it to the skill's limits:
   - no step within `done_px`;
@@ -239,7 +239,17 @@ microscope, after its own checks.
 - `actions`, `moves` (for example `beam_shift=centroid`), `target` (default `screen_centre`);
 - `image` (`1024 jpeg 90`), `measurements`;
 - `limits` (`max_step_px`, `max_steps`, `max_total_px`, `done_px`);
-- `deadline_s`, `thinking` (`off`, `plan_and_check` or `on`), `min_confidence`.
+- `deadline_s`, `thinking` (`off`, `plan_and_check` or `on`), `min_confidence`;
+- `reply_form: schema | regex` (optional, default `schema`, ai 0.1.157): how the model's reply to a step turn is forced
+  (vLLM structured output). `schema` is a JSON schema. `regex` forces the same fields as one compact JSON line, with
+  plain texts (no quotes, backslashes or line breaks, at most 300 characters each) and no padding. The reply the agent
+  gets is the same either way. `beam-centre` and `c2-centre` use `regex`. Locate skills (`loop-locate`) always use
+  their own regex form and ignore this field.
+
+  Measured on Qwen3.6 with the module's benchmark cases, 3 rounds each:
+  - beam-centre: schema 34/36 passed, median 3.3–3.4 s; regex 35/36, median 2.2 s.
+  - c2-centre: schema 10/15, median 3.5–3.6 s; regex 9/15, median 2.3–2.5 s.
+  - Accuracy is the same: 44/51 each way, with the same cases failing.
 
 A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre`, `c2-centre` and
 `loop-locate` (from ai 0.1.152), group Live, Advanced level.

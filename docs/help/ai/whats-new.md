@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.157)
+- The live camera skills beam-centre and c2-centre answer each frame about a third faster: about 2.2–2.5 s instead of 3.3–3.6 s on the facility's usual model, with the same accuracy in the live benchmark. If they are already added, press **Update** on Setup → Skills to get the new version.
+
 ## 09/12/2026 (version 0.1.156)
 - The AI can now explain why one of your ABCFold jobs failed, is stuck or was refused. Ask, for example, "Why did my last ABCFold job fail?" or "Why is my ABCFold job J12 still queued?". It reads only your own jobs: their state, settings and the last lines of their logs. It tells you what happened, why, and what to do, or that facility staff must fix it. An administrator switches it on: Setup → Skills (abcfold-debug) and Setup → Tools ("ABCFold: my jobs" and "ABCFold: why a job failed").
 
