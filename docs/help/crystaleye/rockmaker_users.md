@@ -16,3 +16,5 @@ With read access only, you can look at this page but not change it: it says "You
 A person with no match sees no plates.
 
 If someone's MFF user name is changed and it used to be the same as their RockMaker user name, type their RockMaker user name here, or they will see no plates.
+
+Your search, sorting and unsaved user names on this page are kept for you, also after you reload the page or sign out.
