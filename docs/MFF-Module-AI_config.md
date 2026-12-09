@@ -250,6 +250,25 @@ microscope, after its own checks.
   - beam-centre: schema 34/36 passed, median 3.3–3.4 s; regex 35/36, median 2.2 s.
   - c2-centre: schema 10/15, median 3.5–3.6 s; regex 9/15, median 2.3–2.5 s.
   - Accuracy is the same: 44/51 each way, with the same cases failing.
+- `size_check:` (optional, ai 0.1.158) `focused=radius, spread=spread_radius` (state=measurement pairs), or a single
+  measurement name; `size_state:` the measurement that gives the state, for example `intensity_state` (needed with
+  state pairs). How it works:
+  - It is a hard check by the module, not by the model.
+  - It measures the bright area of the newest frame: the pixels above half-way between the background (5th
+    percentile) and the peak (99.5th percentile), on a 512 px copy. Its radius is the radius of a circle with that
+    area, in the frame's pixels.
+  - It compares that radius with the measured radius for the frame's state.
+  - If one is more than 3× the other, the turn answers action `none`, `done` false, `stop_reason` `not_visible` and an
+    observation giving both radii, whatever the model answered. The live log gets code `size_mismatch`.
+  - It does nothing when the frame has no clear bright area, or when the radius for the state is missing.
+  - It runs while the model answers, so it adds no time.
+  - `c2-centre` uses it; `beam-centre` does not.
+  - Why: the model trusted the numbers over the picture and moved the beam in every run, even when told to compare
+    sizes first.
+
+  Benchmark, Qwen3.6, 3 rounds:
+  - c2-centre: before 9/15, after 12/15 (state mismatch 0/3 → 3/3), median 2.4 s either way.
+  - beam-centre: 35/36 either way, median 2.2 s.
 
 A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre`, `c2-centre` and
 `loop-locate` (from ai 0.1.152), group Live, Advanced level.

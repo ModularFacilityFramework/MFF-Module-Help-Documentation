@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.158)
+- c2-centre no longer moves the beam when the picture does not match the microscope's reported state, for example a large spread disc while the state says "focused". The AI module compares the size of the bright area in the picture with the measured radius itself. When they disagree, the step moves nothing and says why. If the skill is already added, press **Update** on Setup → Skills.
+
 ## 09/12/2026 (version 0.1.157)
 - The live camera skills beam-centre and c2-centre answer each frame about a third faster: about 2.2–2.5 s instead of 3.3–3.6 s on the facility's usual model, with the same accuracy in the live benchmark. If they are already added, press **Update** on Setup → Skills to get the new version.
 
