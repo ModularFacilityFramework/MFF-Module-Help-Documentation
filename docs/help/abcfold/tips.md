@@ -25,7 +25,7 @@ updated: 09/12/2026
 ## run
 - job_name: A name to recognise the job. Spaces and special characters are cleaned up when the job runs.
 - gpu_count: Number of graphics processors the job asks for. The default is 1.
-- entry_id: A short label for this chain or ligand, for example A. Use a different one for each entry.
+- entry_id: Optional. A name for this entry, only as a label for you (for example CdQ). It is not the chain id: chains are named A, B, C … for you.
 - sequence: The protein sequence in one-letter code.
 - smiles: A text description of the ligand's chemistry. Give this or a CCD code.
 - ccd: The ligand's code in the PDB Chemical Component Dictionary, for example ATP.

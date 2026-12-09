@@ -4,6 +4,10 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.150)
+- Chain ids are always made by ABCFold (A, B, C …, in the order of the entries). The first box of each entry is now **Name (optional)**: what you type there is only a label. A name such as "CdQ" no longer makes AlphaFold 3 refuse the job.
+- Boltz and Chai-1 start in jobs again; before, they stopped with "micromamba binary not found".
+
 ## 09/12/2026 (version 0.1.148)
 - Setup checks the AlphaFold 3 model parameters folder. If it does not exist or holds neither af3.bin nor af3.bin.zst, Setup shows it in red and AlphaFold 3 jobs that need it are refused when you press Run.
 - A queued job whose model parameters folder is missing waits with "Waiting to be sent to Slurm" and the reason, and is sent by itself once the folder is put right.
