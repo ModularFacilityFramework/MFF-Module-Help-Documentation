@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 07/12/2026
+updated: 09/12/2026
 ---
 
 ## common
@@ -78,6 +78,7 @@ updated: 07/12/2026
 - cofold_parallel: Most prediction jobs running or waiting at once.
 - warn_length: Warn when a complex has more residues than this.
 - feature_set_tag (staff): Change it when databases or software change, so old and new features stay apart.
+- af2_weights_dir (staff): The folder that holds params/ for AlphaFold-Multimer. Checked for the five multimer v3 files.
 
 ## speed
 - confidence (staff): No estimate under 5 finished jobs, Low from 5 to 29, Good from 30.

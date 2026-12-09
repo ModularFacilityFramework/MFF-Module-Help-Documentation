@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 07/12/2026
+updated: 09/12/2026
 ---
 
 Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
@@ -37,4 +37,11 @@ Only developers and administrators see this section. **Feature set tag** is part
 
 ## Precompute service (staff) {#for-staff-service}
 Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.
+
+## AlphaFold 2 parameters (administrators) {#af2-weights}
+Only developers and administrators see this. **AlphaFold 2 parameters folder** is the folder that holds `params/`, used by screens run with AlphaFold-Multimer. A path ending in `/params` is accepted and shortened. Press **Save the AlphaFold 2 folder**.
+
+On save, and before every AlphaFold-Multimer run, the folder is checked for `params_model_1_multimer_v3.npz` to `params_model_5_multimer_v3.npz`; any missing files are named. The AlphaFold 2.3.1 folder does not hold the multimer v3 files.
+
+If the server setting `MODULE_ALPHAPULLDOWN_AF2_WEIGHTS_DIR` is set, it overrides what is saved here, and this section says so.
 <!-- /staff -->

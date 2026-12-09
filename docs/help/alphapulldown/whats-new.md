@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.104)
+- The AlphaFold 2 parameters folder for AlphaFold-Multimer is set in Setup (administrators) and checked before a run.
+
 ## 09/12/2026 (version 0.1.103)
 - Long candidate lists fold to one line with their count; open them when you need them.
 

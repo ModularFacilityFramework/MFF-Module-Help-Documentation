@@ -52,10 +52,10 @@ AlphaFold-Multimer is the older AlphaFold 2 complex predictor.
 
 **This is experimental.** The converted features have not yet been compared with AlphaFold 2 run on its own searches. Treat the results as a second opinion, not a replacement for AlphaFold 3.
 
-It needs the site's AlphaFold 2 parameters. If they are not set, the planner says so and the screen does not start.
+It needs the site's AlphaFold 2 parameters. If they are not set, or files are missing, the planner says so and the screen does not start.
 
 <!-- staff -->
-Administrators set the AlphaFold 2 parameters with `MODULE_ALPHAPULLDOWN_AF2_WEIGHTS_DIR`, the folder that holds `params/`.
+Administrators set the AlphaFold 2 parameters folder on the Setup tab, under **AlphaFold 2 parameters (administrators)**: see [Setup](alphapulldown/setup#af2-weights). The folder must hold the multimer v3 files; the AlphaFold 2.3.1 folder does not have them.
 <!-- /staff -->
 
 ## Screens of this bait {#results}
@@ -67,7 +67,7 @@ When a batch of folds does not finish (failed, out of memory or stopped), a red 
 
 On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
 
-Inside **Show results**, the results are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see the table with its filters and CSV button, and **Close the list** to fold it again. It is closed the first time; whether it is open or closed is remembered for you, for each screen, also after you reload the page.
+Inside **Show results**, the results are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see the table with its filters and CSV button, and **Close the list** to fold it again. It is closed the first time; whether it is open or closed is remembered for you, for each bait, also after you reload the page.
 
 **Show results** opens a table with one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped).
 
