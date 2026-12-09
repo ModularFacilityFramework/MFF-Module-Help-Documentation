@@ -63,6 +63,8 @@ A list holds up to 200 such proteins. They show in a small table (name, UniProt,
 - The CSV and FASTA export of a list does not include them yet.
 
 ## The candidate list {#list}
+The list is folded to one line with its count, for example "▸ 8 candidates … Open the list", above the table. Press **Open the list** to see it and **Close the list** to fold it again. The filters, the steps and the Save buttons stay visible. It is closed the first time; whether it is open or closed is remembered for you, for each bait, also after you reload the page.
+
 Sortable. It shows where each gene is and why the protein was included. **Remove** takes one out; **Put them back** undoes it. Export as CSV or FASTA.
 
 ## Saving and methods {#save}

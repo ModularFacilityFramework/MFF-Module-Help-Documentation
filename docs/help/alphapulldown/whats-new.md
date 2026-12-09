@@ -4,6 +4,12 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.103)
+- Long candidate lists fold to one line with their count; open them when you need them.
+
+## 09/12/2026 (version 0.1.102)
+- Fixed: starting a screen failed with an internal error between 09/12/2026 morning and noon (version 0.1.96 to 0.1.101); it works again.
+
 ## 09/12/2026 (version 0.1.101)
 - Screens can optionally use AlphaFold-Multimer (experimental), made from the AlphaFold 3 searches you already have.
 

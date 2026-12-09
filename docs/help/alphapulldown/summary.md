@@ -1,7 +1,7 @@
 ---
 title: Summary
 audience: all
-updated: 07/12/2026
+updated: 09/12/2026
 ---
 
 This tab ranks the finished folds of a screen, with the results of your modelling runs beside them. It opens once the bait is confirmed. Pick one of the bait's screens that has a finished fold; your choice is remembered for each bait.
@@ -9,6 +9,8 @@ This tab ranks the finished folds of a screen, with the results of your modellin
 It shows stored numbers only: open the [Modelling](alphapulldown/modelling#results) tab to bring running jobs up to date.
 
 ## The table
+The filters and the table are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see them and **Close the list** to fold them again; the explanation lines above stay visible. It is closed the first time; whether it is open or closed is remembered for you, for each bait, also after you reload the page.
+
 One row per finished fold. The controls (bait alone, candidate alone) are not rows.
 
 | Column | Meaning |

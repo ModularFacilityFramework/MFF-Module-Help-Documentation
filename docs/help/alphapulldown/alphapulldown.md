@@ -67,6 +67,8 @@ When a batch of folds does not finish (failed, out of memory or stopped), a red 
 
 On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
 
+Inside **Show results**, the results are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see the table with its filters and CSV button, and **Close the list** to fold it again. It is closed the first time; whether it is open or closed is remembered for you, for each screen, also after you reload the page.
+
 **Show results** opens a table with one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped).
 
 | Column | Meaning |
