@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown
 audience: all
-updated: 07/12/2026
+updated: 09/12/2026
 ---
 
 This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
@@ -32,10 +32,12 @@ If two choices give the same fold, it is made once.
 
 **The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). It also says **No estimate of the time yet: no fold has been timed on this cluster**. **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
 
-**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. You can **Delete** it once nothing is running; its folder and results are removed.
+**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
 
 ## Screens of this bait {#results}
 Each screen lists its name, when it started (dd/MM/yyyy HH:mm), how many folds are done of those to run, and how many are running, failed (including out of memory) and stopped.
+
+When a batch of folds does not finish (failed, out of memory or stopped), a red line under the screen says which batch and Slurm job, how many folds were not finished, and why: the last error line from the fold's log (or from Slurm's error file). So **Stopped** or **Failed** always comes with a reason. If you cannot fix it yourself, send that line to facility staff.
 
 On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
 

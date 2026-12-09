@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 ## Can I run a pulldown yet? {#can-i-run}
@@ -31,6 +31,9 @@ For some strains UniProt keeps bare sequences only, with no entries to search. P
 
 ## Are EMBL's precomputed features used? {#embl}
 No. The **EMBL** mark in the Library only says that EMBL has them. Downloading takes the UniProt proteome. EMBL's features were made for AlphaFold 2, and this module will use AlphaFold 3.
+
+## Why did my screen stop after a few seconds? {#screen-stopped}
+Look at the red line under the screen on the AlphaPulldown tab: it gives the reason. A message about a folder that is not writable, or about a missing program, is a set-up problem for facility staff, not something wrong with your bait or candidates. Send them that line.
 
 ## Who can see my work? {#who-sees}
 Baits are seen by those with access to the project. The Library is shared by all users: everyone sees what has been downloaded.
