@@ -4,6 +4,9 @@ audience: all
 updated: 09/12/2026
 ---
 
+## 09/12/2026 (version 0.1.156)
+- The AI can now explain why one of your ABCFold jobs failed, is stuck or was refused. Ask, for example, "Why did my last ABCFold job fail?" or "Why is my ABCFold job J12 still queued?". It reads only your own jobs: their state, settings and the last lines of their logs. It tells you what happened, why, and what to do, or that facility staff must fix it. An administrator switches it on: Setup → Skills (abcfold-debug) and Setup → Tools ("ABCFold: my jobs" and "ABCFold: why a job failed").
+
 ## 09/12/2026 (version 0.1.155)
 - Setup → Tools is now one short row per tool, with only the buttons that apply; details open under the row.
 

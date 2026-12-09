@@ -82,6 +82,8 @@ Every column sorts up or down with its two buttons. The search, the filters, the
 - **cryoSPARC: job details and event log** needs the CryoEM module 0.1.104 or later.
 - **Cryo-EM: box and Fourier crop table** computes extraction box, Fourier crop, pixel size, field of view and Nyquist from the job's real pixel size. It needs the CryoEM module 0.1.105 or later; the job details need 0.1.106.
 - **cryoSPARC: my failed, queued and running jobs** finds your own recent cryoSPARC jobs that failed, were stopped, are queued or are running, in one step. The AI uses it when you describe a problem ("my job has been queued for hours", "my extraction fails with cufftAllocFailed") without giving a project or job number. Your own jobs are those the AI chat made for you, or those cryoSPARC records you as making. It sees only projects MFF shows you. Needs the CryoEM module 0.1.107 or later; with an older one, the AI looks through your newest workspaces instead and says the list may include other people's jobs.
+- **ABCFold: my jobs** (reads your MFF data, for everyone) lists your own ABCFold jobs (number, name, status, failure reason, exit code, dates), newest first, so the AI can tell which one you mean. It sees your own ABCFold jobs only.
+- **ABCFold: why a job failed** (reads your MFF data, for everyone) reads what happened to one of your own ABCFold jobs: settings, state in ABCFold and in Slurm, exit code and the last 40 lines of its logs, with no server paths. It sees only your own jobs, also for administrators.
 
 <!-- staff -->
 For CryoEM's **Write with AI**: install and switch on the tools "Cryo-EM experiment: facts for the methods" and "cryoSPARC: the chain of jobs behind a map", and add the skill cryoem-methods (/methods). Without them CryoEM shows that the AI part is not switched on.
@@ -104,6 +106,7 @@ Skills are short written instructions the AI follows for one kind of task.
 - **History** keeps every saved version of a skill, and can restore one.
 - Only a model that can use tools uses skills.
 - Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine) and cryosparc-validation (/validate), which compare your run with what is usual for the sample and microscope voltage; structure-literature-check (/literature); and cryoem-methods (/methods), which writes the Materials and methods text for CryoEM's **Write with AI**. Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
+- abcfold-debug (for everyone): explains a failed, stuck or refused ABCFold job from the job's own record and logs, and gives the fix or says when staff must act. Start it with a question about an ABCFold job, or /abcfold. It needs the two ABCFold tools to be installed and switched on, and ABCFold to be installed.
 
 <!-- staff -->
 CryoEM's **Write with AI** needs the skill cryoem-methods (/methods) and two tools; see [Tools](ai/setup#tools).

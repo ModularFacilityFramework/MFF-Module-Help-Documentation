@@ -190,6 +190,14 @@ Setup -> Model (switch permission as before):
 - New table `ai_click_confirmations`.
 
 
+## ABCFold job tools (ai 0.1.156)
+- Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
+- They call abcfold's `GET /jobs` and `GET /jobs/:id/diagnosis` through `coreApi.callModuleAsUser(<asking user's id>, 'abcfold', ...)`, as the asking user. `abcfold` is in the ai manifest's `optionalCalls`.
+- The diagnosis tool first checks that the job is in the caller's own list, so it sees only the caller's own jobs, also for administrators.
+- A job can be named as "J12", "12", the id, the name, "last" or "last failed".
+- When the skill `abcfold-debug` is switched on, the diagnosis tool refuses until the skill has been read in that answer (READ_FIRST).
+- Needs abcfold 0.1.144 or newer.
+
 ## Live camera sessions (Nucleo)
 An instrument's camera and the AI, one decision per turn. The plan is `video-ai-plan-08-12-2026.md` (decided by
 master on 08/12/2026). Nucleo owns the stream, the frames and the instrument. The instrument agent alone moves the

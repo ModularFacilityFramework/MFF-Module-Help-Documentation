@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 ## Can anyone read my chats? {#who-reads-chats}
@@ -33,6 +33,12 @@ No. It first shows you a plan. Nothing is queued until you click "Yes, queue it"
 
 ## My extraction fails with "cufftAllocFailed". Will a Fourier crop fix it? {#cufft-alloc}
 Not for the extraction itself. The full box is processed first, so the crop only saves memory in later jobs (2D, refinement). For the extraction, use a smaller box (still about twice the particle size), run one job per GPU, or use a GPU with more memory. Ask the AI with /diagnose and it will look at your job.
+
+## Can the AI read someone else's ABCFold job? {#abcfold-others}
+No. Only the person asking, and only their own jobs, even for administrators.
+
+## The AI says it does not know why my ABCFold job failed. {#abcfold-unknown}
+It answers only from the job's record and a list of known ABCFold errors. When nothing matches, it says so and quotes the last error line: send the job number to facility staff.
 
 ## Can I leave while it is answering? {#leave}
 Yes. The answer goes on, and the page picks it up when you come back or reload.
