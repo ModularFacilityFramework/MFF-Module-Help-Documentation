@@ -35,6 +35,9 @@ No. The **EMBL** mark in the Library only says that EMBL has them. Downloading t
 ## Why did my screen stop after a few seconds? {#screen-stopped}
 Look at the red line under the screen on the AlphaPulldown tab: it gives the reason. A message about a folder that is not writable, or about a missing program, is a set-up problem for facility staff, not something wrong with your bait or candidates. Send them that line.
 
+## How do I screen a protein that is not in the bait's genome? {#outside}
+On the Candidates tab, under **Proteins from outside the genome**, look it up by its UniProt accession or paste its sequence, and add it to the list. It is screened with the others and flagged **Outside the genome** in the results. Its features are made for your own project only.
+
 ## Who can see my work? {#who-sees}
 Baits are seen by those with access to the project. The Library is shared by all users: everyone sees what has been downloaded.
 

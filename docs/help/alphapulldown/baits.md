@@ -1,7 +1,7 @@
 ---
 title: Candidates
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
 
 Candidates are the proteins that will be screened against your bait. A whole genome costs too much to screen, so this tab narrows the bait's genome to a shorter list.
@@ -49,6 +49,18 @@ UniProt accessions, gene names or locus tags. Either add them to the list or kee
 
 ## Add by hand {#hand}
 Search for one protein and add it.
+
+## Proteins from outside the genome {#outside}
+For a protein that is not in the bait's genome, for example a colicin, a toxin of another species or a designed binder:
+- Type its UniProt accession and press **Look up**, then **Add to the list**; or
+- give it a name, paste its sequence (plain or FASTA, 5 to 5,000 letters) and press **Add the pasted sequence**.
+
+A list holds up to 200 such proteins. They show in a small table (name, UniProt, organism, residues; two sort buttons per column) with **Remove**.
+
+- They are saved with the list (**Save list** or **Update saved list**), and the saved count includes them.
+- They are screened like the others. Their features are made for your own project only, not in the shared library.
+- In the Screen's results and in the Summary they are flagged **Outside the genome**.
+- The CSV and FASTA export of a list does not include them yet.
 
 ## The candidate list {#list}
 Sortable. It shows where each gene is and why the protein was included. **Remove** takes one out; **Put them back** undoes it. Export as CSV or FASTA.

@@ -43,6 +43,9 @@ updated: 07/12/2026
 - position: Where the gene is, its strand, and how far it is from the bait gene.
 - why: The filter or action that put this protein in the list.
 - save: Keeps the list and its filter settings for this bait.
+- outside_lookup: A UniProt accession of a protein that is not in the bait's genome. Look up, then Add to the list.
+- outside_paste: A name and a sequence, plain or FASTA, 5 to 5,000 letters, for a protein that is not in the bait's genome.
+- outside_table: Proteins from outside the genome in this list, up to 200. Saved and screened with the list; not in the CSV or FASTA export yet.
 
 ## modelling
 - least_iptm: The lowest whole-complex ipTM a fold may have to be kept. Empty means no limit.

@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 09/12/2026
 ---
+
+## 09/12/2026 (version 0.1.98)
+- Candidates from outside the genome: add a UniProt entry or your own sequence to a list.
 
 ## 08/12/2026 (version 0.1.90)
 - No more "are you sure" for ordinary actions: Update on a genetic database, Redo templates and Add all matching proteins happen as soon as you press them. Deleting a bait, a saved list, a screen or a modelling run, and clearing the selected sequences, still ask first.
