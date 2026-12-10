@@ -38,7 +38,7 @@ If two choices give the same fold, it is made once.
 - The estimate is per size class: small folds on the normal cards and large folds on the big cards, if the site has both.
 - It assumes every job of the screen runs at once. The real time can be longer when the cluster is busy: the wait in the queue is not included.
 
-**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is put back in the queue carries on with the folds that are not yet complete. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
+**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is cancelled, killed or loses its computer ends and is not put back in the queue. Its finished folds are kept (a fold counts only when it is whole), and the folds not yet done can be sent again with **Continue the N stopped folds** (below). Jobs sent before version 0.1.118 may still have been put back in the queue. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
 
 ## Predictor {#predictor}
 Under **Show size limit and prediction options**, **Predictor** is **AlphaFold 3** (the default) or **AlphaFold-Multimer (experimental)**.

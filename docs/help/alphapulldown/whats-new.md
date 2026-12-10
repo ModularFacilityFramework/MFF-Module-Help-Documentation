@@ -6,6 +6,7 @@ updated: 10/12/2026
 
 ## 10/12/2026 (version 0.1.118)
 - Nothing is sent again by itself any more: no automatic restart, no extra memory on a retry, no putting jobs back in the queue. Failed or cancelled proteins wait for you to press **Resume**. Jobs not yet sent are still sent as the queue has room.
+- Screens: a job that is cancelled, killed or loses its computer is no longer put back in the queue. Its finished folds are kept.
 
 ## 10/12/2026 (version 0.1.116)
 - Library: the proteome mark "Duplicated" is now called **Contains gene duplications**: a high share of BUSCO marker genes is present in 2 or more copies in this proteome. It does not mean the proteome is duplicated.
