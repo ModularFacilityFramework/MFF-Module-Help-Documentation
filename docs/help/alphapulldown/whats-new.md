@@ -4,8 +4,8 @@ audience: all
 updated: 10/12/2026
 ---
 
-## 10/12/2026 (version 0.1.115)
-- Library: the proteome mark "Duplicated" is now called **Many duplicate genes**: many BUSCO marker genes have 2 or more copies in the proteome. It does not mean the proteome is duplicated.
+## 10/12/2026 (version 0.1.116)
+- Library: the proteome mark "Duplicated" is now called **Contains gene duplications**: a high share of BUSCO marker genes is present in 2 or more copies in this proteome. It does not mean the proteome is duplicated.
 
 ## 10/12/2026 (version 0.1.113)
 - Library, precompute: a protein whose search failed is tried again soon while the run goes on, with more memory each time. After 3 failures it is listed with its reason; **Resume** still tries it.

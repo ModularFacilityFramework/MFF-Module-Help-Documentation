@@ -51,7 +51,7 @@ Warnings are written under a proteome's row and on its ID card. They tell you wh
 - **No or few reviewed entries**: functions and locations are mostly automatic.
 - **Held only as sequences (UniParc)**: no gene names, descriptions or annotation.
 - **Low BUSCO completeness**: some proteins are probably missing.
-- **Many duplicate genes**: a high share of BUSCO marker genes is present in 2 or more copies in the proteome. It does not mean the proteome itself is duplicated. Hover over it to see how many ("n of total, x%").
+- **Contains gene duplications**: a high share of BUSCO marker genes is present in 2 or more copies in this proteome. It does not mean the proteome itself is duplicated. Hover over it to see how many ("n of total, x%").
 - **Redundant** or **excluded** by UniProt: check why before using it.
 - **Very large** (20,000 proteins or more): building features for all of it later would take a long time.
 
