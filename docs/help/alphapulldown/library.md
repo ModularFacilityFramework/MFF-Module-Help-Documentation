@@ -104,24 +104,22 @@ Before you start you see how many proteins there are, how many are already done,
 
 This is a facility service for everyone. The work runs as cluster jobs under the facility's service account, with settings chosen by the facility. The log records who started, stopped or resumed it, and anyone with this right can stop or resume any run. You can leave the page.
 
-**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, one of them is stopped and put back in the queue; it starts again by itself later. Proteins already done are skipped. Only the protein that was being searched at that moment is started again, and nothing half-written is kept. This is normal, not a failure: you do not need to press anything.
+**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, a precompute job can be stopped. It is not put back in the queue: it ends, and the protein it was searching is listed as failed. Nothing half-written is kept, and proteins already done are kept.
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
 **Templates up to** is filled in with the date of the proteome's existing set of features (the one with most features) if there is one, otherwise with today (not the date in your Setup). Change it before starting if you need another; another date starts a separate set of features. Resume keeps the run's date.
 
 - **Stop** cancels the jobs. Finished proteins are kept; half-done ones are thrown away.
-- **Resume** does only the missing and failed proteins, including ones that failed three times. Use it after a stop, or when the run has stopped restarting by itself.
+- **Resume** does only the missing and failed proteins. Use it when the run's jobs have all ended.
 - A protein already done with the same databases is skipped.
 - If the cluster does not accept the job, you see why and nothing is started. Ask staff.
 
-**Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs, and retries, from waiting behind hundreds of jobs.
+**Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs from waiting behind hundreds of jobs.
 
-**Software set-up.** A job that cannot set up its software environment tries again 3 times, then is put back in the queue (up to 3 times) instead of failing at once. If it still fails, the run page shows **Stopped before searching:** with the reason.
+**Software set-up.** A job that cannot set up its software environment looks again 3 times. If it still fails, the run page shows **Stopped before searching:** with the reason.
 
-**Starting again by itself.** If a run stops with proteins left (jobs killed, a computer lost, a job out of time, a failed search), it starts again by itself within about ten minutes and searches only the proteins that do not have features yet. The log shows **auto-resumed** with how many proteins were left. It does not do this:
-- for a run somebody stopped: that one waits for **Resume**;
-- after three automatic restarts in a row that brought no new protein: it then waits for somebody to press **Resume**.
+**Nothing is sent again by itself.** A search that failed, was cancelled or was killed is not tried again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
 
 One protein failing does not fail the rest: the other proteins of the same job are searched as usual, and the job ends as completed.
 
@@ -130,9 +128,11 @@ Updating the PDB structures does not stop a precompute run from continuing or be
 ## Progress, statistics and log {#precompute-log}
 The row and the ID window show two counts. **Proteins**: done, in progress, waiting (or left, once the run is not going) and failed; each protein is counted once. **SLURM jobs** (while the run is going): how many are running and queued, and about how many proteins each job does. A job works through its proteins one after another, so the number of proteins in progress is about the number of running jobs, including jobs that are still starting up. The window also shows times per protein (average, median, slowest, by length), CPU-hours, disk used, failed proteins with their reason, every protein with its job, and who started, stopped or resumed. **Download the log (CSV)** keeps all of it.
 
-When jobs have given way to other work, the SLURM jobs line ends with **put back in the queue N times** and the statistics show **Gave way**. In the list of proteins, one that was cut off and waits to be searched again shows **requeued**. None of these count as failed. The **Estimated end** moves later while jobs are waiting.
+A job that is stopped for other work, or loses its computer, ends and its protein is listed as failed. Only runs sent before version 0.1.118 can still show **put back in the queue N times**, **Gave way** or **requeued**. The **Estimated end** moves later while jobs are waiting.
 
 While a run is going the window shows **Running for** (since it was last started or resumed) and **Estimated end**, with the time left. The estimate adds up the proteins each job still has to do, with as many jobs at once as are running now, and moves as jobs and proteins finish. Once 10 proteins are done it uses this run's own times (the median for each length group). Before that it says it is still an initial estimate (from earlier searches here) or an initial guess (15 minutes per protein). Early estimates are rough: short proteins finish first. The cluster being busier or freer later also changes it.
 
 ### Failed proteins {#failed}
-A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). It is tried again soon, while the run goes on, and the log says **retried**: with twice the memory after the first failure and four times after the second. After three failures it shows **Failed 3 times; it is not tried again by itself**; press **Resume** to try it once more. If it keeps failing, tell staff and give them the reason shown.
+A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). A search that failed, was cancelled or was killed is not tried again by itself. When the run's jobs have all ended, press **Resume** (missing and failed only) to search them again.
+
+A protein that ran out of memory is searched again with the same memory as before: first ask an administrator to raise the memory in Setup. If a protein keeps failing, tell staff and give them the reason shown.
