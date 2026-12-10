@@ -15,7 +15,7 @@ One table lists, each once: the proteomes suggested here, the organisms EMBL cov
 
 | Column | Meaning |
 |---|---|
-| Organism | The name. The **EMBL** mark means EMBL has precomputed AlphaPulldown features for it (AlphaFold 2 ones: they do not replace the AlphaFold 3 ones this module will use). When a species has more than one proteome (for example two strains), each says **one of 2 proteomes of this species**, with its strain and protein count under the name |
+| Organism | The name. The **EMBL** mark means EMBL has precomputed AlphaPulldown features for it (AlphaFold 2 ones: they do not replace the AlphaFold 3 ones this module will use). |
 | Proteome | Its UniProt id, starting with UP |
 | Reviewed, unreviewed | How many proteins of each kind, with a suggested set where there is one |
 | Size | For a downloaded proteome, the space its sequence files take (**on disk**). Otherwise an **estimate**, because UniProt does not give the size of a download |
