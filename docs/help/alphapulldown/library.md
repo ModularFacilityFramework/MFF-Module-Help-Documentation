@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 09/12/2026
+updated: 10/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -15,7 +15,7 @@ One table lists, each once: the proteomes suggested here, the organisms EMBL cov
 
 | Column | Meaning |
 |---|---|
-| Organism | The name. The **EMBL** mark means EMBL has precomputed AlphaPulldown features for it (AlphaFold 2 ones: they do not replace the AlphaFold 3 ones this module will use) |
+| Organism | The name. The **EMBL** mark means EMBL has precomputed AlphaPulldown features for it (AlphaFold 2 ones: they do not replace the AlphaFold 3 ones this module will use). When a species has more than one proteome (for example two strains), each says **one of 2 proteomes of this species**, with its strain and protein count under the name |
 | Proteome | Its UniProt id, starting with UP |
 | Reviewed, unreviewed | How many proteins of each kind, with a suggested set where there is one |
 | Size | For a downloaded proteome, the space its sequence files take (**on disk**). Otherwise an **estimate**, because UniProt does not give the size of a download |
@@ -115,6 +115,10 @@ A finished feature file is never deleted, so a protein's searches are not comput
 - A protein already done with the same databases is skipped.
 - If the cluster does not accept the job, you see why and nothing is started. Ask staff.
 
+**Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs, and retries, from waiting behind hundreds of jobs.
+
+**Software set-up.** A job that cannot set up its software environment tries again 3 times, then is put back in the queue (up to 3 times) instead of failing at once. If it still fails, the run page shows **Stopped before searching:** with the reason.
+
 **Starting again by itself.** If a run stops with proteins left (jobs killed, a computer lost, a job out of time, a failed search), it starts again by itself within about ten minutes and searches only the proteins that do not have features yet. The log shows **auto-resumed** with how many proteins were left. It does not do this:
 - for a run somebody stopped: that one waits for **Resume**;
 - after three automatic restarts in a row that brought no new protein: it then waits for somebody to press **Resume**.
@@ -128,7 +132,7 @@ The row and the ID window show two counts. **Proteins**: done, in progress, wait
 
 When jobs have given way to other work, the SLURM jobs line ends with **put back in the queue N times** and the statistics show **Gave way**. In the list of proteins, one that was cut off and waits to be searched again shows **requeued**. None of these count as failed. The **Estimated end** moves later while jobs are waiting.
 
-### Failed proteins {#failed}
-A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). The run tries it again by itself when it restarts. After three failures it shows **Failed 3 times; it is not tried again by itself**; press **Resume** to try it once more. If it keeps failing, tell staff and give them the reason shown.
-
 While a run is going the window shows **Running for** (since it was last started or resumed) and **Estimated end**, with the time left. The estimate adds up the proteins each job still has to do, with as many jobs at once as are running now, and moves as jobs and proteins finish. Once 10 proteins are done it uses this run's own times (the median for each length group). Before that it says it is still an initial estimate (from earlier searches here) or an initial guess (15 minutes per protein). Early estimates are rough: short proteins finish first. The cluster being busier or freer later also changes it.
+
+### Failed proteins {#failed}
+A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). It is tried again soon, while the run goes on, and the log says **retried**: with twice the memory after the first failure and four times after the second. After three failures it shows **Failed 3 times; it is not tried again by itself**; press **Resume** to try it once more. If it keeps failing, tell staff and give them the reason shown.

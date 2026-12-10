@@ -1,8 +1,14 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 10/12/2026
 ---
+
+## 10/12/2026 (version 0.1.113)
+- Library, precompute: a protein whose search failed is tried again soon while the run goes on, with more memory each time. After 3 failures it is listed with its reason; **Resume** still tries it.
+- A run sends at most 25 jobs to the cluster queue at a time; the others show as "still to send". Other runs' jobs no longer wait behind hundreds of jobs.
+- A job that cannot set up its software tries again and goes back in the queue instead of failing at once. If it still fails, the run page says "Stopped before searching".
+- Library table: when a species has two proteomes, each says "one of 2 proteomes of this species", with its strain and protein count.
 
 ## 09/12/2026 (version 0.1.110)
 - Administrators and developers see every user's screens, folds, logs, shortlists, summaries and modelling runs, marked "made by" with the person's name. They can look but not change them. Everyone else still sees only their own.
