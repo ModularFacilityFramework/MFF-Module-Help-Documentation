@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 11/12/2026
 ---
+
+## 11/12/2026 (version 0.1.160)
+- Ask "Where is P12 and what was done in W3?" (or `/workspace P12 W3`): the AI reads the whole cryoSPARC workspace in one go: owner, folder, datasets, what was done with the numbers, the best map, orientation problems, and which jobs' files are still on disk. An administrator switches on the tool "cryoSPARC: project and workspace summary" on Setup → Tools and adds the ready-made skill cryosparc-read-workspace on Setup → Skills. It needs CryoEM module 0.1.135 or later.
 
 ## 09/12/2026 (version 0.1.158)
 - c2-centre no longer moves the beam when the picture does not match the microscope's reported state, for example a large spread disc while the state says "focused". The AI module compares the size of the bright area in the picture with the measured radius itself. When they disagree, the step moves nothing and says why. If the skill is already added, press **Update** on Setup → Skills.
