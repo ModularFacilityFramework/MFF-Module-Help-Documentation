@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.137)
+- cryoSPARC → Classification: administrators and developers can now correct each project's datasets and owner, set the MFF account of each cryoSPARC user, and mark projects validated. What MFF found by itself stays shown next to the corrections.
+
 ## 11/12/2026 (version 0.1.135)
 - cryoSPARC tab: a Classification view lists every cryoSPARC project you can see. It shows the datasets each project's import jobs used (by name, with proposals for near names), its folder, who has access, a proposed owner, and the MFF account of each cryoSPARC user. It is for checking only; nothing is changed.
 

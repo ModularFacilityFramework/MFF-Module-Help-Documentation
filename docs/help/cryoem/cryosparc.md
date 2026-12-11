@@ -30,6 +30,20 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
 - You see only the projects cryoSPARC shares with you. Administrators and developers see all of them.
 - The search, the filter, the chosen list and the sort order are kept. **Read again** reads cryoSPARC again; otherwise what was read in the last minute is shown.
 
+### Correcting and validating {#classification-correct}
+Administrators and developers can correct the classification before anything is made from it. A correction is kept by MFF and shown in place of what MFF found by itself. What MFF found stays shown next to it. Nothing in cryoSPARC is changed, and no MFF project is made yet.
+
+- **A project:** click **Correct** at the end of its row. An area opens under the row.
+  - **Datasets:** type in "Find a dataset to add" and click **Add** next to a dataset, or click **Remove** next to one. Each change is saved at once. **Use the datasets found automatically** removes your correction.
+  - **Owner:** choose an MFF account. Clear the choice to go back to the proposed owner.
+  - **Validated:** tick it when the project's datasets and owner are right. The date and who ticked it are shown in the Validated column.
+- **The table:**
+  - "Import jobs (automatic)" and "Proposed owner (automatic)" show what MFF found.
+  - "Datasets" and "MFF owner" show what counts, with "set by hand" or "automatic" under them.
+  - "Show" can list only Validated or Not validated projects.
+- **A cryoSPARC user:** open **Accounts**. In "Set by hand", choose the MFF account the user is, or click **No MFF account**. **Use the automatic match** removes your correction. "Automatic match" shows what MFF found by itself.
+- Other people see the corrections, but cannot change them.
+
 ## A disc that is not coming back {#remove-disc}
 
 If a disc is not mounted, the cryoSPARC tab says "The disc at … is not mounted." and keeps the last figures of its folders. If the disc has been retired and will not come back, a cryoSPARC manager can press **Remove disc**, on the disc's row in the **Discs** table of the Dashboard or beside the warning. MFF then forgets that those folders were on that disc, and the warning goes away. Nothing is deleted, on any disc or in cryoSPARC. Folders that cryoSPARC still has a project for stay in the list as "Unknown, not available" until the project is dealt with in cryoSPARC. If the disc is mounted again, MFF finds it at the next reading.

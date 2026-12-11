@@ -66,7 +66,7 @@ Yes, for the projects you can see. Where the AI chat is installed it can read th
 - for a refinement: FSC 0.143 with the loose mask and with no mask, Nyquist, and cFAR;
 - whether the job's files are still on the disc.
 
-These are reads only: the AI changes nothing in cryoSPARC with them.
+These are reads only: the AI changes nothing in cryoSPARC with them. Where an administrator has corrected a project, the AI chat sees the corrected datasets and owner, and whether the project is validated.
 
 ## Can the AI chat tell which microscope my data came from? {#ai-microscope}
 It reads what the data's own files say and tells you what it found. It does not guess.
