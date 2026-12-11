@@ -104,7 +104,7 @@ Before you start you see how many proteins there are, how many are already done,
 
 This is a facility service for everyone. The work runs as cluster jobs under the facility's service account, with settings chosen by the facility. The log records who started, stopped or resumed it, and anyone with this right can stop or resume any run. You can leave the page.
 
-**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, Slurm can stop (**preempt**) a precompute job. The job has then ended at once; it is not put back in the queue and not sent again by itself. Its batch waits for **Resume**, and the protein it was searching starts again from the beginning. Nothing half-written is kept, and proteins already done are kept.
+**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, Slurm can stop (**preempt**) a precompute job. The job has then ended at once. While the run is going, the module sends its batch again as a new Slurm job by itself; the same happens when a job is lost because its computer (node) failed. What the batch had finished is kept, and the protein it was searching starts again from the beginning. The log says **sent again**, with the old job id. A job somebody sent by hand is not sent again by the module when it is preempted: its batch waits for **Resume**. Nothing half-written is kept.
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
@@ -117,9 +117,11 @@ A finished feature file is never deleted, so a protein's searches are not comput
 
 **Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs from waiting behind hundreds of jobs.
 
+**Shortest proteins first.** A run's jobs are made and sent shortest proteins first: batch 1 holds the shortest proteins, the last batch the longest. So short proteins finish first, and the long ones come last and take longest.
+
 **Software set-up.** A job that cannot set up its software environment looks again 3 times. If it still fails, the run page shows **Stopped before searching:** with the reason.
 
-**Nothing is sent again by itself.** A search that failed, was cancelled or was killed is not tried again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
+**Only preempted jobs are sent again by themselves.** A job that failed, was cancelled, ran out of memory or ran out of time is not sent again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
 
 One protein failing does not fail the rest: the other proteins of the same job are searched as usual, and the job ends as completed.
 
@@ -128,7 +130,7 @@ Updating the PDB structures does not stop a precompute run from continuing or be
 ## Progress, statistics and log {#precompute-log}
 The row and the ID window show two counts. **Proteins**: done, in progress, waiting (or left, once the run is not going) and failed; each protein is counted once. **SLURM jobs** (while the run is going): how many are running and queued, and about how many proteins each job does. It counts every Slurm job of the run, whoever sent it, including a batch someone sent again by hand with its submit.sh. It adds **K of them sent by hand** when there are such jobs, and **preempted by other work N times** when Slurm stopped jobs for other work. A job works through its proteins one after another, so the number of proteins in progress is about the number of running jobs, including jobs that are still starting up. The window also shows times per protein (average, median, slowest, by length), CPU-hours, disk used, failed proteins with their reason, every protein with its job, and who started, stopped or resumed. **Download the log (CSV)** keeps all of it.
 
-A job that Slurm preempted for other work has ended at once; the page does not show it as queued again. Its batch waits for **Resume**, and the protein it was searching starts again from the beginning. A job that loses its computer ends and its protein is listed as failed. Only runs sent before version 0.1.118 can still show **Gave way** or **requeued**. The **Estimated end** moves later while jobs are waiting.
+A job that Slurm preempted for other work, or lost because its computer failed, has ended at once; the page does not show it as queued again. The module sends its batch again as a new job (the log says **sent again**, with the old job id). The protein it was searching is not a failure: it is shown as left, its attempt reads **interrupted**, and it is searched again from the beginning. A job sent by hand is not sent again by the module: its batch waits for **Resume**. Only runs sent before version 0.1.118 can still show **Gave way** or **requeued**. The **Estimated end** moves later while jobs are waiting.
 
 **Statistics** has a **Preempted** row: how many times Slurm stopped this run's jobs for other work, and the searching that was lost. The **Put back in the queue** row is for runs of earlier versions, which put a stopped job back in the queue.
 
@@ -137,9 +139,9 @@ While a run is going the window shows **Running for** (since it was last started
 ### Slurm jobs of the open batches {#batches}
 The run window lists **Slurm jobs of the N batches still open**: one row per batch that still has proteins to do. Each row shows the proteins left, the longest protein (residues) and the time expected for that length, the Slurm state (running, queued, preempted by other work, sent by hand, …), the job id, the computer (node), when it started, how many times it was preempted and when last, and the searching those preemptions lost.
 
-Jobs of the run that Slurm has but that are not tied to a batch yet are listed under the table. A job ties itself to a batch when it starts its first protein. Staff see every job; everyone else sees only the jobs their own account can see.
+Jobs of the run that Slurm has but that are not tied to a batch yet are listed under the table. A job ties itself to a batch when it starts its first protein. If Slurm's queue cannot be read, the page still follows each batch in the job its own files name. Staff see every job; everyone else sees only the jobs their own account can see.
 
 ### Failed proteins {#failed}
-A protein whose search failed is listed under **Failed proteins** with the reason (the last lines of its error). A search that failed, was cancelled or was killed is not tried again by itself. When the run's jobs have all ended, press **Resume** (missing and failed only) to search them again.
+A protein whose search failed, or whose job ran out of memory, is listed under **Failed proteins** with the reason (the last lines of its error). A protein whose job was preempted or lost its computer is not listed here: it is shown as left and searched again. A search that failed, was cancelled, ran out of memory or ran out of time is not tried again by itself. When the run's jobs have all ended, press **Resume** (missing and failed only) to search them again.
 
 A protein that ran out of memory is searched again with the same memory as before: first ask an administrator to raise the memory in Setup. If a protein keeps failing, tell staff and give them the reason shown.

@@ -1,7 +1,7 @@
 ---
 title: Genetic databases
 audience: all
-updated: 08/12/2026
+updated: 11/12/2026
 ---
 
 Anyone with access to this tab can look at the databases, the history and the logs. Only staff can update, check, stop or resume.
@@ -31,4 +31,4 @@ Check reads a database to see that it is complete, and for the PDB that the stru
 It is shown as running, and Update is off until it ends.
 
 ## Redo templates {#redo-templates}
-Features made before the PDB files last changed used the older templates. Redo templates computes only the template part again for those proteins and keeps the sequence searches, so it is much quicker than precomputing. Updating the PDB never makes the sequence searches run again; they are only run again if the sequence databases or the software change. It starts as soon as you press it and sends jobs to the cluster. Like precompute jobs, they run in the low-priority queue and may be put back to wait for other work. It is not possible while the PDB files are being updated or while that proteome is being precomputed. Only people allowed to precompute see this part.
+Features made before the PDB files last changed used the older templates. Redo templates computes only the template part again for those proteins and keeps the sequence searches, so it is much quicker than precomputing. Updating the PDB never makes the sequence searches run again; they are only run again if the sequence databases or the software change. It starts as soon as you press it and sends jobs to the cluster. Like precompute jobs, they run in the low-priority queue, can be stopped for other work, and are made and sent shortest proteins first. It is not possible while the PDB files are being updated or while that proteome is being precomputed. Only people allowed to precompute see this part.

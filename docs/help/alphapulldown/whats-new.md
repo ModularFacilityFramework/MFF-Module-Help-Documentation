@@ -4,9 +4,14 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.120)
+- Library, precompute: a job that Slurm preempted for other work, or lost with its computer, is sent again by the module as a new job while the run is going. Finished proteins are kept; the protein it was searching starts again and is not listed as failed. The log says "sent again". Failed, cancelled, out-of-memory and out-of-time jobs still wait for **Resume**, and so does a preempted job someone sent by hand.
+- The jobs of every run (features and redo templates) are sent shortest proteins first, so short proteins finish first and the longest come last.
+- If Slurm's queue cannot be read, the page still follows each batch in the job its own files name.
+
 ## 11/12/2026 (version 0.1.119)
 - Library, precompute: **SLURM jobs** counts every Slurm job of the run, including a batch someone sent again by hand, and says how many were sent by hand and how many times Slurm preempted jobs for other work.
-- A preempted job is shown as ended at once, no longer as "queued again". Its batch waits for **Resume**; the protein it was searching starts again from the beginning.
+- A preempted job is shown as ended at once, no longer as "queued again".
 - New list **Slurm jobs of the N batches still open**, with each batch's proteins left, longest protein, expected time, Slurm state, job, computer, start and preemptions.
 - Statistics: new **Preempted** row; the old requeue row is now **Put back in the queue** (earlier versions only).
 - The time left uses the finished proteins nearest in length (up to 30), and the estimate note says what it rests on.
