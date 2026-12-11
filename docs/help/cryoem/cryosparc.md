@@ -42,13 +42,19 @@ Administrators and developers can correct the classification before anything is 
     Nothing you set by hand is replaced. The line under the buttons lists the projects left out, and why.
   - **Set owner…** gives every selected project the MFF account you choose.
   - **Set dataset…** gives every selected project the dataset you pick. Type a few letters of its name.
+  - **Set MFF project…** gives the selected projects the name of the MFF project they will go into. Every project needs its MFF owner set first. The name goes to the selected projects of the owner most of them have; the line under the buttons lists the others.
   - **Mark validated** marks the selected projects as checked.
   - **Clear selection** unticks them all.
-- **Show** can list: Classified, Proposals, Unclassified, Owner to decide (no MFF owner yet), Validated, or Not validated.
+- **Show** can list: Classified, Proposals, Unclassified, Owner to decide (no MFF owner yet), No MFF project name, Validated, or Not validated.
 
 **One project**
 - **Datasets:** click **Change**. Type to find a dataset and click **Pick** to add it, or click **Remove**. **Use the automatic ones** goes back to what MFF found.
 - **MFF owner:** click **Change** and choose an account. **Use the proposed owner** goes back to MFF's proposal.
+- **MFF project:** once the MFF owner is set, click **Change** and type the name of the MFF project this cryoSPARC project will go into. Press Enter or click **Save**. **Remove the name** clears it.
+  - As you type, the names this owner already has are offered.
+  - Projects with the same owner and the same name will make one MFF project. A name typed with other capitals is saved as the owner already has it.
+  - If the owner set by hand is taken away, the name goes too.
+  - No MFF project is made yet.
 - **Validated:** tick or untick the box. The date and who ticked it are shown.
 - Each change is saved at once. Click **Done** to close the cell.
 

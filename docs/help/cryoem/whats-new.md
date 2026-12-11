@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.139)
+- cryoSPARC → Classification: an MFF project column. Once a project's MFF owner is set, give it the name of the MFF project it will go into, one at a time or for many selected projects. The owner's names are offered as you type. A filter shows projects with no name yet.
+
 ## 11/12/2026 (version 0.1.138)
 - cryoSPARC → Classification: tick many projects and accept the proposals, set the owner or dataset, or mark them validated in one go; change a dataset or owner in its own cell; tick cryoSPARC users and accept their matches.
 
