@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 11/12/2026
 ---
+
+## 11/12/2026 (version 0.1.133)
+- E-mail when it ends: people who cannot sign in to MFF can be found and are e-mailed.
+- Exporting into an existing cryoSPARC project takes everyone's access off while it runs and gives it back at the end. The end e-mail goes to everyone in one e-mail, and the form and the history show who gets it.
 
 ## 09/12/2026 (version 0.1.130)
 - The export window shows the destination project, who it is shared with and lets you share it from there, also for a project that already exists. You can name people and e-mail addresses to be e-mailed when the export ends.
