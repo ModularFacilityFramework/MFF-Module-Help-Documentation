@@ -121,7 +121,7 @@ A finished feature file is never deleted, so a protein's searches are not comput
 
 **Software set-up.** A job that cannot set up its software environment looks again 3 times. If it still fails, the run page shows **Stopped before searching:** with the reason.
 
-**Only preempted jobs are sent again by themselves.** A job that failed, was cancelled, ran out of memory or ran out of time is not sent again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
+**Only preempted jobs, and jobs lost with their computer, are sent again by themselves.** A job that failed, was cancelled, ran out of memory or ran out of time is not sent again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
 
 One protein failing does not fail the rest: the other proteins of the same job are searched as usual, and the job ends as completed.
 
