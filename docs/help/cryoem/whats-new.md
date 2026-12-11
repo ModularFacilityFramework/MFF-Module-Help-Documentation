@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.143)
+- cryoSPARC → Classification: a project leaves To do once it has an MFF owner and an MFF project name; no dataset or Validated mark is needed.
+
 ## 11/12/2026 (version 0.1.142)
 - cryoSPARC → Classification opens on To do: a project leaves the list once it has an MFF owner, an MFF project name and a dataset (or is validated); a cryoSPARC user once its MFF account is set. Done shows the finished ones, and the counts line says how many are left.
 

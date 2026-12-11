@@ -34,7 +34,7 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
 Administrators and developers can correct the classification before anything is made from it. A correction is kept by MFF and shown instead of what MFF found by itself. What MFF found stays shown in the "(automatic)" columns. Nothing in cryoSPARC is changed, and no MFF project is made yet.
 
 **To do and Done.** The Projects and Accounts lists open on **To do**: what still needs your attention.
-- A project is done once it has an MFF owner, an MFF project name, and at least one dataset (or is marked Validated without one).
+- A project is done once it has an MFF owner and an MFF project name.
 - A cryoSPARC user is done once it has an MFF account, or is set to **No MFF account**.
 - When you save the last missing piece, the row leaves To do by itself.
 - Choose **Done** in **Show** to see the finished rows, or **All** to see every row.
