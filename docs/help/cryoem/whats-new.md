@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.138)
+- cryoSPARC → Classification: tick many projects and accept the proposals, set the owner or dataset, or mark them validated in one go; change a dataset or owner in its own cell; tick cryoSPARC users and accept their matches.
+
 ## 11/12/2026 (version 0.1.137)
 - cryoSPARC → Classification: administrators and developers can now correct each project's datasets and owner, set the MFF account of each cryoSPARC user, and mark projects validated. What MFF found by itself stays shown next to the corrections.
 
