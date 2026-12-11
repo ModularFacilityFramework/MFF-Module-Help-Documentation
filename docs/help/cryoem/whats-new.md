@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.142)
+- cryoSPARC → Classification opens on To do: a project leaves the list once it has an MFF owner, an MFF project name and a dataset (or is validated); a cryoSPARC user once its MFF account is set. Done shows the finished ones, and the counts line says how many are left.
+
 ## 11/12/2026 (version 0.1.139)
 - cryoSPARC → Classification: an MFF project column. Once a project's MFF owner is set, give it the name of the MFF project it will go into, one at a time or for many selected projects. The owner's names are offered as you type. A filter shows projects with no name yet.
 

@@ -33,6 +33,14 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
 ### Correcting and validating {#classification-correct}
 Administrators and developers can correct the classification before anything is made from it. A correction is kept by MFF and shown instead of what MFF found by itself. What MFF found stays shown in the "(automatic)" columns. Nothing in cryoSPARC is changed, and no MFF project is made yet.
 
+**To do and Done.** The Projects and Accounts lists open on **To do**: what still needs your attention.
+- A project is done once it has an MFF owner, an MFF project name, and at least one dataset (or is marked Validated without one).
+- A cryoSPARC user is done once it has an MFF account, or is set to **No MFF account**.
+- When you save the last missing piece, the row leaves To do by itself.
+- Choose **Done** in **Show** to see the finished rows, or **All** to see every row.
+- The line above the table counts them: "N to do · N done".
+- The buttons for the selected rows act only on the selected rows you can see.
+
 **Many projects at once**
 - Tick the rows you want. The tick box in the header selects every row shown, so first use **Show** and **Search** to list the rows you want.
 - Then, for the selected rows:
@@ -45,7 +53,7 @@ Administrators and developers can correct the classification before anything is 
   - **Set MFF project…** gives the selected projects the name of the MFF project they will go into. Every project needs its MFF owner set first. The name goes to the selected projects of the owner most of them have; the line under the buttons lists the others.
   - **Mark validated** marks the selected projects as checked.
   - **Clear selection** unticks them all.
-- **Show** can list: Classified, Proposals, Unclassified, Owner to decide (no MFF owner yet), No MFF project name, Validated, or Not validated.
+- **Show** can list: To do, Done, All, Classified, Proposals, Unclassified, Owner to decide (no MFF owner yet), No MFF project name, Validated, or Not validated.
 
 **One project**
 - **Datasets:** click **Change**. Type to find a dataset and click **Pick** to add it, or click **Remove**. **Use the automatic ones** goes back to what MFF found.
@@ -64,7 +72,7 @@ Administrators and developers can correct the classification before anything is 
   - choose the right account;
   - click **No MFF account**;
   - or click **Use the automatic match** to drop your correction.
-- **Show** can list: users with or without an MFF account, or those set by hand.
+- **Show** can list: To do, Done, All, users with or without an MFF account, or those set by hand.
 
 Other people see the corrections, but cannot change them.
 
