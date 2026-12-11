@@ -1,8 +1,16 @@
 ---
 title: What's new
 audience: all
-updated: 10/12/2026
+updated: 11/12/2026
 ---
+
+## 11/12/2026 (version 0.1.119)
+- Library, precompute: **SLURM jobs** counts every Slurm job of the run, including a batch someone sent again by hand, and says how many were sent by hand and how many times Slurm preempted jobs for other work.
+- A preempted job is shown as ended at once, no longer as "queued again". Its batch waits for **Resume**; the protein it was searching starts again from the beginning.
+- New list **Slurm jobs of the N batches still open**, with each batch's proteins left, longest protein, expected time, Slurm state, job, computer, start and preemptions.
+- Statistics: new **Preempted** row; the old requeue row is now **Put back in the queue** (earlier versions only).
+- The time left uses the finished proteins nearest in length (up to 30), and the estimate note says what it rests on.
+- **Stop** does not cancel a job sent by hand; it tells you to stop that job in Slurm.
 
 ## 10/12/2026 (version 0.1.118)
 - Nothing is sent again by itself any more: no automatic restart, no extra memory on a retry, no putting jobs back in the queue. Failed or cancelled proteins wait for you to press **Resume**. Jobs not yet sent are still sent as the queue has room.
