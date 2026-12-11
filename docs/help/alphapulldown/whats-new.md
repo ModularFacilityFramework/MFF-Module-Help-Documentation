@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.121)
+- Library, precompute: the run page now says a preempted batch is sent again by itself; only a batch sent by hand waits for **Resume**.
+
 ## 11/12/2026 (version 0.1.120)
 - Library, precompute: a job that Slurm preempted for other work, or lost with its computer, is sent again by the module as a new job while the run is going. Finished proteins are kept; the protein it was searching starts again and is not listed as failed. The log says "sent again". Failed, cancelled, out-of-memory and out-of-time jobs still wait for **Resume**, and so does a preempted job someone sent by hand.
 - The jobs of every run (features and redo templates) are sent shortest proteins first, so short proteins finish first and the longest come last.
