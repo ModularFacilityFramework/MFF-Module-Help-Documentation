@@ -1,7 +1,7 @@
 ---
 title: cryoSPARC
 audience: all
-updated: 08/12/2026
+updated: 11/12/2026
 ---
 
 Shows cryoSPARC's project folders, grouped by research group.
@@ -14,6 +14,21 @@ Shows cryoSPARC's project folders, grouped by research group.
 - **Recount** in an opened row counts that folder again.
 
 "No record" means MFF has seen no cryoSPARC record for a folder. It does **not** mean the folder is safe to remove.
+
+## Classification {#classification}
+The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's projects so they can be checked before anything is done with them. Nothing is changed in cryoSPARC or in MFF, and no MFF project is made from it.
+
+- **Datasets used**: for each import job, the folder named right after the year in its path (for example `.../2026/<sample folder>/...`), and the Raw data dataset of that name. Data has moved between discs, so the folder name is used, not the full path.
+  - **same name**: a dataset has exactly that name.
+  - **proposal**: no dataset has that name, and the closest name with the same date at its end is offered. This covers a typo, a renamed folder or a stray space. Check it.
+  - **not found**: nothing close enough, or the path has no year in it (for example an upload folder).
+- **Classification**: Classified (every import job found by its own name), Proposal (some found only as a proposal), Unclassified (none found, or no import job).
+- **Folder**: the project's folder and its number on the cryoSPARC tab.
+- **Access**: the owner and everyone the project is shared with, full access or read-only, and the MFF account each one is.
+- **Proposed owner**: the one person with access other than MFF's own cryoSPARC account. With more than one, or nobody, it says "To decide".
+- **Accounts**: every cryoSPARC user and the MFF account found for them, by the same user name or else the same e-mail address. "No MFF account" means none was found.
+- You see only the projects cryoSPARC shares with you. Administrators and developers see all of them.
+- The search, the filter, the chosen list and the sort order are kept. **Read again** reads cryoSPARC again; otherwise what was read in the last minute is shown.
 
 ## A disc that is not coming back {#remove-disc}
 

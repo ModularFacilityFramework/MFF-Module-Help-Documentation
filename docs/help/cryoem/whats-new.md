@@ -4,6 +4,9 @@ audience: all
 updated: 11/12/2026
 ---
 
+## 11/12/2026 (version 0.1.135)
+- cryoSPARC tab: a Classification view lists every cryoSPARC project you can see. It shows the datasets each project's import jobs used (by name, with proposals for near names), its folder, who has access, a proposed owner, and the MFF account of each cryoSPARC user. It is for checking only; nothing is changed.
+
 ## 11/12/2026 (version 0.1.133)
 - E-mail when it ends: people who cannot sign in to MFF can be found and are e-mailed.
 - Exporting into an existing cryoSPARC project takes everyone's access off while it runs and gives it back at the end. The end e-mail goes to everyone in one e-mail, and the form and the history show who gets it.
