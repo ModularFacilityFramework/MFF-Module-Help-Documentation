@@ -803,7 +803,7 @@ Core v0.1.211. One module owns projects (Science); the others never import it.
 **Registration approval.** When an administrator or developer approves a registration (also "Approve & merge"), the same step offers, always optional: a new project for the person (they own it) and/or read or write access to existing projects. The account is approved first; a failed project step can be retried. With "Approve & merge" the project list is asked for the registration's id, because a no-login record cannot have projects, and the choice is applied to the merged account.
 
 **Backend, every module: notifications and page checks.**
-- `coreApi.notify(userIdOrIds, { title, message, link, cc, extraTo })` returns `{ ok, notified, emailed, error }`; never throws. E-mail plus a `core_notifications` row, to active accounts that can log in only; `link` is a path inside the app starting with "/". At most 200 people in both lists together.
+- `coreApi.notify(userIdOrIds, { title, message, link, cc, extraTo })` returns `{ ok, notified, emailed, error }`; never throws. E-mail plus a `core_notifications` row, to every active account, no-login accounts included (core v0.1.351), each at its own e-mail address; `link` is a path inside the app starting with "/". At most 200 people in both lists together.
   - `cc` (core v0.1.267) is an id or a list of ids. Feature test: `coreApi.notifyCc === true`. An older core ignores `cc` and e-mails each person in the first list separately.
   - **Without `cc`:** one e-mail per person, "Hello <first name>," (unchanged).
   - **With `cc`** (any value, `[]` too): ONE e-mail. The first list is in To, the `cc` list in Cc, so everyone sees every address. A person in both lists is in To only. Everyone gets the same text, starting "Hello,". The module never sees an address.
@@ -869,11 +869,11 @@ Core v0.1.349:
 
 Core v0.1.213. Use these instead of writing your own drop-down; they follow the sorting and label rules in "UI rule for modules" under `listUsers()`.
 
-**`<coreApi.ui.UserPicker mode="single"|"multi" value onChange includeNoLogin showUsername placeholder label disabled rememberAs />`**
+**`<coreApi.ui.UserPicker mode="single"|"multi" value onChange includeNoLogin forMail showUsername placeholder label disabled rememberAs />`**
 - `value` is a user id (`mode="single"`) or an array of ids (`mode="multi"`). `onChange(idOrIds, userOrUsers)` is called with the id(s) and the user object(s); clearing a single picker gives `onChange(null, null)`.
 - A `user` is `{ id, username, first_name, last_name, account_type, inactive, label }`.
 - Searchable. The label is "First Last (username)"; a no-login contact gets " - no login" and a stored person who has since been disabled gets " (inactive)". Sorted by first name, then last name.
-- By default it offers active accounts that can log in. `includeNoLogin` also offers active no-login contacts. Inactive accounts and pending registrations are never offered for a new choice. A stored `value` is looked up by id and still shown even if the person has been disabled since.
+- By default it offers active accounts that can log in. `includeNoLogin` also offers active no-login contacts. `forMail` (core v0.1.351) offers every active account that has an e-mail address, whatever its `account_type` (no-login included), for choosing people to e-mail; accounts with no address are left out. Inactive accounts and pending registrations are never offered for a new choice. A stored `value` is looked up by id and still shown even if the person has been disabled since.
 - `rememberAs` is a page-state key (see "`usePageState`"); it is used only when no `value` is passed.
 - `showUsername` (default `true`, core v0.1.215). `showUsername={false}` shows "First Last" instead of "First Last (username)" in the list rows, the chosen chip and the chip's Remove label. The " - no login" and " (inactive)" tags stay, the search still matches the username, and a user with no name still shows the username.
 
@@ -887,7 +887,8 @@ For both selects, a stored id that is no longer offered shows "(not available: i
 - `UserPicker`: typing in the search box adds a last row `Use "<text>" (not in the app)`. Choosing it calls `onChange(null, null)` and `onTextChange(text)`, and shows a chip "<text> (not in the app)". Choosing a person calls `onChange(id, user)` and `onTextChange('')`. `text` is the typed name (controlled); with `rememberAs` and no `text` prop it is remembered under `<rememberAs>.text`. Multi mode ignores `allowFreeText`.
 - `GroupPicker` and `JobPositionPicker`: a last option "Other (type a name)" shows a text box (placeholder from the `textPlaceholder` prop). Picking a core value clears the text (`onTextChange('')`); choosing Other after a core value calls `onChange(null, null)`; a given `text` with no id opens on Other.
 
-**`<coreApi.ui.PeopleAndEmails value onChange label peopleLabel emailLabel includeNoLogin disabled placeholder maxEmails rememberAs />`** (core v0.1.349): core's person picker (several) plus typed e-mail addresses, for people with and without an account.
+**`<coreApi.ui.PeopleAndEmails value onChange label peopleLabel emailLabel disabled placeholder maxEmails rememberAs />`** (core v0.1.349): core's person picker (several) plus typed e-mail addresses, for people with and without an account.
+- The person picker always uses `UserPicker`'s `forMail` (core v0.1.351): every active account with an e-mail address can be found, no-login included. `includeNoLogin` is no longer needed.
 - `value` is `{ userIds: number[], emails: string[] }`; `onChange(wholeValue)` gets the whole new value.
 - An address is added on Enter, comma, semicolon, space, leaving the box or pasting. Text that is not an address stays in the box with a message. Each address is kept once, ignoring capitals. Same rule as `coreApi.notify`'s `extraTo`.
 - `maxEmails` defaults to 20.
