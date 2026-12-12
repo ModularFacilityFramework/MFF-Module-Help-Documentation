@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.175)
+- A training example sent with the wrong 'labelled by' can be corrected by sending it again.
+
 ## 12/12/2026 (version 0.1.173)
 - Developers can ask the AI a test question from the server itself (developer doc: the test route).
 
