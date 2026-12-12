@@ -188,6 +188,7 @@ Setup -> Model (switch permission as before):
 - Tools: `cryosparc_job_types`, `cryosparc_job_plan`, `cryosparc_job_start`, `cryosparc_job_results`. They need cryoem 0.1.100 or later (`MFF-Module-CryoEM_ai-routes.md`) and core v0.1.316 or later (for cryoem's `optionalCalls`).
 - Route `GET /ai/external/clicks/:token`: only for the CryoEM module (a delegated or background call, as the same person). It returns `{userId, planId, confirmation, clickedAt, answerId}` once, within 15 minutes, then `404`.
 - New table `ai_click_confirmations`.
+- Shared projects only (ai 0.1.165): `cryoemTools.js` `call()` checks every `/external/cryosparc/projects/:p…` call against `GET /external/cryosparc/classification` for the asking person (kept 30 s per person; if it cannot be read, access is refused). It also cuts the `/projects` list, the my-jobs list and the export-options project list down to it. Every cryoSPARC tool therefore needs cryoem 0.1.135 or later. `cryosparc_project_summary` has read-first skill `cryosparc-read-workspace`.
 
 
 ## ABCFold job tools (ai 0.1.156)

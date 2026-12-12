@@ -4,6 +4,10 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.165)
+- The AI's cryoSPARC answers now show only projects shared with you.
+- Questions such as "Where is P12 and what was done in W3?" now use the project summary on their own.
+
 ## 12/12/2026 (version 0.1.164)
 - The cryoSPARC summary (`/workspace`) now gives the linked MFF project, the MFF owner and whether the facility has checked it. It needs CryoEM module 0.1.146 or later; with an older CryoEM those lines are left out.
 
