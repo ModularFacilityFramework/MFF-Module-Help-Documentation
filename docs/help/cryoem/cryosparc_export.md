@@ -84,9 +84,9 @@ An export that ended early says in the history, and in its e-mail, at which step
 | Failed | Nothing was made. Read the message, correct what it says and export again |
 | Failed: followed by a job name | That job failed in cryoSPARC: look there. The project is not shared by itself |
 | Stopped at a step | Correct what the message says, then press **Export to cryoSPARC** again |
-| Stopped at a step: not known if done | cryoSPARC gave no clear answer. Press **Export to cryoSPARC** again |
+| Stopped at a step: not known if done | cryoSPARC gave no clear answer. Press **Export to cryoSPARC** again. What the earlier export made, and any jobs it had queued, stay in cryoSPARC |
 | Not shared | Read the reason, then use **Share now** |
 
 Exporting never waits for an earlier export. Each press of **Export to cryoSPARC** makes its own new workspace, using your settings as they are. When you open the export window, an earlier export whose project, workspace or jobs are no longer in cryoSPARC is not listed. If an earlier export stopped, just press **Export to cryoSPARC** again.
 
-Before MFF says that a workspace or a job was made, it looks for it in cryoSPARC. If MFF could not ask cryoSPARC, it says so instead of guessing.
+Before MFF says that a workspace or a job was made, it looks for it in cryoSPARC. A job that has since been deleted is shown as **Deleted in cryoSPARC**. If MFF could not ask cryoSPARC, it says so instead of guessing.

@@ -20,7 +20,7 @@ Choose what to export (below), then click **Export**. That one click does it all
 
 ## Who can export
 - The owner of an export is whoever clicks.
-- Only the person who is the cryoSPARC account MFF signs in with can export, continue or share. Anyone else gets an error, and nothing is made. How MFF tells who that person is: see the internal notes.
+- Only the person who is the cryoSPARC account MFF signs in with can export or share. Anyone else gets an error, and nothing is made. How MFF tells who that person is: see the internal notes.
 
 ## Choices
 - Which movies to import (patterns made from the scan's records, never typed).
@@ -94,11 +94,10 @@ Optional too (module 0.1.98): `EXPORT_MAIL_COPY` (module key `EXPORT_MAIL_COPY`)
 ## When something goes wrong
 - A failure before anything is made shows **Failed**; Export works again.
 - A refused write leaves the export **stopped**.
-- A lost answer leaves it **unknown**: look in cryoSPARC. **Continue** is possible after 5 minutes.
-- **Continue** makes only what is missing.
-- An unfinished export has **Continue** and **Close export**. **Close export** leaves cryoSPARC as it is: it changes only MFF's record. No "finished" e-mail is then owed, and a waiting sharing is held, with **Share now**.
+- A lost answer leaves it **unknown**. There is no Continue and no Close: **Export to cryoSPARC** can be pressed again at once, and makes its own new workspace and jobs. What the earlier export made stays in cryoSPARC.
+- When the export window opens, MFF looks in cryoSPARC for each earlier export of the dataset. One whose project or workspace is not there, or none of whose jobs is, is marked (`progress.lost`): it is not listed, no e-mail about it goes, and access it took away is given back (by it, or by the next export of that project). The record is kept. Where cryoSPARC cannot be asked, nothing changes.
 
-A dataset can have one unfinished export. The dataset's export history lists the exports and their job states.
+The dataset's export history lists the exports and their job states.
 
 ## E-mails
 From v0.1.72. These e-mails are the export's notices (core's `notify` sends them); there is no separate notification. All export e-mails are recorded (table `cryoem_cs_export_mails`) and logged.
