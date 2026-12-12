@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.161)
+- cryoSPARC export: the Continue and Close export buttons of a stopped export are now directly under 'What to do'.
+
 ## 12/12/2026 (version 0.1.160)
 - cryoSPARC export: reports only what it finds in cryoSPARC; Continue makes a new workspace and new jobs when the old ones are not there; the export window no longer reads cryoSPARC over and over; the reason is shown beside the Export button when it is off.
 
