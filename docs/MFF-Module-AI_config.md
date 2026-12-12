@@ -364,6 +364,61 @@ live skill: added in Setup it can also answer staff questions in the chat ("what
   illumination 5 of 5 in 14 to 20.
 - tem-control-reference now covers projector_mode, and the c2_aperture_move section describes the spread-beam method.
 
+### TemControl's measurements (0.1.184)
+The module reads TemControl's measurements as TemControl sends them, in px of its live picture:
+picture_width, picture_height; centroid {x, y}, radius and target {x, y} (the picture centre), present only when a beam
+is fitted; ellipse {x, y, a, b, angle_rad} (a and b are semi-axes; the module uses 2 x the larger / 2 x the smaller as
+the long and short axis, and the angle of the longer one); camera_max (0 to 4095); and, when sent, spot_size,
+exposure_ms and aperture_shadow {x, y, radius}. Percentages are of picture_width (of the frame's width when no
+picture_width is sent). beam_shift and max_step_px are in picture px. The older major_axis, minor_axis, axis_angle and
+screen_centre are still read.
+
+### c2-centring: at most 40 actions
+c2-centring now stops after 40 actions (was 30), until a live run logs how far the 40 % beam is from crossover on
+the Tundra (in simulation 9-23 actions at 0.05 of intensity from crossover, up to 35 at 0.10).
+
+### New actions (all limits enforced in the module)
+- gun_tilt_change: dx, dy (fraction), at most 0.005 a step, and at most 0.05 from the start (or the last
+  gun_restore) on each axis. Risky: the reply must give the risk.
+- gun_shift_change: dx, dy (fraction), at most 0.0001 a step and 0.001 from the start (or the last gun_restore).
+  Risky.
+- gun_restore: puts the gun tilt and shift back to the start of the run.
+- objective_aperture_insert, objective_aperture_retract: no numbers.
+- objective_aperture_move: dx, dy in µm, at most 5 a move and 100 in a session.
+The reference skill tem-control-reference has a reference file, gun-and-objective-aperture.md, with what each of these
+does, when to use it, what to check first, the risks and how to undo it. Every TemControl session gets the
+reference's text and its reference files.
+
+### Ready-made live skills, new or changed in 0.1.184 (all values: model, loop mode, at most 30 actions, Advanced, added and switched on at start-up)
+- beam-centre (rewritten): the whole beam on the picture with its edge visible, then centred. Actions beam_shift,
+  intensity_change (if it overfills the picture), exposure (too dark or saturated). Done only when the beam is fitted
+  with its whole edge inside the picture and its centre within 2 % of the picture width of the target.
+- gun-tilt: spread the beam to about half the picture width and centre it; then gun tilt steps of 0.001 in x and y,
+  brighter (camera_max) stays, dimmer goes back. Done only when, at the brightest tilt measured (camera_max below
+  4000), a step of 0.001 either way in x and in y was measured dimmer with nothing else changed, and the beam is
+  about 50 % (+-15) of the width and centred within 5 %. gun_restore if it ends worse.
+- gun-shift: spot size 9, centre the beam with beam_shift; spot size 3, centre it with gun_shift_change only
+  (beam_shift is refused at spot size 3); repeat. Done only when, since the last gun shift move, the beam was centred
+  within 2 % at spot 9 and then, with no beam_shift in between, at spot 3 was within 2 % of the width of that place,
+  and the spot size is back where it started (from the first frame's spot_size; if never sent, anything but 3).
+- objective-aperture: exposure at most 2 ms, aperture in, diffraction, objective_aperture_move until the aperture
+  shadow is centred on the central beam within 1 % of the width (focus_change sharpens the edge,
+  magnification_step changes the camera length), aperture out, Imaging. Done only when the aperture was retracted
+  last and the last projector_mode is Imaging; when TemControl sends aperture_shadow, also only when the shadow was
+  measured centred within 1 % since the last aperture move.
+- vacuum-alignments (not live): the order TemControl runs the alignments in: Hole/Eucentric (Microprobe 13000x):
+  beam-centre, c2-centring, gun-tilt, gun-shift, beam-centre. Data Acquisition (Nanoprobe 21000x): beam-centre,
+  c2-centring, parallel-illumination, condenser-stigmation, objective-aperture, beam-centre. Atlas/GridSquare
+  (Microprobe 2300x, spot size 4): beam-centre, c2-centring, beam-centre.
+For each of these the module gives the model, every turn, the measured numbers and the next action it works out from
+them (gun-shift and objective-aperture learn which way the corrector moves from two trial moves, x then y).
+
+### Updating ready-made skills at start-up (0.1.184)
+A ready-made instrument skill that is there gets the module's newer text at start-up when it is the module's own: added
+automatically and never saved by a person, or word for word a text the module shipped before (for example
+beam-centre added by hand from the ready-made list). Switched on or off stays as it is. A skill a person has edited is
+never changed.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).
