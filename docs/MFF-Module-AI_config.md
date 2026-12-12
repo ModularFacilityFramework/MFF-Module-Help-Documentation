@@ -295,10 +295,36 @@ microscope, after its own checks.
     `done_check`.
   - The reply the agent gets has the same fields as for other live skills: `action {type, dx, dy, units, gain}`, plus
     `field` for actions with `action_fields`. `gain` is always 1.
+- `actions: temcontrol` (ai 0.1.177, with `values: model`): stands for every TemControl action (Thermo Fisher Tundra):
+  beam_shift (px), beam_shift_m (m, at most 2 µm), beam_shift_set (m, at most 10 µm), exposure (0.1 to 400 ms),
+  intensity_change (at most 0.02), intensity_set (0 to 1), spot_size_step (-3 to 3, whole steps), spot_size_set
+  (1 to 11, whole), focus_change (at most 5 µm), magnification_step (-3 to 3, whole), stigmator_change (field
+  Condenser, Objective or Diffraction, at most 0.05), stage_move (m, at most 20 µm each way), and with no numbers
+  open_column_valves, close_column_valves, blank_beam, unblank_beam, insert_screen, retract_screen,
+  insert_beam_stopper, retract_beam_stopper, normalize_all. Their units, two numbers or one, fields and limits come
+  from the module's own list; these limits always apply, and a skill may narrow them (`action_limits`) but never
+  widen them (a wider one is shown as an error in Setup -> Skills). Listing the actions one by one gets the same
+  limits.
+- Every session of a skill with TemControl actions also gets the ready-made skill `tem-control-reference`: what each
+  action does, when to use it, what to check first, its consequences and risks, and how to undo it. The copy in
+  Setup -> Skills is used when it is added and switched on (staff may edit it); otherwise the module's own.
+- With `values: model` the reply also has `reason`: one line, given before the action is made: why, and what the AI
+  expects to see in the next frame, ending with "risk: ..." when the action has a risk; and `risk` on its own. The
+  instrument logs it. open_column_valves, close_column_valves, stage_move, retract_screen and normalize_all are
+  refused without a risk; any action is refused without a reason.
+- Hard checks, whatever the model says: open_column_valves is refused while the turn says the column vacuum is not
+  ready (`state.column_vacuum_ready` or `measurements.column_vacuum_ready` false, or the readings text says the vacuum
+  is not ready); whole-step actions take whole numbers only; a px move longer than `max_step_px` is shortened to it
+  in the same direction (the reply says `shortened_from`).
+- The model may stop for the operator (`stop_reason: "operator"`, action none, `advice` saying what is wrong and what
+  to do) when every action left would be unsafe or the operator must act by hand. Otherwise it acts every turn.
 
 A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre`, `c2-centre` and
 `loop-locate` (from ai 0.1.152), and `trackball-calibration` (from ai 0.1.176, `values: model`, for TemControl: the AI
 finds the beam and calibrates the beam shift by itself), group Live, Advanced level.
+
+Ready-made reference skill: `tem-control-reference` (ai 0.1.177), the TemControl action reference, group Live, Advanced level. It is not a
+live skill: added in Setup it can also answer staff questions in the chat ("what does normalise do?").
 
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
