@@ -34,7 +34,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     serviceTokens, findServiceUser,       // serviceTokens (true) and findServiceUser(req, { username } | { id }): another program's calls to a module's internal routes (core v0.1.238). See MFF-Core_service-tokens.md
                                           // findServiceUser(req, who, { moduleAccess: false }) (core v0.1.301): returns the account if it may sign in, even without a grant to the module; the module then decides what that person may see. Without the option nothing changes.
     registerProjectsProvider,             // (provider) => void - owner module only, see "Projects"
-    projects: { available, access, get, list, status, hasWritableProject, mayCreate },  // every module - see "Projects"
+    projects: { available, access, get, list, status, hasWritableProject, mayCreate, createFor },  // every module - see "Projects"
     notify,                               // (userIdOrIds, { title, message, link, cc, extraTo }) - tell people something happened, see "Projects"
     hasPage, listPageUsers,               // the module's own declared pages: who may open them; with { level: 'write' } (core v0.1.328), who may change them. See "Projects"
     getModuleConfig,                      // () => Record<string, string> - see below
@@ -820,6 +820,7 @@ A `Project` is `{ id, number, title, owner_label, access, can_write, can_manage,
 - `list(user, { scope: 'mine' | 'shared' | 'all', search, includeArchived })` returns `Project[]` — only what this user may read.
 - `get(user, id)` returns a `Project`, or `null` when it is absent **or** not readable (a thrown error with status 403 or 404 counts as `null`).
 - `create(user, { title, description })`, optional; returns the new `Project` (flat). A `create()` error with a 4xx status keeps its message.
+- `createFor(acting, ownerUserId, { title, description }, { via })`, optional (v0.1.353); creates a project owned by ownerUserId and returns it as the acting person sees it. Answers `coreApi.projects.createFor`. It decides about the owner and the title, and refuses with an Error with a 4xx `.status` and a plain message, having written nothing.
 - `canCreate(user)`, optional; returns a boolean (default `true` when `create` exists).
 - `createsDirectly(user)`, optional (v0.1.271); returns a boolean (default `false`). When it returns `true`, `coreApi.projects.mayCreate(user)` is `true` for that person with no project yet, no request, and whatever the facility setting "people who already have a project may create more" says; `canCreate` is not asked for them. `GET /api/projects/status`, `GET /api/projects/provider`, `POST /api/projects` and ProjectTabs' "+ New project" follow it. If it throws or returns anything but `true`, core's ordinary rule applies. The provider keeps the list of who this is (roles, job positions); core has none. Calling `coreApi.projects.mayCreate` from inside `createsDirectly` does not loop.
 - `status(user)`, optional (v0.1.227); returns `{ has_project?, can_request?, is_approver?, pending_request?: { id, title, created_at }, request_link? }`. Without `has_project` core works it out from `list`.
@@ -840,6 +841,7 @@ Only one module may register: a second one's `register()` throws and that module
 - `status(userOrUserId)` (v0.1.227) returns the same object as `GET /api/projects/status`, or `null`.
 - `hasWritableProject(userOrUserId)` returns true only when it is known they have one (use it as the server-side gate).
 - `mayCreate(userOrUserId)` returns a boolean.
+- `createFor(actingUserOrId, ownerUserId, { title, description }, { via })` (v0.1.353): an administrator or developer creates a project owned by somebody else; returns the new flat `Project`. Works with a user id, so also with no request. `via` goes into the project's history and defaults to the module id. Unlike the calls above it throws, with `err.status` and a message made to be shown: 403 not allowed, 404 unknown person, 501 no installed module can do it, 500 failed (cause in the log only), or the project module's own 4xx. After success call `coreApi.notifyProjectsChanged()` in the browser. Feature test: `typeof coreApi.projects.createFor === 'function'`.
 - `status`, `hasWritableProject` and `mayCreate` never throw.
 
 **Frontend: `coreApi.registerProjectsProvider(provider)`.** Now only the **fallback**, used when the server has no provider. The provider is:
