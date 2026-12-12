@@ -4,6 +4,10 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.167)
+- Training data now has a training-data bank. CrystalEye, Scouteum, TemControl and the CryoEM module send it examples with their answers, without project, sample or person names. You can review them and make frozen dataset versions for training.
+- Setup has a new Training bank sub-tab for its folder on disc.
+
 ## 12/12/2026 (version 0.1.166)
 - The cryoSPARC project summary and the dataset search now give each dataset's number of movies and grid squares. A dataset not scanned yet is shown as such. It needs CryoEM module 0.1.149 or later; with an older one, the file count is shown as before.
 

@@ -1,0 +1,157 @@
+# AI module: the training-data bank (API and meta.json schema 1)
+
+AI module 0.1.167 and later. Code: `backend/lib/trainingBank.js`, `backend/lib/training_image.py`, `backend/routes/trainingBankRoutes.js`.
+
+The AI module keeps one bank of training examples for the facility's own models. Each example is one image with a label. Every source sends its examples to the AI module's intake, which alone anonymises, checks, writes to disc and indexes them in MFF. Sources never write to the bank's folder themselves.
+
+## Who may send what
+
+| Source app (`source.app`) | Sends through | Tasks it may send |
+|---|---|---|
+| `crystaleye` | the `crystaleye` module, or Nucleo | `mx/crystallisation/...` |
+| `scouteum` | the `scouteum` module, or Nucleo | `mx/xray/...` |
+| `temcontrol` | the `temcontrol` module, or Nucleo | `cryoem/alignment/...` (for example `cryoem/alignment/centering`) |
+| `cryoem` | the `cryoem` module, or Nucleo | `cryoem/processing/...` |
+
+`area` is `mx` or `cryoem`. `task` is 1 to 3 parts of lower-case letters, digits and `-`, joined by `/`. A source names its own tasks below its prefix (for example `crystallisation/drop-class`, `xray/loop-centring`, `alignment/centering`, `alignment/eucentric-height`). Ask `mff-ai` to add a source or a prefix.
+
+## Two ways in, the same body
+
+**MFF modules**, through core as the person: `coreApi.callModule(token, 'ai', ...)` or `coreApi.callModuleAsUser(userId, 'ai', ...)`. The sending module lists `"ai"` in its manifest `"optionalCalls"` (or `"requires"`). The AI module accepts only the modules in the table, each for its own source app. The person is not stored anywhere. Base path: `/external/training`.
+
+**Instrument apps through Nucleo**: Nucleo calls the AI module with core's service token for `nucleo` (manifest `serviceRoutes` `/internal`, body up to 40 MB). Base path: `/internal/training`. Nucleo may relay any source app in the table.
+
+| Method and path (after the base) | Body | Answer |
+|---|---|---|
+| `GET /schema` | none | `{ schemaVersion, areas, sources, labelKinds, labelledBy, fileTypes, limits }` |
+| `POST /uploads` | `{ bytes, sha256, type }` | `201 { upload, chunkBytes, expiresInMinutes }` |
+| `POST /uploads/:upload/chunks` | `{ index, data }` | `{ upload, received, complete }` |
+| `POST /examples` | an example (below) | `201 { id, area, task, session, stripped, files }`, or `200` with `duplicate: true` |
+| `GET /examples/:id` | none | `{ id, area, task, session, status }`, for this source's own examples only |
+
+- **Files**: a file goes in the example as `{ "data": "<base64>", "type": "image/png" }` when it is small, or as `{ "upload": "<id>", "type": ... }` after an upload. Through a module, `data` may hold at most 700 KB, because core reads at most 1 MB of JSON from a module. Larger files go in chunks.
+- **Uploads**:
+  - `POST /uploads` with the file's size in bytes, its SHA-256 in lower-case hex and its type.
+  - Then the chunks in order, `index` 0, 1, 2 ..., each with `data` in base64 and at most `chunkBytes` bytes: 512 KiB through a module, 16 MiB through Nucleo.
+  - An upload is kept for an hour, then removed. It is removed as soon as an example uses it.
+- **Types**: `image/png`, `image/tiff`, `image/jpeg`. The file must really be of that type. Send PNG or TIFF at full bit depth; send JPEG only when the source has nothing better. One image of at most 256 MB and 400 megapixels; one TIFF page.
+- **Errors**: `{ error, code }` with `400` (the example is wrong, see `error`), `401` (on `/internal`, not Nucleo's token), `403` (a module that may not send this source app), `404` (unknown upload or example), `409` (a chunk out of order), `503` (the bank's folder cannot be written). Nothing is written when an example is refused.
+- **Duplicates**: the same image with the same label from the same source is the same example. Sending it again answers `200 { id, duplicate: true }` and writes nothing, so a source may simply retry.
+
+## The example (POST /examples)
+
+```json
+{
+  "schemaVersion": 1,
+  "area": "cryoem",
+  "task": "alignment/centering",
+  "source": { "app": "temcontrol", "version": "0.9.0" },
+  "instrument": { "name": "Glacios", "detector": "Falcon 4i" },
+  "date": "2026-12-10",
+  "session": "<the source's own key of the session>",
+  "acquisition": { "magnification": 190, "pixelSize_A": { "value": 1500, "unit": "Å" }, "stage_um": [1.2, -3.4, 0] },
+  "label": { "kind": "points", "units": "px", "points": [{ "x": 250, "y": 260, "class": "hole" }], "values": { "dx_um": 0.4, "dy_um": -1.1 } },
+  "labelledBy": "corrected",
+  "autoLabel": { "kind": "points", "units": "px", "points": [{ "x": 240, "y": 250, "class": "hole" }] },
+  "raw": { "upload": "<upload id>", "type": "image/tiff" },
+  "marked": { "data": "<base64>", "type": "image/jpeg" },
+  "blank": [{ "x": 0, "y": 0, "w": 120, "h": 20 }]
+}
+```
+
+- `schemaVersion`: 1.
+- `area`, `task`: see "Who may send what".
+- `source`: `app` (from the table) and `version` (the source program's version, optional).
+- `instrument`: optional. Up to 20 fields, for example `name`, `model`, `detector`, `camera`, `objective`. The rules for `acquisition` below apply.
+- `date`: the day the image was taken, `YYYY-MM-DD`. A full ISO time is cut to the day. Default: today.
+- `session`: required. The source's own key for the session the image belongs to (a plate inspection, a grid, a data collection). It is never stored. The bank turns it into a code `S-` + 16 hex characters, using a secret of its own. The same source app and key always give the same code, so the examples of one session stay together.
+- `acquisition`: the settings the image was taken with. Up to 100 fields `name: value`.
+  - A name has letters, digits, `_ . -`. Put the unit in the name, for example `exposure_ms`.
+  - A value is a number, true or false, a short text (up to 64 characters), `{ "value": number, "unit": "text" }`, or a list of up to 16 numbers.
+- `label`: the answer, as data. Coordinates are in pixels of the raw image: origin top left, x to the right, y down.
+  - `kind` is one of:
+    - `points`: `points: [{x, y, class?}]`;
+    - `boxes`: `boxes: [{x, y, w, h, class?}]`;
+    - `classes`: `class: "name"`, or `classes: ["name", ...]` for several;
+    - `values`: `values: {name: number}`.
+  - Any kind may also have `values` (for example a move in µm), and `confidence` from 0 to 1.
+  - `units` is `"px"` for points and boxes.
+  - A class is a short name: letters, digits, space, `_ . + -`, up to 40 characters.
+  - Points and boxes must lie inside the image.
+- `labelledBy`: `auto` (the program's own answer), `person` (marked by a person), or `corrected` (the program answered and a person corrected it). With `corrected`, `autoLabel` holds the program's answer, so both answers are kept.
+- `raw`: the image. Required.
+- `marked`: optional. The same image marked for people, PNG or JPEG, of any size. Without it, the bank draws the label on the image.
+- `blank`: optional. Up to 20 areas of burned-in text (a scale bar caption, a name, a date), `{x, y, w, h}` in pixels of the raw image. They are filled with the image's lowest value, in the raw image and, scaled, in the marked one.
+
+## What the bank removes (anonymisation)
+
+- **Fields**:
+  - Any field that is not in the schema is dropped.
+  - In `instrument` and `acquisition`, a field is dropped when its name contains a word that may name a project, a sample, a person or a place: project, sample, specimen, protein, construct, compound, ligand, molecule, user, username, person, people, operator, owner, author, creator, pi, group, lab, customer, barcode, path, folder, dir, directory, file, filename, email, mail, login, account, proposal, visit, experiment, title, comment, note, description, text, remark, host, hostname, url, uri, address, ip, name.
+  - `instrument.name` is allowed.
+  - Names are split at capitals, `_ - .` and digits, so `plateBarcode`, `sample_id` and `imageFolder` are all dropped.
+- **Values**: a text value is dropped when it is longer than 64 characters (no free text), looks like a path, holds an address (`@`, `://`), holds a number of 8 digits or more (a barcode), holds a time of day, or holds the user name, "First Last" or e-mail of anyone in MFF.
+- **Answer**: `stripped` lists what was dropped (field names only, never values), so a source can stop sending it. The label is never changed: a label that breaks these rules (a class naming a person, a value name from the list above) refuses the whole example.
+- **Images**: every image is decoded and written again, so no metadata from the file reaches the bank (EXIF, XMP, IPTC, PNG text, TIFF tags such as the description, software, date, artist or host computer). For a JPEG with nothing to blank, its image data is copied without any APP or comment segment.
+- **People**: no person is stored on disc. The MFF user who accepts or rejects an example is kept in MFF's table only.
+
+## On disc
+
+`<root>/<area>/<task parts>/<id>/`, where `<root>` is set on Setup → Training bank (default `/home/data/training`) and `<id>` is a random UUID:
+
+- `raw.png`: 8-bit grey or colour, or 16-bit grey;
+- or `raw.tif`: other pixel types, for example 32-bit float, or signed 16-bit kept as 32-bit integers; deflate, no metadata;
+- or `raw.jpg`: when the source sent a JPEG;
+- `marked.jpg`: 8-bit, for people;
+- `meta.json`: below.
+
+Folders of the bank itself: `<root>/.uploads/` (chunks waiting, an hour at most) and `<root>/_datasets/` (dataset versions).
+
+## meta.json (schema 1)
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "805b3787-db73-4b01-b877-c355acdb891d",
+  "area": "cryoem",
+  "task": "alignment/centering",
+  "source": { "app": "temcontrol", "version": "0.9.0", "via": "nucleo" },
+  "instrument": { "name": "Glacios", "detector": "Falcon 4i" },
+  "date": "2026-12-10",
+  "session": "S-f1fdfdd98ee917d5",
+  "acquisition": { "magnification": 190, "pixelSize_A": { "value": 1500, "unit": "Å" }, "stage_um": [1.2, -3.4, 0] },
+  "image": {
+    "raw": { "file": "raw.tif", "type": "image/tiff", "width": 512, "height": 512, "channels": 1, "dtype": "float32", "bitDepth": 32, "bytes": 1001234, "sha256": "..." },
+    "marked": { "file": "marked.jpg", "width": 512, "height": 512 },
+    "blankedAreas": 1,
+    "markedBy": "bank"
+  },
+  "label": { "kind": "points", "units": "px", "points": [{ "x": 250, "y": 260, "class": "hole" }], "values": { "dx_um": 0.4, "dy_um": -1.1 } },
+  "labelledBy": "corrected",
+  "autoLabel": { "kind": "points", "units": "px", "points": [{ "x": 240, "y": 250, "class": "hole" }] },
+  "review": { "status": "accepted", "date": "2026-12-12" }
+}
+```
+
+- `source.via`: `module` or `nucleo`.
+- `image.markedBy`: `source` (the source sent it) or `bank` (drawn from the label).
+- `review.status`: `unchecked`, `accepted` or `rejected`. It is set on the Training data page and is the only part of meta.json that changes.
+- A later schema gets a new `schemaVersion`. Readers check it.
+
+## Review and dataset versions (Training data page)
+
+- **Overview**: the counts per area and task (examples, to review, accepted, rejected, sessions).
+- **Review**: accept or reject each example, or put it back to review. Rejected examples stay on disc and in the index, and are left out of datasets.
+- **Dataset versions**:
+  - A dataset version is a frozen copy of the accepted examples of one area and task: `<root>/_datasets/<area>/<task>/v<N>/`, numbered per task.
+  - It holds `manifest.json` (counts and the ids of each split), `examples/<id>/` (raw image, marked.jpg and meta.json, hard links where possible), and the export:
+    - points and boxes: COCO, `annotations_train.json`, `annotations_val.json` and `annotations_test.json`. A point is a keypoint annotation with `bbox [x, y, 0, 0]`. A missing class is `target`.
+    - classes: one folder per class in each split, `train/<class>/<id>.<ext>`;
+    - values: `train.jsonl`, `val.jsonl` and `test.jsonl`, one `{file, example, session, values}` per line.
+  - Splits are made by session code: about 80 % train, 10 % val, 10 % test. All examples of one session go to the same split, so training and test sets never share a session.
+  - Files and folders of a version are made read-only, and a version is never changed. Make a new version when more examples are accepted.
+
+## Not in this version
+
+- **Opt-out**: there is no opt-out per user or per project.
+- **Deleting**: examples are not deleted from the page. A wrong example is rejected.

@@ -123,5 +123,10 @@ How much the AI may do: answers at the same time, queue length, questions per pe
 ## Usage {#usage}
 How much the AI is used.
 
+## Training bank {#trainingbank}
+This is the folder where the training-data bank keeps its examples and dataset versions. The default is `/home/data/training`. The AI backend must be able to write there: the status shows "ready", or why it is not.
+- When you change the folder, examples already written stay in the old folder.
+- **Use the default** fills in the default folder.
+
 ## Configuration {#config}
 Whether the module's settings are complete, and the models it knows. **Check again** reads them again. The settings themselves are changed by the people who install MFF.
