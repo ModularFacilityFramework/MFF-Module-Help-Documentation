@@ -1,7 +1,7 @@
 ---
 title: cryoSPARC
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
 
 Shows cryoSPARC's project folders, grouped by research group.
@@ -13,68 +13,66 @@ Shows cryoSPARC's project folders, grouped by research group.
 - **Shared with** points out people who are not in the project's group.
 - **Recount** in an opened row counts that folder again.
 
+**Projects** in more detail:
+- Three figures at the top:
+  - **Projects**, with how many are not in a group;
+  - **On disc**, the total size of what was counted;
+  - **Shared outside their group**. Click it to show only those projects; click it or **Projects** again to show them all.
+- Filters are buttons, each with its count: **State** (All, Attached, Detached, …) and **Disc** (shown when there is more than one disc).
+- One table per research group, "Not assigned" first. Click a group's bar to fold or unfold it.
+- The tables are as wide as the page and nothing is hidden: long paths wrap, a project's notes are written under its state, and the column names stay at the top while you scroll.
+
 "No record" means MFF has seen no cryoSPARC record for a folder. It does **not** mean the folder is safe to remove.
 
 ## Classification {#classification}
-The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's projects so they can be checked before anything is done with them. Nothing is changed in cryoSPARC or in MFF, and no MFF project is made from it.
+The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's projects and users so they can be checked before anything is done with them. Nothing is changed in cryoSPARC, and no MFF project is made from it yet.
 
-- **Datasets used**: for each import job, the folder named right after the year in its path (for example `.../2026/<sample folder>/...`), and the Raw data dataset of that name. Data has moved between discs, so the folder name is used, not the full path.
-  - **same name**: a dataset has exactly that name.
-  - **proposal**: no dataset has that name, and the closest name with the same date at its end is offered. This covers a typo, a renamed folder or a stray space. Check it.
-  - **not found**: nothing close enough, or the path has no year in it (for example an upload folder).
-- **Classification**: Classified (every import job found by its own name), Proposal (some found only as a proposal), Unclassified (none found, or no import job).
-- **Folder**: the project's folder and its number on the cryoSPARC tab.
-- **Access**: the owner and everyone the project is shared with, full access or read-only, and the MFF account each one is.
-- **Proposed owner**: the one person with access other than MFF's own cryoSPARC account. With more than one, or nobody, it says "To decide".
-- **Accounts**: every cryoSPARC user and the MFF account found for them, by the same user name or else the same e-mail address. "No MFF account" means none was found.
+- At the top, two buttons choose what to classify: **cryoSPARC projects** or **cryoSPARC users**, each with its number.
+- Three large counts: **To do**, **Done** and **All**. Click one to show those rows. The bar beside them shows how much is done.
+  - A project is done when it has an MFF owner and an MFF project name.
+  - A cryoSPARC user is done when it has an MFF account, or is set to have none.
+- The **Only show:** buttons narrow the list further, each with its count. **Everything** removes the narrowing.
+  - For projects: No owner, Owner only proposed, No MFF project name, Datasets found, Datasets proposed, No dataset found, Not validated.
+  - For users: No MFF account, Set by hand, Matched automatically.
+- **Search** looks at everything in the rows.
+- The table is as wide as the page and shows everything: long text wraps and the page itself scrolls. The column names stay at the top while you scroll. Every column has the two sort buttons.
 - You see only the projects cryoSPARC shares with you. Administrators and developers see all of them.
-- The search, the filter, the chosen list and the sort order are kept. **Read again** reads cryoSPARC again; otherwise what was read in the last minute is shown.
+- Everything you chose (projects or users, To do/Done/All, Only show, search, ticks and sort) is kept when you leave and come back.
 
-### Correcting and validating {#classification-correct}
-Administrators and developers can correct the classification before anything is made from it. A correction is kept by MFF and shown instead of what MFF found by itself. What MFF found stays shown in the "(automatic)" columns. Nothing in cryoSPARC is changed, and no MFF project is made yet.
+**Project columns**
+- **cryoSPARC project**: number, title, state and folder.
+- **Created**.
+- **Made from**: whether datasets were found, the datasets that count, and the import jobs with their paths. **Change datasets** is here.
+  - For each import job, MFF takes the folder named right after the year in its path (for example `.../2026/<sample folder>/...`) and looks for the Raw data dataset of that name. Data has moved between discs, so the folder name is used, not the full path.
+  - **Found**: a dataset has exactly that name. **Proposed**: no dataset has that name, and the closest name with the same date at its end is offered (a typo, a renamed folder or a stray space); check it. **Not found**: nothing close enough, or the path has no year in it (for example an upload folder).
+- **Access in cryoSPARC**: who has access and their MFF account. ★ marks the proposed owner: the one person with access other than MFF's own cryoSPARC account.
+- **MFF owner**.
+- **MFF project name**: projects with the same owner and the same name will make one MFF project.
+- **Status**: To do or Done, and the Validated tick.
 
-**To do and Done.** The Projects and Accounts lists open on **To do**: what still needs your attention.
-- A project is done once it has an MFF owner and an MFF project name.
-- A cryoSPARC user is done once it has an MFF account, or is set to **No MFF account**.
-- When you save the last missing piece, the row leaves To do by itself.
-- Choose **Done** in **Show** to see the finished rows, or **All** to see every row.
-- The line above the table counts them: "N to do · N done".
-- The buttons for the selected rows act only on the selected rows you can see.
+For **cryoSPARC users**, the MFF account is found by the same user name, or else the same e-mail address.
 
-**Many projects at once**
-- Tick the rows you want. The tick box in the header selects every row shown, so first use **Show** and **Search** to list the rows you want.
-- Then, for the selected rows:
-  - **Accept proposals** keeps what MFF proposed:
-    - the dataset of each import job, where each job has one;
-    - the proposed owner, where that person has an MFF account.
-    Nothing you set by hand is replaced. The line under the buttons lists the projects left out, and why.
-  - **Set owner…** gives every selected project the MFF account you choose.
-  - **Set dataset…** gives every selected project the dataset you pick. Type a few letters of its name.
-  - **Set MFF project…** gives the selected projects the name of the MFF project they will go into. Every project needs its MFF owner set first. The name goes to the selected projects of the owner most of them have; the line under the buttons lists the others.
-  - **Mark validated** marks the selected projects as checked.
-  - **Clear selection** unticks them all.
-- **Show** can list: To do, Done, All, Classified, Proposals, Unclassified, Owner to decide (no MFF owner yet), No MFF project name, Validated, or Not validated.
+### Editing {#classification-correct}
+Administrators and developers can edit, as in a spreadsheet. Other people see the changes but cannot make them.
 
-**One project**
-- **Datasets:** click **Change**. Type to find a dataset and click **Pick** to add it, or click **Remove**. **Use the automatic ones** goes back to what MFF found.
-- **MFF owner:** click **Change** and choose an account. **Use the proposed owner** goes back to MFF's proposal.
-- **MFF project:** once the MFF owner is set, click **Change** and type the name of the MFF project this cryoSPARC project will go into. Press Enter or click **Save**. **Remove the name** clears it.
-  - As you type, the names this owner already has are offered.
-  - Projects with the same owner and the same name will make one MFF project. A name typed with other capitals is saved as the owner already has it.
-  - If the owner set by hand is taken away, the name goes too.
-  - No MFF project is made yet.
-- **Validated:** tick or untick the box. The date and who ticked it are shown.
-- Each change is saved at once. Click **Done** to close the cell.
+- Click an **MFF owner** or **MFF project name** cell, or move to it with the arrow keys and press Enter or just start typing.
+- **Enter** saves and goes to the row below. **Tab** saves and goes to the next cell. **Esc** gives up.
+- Every change is saved at once. The cell then says "Saving…", "✓ Saved", or "Not saved:" with the reason and a **Try again** button.
+- **MFF owner:** type part of a name or user name and pick from the list. The list has every MFF account, including no-login contacts (marked "no login") and disabled accounts (marked "disabled").
+  - An owner who is only proposed is shown in italics, "proposed from cryoSPARC, not accepted yet", with an **✓ Accept** button.
+  - In the list, **✓ Accept the proposal** and **↺ Back to the proposal** do what they say.
+- **MFF project name:** type it freely. The names this owner already uses are suggested: pick one with the Down key or the mouse. **✕ Remove the name** takes it away.
+  - A name needs an owner. If the owner is only proposed, saving the name also accepts that owner (the box says so).
+- When a project becomes done while you are on **To do**, it leaves the list, a line says so, and the cursor moves to the next row.
 
-**cryoSPARC users (Accounts)**
-- Tick users, then **Accept matches** to keep what MFF matched for them.
-- In **MFF account**, click **Change** to:
-  - choose the right account;
-  - click **No MFF account**;
-  - or click **Use the automatic match** to drop your correction.
-- **Show** can list: To do, Done, All, users with or without an MFF account, or those set by hand.
+**Many rows at once**
+- Tick a row, then Shift-click another to tick every row between them. The box in the head row ticks every row shown.
+- A bar then appears at the bottom of the window. For all ticked rows it can set the **MFF owner** (type and pick), set the **MFF project name** (type, then Enter), **Accept proposals**, **Mark validated**, **Set dataset…**, or **Untick all**.
+- A line then says what was changed, and which rows were left out and why.
 
-Other people see the corrections, but cannot change them.
+**cryoSPARC users**
+- The **MFF account** cell is edited the same way. Its list also has **✕ No MFF account** and **↺ Back to the automatic match**.
+- The bottom bar has **Accept the automatic matches**.
 
 ## A disc that is not coming back {#remove-disc}
 
@@ -85,7 +83,8 @@ If a disc is not mounted, the cryoSPARC tab says "The disc at … is not mounted
 These need the permission "cryoSPARC: manage".
 
 - **Add folder** adds a folder to search for projects. **Recount all** counts every folder again.
-- A group is usually taken from the folder name. Where it is not, give it by hand, also for several ticked rows at once.
+- A group is usually taken from the folder name. Where it is not, choose it in the row: it is saved at once, and the row says "Saving…", "✓ Saved" or why not.
+- For several projects: tick them (Shift-click ticks every row between), then in the bar at the bottom of the window choose the group and click **Assign**, or **Untick all**.
 - Actions on a project, when switched on. At present **Delete** and **Remove intermediate files** work only on a test project:
 
 | Action | What happens | Can it be undone? |

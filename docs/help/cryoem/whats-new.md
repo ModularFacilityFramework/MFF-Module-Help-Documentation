@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
+
+## 12/12/2026 (version 0.1.144)
+- cryoSPARC → Classification is new: choose projects or users, click To do, Done or All, narrow the list with Only show, and edit the MFF owner and MFF project name cells as in a spreadsheet. Each change is saved at once. Tick rows (Shift-click for a range) and use the bar at the bottom for many at once.
+- cryoSPARC → Projects is new: three figures at the top, filter buttons with counts, one table per group that folds, nothing hidden, and groups saved at once.
 
 ## 11/12/2026 (version 0.1.143)
 - cryoSPARC → Classification: a project leaves To do once it has an MFF owner and an MFF project name; no dataset or Validated mark is needed.
