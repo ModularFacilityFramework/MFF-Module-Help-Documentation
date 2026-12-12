@@ -69,7 +69,7 @@ How a job starts:
 3. Only your click on **Yes, queue it**, as your next message and within 15 minutes, starts that plan, once. The CryoEM module checks your click again before it queues the job.
 4. The next job needs the previous one to be finished: come back and ask, or ask the AI to check (unless you asked it to carry on by itself: then it goes on alone and tells you each step in the chat).
 
-**The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It shows you the plan; once you click "Yes, queue it", it goes on without asking again: it looks at each 2D class (the picture and the numbers), keeps the real particles, queues Select 2D, runs a second 2D on the kept particles, chooses again, and makes the final selection. It writes each step into the same chat, with the reason for every class it kept or dropped. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
+**The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It shows you the plan; once you click "Yes, queue it", it goes on without asking again: the AI tunes the 2D by itself. It first removes junk, re-running the same 2D job with changed settings while that clearly improves the result, then keeps the good classes (Select 2D). It then does the same on the kept particles to improve the good particles, and makes the final selection. It writes each step, with its reasons, into your chat. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
 
 **Which 2D classes should I keep?** Ask the AI, naming the 2D job. It looks at every class and tells you which to keep and why. It queues nothing unless you ask.
 
@@ -81,10 +81,10 @@ Good to know:
   - after five runs of one job;
   - at a GPU time limit;
   - on any error.
-- You can stop it at any moment: ask the AI to stop the run, or use Stop in the CryoEM module. Jobs already running are not killed.
+- You can stop it at any moment: ask the AI to stop the run, or use Stop under AI runs on CryoEM's Raw data tab. Jobs already running are not killed.
 - At most 4 jobs started by the AI can be queued or running for you at once.
 - Only the person whose cryoSPARC account MFF signs in with can queue jobs; others can read.
-- **2D classes:** the AI cannot see the class pictures. Look at them in cryoSPARC (the AI gives the link) and tell it the class numbers to keep. The numbers start at 0; check that they match the class cards.
+- **2D classes:** the AI looks at each class picture itself and says why it keeps or drops each class. You can still tell it the class numbers to keep; your choice wins.
 
 ### Which microscope and camera {#microscope}
 Ask which microscope or camera recorded a dataset or a cryoSPARC workspace, or type `/microscope` or `/camera` and the dataset name. The AI answers from the data's own records, never from titles or guesses:

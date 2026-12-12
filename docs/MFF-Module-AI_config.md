@@ -219,6 +219,8 @@ Test routes (service "ai-test", from the server itself, as an administrator or d
 This is the user's design (12/12/2026). It replaces the fixed chain of 0.1.192 (2D, Select 2D, 2D, Select 2D). It needs cryoEM 0.1.167+
 (iterate, subset, run limits and iteration log).
 
+Carry on (one click): carry_on is on cryosparc_export_plan, and on cryosparc_job_plan for a 2D Classification or a Select 2D. The plan shown says that the AI will carry on by itself. After the person's click on "Yes, queue it", the start goes to cryoEM with carryOn and the recorded click, and cryoEM keeps a RUN. cryoEM wakes the AI as the person when a step ends (POST /ai/external/cryoem/run-events; stored once per run, step, iteration and status; 2xx once stored). An export with picking (pick_min_diameter_A and pick_max_diameter_A on the export plan) makes an Extract job, and stage A starts on it. Without one, the run ends and the person is told the next steps. The AI ends a run with POST .../runs/:id/done, or stops it with POST .../runs/:id/stop (running jobs are never killed). An event it cannot handle yet (the model being changed, or cryoEM's 502 not_queued) is tried again every 3 minutes, up to 10 times. The person stops a run with the tool cryosparc_run_stop, or in the CryoEM module.
+
 After the one click (carry_on, "Yes, queue it"), cryoEM keeps a RUN and wakes the AI when a step ends. The AI then works in two 2D stages:
 - Stage A (remove junk) starts from the export's Extract job, or from a 2D Classification the run began with.
   - With more than 200,000 particles it first queues a random subset of 100,000 (job type subset).
