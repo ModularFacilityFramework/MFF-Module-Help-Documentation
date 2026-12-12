@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.163)
+- cryoSPARC export: Continue and Close export are gone. To run again, press Export to cryoSPARC; your settings are kept.
+
 ## 12/12/2026 (version 0.1.162)
 - cryoSPARC export: a stopped export whose workspace or jobs are no longer in cryoSPARC is now closed by itself when you open the export window.
 
