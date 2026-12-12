@@ -42,6 +42,17 @@ The AI module keeps one bank of training examples for the facility's own models.
 - **Duplicates**: the same image with the same label from the same source is the same example. Sending it again answers `200 { id, duplicate: true }` and writes nothing, so a source may simply retry.
 - **Corrections**: an example sent before as `person` or `auto` without `autoLabel` can be corrected by sending it again: the same image and the same `label`, now with `labelledBy` `corrected` and the program's answer in `autoLabel`. The bank changes that example in place (`labelledBy` and `autoLabel` in meta.json and the index; its id, files, label and review stay) and answers `200 { id, corrected: true, was }`. Dataset versions made before are not changed. (0.1.175)
 - **id** (optional): a sender may give its own random UUID as `id`. It becomes the example's id and folder name. A resend with the same id and content answers `200 duplicate`; other content under an id that is already used answers `409`.
+- Every answer to POST .../training/examples has `timing_ms`: `{ total, checks, queue, image, files, db }`, the
+  milliseconds spent on the checks and anonymising, waiting for a writing slot, the image step, the files, and the
+  database (ai 0.1.179). A duplicate or corrected answer has only `total` and `checks`.
+- Up to 4 examples are written at once, each at low CPU priority (nice 10); up to 16 more wait their turn. Past that
+  the answer is 503 `busy` with the header `Retry-After: 5` and `retry_after_s: 5` in the body. Senders should pause
+  on 503 (Nucleo pauses the whole relay). 503 `root_unusable` means the bank's folder cannot be written (Setup ->
+  Training bank).
+- The incoming files wait on the server's local temporary disc while the image is written (private, removed at once);
+  the bank's folder only gets raw.*, marked.jpg and meta.json.
+- Measured on the MFF server (local test folder, 1224 x 1024 JPEG): about 0.2 s per example, 4 a second one at a time,
+  18 a second with 4 in flight.
 
 ## The example (POST /examples)
 

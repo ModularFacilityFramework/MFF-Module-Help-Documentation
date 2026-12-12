@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.179)
+- The training-data bank takes examples faster: four at a time instead of one, still at low priority so nobody else notices.
+
 ## 12/12/2026 (version 0.1.178)
 - The microscope skills (trackball calibration, beam centring and the TemControl reference) are now switched on by themselves, so TemControl can use them without anyone adding them in Setup. A skill an administrator has switched off stays off.
 
