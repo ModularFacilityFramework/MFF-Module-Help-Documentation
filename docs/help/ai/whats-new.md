@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.173)
+- Developers can ask the AI a test question from the server itself (developer doc: the test route).
+
 ## 12/12/2026 (version 0.1.170)
 - Dataset versions can include the automatic labels nobody has reviewed yet (a tick box, off by default).
 - The training-data bank's folder is now on the facility's large data storage by default.
