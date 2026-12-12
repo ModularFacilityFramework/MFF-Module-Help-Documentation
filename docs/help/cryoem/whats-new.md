@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.167)
+- In an AI run the AI now tunes 2D Classification in iterations, within fixed limits. Each iteration is listed on the Raw data tab.
+
 ## 12/12/2026 (version 0.1.166)
 - The AI chat can now export a dataset to cryoSPARC, choose 2D classes and carry on by itself after one confirmation. Your AI runs, with a Stop button, are on the Raw data tab.
 

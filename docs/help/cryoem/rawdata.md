@@ -13,6 +13,12 @@ The AI chat can export a dataset to cryoSPARC for you and carry on by itself. Yo
 
 **Stop** ends the run: the AI queues nothing more. Jobs already queued or running in cryoSPARC are left alone; kill them in cryoSPARC if you do not want them.
 
+The AI tunes 2D Classification by trying again. In a run it may clear a 2D job that it made itself, change settings and run the same job again, until the result stops improving. Stage A removes junk; stage B improves the good particles. It may first take a random part of the particles to try settings on. It never clears a job that another job uses, or any job it did not make. A run stops at 8 iterations a stage or 24 hours of GPU time.
+
+Open a run to see **2D iterations**: for each one the stage and number, the job, the settings that differ from cryoSPARC's own, the classes, particles, best and median resolution, GPU minutes, state, why it was tried and when. Clearing a job removes its earlier pictures from cryoSPARC; the numbers stay in this list.
+
+**Stop** works at any time: nothing more is cleared or queued.
+
 The section appears once you have a run.
 
 ## Datasets {#datasets}

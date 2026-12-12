@@ -61,6 +61,9 @@ Where the AI chat is installed it can queue one cryoSPARC job at a time for you,
 ## How do I stop the AI from queueing more cryoSPARC jobs? {#ai-stop}
 Open the Raw data tab and press **Stop** beside the run under **AI runs**, or ask the AI chat to stop it. Jobs already in cryoSPARC are not killed.
 
+## Can the AI delete or clear my cryoSPARC jobs? {#ai-clear}
+It never deletes a job. It may clear and re-run only a 2D Classification that it made in your AI run, and only while no other job uses it. Your own jobs are never cleared.
+
 ## Can the AI chat read the Classification and my jobs? {#ai-classification}
 Yes, for the projects you can see. Where the AI chat is installed it can read the same Classification as the cryoSPARC tab. For any workspace of those projects it can also read a summary of each job:
 - type, state and inputs;

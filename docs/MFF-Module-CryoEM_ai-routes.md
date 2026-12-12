@@ -33,7 +33,7 @@ Code: `backend/routes/aiJobs.js`, `backend/export/jobTypes.js`.
   - Whose jobs (`madeBy`): `"ai_chat"` means the AI chat made the job for the person. `"cryosparc_user"` means cryoSPARC's `created_by_user_id` is the person, matched to a cryoSPARC user by user name, then e-mail. Only projects MFF offers are searched. Jobs made by MFF's own cryoSPARC service account, or without a creator, are not listed under `cryosparc_user`.
   - If the person is the account MFF signs in to cryoSPARC with, or if no cryoSPARC user matches the person, only `ai_chat` jobs are listed and `problems` says so. `problems` also says if a project's jobs could not be read, and how many jobs did not say who made them.
 
-Only projects MFF offers for exports can be used. Jobs are written only for the person whose cryoSPARC account MFF signs in with. There is no call to kill, clear, delete, move, clone or share.
+Only projects MFF offers for exports can be used. Jobs are written only for the person whose cryoSPARC account MFF signs in with. There is no call to kill, delete, move, clone or share. The one call that clears is `POST /external/cryosparc/runs/:runId/steps/:n/iterate`, for a 2D Classification the run made and that no job uses.
 
 ## AI runs: carrying on by itself (0.1.166 on)
 - `GET /external/cryosparc/projects/:p/jobs/:juid/classes`
@@ -43,6 +43,14 @@ Only projects MFF offers for exports can be used. Jobs are written only for the 
 - `GET /external/rawdata/datasets/:id/export-options` gives `standard`.
 - The AI module is woken with `POST /ai/external/cryoem/run-events`.
 - New tables: `cryoem_cs_ai_runs` and `cryoem_cs_ai_run_steps`. Core's Update / Update all applies them; Apply Schema is needed only if that step fails.
+
+### 2D iterations (0.1.167 on)
+- `POST /external/cryosparc/runs/:runId/steps/:n/iterate` with `{ params, reason, stage? }`.
+- `POST /external/cryosparc/runs/:runId/jobs` takes job type `subset` (params `count`); `class2d` takes `stage` and `reason`.
+- `GET /external/cryosparc/runs/:runId` gives `limits` and `iterations`.
+- Run events add `iteration`, `stage`, `params`, `gpuSeconds` and `numbers`.
+- 409 codes: `limit_iterations`, `limit_gpu_time`, `not_ended`, `has_children`, `job_state`, `stage_fixed`.
+- New table `cryoem_cs_ai_run_iterations`.
 
 ## Which microscope the data came from
 Read only, for the AI module only (from 0.1.101).
