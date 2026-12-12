@@ -191,6 +191,43 @@ Setup -> Model (switch permission as before):
 - Shared projects only (ai 0.1.165): `cryoemTools.js` `call()` checks every `/external/cryosparc/projects/:p…` call against `GET /external/cryosparc/classification` for the asking person (kept 30 s per person; if it cannot be read, access is refused). It also cuts the `/projects` list, the my-jobs list and the export-options project list down to it. Every cryoSPARC tool therefore needs cryoem 0.1.135 or later. `cryosparc_project_summary` has read-first skill `cryosparc-read-workspace`.
 
 
+### The AI's cryoSPARC runs (0.1.192)
+The user decided (12/12/2026) that the AI may choose 2D classes itself; the old "never choose classes" rule is lifted.
+
+Judging 2D classes (tool cryosparc_2d_classes, reads only): the classes of a completed 2D Classification come from
+cryoEM (GET /external/cryosparc/projects/:p/jobs/:j/classes: number from 0, particles, resolutionA, png). Each class
+average is enlarged to 256 px and shown to the vision model, 10 at a time, with fixed rules; for each class it answers
+particle, ice, carbon, aggregate, noise or unclear, a clarity 0-3 and a short note. A class is kept when:
+- the model calls it a particle with clear structure (clarity 2 or 3), or a particle seen only faintly (clarity 1, often
+  a side view) whose resolution is within 1.25 x the best particle class (at least best + 2 Å);
+- its resolution is at most 1.5 x the best particle class (at least best + 5 Å), and never worse than 25 Å;
+- it has at least 50 particles, and at least a fifth of the median particle class.
+Every class kept or dropped gets a reason (the model's view and the numbers), kept in ai_cryo_class_decisions and
+sent with Select 2D as `why` (cryoEM writes it into the job's description in cryoSPARC). The person's own choice wins.
+
+Carry on (one click): carry_on on cryosparc_export_plan, or on cryosparc_job_plan for a 2D Classification or a Select
+2D. The plan shown says that the AI will carry on by itself. After the person's click on "Yes, queue it", the start
+goes to cryoEM with carryOn and the recorded click, and cryoEM keeps a RUN. cryoEM wakes the AI as the person when a
+step ends (POST /ai/external/cryoem/run-events; stored once per run, step and status; 2xx once stored). The AI then:
+- export completed with an Extract job (picking on: pick_min_diameter_A and pick_max_diameter_A on the export plan)
+  -> a 2D Classification of 50 classes on its particles; without one, the run ends and the person is told the next steps;
+- 2D Classification completed -> judge -> Select 2D with the classes kept (none kept: stop);
+- Select 2D completed -> a second 2D Classification on the kept particles with the same number of classes;
+- that 2D completed -> judge -> the final Select 2D -> completed: the run is done (POST .../runs/:id/done).
+Any failed or killed job, a refused queue, or no class kept: the AI stops the run (POST .../runs/:id/stop; running
+jobs are never killed) and reports. Each step, with the reason for every class, is written into the chat the run was
+started from. An event the AI cannot handle yet (the model being changed) is tried again every 3 minutes, up to 10
+times. cryosparc_runs shows the person's runs; cryosparc_run_stop stops one when the person asks.
+Tables: ai_cryo_runs, ai_cryo_run_events, ai_cryo_class_decisions. The new tools are installed once with the
+cryoSPARC job tools, with the same switch, roles and audience.
+
+Test routes (service "ai-test", from the server itself, as an administrator or developer account):
+- POST /ai/test/cryo-classes {asUser, project, job}: judges a 2D job's classes, queues nothing.
+- POST /ai/test/cryo-event {asUser, runId, project, workspace, step}: a run event as cryoEM sends it (the AI acts on it).
+- POST /ai/test/cryo-run {asUser, runId}: the AI's side of a run (its row, events and class decisions).
+- A whole run: /ai/test/ask asking for an export or a 2D "and carry on by yourself", then /ai/test/ask with the same
+  chatId and the question "Yes, queue it".
+
 ## ABCFold job tools (ai 0.1.156)
 - Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
 - They call abcfold's `GET /jobs` and `GET /jobs/:id/diagnosis` through `coreApi.callModuleAsUser(<asking user's id>, 'abcfold', ...)`, as the asking user. `abcfold` is in the ai manifest's `optionalCalls`.

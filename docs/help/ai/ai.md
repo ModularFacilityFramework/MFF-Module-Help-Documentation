@@ -69,6 +69,10 @@ How a job starts:
 3. Only your click on **Yes, queue it**, as your next message and within 15 minutes, starts that plan, once. The CryoEM module checks your click again before it queues the job.
 4. The next job needs the previous one to be finished: come back and ask, or ask the AI to check.
 
+**The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It shows you the plan; once you click "Yes, queue it", it goes on without asking again: it looks at each 2D class (the picture and the numbers), keeps the real particles, queues Select 2D, runs a second 2D on the kept particles, chooses again, and makes the final selection. It writes each step into the same chat, with the reason for every class it kept or dropped. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
+
+**Which 2D classes should I keep?** Ask the AI, naming the 2D job. It looks at every class and tells you which to keep and why. It queues nothing unless you ask.
+
 Good to know:
 - Every cryoSPARC answer shows only the projects shared with you in cryoSPARC: your project list, your jobs, workspaces and job details, and the projects an export can go into. A project that is not shared with you is answered as "not found, or not shared with you". Facility administrators and developers see all projects.
 - Only these job types can be run, only with their own settings, in a workspace you can write to. The AI never stops, clears, deletes or moves anything.

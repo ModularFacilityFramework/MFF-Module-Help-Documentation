@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.192)
+- The AI can choose 2D classes itself, and carry on in cryoSPARC by itself after one click: Select 2D, a second 2D on the kept particles, and the final selection, with the reason for every class.
+
 ## 12/12/2026 (version 0.1.191)
 - Beam shifts in TemControl's alignments stay within TemControl's 2 µm a move; a beam that lies off the picture is found.
 
