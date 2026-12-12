@@ -463,6 +463,56 @@ diffraction with the aperture in, the plan is: the last aperture move back if th
 else focus steps to +1, -1, +2, -2, +3, -3 µm around where the search began; then one camera length step
 (magnification_step -1); then stop for the operator.
 
+### Vacuum alignments done MiCo's way (0.1.187)
+Exposure is no longer an alignment step. TemControl exposes every picture itself (about 1750 counts at the peak; at
+most 1.6 ms in parallel-illumination and objective-aperture). The exposure action is gone from beam-centre,
+c2-centring, gun-tilt, gun-shift, condenser-stigmation, parallel-illumination and objective-aperture, and the module
+refuses it there. A missing beam means beam size or position, never exposure. projector_mode Diffraction is refused
+unless TemControl's measurements.exposure_ms is 2 ms or less (refused when exposure_ms is not sent).
+
+New measurements read: diameter_fov (the beam diameter over the picture width; worked out from 2 x radius /
+picture_width when not sent) and screen_current_na (the screen current in nA, used by gun-tilt).
+
+The module works out every move from the measurements (the model is told the next action each turn):
+- FindBeam: the beam is visible when its fitted centre is in the middle 0.4 of the field. If it is fitted but outside,
+  one beam_shift for the full offset. If no beam is fitted, intensity_change to +0.05, -0.05, +0.1, -0.1, +0.2, -0.2
+  from the start, then stop for the operator.
+- FocusBeam: intensity only. A first step, then the intensity for the target diameter worked out from the two latest
+  diameters (linear on one side of crossover); if the diameter did not change, half the step the same way; if a
+  worked-out move made it worse, half the step back. Never fixed search steps.
+- CenterBeam: one beam_shift (picture px) for the full offset, then a check picture.
+
+intensity_change: at most 0.02 a step as before, except in beam-centre, c2-centring, gun-tilt and gun-shift, where a
+worked-out move may be up to 0.2 (the skill's action_limits; the module refuses more, and refuses any skill limit
+above 0.2). c2_aperture_move: at most 3 µm a move (was 5), 100 in a session.
+
+Changed skills:
+- beam-centre: FindBeam, FocusBeam to 0.3 of the field (within 0.05), CenterBeam. Done only when the whole beam is
+  on the picture and centred within 2 % of the width. beam_shift up to 2000 picture px a step. At most 30 actions.
+- c2-centring (MiCo: 150 µm aperture centred to 0.4 µm): focus with worked-out intensity moves, centre the focused
+  beam, spread to 40 % of the width, two trial aperture moves (x, then y), then the aperture move worked out from
+  their measured effect, comparing the spread beam's centre with the focused beam's. Done only when in one round the
+  focused beam was centred, the spread beam is within 2 %, and, from the aperture's measured effect, the aperture is
+  within 0.4 µm. At most 40 actions.
+- gun-tilt (MiCo's AlignGunTilt, rewritten): for x, then y, the gun tilt is scanned in steps of 0.005 reading the
+  screen current, one way until the current falls below half of the highest seen, then the other way until it falls
+  below half again (the extractor aperture's edges, each found where the current crosses half between two points);
+  the tilt is set to the middle of the two edges. When the tilt moves the beam far off the centre (more than 15 %),
+  beam_shift brings it back. Done only when both edges were found in x and in y and the tilt is at both middles. If an
+  edge is not found within 0.05 of the start: gun_restore and stop for the operator. Needs screen_current_na. At most
+  40 actions.
+- gun-shift: as before (spot 9 and 3), and the beam is focused first (to about 0.25 of the field when it is larger
+  than 0.35) with worked-out intensity moves.
+- condenser-stigmation, parallel-illumination, objective-aperture: no exposure action (TemControl exposes); otherwise
+  as before.
+
+The tem-control-reference text: exposure is not used in the alignment skills; intensity_change 0.02 a step, 0.2 in the
+alignments; c2_aperture_move at most 3 µm a move.
+
+Open: the screen current threshold for a visible beam (today any current above 0 counts), and the gun tilt's
+misalignment in µm (MiCo's 20 µm limit): the module has no conversion from gun tilt to µm, so done is "at the middle
+of both edges". Both will be set when TemControl sends its per-step protocol.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).

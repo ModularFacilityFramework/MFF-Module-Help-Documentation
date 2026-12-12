@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.187)
+- TemControl's alignment skills work as MiCo does: the AI no longer changes the exposure; the beam is found, focused and centred in a few worked-out moves, and the gun tilt is set from the screen current.
+
 ## 12/12/2026 (version 0.1.186)
 - TemControl's AI fine alignment over carbon finishes only after the whole alignment sequence (coma-free, aperture in, astigmatism).
 
