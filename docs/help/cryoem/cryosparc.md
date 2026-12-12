@@ -29,10 +29,10 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
 
 - At the top, two buttons choose what to classify: **cryoSPARC projects** or **cryoSPARC users**, each with its number.
 - Three large counts: **To do**, **Done** and **All**. Click one to show those rows. The bar beside them shows how much is done.
-  - A project is done when it has an MFF owner and an MFF project name.
+  - A project is done when it has an MFF owner and an MFF project.
   - A cryoSPARC user is done when it has an MFF account, or is set to have none.
 - The **Only show:** buttons narrow the list further, each with its count. **Everything** removes the narrowing.
-  - For projects: No owner, Owner only proposed, No MFF project name, Datasets found, Datasets proposed, No dataset found, Not validated.
+  - For projects: No owner, Owner only proposed, No MFF project, Datasets found, Datasets proposed, No dataset found, Not validated.
   - For users: No MFF account, Set by hand, Matched automatically.
 - **Search** looks at everything in the rows.
 - **Read again**, at the top right, reads cryoSPARC again. Beside it, "Read <date>" shows when cryoSPARC was last read.
@@ -49,27 +49,30 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
   - When datasets are set by hand, "Found automatically: …" under them shows what MFF found by itself.
 - **Access in cryoSPARC**: who has access and their MFF account. ★ marks the proposed owner: the one person with access other than MFF's own cryoSPARC account.
 - **MFF owner**.
-- **MFF project name**: projects with the same owner and the same name will make one MFF project.
-- **Status**: To do or Done, and the Validated tick.
+- **MFF project**: the MFF project this cryoSPARC project will go into, an existing one or a new name. Projects with the same owner and the same new name will make one MFF project.
+- **Status**: To do ("no owner or no MFF project yet") or Done ("owner and MFF project set"), and the Validated tick.
 
 For **cryoSPARC users**, the MFF account is found by the same user name, or else the same e-mail address. Under the current account, "How it was matched" shows "Automatic match: …", by user name or e-mail.
 
 ### Editing {#classification-correct}
 Administrators and developers can edit, as in a spreadsheet. Other people see the changes but cannot make them.
 
-- Click an **MFF owner** or **MFF project name** cell, or move to it with the arrow keys and press Enter or just start typing.
+- Click an **MFF owner** or **MFF project** cell, or move to it with the arrow keys and press Enter or just start typing.
 - **Enter** saves and goes to the row below. **Tab** saves and goes to the next cell. **Esc** gives up.
 - Every change is saved at once. The cell then says "Saving…", "✓ Saved", or "Not saved:" with the reason and a **Try again** button.
 - **MFF owner:** type part of a name or user name and pick from the list. The list has every MFF account, including no-login contacts (marked "no login") and disabled accounts (marked "disabled").
   - An owner who is only proposed is shown in italics, "proposed from cryoSPARC, not accepted yet", with an **✓ Accept** button.
   - In the list, **✓ Accept the proposal** and **↺ Back to the proposal** do what they say.
-- **MFF project name:** type it freely. The names this owner already uses are suggested: pick one with the Down key or the mouse. **✕ Remove the name** takes it away.
+- **MFF project:** type part of a project number, title or owner, and click one of MFF's existing projects (for example P-0041 Apoferritin). The owner's own projects come first, and archived ones are marked.
+  - To use a name no MFF project has yet, type it: the list then shows "＋ New name: …" first, and Enter saves it. If what you type is exactly the title of an existing project, that project is picked instead. New names already given to that owner's projects are offered too.
+  - **✕ Remove the MFF project** takes it away.
+  - The cell shows a picked project by number and title, with its owner, and a typed name as "New name: no MFF project yet".
   - A name needs an owner. If the owner is only proposed, saving the name also accepts that owner (the box says so).
 - When a project becomes done while you are on **To do**, it leaves the list, a line says so, and the cursor moves to the next row.
 
 **Many rows at once**
 - Tick a row, then Shift-click another to tick every row between them. The box in the head row ticks every row shown.
-- A bar then appears at the bottom of the window. For all ticked rows it can set the **MFF owner** (type and pick), set the **MFF project name** (type, then Enter), **Accept proposals**, **Mark validated**, **Set dataset…**, or **Untick all**.
+- A bar then appears at the bottom of the window. For all ticked rows it can set the **MFF owner** (type and pick), **Set the MFF project of all of them** (the same list as in the cell), **Accept proposals**, **Mark validated**, **Set dataset…**, or **Untick all**.
 - A line then says what was changed, and which rows were left out and why.
 
 **cryoSPARC users**
