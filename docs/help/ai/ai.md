@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -87,7 +87,7 @@ The AI does this before writing materials and methods, pipelines or anything tha
 
 ### Help with cryo-EM processing {#cryoem-help}
 Ask about your own cryoSPARC jobs or a processing problem:
-- **Where is a project and what was done in it:** ask, for example, "Where is P12 and what was done in W3?", or type `/workspace` and the project and workspace (for example `/workspace P12 W3`). The AI reads the whole workspace at once and tells you: who owns the project and who can see it, its folder, the raw data datasets it came from (with the number of movies), what was done (exposures, picked particles, particles kept), the best map with its resolution, any orientation problem, and which jobs still have their files on disk. A job whose files are gone keeps its numbers, but it cannot be used as an input until it is run again. On a big workspace this can take up to about 2 minutes. You see only projects shared with you in cryoSPARC.
+- **Where is a project and what was done in it:** ask, for example, "Where is P12 and what was done in W3?", or type `/workspace` and the project and workspace (for example `/workspace P12 W3`). The AI reads the whole workspace at once and tells you: who owns the project and who can see it, its folder, the raw data datasets it came from (with the number of movies), what was done (exposures, picked particles, particles kept), the best map with its resolution, any orientation problem, and which jobs still have their files on disk. It also names the MFF project the cryoSPARC project belongs to (number and title), the project's MFF owner (and whether the facility set it by hand or it is only proposed), and whether the facility has checked the classification. If the MFF project is not one of yours, the answer says so without its number or title. A job whose files are gone keeps its numbers, but it cannot be used as an input until it is run again. On a big workspace this can take up to about 2 minutes. You see only projects shared with you in cryoSPARC.
 - `/diagnose` and the project and job (for example `/diagnose P67 J84`): reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
 - `/params`: box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
 - `/assess`: whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.

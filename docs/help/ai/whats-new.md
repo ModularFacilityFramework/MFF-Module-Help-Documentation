@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
+
+## 12/12/2026 (version 0.1.164)
+- The cryoSPARC summary (`/workspace`) now gives the linked MFF project, the MFF owner and whether the facility has checked it. It needs CryoEM module 0.1.146 or later; with an older CryoEM those lines are left out.
 
 ## 11/12/2026 (version 0.1.160)
 - Ask "Where is P12 and what was done in W3?" (or `/workspace P12 W3`): the AI reads the whole cryoSPARC workspace in one go: owner, folder, datasets, what was done with the numbers, the best map, orientation problems, and which jobs' files are still on disk. An administrator switches on the tool "cryoSPARC: project and workspace summary" on Setup → Tools and adds the ready-made skill cryosparc-read-workspace on Setup → Skills. It needs CryoEM module 0.1.136 or later.
