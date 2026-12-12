@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.181)
+- The training-data bank takes large PNG images about five times faster.
+
 ## 12/12/2026 (version 0.1.179)
 - The training-data bank takes examples faster: four at a time instead of one, still at low priority so nobody else notices.
 

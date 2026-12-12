@@ -52,7 +52,7 @@ The AI module keeps one bank of training examples for the facility's own models.
 - The incoming files wait on the server's local temporary disc while the image is written (private, removed at once);
   the bank's folder only gets raw.*, marked.jpg and meta.json.
 - Measured on the MFF server (local test folder, 1224 x 1024 JPEG): about 0.2 s per example, 4 a second one at a time,
-  18 a second with 4 in flight.
+  18 a second with 4 in flight. A 2448 x 2048 colour PNG takes about 0.26 s (1.3 s before 0.1.181).
 
 ## The example (POST /examples)
 
@@ -109,7 +109,7 @@ The AI module keeps one bank of training examples for the facility's own models.
   - Names are split at capitals, `_ - .` and digits, so `plateBarcode`, `sample_id` and `imageFolder` are all dropped.
 - **Values**: a text value is dropped when it is longer than 64 characters (no free text), looks like a path, holds an address (`@`, `://`), holds a number of 8 digits or more (a barcode), holds a time of day, or holds the user name, "First Last" or e-mail of anyone in MFF.
 - **Answer**: `stripped` lists what was dropped (field names only, never values), so a source can stop sending it. The label is never changed: a label that breaks these rules (a class naming a person, a value name from the list above) refuses the whole example.
-- **Images**: every image is decoded and written again, so no metadata from the file reaches the bank (EXIF, XMP, IPTC, PNG text, TIFF tags such as the description, software, date, artist or host computer). For a JPEG with nothing to blank, its image data is copied without any APP or comment segment.
+- **Images**: every image is decoded and written again, so no metadata from the file reaches the bank (EXIF, XMP, IPTC, PNG text, TIFF tags such as the description, software, date, artist or host computer). For a JPEG with nothing to blank, its image data is copied without any APP or comment segment. A PNG with nothing to blank (8-bit grey, RGB or RGBA, or 16-bit grey) is not compressed again: only its IHDR, PLTE, tRNS, IDAT and IEND chunks are copied, with their checksums checked, so the pixels are byte for byte the source's and no metadata chunk (text, time, EXIF, colour profile) is kept. Other PNGs, and any image with blanked areas, are written again (PNG at zlib level 1) (ai 0.1.181).
 - **People**: no person is stored on disc. The MFF user who accepts or rejects an example is kept in MFF's table only.
 
 ## On disc
