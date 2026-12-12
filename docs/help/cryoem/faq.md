@@ -58,6 +58,9 @@ Where the AI chat is installed it can queue one cryoSPARC job at a time for you,
 - At present only the person whose cryoSPARC account MFF itself uses can queue jobs this way. Others are told so.
 - The chat can also read a job's results: its state, numbers of particles, resolution, FSC and B-factor, where cryoSPARC has them.
 
+## How do I stop the AI from queueing more cryoSPARC jobs? {#ai-stop}
+Open the Raw data tab and press **Stop** beside the run under **AI runs**, or ask the AI chat to stop it. Jobs already in cryoSPARC are not killed.
+
 ## Can the AI chat read the Classification and my jobs? {#ai-classification}
 Yes, for the projects you can see. Where the AI chat is installed it can read the same Classification as the cryoSPARC tab. For any workspace of those projects it can also read a summary of each job:
 - type, state and inputs;

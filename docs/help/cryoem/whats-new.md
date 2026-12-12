@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.166)
+- The AI chat can now export a dataset to cryoSPARC, choose 2D classes and carry on by itself after one confirmation. Your AI runs, with a Stop button, are on the Raw data tab.
+
 ## 12/12/2026 (version 0.1.164)
 - cryoSPARC export: the diameter tuning has been removed. Type the particle diameters, or let them be filled in from earlier processing of the sample.
 

@@ -35,6 +35,15 @@ Code: `backend/routes/aiJobs.js`, `backend/export/jobTypes.js`.
 
 Only projects MFF offers for exports can be used. Jobs are written only for the person whose cryoSPARC account MFF signs in with. There is no call to kill, clear, delete, move, clone or share.
 
+## AI runs: carrying on by itself (0.1.166 on)
+- `GET /external/cryosparc/projects/:p/jobs/:juid/classes`
+- `GET /external/cryosparc/runs` and `GET /external/cryosparc/runs/:runId`
+- `POST /external/cryosparc/runs/:runId/jobs`, `POST /external/cryosparc/runs/:runId/stop`, `POST /external/cryosparc/runs/:runId/done`
+- Both starts (`POST /external/rawdata/export-plans/:planId/start` and `POST /external/cryosparc/job-plans/:planId/start`) take `carryOn` and `clickToken`.
+- `GET /external/rawdata/datasets/:id/export-options` gives `standard`.
+- The AI module is woken with `POST /ai/external/cryoem/run-events`.
+- New tables: `cryoem_cs_ai_runs` and `cryoem_cs_ai_run_steps`.
+
 ## Which microscope the data came from
 Read only, for the AI module only (from 0.1.101).
 
