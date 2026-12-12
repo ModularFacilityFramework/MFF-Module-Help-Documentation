@@ -291,7 +291,7 @@ form.extract.boxPx and form.extract.fourierCropPx. cryoEM has accepted these sin
 
 The values are those cryoem_box_plan gives for 2D, computed by the module and never by the model:
 - the box is about 2 x the largest diameter (even);
-- the crop brings the particles to about 1.5 Å/px.
+- the crop is the smallest even size giving 2.4 Å/px or finer (0.1.195; the same as cryoEM's export default).
 
 They are worked out from the motion-corrected micrograph pixel: the import pixel, divided by the EER upsampling factor for EER movies.
 When the factor of EER movies is not known, the module sends neither value and cryoEM sets them from the diameter.

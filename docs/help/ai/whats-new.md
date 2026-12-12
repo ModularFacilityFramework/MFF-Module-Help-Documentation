@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.195)
+- For 2D classification and ab initio, the AI's box and crop table and its cryoSPARC export now crop the particles to about 2.4 Å per pixel, the same as the CryoEM module's own export.
+
 ## 12/12/2026 (version 0.1.194)
 - When the AI prepares a cryoSPARC export with particle picking, it now also sets the extraction box and the Fourier crop, using the same numbers as its box and crop table for 2D. They are shown in the plan before you click.
 - If you want another box or crop, tell the AI the numbers.
