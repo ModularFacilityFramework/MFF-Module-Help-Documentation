@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 09/12/2026
+updated: 12/12/2026
 ---
 
 ## Can anyone read my chats? {#who-reads-chats}
