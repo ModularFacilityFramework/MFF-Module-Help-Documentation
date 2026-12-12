@@ -47,7 +47,7 @@ Import Movies, Patch Motion Correction, Patch CTF Estimation, Curate Exposures, 
 ### Particle picking and extraction {#export-picking}
 - **Blob Picker** runs after the Junk Detector, on the denoised micrographs and with the junk mask when those jobs are ticked. It needs Curate Exposures.
 - Give the **smallest** and **largest diameter** of the particle in Å. Tick **Elliptical blob** for particles that are not round. With picking on and no diameter, Export is off and says "Give the smallest and largest particle diameter."
-- The diameters are what you type, or are filled in from the newest finished Blob Picker of an earlier project of this sample. MFF then says which job they came from and ticks Blob Picker for you. It looks in the project chosen for this dataset, then in projects of earlier exports, then in projects that imported this dataset.
+- Where the sample was processed before, MFF fills the diameters in, says which job they came from, and ticks Blob Picker for you: from the newest finished Blob Picker job, or else around the diameter of a Template Picker job. It looks in the project chosen for this dataset, then in projects of earlier exports, then in projects that imported this dataset.
 - **Extract From Micrographs** cuts the particles from the motion- and CTF-corrected micrographs, not the denoised ones. **Box** and **Fourier crop** (both in pixels) are worked out from the largest diameter and the pixel size: the box is about 1.75 times the diameter, cropped to about 2.4 Å per pixel or a little finer. You can type other values (even numbers).
 
 ## Destination and sharing {#export-sharing}
