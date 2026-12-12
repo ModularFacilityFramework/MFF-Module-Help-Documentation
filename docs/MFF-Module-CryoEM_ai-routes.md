@@ -10,7 +10,8 @@ Module `cryoem`, v0.1.119. The CryoEM module serves the module `ai` (a call with
 - `GET /external/cryosparc/projects`
 - `GET /external/cryosparc/projects/:uid/workspaces`
 - `GET /external/cryosparc/projects/:uid/workspaces/:wuid/jobs`
-- `GET /external/rawdata/datasets?search=&limit=`
+- `GET /external/rawdata/datasets?search=&limit=`. From 0.1.149 each entry in `datasets[]` gains `movies` and `gridSquares`. `movies` is the number of movie files in the dataset still there (from the scan's "movie" totals). `gridSquares` is the number of distinct `GridSquare_<n>` folders in the dataset still there (0 when there are none). Both are `null` before the dataset's first scan.
+- `GET /external/cryosparc/classification` (0.1.135 on): the cryoSPARC projects shared with the person (administrators and developers: all). From 0.1.146 each project has `owner { mffUsername, how }`, `validated` and `mffProjectId`. From 0.1.149 each project's `datasets[]` entries gain the same `movies` and `gridSquares`.
 - `GET /external/rawdata/datasets/:id/export-options`
 - `GET /external/rawdata/datasets/:id/exports`
 

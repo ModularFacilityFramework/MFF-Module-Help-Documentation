@@ -5,7 +5,7 @@ updated: 12/12/2026
 ---
 
 ## 12/12/2026 (version 0.1.166)
-- The cryoSPARC project summary and the dataset search now give each dataset's number of movies and grid squares. A dataset not scanned yet is shown as such. This needs a newer CryoEM module; with an older one, the file count is shown as before.
+- The cryoSPARC project summary and the dataset search now give each dataset's number of movies and grid squares. A dataset not scanned yet is shown as such. It needs CryoEM module 0.1.149 or later; with an older one, the file count is shown as before.
 
 ## 12/12/2026 (version 0.1.165)
 - The AI's cryoSPARC answers now show only projects shared with you.
