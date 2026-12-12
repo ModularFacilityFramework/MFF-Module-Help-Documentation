@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.152)
+- 2D class examples are labelled 'selected' or 'rejected'.
+
 ## 12/12/2026 (version 0.1.151)
 - cryoSPARC results now feed the AI training bank: 2D class selection and CTF curation.
 
