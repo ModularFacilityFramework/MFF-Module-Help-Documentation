@@ -33,7 +33,7 @@ Code: `backend/routes/aiJobs.js`, `backend/export/jobTypes.js`.
   - Whose jobs (`madeBy`): `"ai_chat"` means the AI chat made the job for the person. `"cryosparc_user"` means cryoSPARC's `created_by_user_id` is the person, matched to a cryoSPARC user by user name, then e-mail. Only projects MFF offers are searched. Jobs made by MFF's own cryoSPARC service account, or without a creator, are not listed under `cryosparc_user`.
   - If the person is the account MFF signs in to cryoSPARC with, or if no cryoSPARC user matches the person, only `ai_chat` jobs are listed and `problems` says so. `problems` also says if a project's jobs could not be read, and how many jobs did not say who made them.
 
-Only projects MFF offers for exports can be used. Jobs are written only for the person whose cryoSPARC account MFF signs in with. There is no call to kill, delete, move, clone or share. The one call that clears is `POST /external/cryosparc/runs/:runId/steps/:n/iterate`, for a 2D Classification the run made and that no job uses.
+Only projects MFF offers for exports can be used. Jobs are written only for the person whose cryoSPARC account MFF signs in with. The job and run routes have no call to kill, delete, move, clone or share. The one call that clears is `POST /external/cryosparc/runs/:runId/steps/:n/iterate`, for a 2D Classification the run made and that no job uses.
 
 ## AI runs: carrying on by itself (0.1.166 on)
 - `GET /external/cryosparc/projects/:p/jobs/:juid/classes`

@@ -54,7 +54,7 @@ Where the AI chat is installed it can queue one cryoSPARC job at a time for you,
 - Its inputs must be completed jobs of the same workspace. Only a few settings can be chosen; the rest are cryoSPARC's own.
 - You can have at most 4 jobs from the AI chat queued or running at a time.
 - For Select 2D Classes you name the classes to keep. cryoSPARC counts them from 0. Check in cryoSPARC that the right classes were selected.
-- The AI chat never stops, clears, deletes, moves, copies or shares anything. If a job could not be queued, you are told, and a job that was already made stays in the workspace, not queued.
+- The AI chat never deletes, moves or copies anything, and never stops a cryoSPARC job. It clears only a 2D Classification it made in your AI run (see below). An export it prepares is shared only with people named in the plan you confirm; if none are named, it shares with nobody new. If a job could not be queued, you are told, and a job that was already made stays in the workspace, not queued.
 - At present only the person whose cryoSPARC account MFF itself uses can queue jobs this way. Others are told so.
 - The chat can also read a job's results: its state, numbers of particles, resolution, FSC and B-factor, where cryoSPARC has them.
 
