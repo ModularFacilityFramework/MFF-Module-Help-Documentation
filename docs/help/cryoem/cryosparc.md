@@ -67,7 +67,7 @@ Administrators and developers can edit, as in a spreadsheet. Other people see th
   - To use a name no MFF project has yet, type it: the list then shows "＋ New name: …" first, and Enter saves it. If what you type is exactly the title of an existing project, that project is picked instead. New names already given to that owner's projects are offered too.
   - **✕ Remove the MFF project** takes it away.
   - The cell shows a picked project by number and title, with its owner, and a typed name as "New name: no MFF project yet".
-  - A name needs an owner. If the owner is only proposed, saving the name also accepts that owner (the box says so).
+  - The MFF project needs an MFF owner first, whether you pick an existing project or type a new name. If the owner is only proposed, saving the MFF project also accepts that owner (the box says so).
 - When a project becomes done while you are on **To do**, it leaves the list, a line says so, and the cursor moves to the next row.
 
 **Many rows at once**
