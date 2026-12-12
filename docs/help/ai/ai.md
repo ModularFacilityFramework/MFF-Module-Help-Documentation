@@ -67,7 +67,7 @@ How a job starts:
 1. The AI prepares **one job** as a plan. Nothing is made yet.
 2. It shows you the plan and asks **Queue this in cryoSPARC?**
 3. Only your click on **Yes, queue it**, as your next message and within 15 minutes, starts that plan, once. The CryoEM module checks your click again before it queues the job.
-4. The next job needs the previous one to be finished: come back and ask, or ask the AI to check.
+4. The next job needs the previous one to be finished: come back and ask, or ask the AI to check (unless you asked it to carry on by itself: then it goes on alone and tells you each step in the chat).
 
 **The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It shows you the plan; once you click "Yes, queue it", it goes on without asking again: it looks at each 2D class (the picture and the numbers), keeps the real particles, queues Select 2D, runs a second 2D on the kept particles, chooses again, and makes the final selection. It writes each step into the same chat, with the reason for every class it kept or dropped. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
 
