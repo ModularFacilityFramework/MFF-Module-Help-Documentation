@@ -42,7 +42,7 @@ Only projects MFF offers for exports can be used. Jobs are written only for the 
 - Both starts (`POST /external/rawdata/export-plans/:planId/start` and `POST /external/cryosparc/job-plans/:planId/start`) take `carryOn` and `clickToken`.
 - `GET /external/rawdata/datasets/:id/export-options` gives `standard`.
 - The AI module is woken with `POST /ai/external/cryoem/run-events`.
-- New tables: `cryoem_cs_ai_runs` and `cryoem_cs_ai_run_steps`.
+- New tables: `cryoem_cs_ai_runs` and `cryoem_cs_ai_run_steps`. Core's Update / Update all applies them; Apply Schema is needed only if that step fails.
 
 ## Which microscope the data came from
 Read only, for the AI module only (from 0.1.101).
