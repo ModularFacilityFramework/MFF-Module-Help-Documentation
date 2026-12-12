@@ -111,7 +111,7 @@ Skills are short written instructions the AI follows for one kind of task.
 - abcfold-debug (for everyone): explains a failed, stuck or refused ABCFold job from the job's own record and logs, and gives the fix or says when staff must act. Start it with a question about an ABCFold job, or /abcfold. It needs the two ABCFold tools to be installed and switched on, and ABCFold to be installed.
 - Ready-made instrument skills (trackball-calibration, tem-control-reference, beam-centre, c2-centring, condenser-stigmation, parallel-illumination, gun-tilt, gun-shift, objective-aperture, vacuum-alignments, fine-alignment-carbon) are added for you. You can switch one off; it stays off. If you delete one, it is not added again.
 - beam-centre: brings the beam into view, focuses it to a third of the picture and centres it, as MiCo does (TemControl, live).
-- gun-tilt: finds the middle of the gun's aperture from the screen current, in x and y (live, TemControl, Advanced).
+- gun-tilt: finds the middle of the gun's aperture from the screen current, in x and y, to within 20 µm, as MiCo does (live, TemControl, Advanced).
 - gun-shift and objective-aperture: align the gun shift and the objective aperture (live, TemControl, Advanced).
 - vacuum-alignments (Advanced): the order of the AI vacuum alignments.
 - fine-alignment-carbon: TemControl's AI fine alignment over carbon (objective astigmatism and coma-free from Thon rings; live, Advanced).

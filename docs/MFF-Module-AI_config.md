@@ -513,6 +513,40 @@ Open: the screen current threshold for a visible beam (today any current above 0
 misalignment in µm (MiCo's 20 µm limit): the module has no conversion from gun tilt to µm, so done is "at the middle
 of both edges". Both will be set when TemControl sends its per-step protocol.
 
+### MiCo's numbers, and TemControl's history and lessons (0.1.188)
+Screen current (MiCo's values on the Tundra at 13000x Microprobe, spot 4): below 0.015 nA there is no beam in
+beam-centre, c2-centring, gun-tilt and gun-shift (the beam counts as not found even when a fit is sent). gun-tilt needs more than 0.2 nA through the
+aperture: below that it searches for the aperture around the start (coarse steps, 0.05 at most), then stops for the
+operator.
+
+gun-tilt (MiCo's AlignGunTilt): a pass scans x, then y (with x at its middle). On each side the gun tilt goes out in
+coarse steps of 0.005 until the screen current falls below half of the highest seen, then bisection halves the gap
+until the edge lies between two points 0.000625 apart; the edge is where the current crosses half. The tilt is then
+set to the middle of the two edges. Misalignment = how far the middle is from where that scan started, at 0.05196 m
+of misalignment a unit of gun tilt (0.005 = 260 um). Done only after a pass whose misalignment is below 20 um in x
+and in y, with the tilt within 20 um of both middles; otherwise another pass from there, which first probes just
+either side of the edges already found. The module fixes every point of the scan: a gun_tilt_change other than the
+one it gives is refused (with the right one in the reason). At most 90 actions (simulated: 34 when the gun is
+already aligned, 51-70 from 200-600 um off). done_check: gun_tilt_edges 0.005 0.5 20 0.05196 0.000625 (coarse step,
+edge level, done in um, m a unit, edge resolution; the last three may be left out and default to these).
+
+TemControl runs MiCo's FocusBeam itself (to 0.3 of the field): beam-centre does not focus when the beam is already
+0.3 (+-0.05) of the field, and gun-shift only focuses a beam larger than 0.35 of the field (now to 0.3).
+
+TemControl's history and lessons: a turn may send history (a list: what the latest actions measurably did, the last
+10 kept) and lessons (rules TemControl learnt on the instrument). The model sees both in the newest turn, with the
+rule to follow the lessons and judge each action by its measured effect; a move against a lesson, or a flip-flop, is
+refused by TemControl with the reason in last_action.why, which the model already sees.
+
+Numbers below 0.01 shown to the model now keep 4 significant figures (they were rounded to 3 decimals, so a gun tilt
+of 9e-5 or an astigmatism of 1e-8 m showed as 0).
+
+Ready-made skills at start-up: an automatic copy is also updated when only one of its reference files changed (the
+tem-control-reference's gun file in this release). A copy a person saved is never changed.
+
+The tem-control-reference's gun file: gun_tilt_change is used on the screen current (coarse, bisection, middle;
+1 unit = 0.05196 m; done below 20 um); check first that the screen current is above 0.2 nA.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).

@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.188)
+- TemControl's gun tilt alignment finds the aperture's edges precisely and stops within 20 µm, as MiCo does; the AI also sees what its last actions did and TemControl's lessons.
+
 ## 12/12/2026 (version 0.1.187)
 - TemControl's alignment skills work as MiCo does: the AI no longer changes the exposure; the beam is found, focused and centred in a few worked-out moves, and the gun tilt is set from the screen current.
 
