@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.186)
+- TemControl's AI fine alignment over carbon finishes only after the whole alignment sequence (coma-free, aperture in, astigmatism).
+
 ## 12/12/2026 (version 0.1.185)
 - TemControl's AI fine alignment over carbon: objective astigmatism and coma-free alignment from Thon rings.
 

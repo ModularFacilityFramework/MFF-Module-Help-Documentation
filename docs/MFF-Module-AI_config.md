@@ -443,8 +443,10 @@ until the astigmatism is below 1e-8 m with fit error below 0.9; coma-free until 
 below 5e-8 m; stigmator again to below 5e-9 m; aperture in; stigmator again to below 1e-8 m. For the stigmator and
 coma-free, two trial moves (x, then y) and then the move worked out from their measured effect.
 
-Done (TemControl's own rule, checked in the module too, so a wrong done never reaches TemControl): the last
-falcon_measure, with nothing changed since, shows a Thon fit, astigmatism below 1e-8 m and fit error below 0.9.
+Done (0.1.186): the whole MiCo sequence must have run. The module refuses done unless, since the last
+alignments_restore, a coma_measure showed both defocus differences below 5e-8 m with no coma-free move after it, the
+objective aperture is inserted, and the last falcon_measure, with nothing changed since, shows a Thon fit,
+astigmatism below 1e-8 m and fit error below 0.9 (TemControl's own rule). A wrong done never reaches TemControl.
 
 The reference skill tem-control-reference has a second reference file, fine-alignment.md, for these actions.
 
