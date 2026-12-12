@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.178)
+- The microscope skills (trackball calibration, beam centring and the TemControl reference) are now switched on by themselves, so TemControl can use them without anyone adding them in Setup. A skill an administrator has switched off stays off.
+
 ## 12/12/2026 (version 0.1.177)
 - The AI can drive the whole microscope through TemControl, and knows what each control does: a new ready-made skill, tem-control-reference, explains every TemControl action (column valves, screen, beam stopper, blanker, exposure, intensity, spot size, magnification, focus, stigmators, stage, normalise): what it does, when to use it, what to check first, the risks and how to undo it. It is given to the AI automatically in every TemControl session.
 - Before each action the AI gives a one-line reason and what it expects to see, with the risk for risky actions (valves, stage moves, screen, normalise); TemControl logs it.

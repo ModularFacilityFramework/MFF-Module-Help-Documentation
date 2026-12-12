@@ -326,6 +326,11 @@ finds the beam and calibrates the beam shift by itself), group Live, Advanced le
 Ready-made reference skill: `tem-control-reference` (ai 0.1.177), the TemControl action reference, group Live, Advanced level. It is not a
 live skill: added in Setup it can also answer staff questions in the chat ("what does normalise do?").
 
+Ready-made instrument skills are added by themselves: at start-up the module adds and switches on
+`trackball-calibration`, `tem-control-reference` and `beam-centre` when they are missing (Advanced level, ai 0.1.178),
+so instruments work without anyone clicking Add. A skill that is already there is never changed: one switched off
+stays off. One that was ever deleted is not added again (add it by hand in Setup -> Skills if wanted).
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).
