@@ -285,6 +285,28 @@ Logging:
 - Wake-up events are stored once per run, step, iteration and status.
 - New columns on ai_cryo_runs: plan (the stage state) and diameter_a (the pick diameter from the export plan).
 
+### Box and Fourier crop in the AI's export (0.1.194)
+An export plan with picking (pick_min_diameter_A and pick_max_diameter_A) now also sends the Extract's box and Fourier crop to cryoEM, as
+form.extract.boxPx and form.extract.fourierCropPx. cryoEM has accepted these since 0.1.166.
+
+The values are those cryoem_box_plan gives for 2D, computed by the module and never by the model:
+- the box is about 2 x the largest diameter (even);
+- the crop brings the particles to about 1.5 Å/px.
+
+They are worked out from the motion-corrected micrograph pixel: the import pixel, divided by the EER upsampling factor for EER movies.
+When the factor of EER movies is not known, the module sends neither value and cryoEM sets them from the diameter.
+
+The person may choose their own values:
+- box_px and crop_px, whole and even;
+- box 32 to 2048, crop 16 to 2048;
+- the box at least the largest diameter;
+- the crop no larger than the box, and equal to it for no crop.
+
+The plan text shows the box, the crop, the particle pixel and the Nyquist; cryoEM's plan shows them too. A later refinement re-extracts at
+a finer pixel.
+
+Also: the size of a random subset is read from cryoEM's counts.outputs.split_0.
+
 ### Ready-made cryoSPARC skills update themselves (0.1.193)
 - At every start, an installed ready-made cryo-EM or cryoSPARC skill (tag cryoem) gets the module's newer text, and its reference files,
   when nobody edited it. "Nobody edited it" means one of:

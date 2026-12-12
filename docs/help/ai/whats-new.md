@@ -4,6 +4,10 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.194)
+- When the AI prepares a cryoSPARC export with particle picking, it now also sets the extraction box and the Fourier crop, using the same numbers as its box and crop table for 2D. They are shown in the plan before you click.
+- If you want another box or crop, tell the AI the numbers.
+
 ## 12/12/2026 (version 0.1.193)
 - When you ask the AI to carry on by itself with 2D, it now tunes the 2D itself.
   - It runs a 2D Classification, looks at the classes, then changes the settings and runs the same job again, as long as that clearly improves the result. Then it keeps the good classes.
