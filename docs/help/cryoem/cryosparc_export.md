@@ -77,11 +77,11 @@ Use this when you do not know the particle size.
 - An address with no MFF account only gets the e-mail if the facility's MFF-core can send to such addresses. Otherwise it is shown as not e-mailed, and the history says it was not sent.
 
 ## If something goes wrong {#export-problems}
+An export that ended early says in the history, and in its e-mail, at which step, why, and **What to do**.
+
 | In the history | What to do |
 |---|---|
-| Failed | Read the message, correct what it says and export again |
+| Failed | Nothing was made. Read the message, correct what it says and export again |
 | Failed: followed by a job name | That job failed in cryoSPARC: look there. The project is not shared by itself |
-| Stopped | **Continue** makes only what is missing |
-| Outcome unknown | Look in cryoSPARC first; **Continue** is possible after a few minutes |
-| Left unfinished | You closed it with **Close export**; nothing in cryoSPARC was changed |
-| Not shared | Read the reason, then use **Share now** |
+| Stopped at a step | Correct what the message says, then **Continue**: only what is missing is made. **Close export** if it cannot be corrected |
+| Stopped at a step: not known if done | cryoSPARC gave no clear answer. After a few minutes press **Continue**: MFF looks first and makes only what is missing |

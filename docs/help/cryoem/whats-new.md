@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.159)
+- Export to cryoSPARC: fixed "Tune the diameter first", which stopped before queuing any job. An export that ends early now says why and what to do.
+
 ## 12/12/2026 (version 0.1.158)
 - Export to cryoSPARC: you can now untick anyone in "Who gets the e-mail when the export ends". Their access to the project does not change.
 
