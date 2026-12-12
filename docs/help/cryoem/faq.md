@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
