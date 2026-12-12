@@ -90,6 +90,6 @@ An export that ended early says in the history, and in its e-mail, at which step
 
 The **Continue** and **Close export** buttons of a stopped export are directly under its **What to do** text, above the job table.
 
-Before MFF says that a workspace or a job was made, it looks for it in cryoSPARC. When you press **Continue**, MFF uses the jobs made before only if their workspace and all of them are still in cryoSPARC. If the workspace or any job is missing (for example deleted), MFF makes a new workspace and new jobs, leaves the old ones alone, and says so in the export's history and in the e-mail.
+Before MFF says that a workspace or a job was made, it looks for it in cryoSPARC. When you open the export window, MFF checks every stopped export of that dataset in cryoSPARC. If its project, workspace or any of its jobs is no longer there, MFF closes the export by itself: its row reads for example **Closed: W2 is not in cryoSPARC**, access that was taken away is given back, and you can export again straight away. There is nothing to press. If MFF cannot ask cryoSPARC, the export stays as it is. **Continue** is for a stopped export whose workspace and jobs are all still in cryoSPARC.
 
 In the history, a workspace that is not in cryoSPARC is marked **not in cryoSPARC**. A job that is not there is shown as gone. If MFF could not ask cryoSPARC, it says so instead of guessing. When a stopped export's row is closed, press **Open to continue**.
