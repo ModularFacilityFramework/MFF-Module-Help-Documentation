@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.148)
+- cryoSPARC → Classification: a row is Done only once its MFF project really exists; names not made into MFF projects yet stay in To do.
+
 ## 12/12/2026 (version 0.1.146)
 - cryoSPARC → Classification: typing a new MFF project name creates the MFF project, owned by the row's MFF owner; names saved earlier become MFF projects automatically.
 
