@@ -15,7 +15,7 @@ Module `cryoem`, v0.1.151 (labels `selected` / `rejected` since 0.1.152). The Cr
 
 ## How it runs
 
-- Through core's `callModuleAsUser`, as the last administrator or developer who opened Classification (cryoSPARC → Classification).
+- Through core's `callModuleAsUser`, as the last administrator or developer who opened Classification (cryoSPARC → Classification), while that account is still active and holds one of those roles. Otherwise (0.1.154 on) as the active developer account with the lowest id (able to sign in, not a pending registration). Nothing is sent only when no such developer exists.
 - Only projects whose disc MFF knows and has mounted.
 - A pass runs 10 minutes after start, then every 6 hours, with at most 400 examples per pass and 100 per label per job.
 

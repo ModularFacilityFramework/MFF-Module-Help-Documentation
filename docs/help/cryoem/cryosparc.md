@@ -58,7 +58,7 @@ For **cryoSPARC users**, the MFF account is found by the same user name, or else
 Administrators and developers can edit, as in a spreadsheet. Other people see the changes but cannot make them.
 
 <!-- staff -->
-Opening this view also lets MFF send training examples from cryoSPARC to the AI module's Training data page, on your behalf. The examples are 2D class averages that were kept or rejected, and CTF fits that were accepted or rejected in curation. They carry no project, sample, person, job or folder name.
+MFF sends training examples from cryoSPARC to the AI module's Training data page, as the last administrator or developer who opened this view, or as the first active developer if nobody has opened it. The examples are 2D class averages that were kept or rejected, and CTF fits that were accepted or rejected in curation. They carry no project, sample, person, job or folder name.
 <!-- /staff -->
 
 - Click an **MFF owner** or **MFF project** cell, or move to it with the arrow keys and press Enter or just start typing.
