@@ -419,6 +419,48 @@ automatically and never saved by a person, or word for word a text the module sh
 beam-centre added by hand from the ready-made list). Switched on or off stays as it is. A skill a person has edited is
 never changed.
 
+### Fine alignment over carbon (0.1.185)
+New ready-made live skill fine-alignment-carbon (TemControl's "AI fine alignment over carbon": the image part of
+MiCo's Optimize Optics over carbon), Advanced, added and switched on at start-up, loop mode, at most 60 actions. It
+runs at TemControl's data acquisition settings with the screen out (TemControl refuses Falcon pictures unless the
+screen is out, the projector is in Imaging and the illuminated area is at least 0.5 µm).
+
+New actions (limits enforced in the module):
+- falcon_measure: a Falcon picture (1 s, binning 2); TemControl's Thon-ring fit comes in the next turn as
+  measurements.thon (ok, defocus_m with underfocus positive, astigmatism_m, astigmatism_angle_deg, anisotropy,
+  astigmatism_fit_error, sectors_used, first_zero_A, rings_to_A, pixel_A, magnification, kV, error).
+- coma_measure: beam tilt +x, -x, +y, -y at 1 mrad, a Falcon picture at each, the tilt put back; measurements.coma
+  (defocus_diff_x_m, defocus_diff_y_m, astigmatism_diff_x_m, astigmatism_diff_y_m, tilt_rad, ok).
+- coma_free_change: dx, dy on the beam deflector alignment Tilt (Align_BT), at most 0.001 a step and 0.05 from the
+  start (or the last alignments_restore). Risky: the reply must give the risk.
+- alignments_restore: coma-free and beam tilt back to the start.
+The skill also uses stigmator_change (field Objective only, at most 0.05), focus_change and
+objective_aperture_insert/retract. A Thon or coma result is used only in the turn right after its own measure.
+
+The plan the module gives each turn (MiCo's sequence): aperture out; defocus about 1 µm underfocus (0.6 to 1.6 µm;
+when the defocus grows as the focus goes up, the beam is over focus and goes through focus); objective stigmator
+until the astigmatism is below 1e-8 m with fit error below 0.9; coma-free until both coma defocus differences are
+below 5e-8 m; stigmator again to below 5e-9 m; aperture in; stigmator again to below 1e-8 m. For the stigmator and
+coma-free, two trial moves (x, then y) and then the move worked out from their measured effect.
+
+Done (TemControl's own rule, checked in the module too, so a wrong done never reaches TemControl): the last
+falcon_measure, with nothing changed since, shows a Thon fit, astigmatism below 1e-8 m and fit error below 0.9.
+
+The reference skill tem-control-reference has a second reference file, fine-alignment.md, for these actions.
+
+Corrector moves worked out by the module (all skills): the effect is known once moves in clearly different directions
+were measured, judged on the directions only, so one large move no longer hides a smaller one.
+
+### objective-aperture with TemControl's aperture_shadow (0.1.185)
+TemControl sends measurements.aperture_shadow = {x, y, radius, fit_rms, central_beam {x, y, radius}} in px of the
+live picture, only when the shadow's radius is at least twice the central beam's and the fit is round (rms under 15 %
+of the radius); otherwise the field is missing. The module compares the shadow's centre with central_beam
+(measurements.centroid only when central_beam is missing) and refuses done until the shadow was measured centred
+within 1 % of picture_width since the last aperture move, then retracted and Imaging. While the field is missing in
+diffraction with the aperture in, the plan is: the last aperture move back if the shadow was lost right after it;
+else focus steps to +1, -1, +2, -2, +3, -3 µm around where the search began; then one camera length step
+(magnification_step -1); then stop for the operator.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).

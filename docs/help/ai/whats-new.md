@@ -4,6 +4,12 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.185)
+- TemControl's AI fine alignment over carbon: objective astigmatism and coma-free alignment from Thon rings.
+
+## 12/12/2026 (version 0.1.184)
+- TemControl can run the AI vacuum alignments: beam centre, C2 aperture, gun tilt, gun shift, parallel illumination, condenser stigmation and objective aperture.
+
 ## 12/12/2026 (version 0.1.183)
 - TemControl: the AI centres the C2 aperture the way the microscope's help describes, corrects the condenser astigmatism and finds the parallel-beam setting (new skills condenser-stigmation and parallel-illumination), all switched on by themselves.
 
