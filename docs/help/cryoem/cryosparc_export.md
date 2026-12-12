@@ -20,7 +20,7 @@ One click makes a cryoSPARC project or workspace for a dataset, imports the movi
 6. **Processing**: leave the jobs ticked, or untick those you do not want. To pick particles, tick **Blob Picker** and check the particle diameters (see [picking](cryoem/cryosparc_export#export-jobs)).
 7. **Destination and sharing**: see which project the export goes to (an existing project, or the new one with its folder), who it is shared with, and add people with the sharing panel (it is the same panel used elsewhere in MFF). Only people who have a cryoSPARC user can be added. Choose **Full** or **Read-only** (read-only only where cryoSPARC can do it).
 8. **E-mail when it ends**: add people (and, if you like, any e-mail address) who are to get an e-mail when the export is finished or has failed. You always get it yourself.
-9. Press **Export to cryoSPARC** at the bottom. If it is off, the reasons are listed under it.
+9. Press **Export to cryoSPARC** at the bottom. The button is always shown in the export window. When it is off, the reasons are listed beside it under **Export is off**.
 
 The window closes when the export is accepted. Open it again to follow progress under **Exports of this dataset**.
 
@@ -87,3 +87,7 @@ An export that ended early says in the history, and in its e-mail, at which step
 | Stopped at a step: not known if done | cryoSPARC gave no clear answer. After a few minutes press **Continue**: MFF looks first and makes only what is missing |
 | Left unfinished | You closed it with **Close export**; what it had made stays in cryoSPARC |
 | Not shared | Read the reason, then use **Share now** |
+
+Before MFF says that a workspace or a job was made, it looks for it in cryoSPARC. When you press **Continue**, MFF uses the jobs made before only if their workspace and all of them are still in cryoSPARC. If the workspace or any job is missing (for example deleted), MFF makes a new workspace and new jobs, leaves the old ones alone, and says so in the export's history and in the e-mail.
+
+In the history, a workspace that is not in cryoSPARC is marked **not in cryoSPARC**. A job that is not there is shown as gone. If MFF could not ask cryoSPARC, it says so instead of guessing. When a stopped export's row is closed, press **Open to continue**.
