@@ -51,13 +51,13 @@ Use **Attach files**, drag files onto the question box, or paste them.
 Skills are written instructions for particular tasks, made by the facility. They sit just above the question box.
 - The AI chooses a skill by itself when your question asks for one of the facility's tasks, for example running the standard cryoSPARC pre-processing or writing materials and methods. Other questions get a direct answer without a skill.
 - Under an answer, **Skill used: …** names the skill the AI followed. Click it to read the skill. An answer without a skill shows nothing.
-- Type **/** in the box to see skill shortcuts. For example `/cryosparc` followed by your dataset name starts the cryoSPARC skill.
+- Type **/** in the box to see skill shortcuts. For example `/cryosparc` followed by your dataset name starts the cryoSPARC skill. Shortcuts are optional: a plain question that fits a skill uses it on its own.
 - Skills work only with a model that can use tools. With another model loaded, the AI answers without them.
 
 ### cryoSPARC from the chat {#cryosparc}
-The AI can work in cryoSPARC for you, always with your own rights:
+The AI can work in cryoSPARC for you, always with your own rights. Ask in your own words; the commands below are optional shortcuts that do the same:
 - **Read:** your projects, workspaces and jobs, and a job's results: particles, resolution, FSC, B-factor, 2D classes, local resolution.
-- **Pre-process a dataset:** `/cryosparc` and the dataset name (import, motion correction, CTF, curate, denoise).
+- **Pre-process a dataset:** for example `/cryosparc` and the dataset name (import, motion correction, CTF, curate, denoise).
 - **Pick and classify:** `/pick` (blob picker, extract, 2D classes, select 2D classes).
 - **Make and refine a map:** `/refine` (ab initio, non-uniform refinement with octahedral symmetry, CTF refinement).
 - **Check a map:** `/validate` (compares with what is usual for your sample and microscope voltage, local resolution, the validation table and the processing paragraph of your methods).
@@ -86,11 +86,11 @@ Ask which microscope or camera recorded a dataset or a cryoSPARC workspace, or t
 The AI does this before writing materials and methods, pipelines or anything that depends on the microscope. If it cannot tell, it writes [to check: microscope] or [to check: detector].
 
 ### Help with cryo-EM processing {#cryoem-help}
-Ask about your own cryoSPARC jobs or a processing problem:
-- **Where is a project and what was done in it:** ask, for example, "Where is P12 and what was done in W3?", or type `/workspace` and the project and workspace (for example `/workspace P12 W3`). The AI reads the whole workspace at once and tells you: who owns the project and who can see it, its folder, the raw data datasets it came from (with the number of movies), what was done (exposures, picked particles, particles kept), the best map with its resolution, any orientation problem, and which jobs still have their files on disk. It also names the MFF project the cryoSPARC project belongs to (number and title), the project's MFF owner (and whether the facility set it by hand or it is only proposed), and whether the facility has checked the classification. If the MFF project is not one of yours, the answer says so without its number or title. A job whose files are gone keeps its numbers, but it cannot be used as an input until it is run again. On a big workspace this can take up to about 2 minutes. You see only projects shared with you in cryoSPARC.
-- `/diagnose` and the project and job (for example `/diagnose P67 J84`): reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
-- `/params`: box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
-- `/assess`: whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.
+Ask about your own cryoSPARC jobs or a processing problem, in your own words. The commands below are optional shortcuts that do the same:
+- **Where is a project and what was done in it:** just ask in your own words, for example "Where is P12 and what was done in W3?". No command is needed. `/workspace P12 W3` is an optional shortcut that does the same. The AI reads the whole workspace at once and tells you: who owns the project and who can see it, its folder, the raw data datasets it came from (with the number of movies), what was done (exposures, picked particles, particles kept), the best map with its resolution, any orientation problem, and which jobs still have their files on disk. It also names the MFF project the cryoSPARC project belongs to (number and title), the project's MFF owner (and whether the facility set it by hand or it is only proposed), and whether the facility has checked the classification. If the MFF project is not one of yours, the answer says so without its number or title. A job whose files are gone keeps its numbers, but it cannot be used as an input until it is run again. On a big workspace this can take up to about 2 minutes. You see only projects shared with you in cryoSPARC.
+- **Why a job failed:** ask, for example "Why did J84 in P67 fail?", or use `/diagnose P67 J84`. The AI reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
+- **Processing settings** (`/params`): box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
+- **Is my result good?** (`/assess`): whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.
 - Without a job number, you still get an answer first, from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101. The AI then offers to check your job.
 
 Every answer links the forum posts and guide pages it used, with their dates. Old forum answers may be about an older cryoSPARC version.
