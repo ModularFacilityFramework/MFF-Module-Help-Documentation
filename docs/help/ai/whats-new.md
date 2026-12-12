@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.168)
+- The training-data bank also takes MRC images, and larger images from instruments through Nucleo.
+
 ## 12/12/2026 (version 0.1.167)
 - Training data now has a training-data bank. CrystalEye, Scouteum, TemControl and the CryoEM module send it examples with their answers, without project, sample or person names. You can review them and make frozen dataset versions for training.
 - Setup has a new Training bank sub-tab for its folder on disc.

@@ -1,6 +1,6 @@
 # AI module: the training-data bank (API and meta.json schema 1)
 
-AI module 0.1.167 and later. Code: `backend/lib/trainingBank.js`, `backend/lib/training_image.py`, `backend/routes/trainingBankRoutes.js`.
+AI module 0.1.167 and later (multipart, `id` and MRC: 0.1.168). Code: `backend/lib/trainingBank.js`, `backend/lib/training_image.py`, `backend/routes/trainingBankRoutes.js`.
 
 The AI module keeps one bank of training examples for the facility's own models. Each example is one image with a label. Every source sends its examples to the AI module's intake, which alone anonymises, checks, writes to disc and indexes them in MFF. Sources never write to the bank's folder themselves.
 
@@ -19,7 +19,9 @@ The AI module keeps one bank of training examples for the facility's own models.
 
 **MFF modules**, through core as the person: `coreApi.callModule(token, 'ai', ...)` or `coreApi.callModuleAsUser(userId, 'ai', ...)`. The sending module lists `"ai"` in its manifest `"optionalCalls"` (or `"requires"`). The AI module accepts only the modules in the table, each for its own source app. The person is not stored anywhere. Base path: `/external/training`.
 
-**Instrument apps through Nucleo**: Nucleo calls the AI module with core's service token for `nucleo` (manifest `serviceRoutes` `/internal`, body up to 40 MB). Base path: `/internal/training`. Nucleo may relay any source app in the table.
+**Instrument apps through Nucleo**: Nucleo calls the AI module with core's service token for `nucleo` (manifest `serviceRoutes` `/internal`, a JSON body up to 40 MB). Base path: `/internal/training`. Nucleo may relay any source app in the table.
+
+- Nucleo may also send `POST /internal/training/examples` as `multipart/form-data`, up to 300 MB, written to disc as it arrives. It has a text part `meta` (the example's JSON below, with `raw` and `marked` holding only `{ "type": ... }` or left out) and file parts `raw` and `marked` (optional). A file's type is taken from `meta`'s `raw.type` or `marked.type`, else from the part's own Content-Type.
 
 | Method and path (after the base) | Body | Answer |
 |---|---|---|
@@ -34,9 +36,11 @@ The AI module keeps one bank of training examples for the facility's own models.
   - `POST /uploads` with the file's size in bytes, its SHA-256 in lower-case hex and its type.
   - Then the chunks in order, `index` 0, 1, 2 ..., each with `data` in base64 and at most `chunkBytes` bytes: 512 KiB through a module, 16 MiB through Nucleo.
   - An upload is kept for an hour, then removed. It is removed as soon as an example uses it.
-- **Types**: `image/png`, `image/tiff`, `image/jpeg`. The file must really be of that type. Send PNG or TIFF at full bit depth; send JPEG only when the source has nothing better. One image of at most 256 MB and 400 megapixels; one TIFF page.
-- **Errors**: `{ error, code }` with `400` (the example is wrong, see `error`), `401` (on `/internal`, not Nucleo's token), `403` (a module that may not send this source app), `404` (unknown upload or example), `409` (a chunk out of order), `503` (the bank's folder cannot be written). Nothing is written when an example is refused.
+- **Types**: `image/png`, `image/tiff`, `image/jpeg`, `application/x-mrc`. The file must really be of that type. Send PNG, TIFF or MRC at full bit depth; send JPEG only when the source has nothing better. One image of at most 300 MB and 400 megapixels: one TIFF page, or one MRC section.
+- **MRC**: modes 0 (int8), 1 (int16), 2 (float32), 6 (uint16) and 12 (float16, kept as float32). Rows are kept as stored, row 0 first: give label coordinates in that order. The MRC labels and any extended header are not read. The bank stores the image as a lossless PNG or TIFF.
+- **Errors**: `{ error, code }` with `400` (the example is wrong, see `error`), `401` (on `/internal`, not Nucleo's token), `403` (a module that may not send this source app), `404` (unknown upload or example), `409` (a chunk out of order, or an `id` already used for other content), `413` (a file too large), `503` (the bank's folder cannot be written: retry later). Nothing is written when an example is refused.
 - **Duplicates**: the same image with the same label from the same source is the same example. Sending it again answers `200 { id, duplicate: true }` and writes nothing, so a source may simply retry.
+- **id** (optional): a sender may give its own random UUID as `id`. It becomes the example's id and folder name. A resend with the same id and content answers `200 duplicate`; other content under an id that is already used answers `409`.
 
 ## The example (POST /examples)
 
@@ -60,11 +64,12 @@ The AI module keeps one bank of training examples for the facility's own models.
 ```
 
 - `schemaVersion`: 1.
+- `id`: optional, a random UUID (see above).
 - `area`, `task`: see "Who may send what".
 - `source`: `app` (from the table) and `version` (the source program's version, optional).
 - `instrument`: optional. Up to 20 fields, for example `name`, `model`, `detector`, `camera`, `objective`. The rules for `acquisition` below apply.
 - `date`: the day the image was taken, `YYYY-MM-DD`. A full ISO time is cut to the day. Default: today.
-- `session`: required. The source's own key for the session the image belongs to (a plate inspection, a grid, a data collection). It is never stored. The bank turns it into a code `S-` + 16 hex characters, using a secret of its own. The same source app and key always give the same code, so the examples of one session stay together.
+- `session`: required. The source's own key for the session the image belongs to (a plate inspection, a grid, a data collection), or a code made from it (Nucleo sends its own HMAC). It is never stored. The bank turns it into a code `S-` + 16 hex characters, using a secret of its own. The same source app and key always give the same code, so the examples of one session stay together.
 - `acquisition`: the settings the image was taken with. Up to 100 fields `name: value`.
   - A name has letters, digits, `_ . -`. Put the unit in the name, for example `exposure_ms`.
   - A value is a number, true or false, a short text (up to 64 characters), `{ "value": number, "unit": "text" }`, or a list of up to 16 numbers.
