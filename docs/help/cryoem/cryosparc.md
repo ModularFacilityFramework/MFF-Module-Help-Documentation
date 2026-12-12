@@ -69,6 +69,7 @@ Administrators and developers can edit, as in a spreadsheet. Other people see th
   - The MFF project needs an MFF owner first, whether you pick an existing project or type a new name. If the owner is only proposed, saving the MFF project also accepts that owner (the box says so).
   - If MFF cannot create the project, the row says "Not saved:" and why, and nothing is saved.
   - Names saved before this version ("New name") are turned into MFF projects automatically: rows with the same name share one project, owned by the MFF owner of the row whose name was saved first. Until that is done, the cell says "Not an MFF project yet", and why if it failed.
+  - A row with an MFF owner and an MFF project name counts as Done, even while the name says "Not an MFF project yet".
   - If your MFF cannot create projects yet, a notice at the top says so: pick an existing MFF project until MFF-core is updated.
 - When a project becomes done while you are on **To do**, it leaves the list, a line says so, and the cursor moves to the next row.
 
