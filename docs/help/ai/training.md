@@ -49,6 +49,7 @@ The filters choose the task, the status, the source program and who gave the ans
 A dataset version is a frozen copy of the accepted examples of one task, numbered v1, v2, and so on. It is what a model is trained and tested on.
 
 - Choose a task and click **Make a new version**.
+- **Include unreviewed automatic labels**: tick it to add the examples a program labelled and nobody has reviewed yet. This gives far more examples, but some answers may be wrong. Each example keeps who gave its answer and whether it was reviewed, so training can trust it less or leave it out. Accepted examples always go in; rejected ones never do. The table shows how many unreviewed automatic labels each version holds.
 - **Splits**: the examples are split into training, validation and test sets (about 80, 10 and 10 %). All examples of one session go to the same set, so a model is never tested on images from a session it was trained on.
 - **Formats**: positions and boxes are written in COCO format; classes as one folder per class; numbers as JSON lines.
 - **Frozen**: a version never changes. When more examples have been accepted, make a new version.

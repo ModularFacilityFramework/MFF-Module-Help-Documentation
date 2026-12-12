@@ -1,6 +1,6 @@
 # AI module: the training-data bank (API and meta.json schema 1)
 
-AI module 0.1.167 and later (multipart, `id` and MRC: 0.1.168). Code: `backend/lib/trainingBank.js`, `backend/lib/training_image.py`, `backend/routes/trainingBankRoutes.js`.
+AI module 0.1.167 and later (multipart, `id` and MRC: 0.1.168; unreviewed automatic labels in datasets and the new default folder: 0.1.170). Code: `backend/lib/trainingBank.js`, `backend/lib/training_image.py`, `backend/routes/trainingBankRoutes.js`.
 
 The AI module keeps one bank of training examples for the facility's own models. Each example is one image with a label. Every source sends its examples to the AI module's intake, which alone anonymises, checks, writes to disc and indexes them in MFF. Sources never write to the bank's folder themselves.
 
@@ -102,7 +102,7 @@ The AI module keeps one bank of training examples for the facility's own models.
 
 ## On disc
 
-`<root>/<area>/<task parts>/<id>/`, where `<root>` is set on Setup → Training bank (default `/home/data/training`) and `<id>` is a random UUID:
+`<root>/<area>/<task parts>/<id>/`, where `<root>` is set on Setup → Training bank (its default is shown there and set in the AI module's code) and `<id>` is a random UUID:
 
 - `raw.png`: 8-bit grey or colour, or 16-bit grey;
 - or `raw.tif`: other pixel types, for example 32-bit float, or signed 16-bit kept as 32-bit integers; deflate, no metadata;
@@ -149,10 +149,11 @@ Folders of the bank itself: `<root>/.uploads/` (chunks waiting, an hour at most)
 - **Review**: accept or reject each example, or put it back to review. Rejected examples stay on disc and in the index, and are left out of datasets.
 - **Dataset versions**:
   - A dataset version is a frozen copy of the accepted examples of one area and task: `<root>/_datasets/<area>/<task>/v<N>/`, numbered per task.
-  - It holds `manifest.json` (counts and the ids of each split), `examples/<id>/` (raw image, marked.jpg and meta.json, hard links where possible), and the export:
-    - points and boxes: COCO, `annotations_train.json`, `annotations_val.json` and `annotations_test.json`. A point is a keypoint annotation with `bbox [x, y, 0, 0]`. A missing class is `target`.
+  - **Unreviewed automatic labels**: an option, off by default (`includeUnreviewedAuto: true` on `POST /training/bank/datasets`). When it is on, the examples with `labelledBy` `auto` that nobody has reviewed go in too. Accepted examples always go in; rejected ones never do.
+  - It holds `manifest.json` (counts, the ids of each split, `includeUnreviewedAuto`, `accepted`, `unreviewedAuto`), `examples.jsonl` (one `{example, file, split, session, labelledBy, review, classes?}` per example, so training can weight or filter them), `examples/<id>/` (raw image, marked.jpg and meta.json, hard links where possible), and the export:
+    - points and boxes: COCO, `annotations_train.json`, `annotations_val.json` and `annotations_test.json`. A point is a keypoint annotation with `bbox [x, y, 0, 0]`. A missing class is `target`. Each image has `labelledBy` and `review`.
     - classes: one folder per class in each split, `train/<class>/<id>.<ext>`;
-    - values: `train.jsonl`, `val.jsonl` and `test.jsonl`, one `{file, example, session, values}` per line.
+    - values: `train.jsonl`, `val.jsonl` and `test.jsonl`, one `{file, example, session, labelledBy, review, values}` per line.
   - Splits are made by session code: about 80 % train, 10 % val, 10 % test. All examples of one session go to the same split, so training and test sets never share a session.
   - Files and folders of a version are made read-only, and a version is never changed. Make a new version when more examples are accepted.
 

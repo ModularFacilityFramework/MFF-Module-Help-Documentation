@@ -124,7 +124,7 @@ How much the AI may do: answers at the same time, queue length, questions per pe
 How much the AI is used.
 
 ## Training bank {#trainingbank}
-This is the folder where the training-data bank keeps its examples and dataset versions. The default is `/home/data/training`. The AI backend must be able to write there: the status shows "ready", or why it is not.
+This is the folder where the training-data bank keeps its examples and dataset versions. The default is a folder on the facility's large data storage. The AI backend must be able to write there: the status shows "ready", or why it is not.
 - When you change the folder, examples already written stay in the old folder.
 - **Use the default** fills in the default folder.
 
