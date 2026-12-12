@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.146)
+- cryoSPARC → Classification: typing a new MFF project name creates the MFF project, owned by the row's MFF owner; names saved earlier become MFF projects automatically.
+
 ## 12/12/2026 (version 0.1.145)
 - cryoSPARC → Classification: the MFF project can now be one of MFF's existing projects, picked by number or title; anything else typed is a new name.
 
