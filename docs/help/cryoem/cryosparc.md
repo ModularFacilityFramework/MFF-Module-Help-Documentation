@@ -35,6 +35,7 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
   - For projects: No owner, Owner only proposed, No MFF project name, Datasets found, Datasets proposed, No dataset found, Not validated.
   - For users: No MFF account, Set by hand, Matched automatically.
 - **Search** looks at everything in the rows.
+- **Read again**, at the top right, reads cryoSPARC again. Beside it, "Read <date>" shows when cryoSPARC was last read.
 - The table is as wide as the page and shows everything: long text wraps and the page itself scrolls. The column names stay at the top while you scroll. Every column has the two sort buttons.
 - You see only the projects cryoSPARC shares with you. Administrators and developers see all of them.
 - Everything you chose (projects or users, To do/Done/All, Only show, search, ticks and sort) is kept when you leave and come back.
@@ -44,13 +45,14 @@ The **Classification** view, beside Dashboard and Projects, lists cryoSPARC's pr
 - **Created**.
 - **Made from**: whether datasets were found, the datasets that count, and the import jobs with their paths. **Change datasets** is here.
   - For each import job, MFF takes the folder named right after the year in its path (for example `.../2026/<sample folder>/...`) and looks for the Raw data dataset of that name. Data has moved between discs, so the folder name is used, not the full path.
-  - **Found**: a dataset has exactly that name. **Proposed**: no dataset has that name, and the closest name with the same date at its end is offered (a typo, a renamed folder or a stray space); check it. **Not found**: nothing close enough, or the path has no year in it (for example an upload folder).
+  - **Datasets found**: a dataset has exactly that name. **Datasets proposed**: no dataset has that name, and the closest name with the same date at its end is offered (a typo, a renamed folder or a stray space); check it. **No dataset found**: nothing close enough, or the path has no year in it (for example an upload folder).
+  - When datasets are set by hand, "Found automatically: …" under them shows what MFF found by itself.
 - **Access in cryoSPARC**: who has access and their MFF account. ★ marks the proposed owner: the one person with access other than MFF's own cryoSPARC account.
 - **MFF owner**.
 - **MFF project name**: projects with the same owner and the same name will make one MFF project.
 - **Status**: To do or Done, and the Validated tick.
 
-For **cryoSPARC users**, the MFF account is found by the same user name, or else the same e-mail address.
+For **cryoSPARC users**, the MFF account is found by the same user name, or else the same e-mail address. Under the current account, "How it was matched" shows "Automatic match: …", by user name or e-mail.
 
 ### Editing {#classification-correct}
 Administrators and developers can edit, as in a spreadsheet. Other people see the changes but cannot make them.
