@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.183)
+- TemControl: the AI centres the C2 aperture the way the microscope's help describes, corrects the condenser astigmatism and finds the parallel-beam setting (new skills condenser-stigmation and parallel-illumination), all switched on by themselves.
+
 ## 12/12/2026 (version 0.1.182)
 - TemControl: the AI can centre the C2 aperture (new skill c2-centring), switched on by itself.
 

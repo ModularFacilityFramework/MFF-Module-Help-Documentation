@@ -283,10 +283,10 @@ microscope, after its own checks.
   - `done_check:` `action count degrees`, for example `beam_shift 2 30`: "done" is refused until at least that many
     moves of that action were applied, two of them in directions at least that many degrees apart (opposite moves
     are on one line, so they count as 0 degrees).
-  - `done_check: wobble <action> <amplitude> <percent> [<corrector>]`, e.g.
-    `done_check: wobble intensity_change 0.015 2 c2_aperture_move`: done only after frames at +amplitude and
-    -amplitude since the last move whose beam centres are within <percent> % of the width, and the action's sum back
-    at 0. With a corrector (an xy action), the module suggests its next move from the measured effect of earlier moves.
+  - `done_check: spread_centred <spread %> <tolerance %> <corrector>` (c2-centring),
+    `done_check: round_through_focus <ratio> <corrector> [field] <offset>` (condenser-stigmation),
+    `done_check: last <action> <field value>` (parallel-illumination): measured checks in lib/liveChecks.js; each turn
+    the model gets the measured numbers and the next action, and done is refused until the measurements show the goal.
 
   How a turn is answered with `values: model`:
   - The model must choose a real action every turn: `none` and `stop` are not offered. It ends only with `done`.
@@ -330,31 +330,39 @@ finds the beam and calibrates the beam shift by itself), group Live, Advanced le
 Ready-made reference skill: `tem-control-reference` (ai 0.1.177), the TemControl action reference, group Live, Advanced level. It is not a
 live skill: added in Setup it can also answer staff questions in the chat ("what does normalise do?").
 
-Ready-made instrument skills are added by themselves: at start-up the module adds and switches on
-`trackball-calibration`, `tem-control-reference` and `beam-centre` when they are missing (Advanced level, ai 0.1.178),
-so instruments work without anyone clicking Add. A skill that is already there is never changed: one switched off
-stays off. One that was ever deleted is not added again (add it by hand in Setup -> Skills if wanted).
-
-**c2-centring (ai 0.1.182):**
-- New ready-made live skill **c2-centring** (TemControl): the AI centres the C2 (condenser) aperture as the
-  microscope's "Center C2 aperture" direct alignment does. It wobbles the intensity (+0.015 and -0.015 around where it
-  started, in steps of 0.015), compares the beam's centre at both ends, and moves the aperture until the beam grows
-  and shrinks around one point. Advanced level; added and switched on automatically at start-up, like
-  trackball-calibration, tem-control-reference and beam-centre (one switched off or deleted is left as it is).
-- Actions: c2_aperture_move (dx, dy in µm), intensity_change (at most 0.02 a step), beam_shift (px), exposure (ms).
-  The operator sets the magnification and beam first; the AI changes nothing else.
-- New action **c2_aperture_move** (dx, dy in µm): at most 5 µm a move and 100 µm in a session; beyond either it is
-  refused with the reason and never reaches the microscope.
-- Hard checks: "done" is refused until a wobble since the last aperture or beam move has the two centres within 2 %
-  of the beam's width, with the intensity back at its start (TemControl sends the beam's centroid and radius on every
-  frame). A wobble step that leaves -0.015..+0.015, or goes back to an end already measured, is refused. A move of 0
-  is refused (all skills).
-- Each turn the module gives the AI the wobble results and the next action: two trial aperture moves of 2 µm, then
-  the move worked out from their measured effect, so the direction of the aperture on the picture need not be known.
-- The session stops for the operator when the beam is lost or the aperture refuses, and after 30 actions.
-- Tested on qwen4 with a simulated microscope: 8 of 8 sessions centred in 13 to 19 actions, about 0.9 s a turn.
-- tem-control-reference now has a section on c2_aperture_move (what it does, risks: clipping or losing the beam,
-  hysteresis; undo: the reverse move).
+- Ready-made instrument skills added and switched on by themselves at start-up, at Advanced level:
+  trackball-calibration, tem-control-reference, beam-centre, c2-centring, condenser-stigmation and
+  parallel-illumination. One switched off stays off; one deleted is not added again. A copy that was added
+  automatically and never saved by a person gets the module's newer text at start-up (switched on or off stays as it
+  is); once a person has saved it, it is never changed (ai 0.1.183).
+- **c2-centring (ai 0.1.183):** centres the C2 (condenser) aperture as the TUI help's "Aperture centering" says. The
+  AI focuses the beam with the intensity (smallest beam, crossover), centres it with beam shift, spreads it (always
+  the same way) to 40 % of the frame width, and moves the aperture (c2_aperture_move) until the spread beam is
+  centred; then back to focus and again. done only when, in one round, the focused beam was centred within 2 % of
+  the frame width and the spread beam is within 2 % of the width of the centre. Actions: c2_aperture_move (µm, at
+  most 5 a move, 100 in a session), intensity_change (at most 0.02), beam_shift (px), exposure (ms).
+- **condenser-stigmation (ai 0.1.183):** corrects the condenser astigmatism as the TUI help's "Condenser stigmation"
+  says. The AI takes the beam through focus with the intensity, looks just under focus, at focus and just over focus
+  (focus -+ 0.01), and corrects with the condenser stigmator (stigmator_change, field Condenser only, at most 0.05,
+  starting at 0.01) until the beam is round (long/short axis below 1.1) at all three in one round; then the
+  intensity back within 0.02 of its start, and done. TemControl sends the beam's long and short axis and the long
+  axis's angle on every frame.
+- **parallel-illumination (ai 0.1.183):** finds the parallel-beam intensity by diffraction. The AI lowers the
+  exposure to 2 ms or less, switches to diffraction (projector_mode Diffraction), focuses the pattern (focus_change),
+  steps the intensity on the overfocus side until the central beam is the smallest, sharpest spot, switches back to
+  imaging (projector_mode Imaging) and says done; TemControl records that intensity. done is refused unless the last
+  projector_mode is Imaging.
+- New action **projector_mode** (field Diffraction or Imaging), in every skill: Diffraction is refused unless the
+  exposure is known to be 2 ms or less, and no exposure above 2 ms is allowed while in diffraction (the central beam
+  can damage the camera).
+- For these three skills the module works out each turn the measured numbers and the next action (for the aperture
+  and the stigmator: two trial moves, then the move from their measured effect), and refuses done until the
+  measurements show the goal. The sessions stop for the operator when the beam is lost or the aperture or stigmator
+  refuses, and after 30 actions.
+- Tested on qwen4 with simulated microscopes (about 1 s a turn): c2-centring 5 of 5 in 9 to 23 actions (up to 35
+  when the 40 % beam is 0.10 of intensity from crossover), condenser-stigmation 6 of 6 in 8 to 11, parallel-
+  illumination 5 of 5 in 14 to 20.
+- tem-control-reference now covers projector_mode, and the c2_aperture_move section describes the spread-beam method.
 
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes

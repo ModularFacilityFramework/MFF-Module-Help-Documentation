@@ -109,7 +109,7 @@ Skills are short written instructions the AI follows for one kind of task.
 - Ready-made cryoSPARC skills: cryosparc-picking-2d (/pick), cryosparc-ab-initio-refine (/refine) and cryosparc-validation (/validate), which compare your run with what is usual for the sample and microscope voltage; structure-literature-check (/literature); and cryoem-methods (/methods), which writes the Materials and methods text for CryoEM's **Write with AI**. Add them with **Add**; update cryosparc-standard-pipeline with **Update**.
 - cryosparc-read-workspace (/workspace): where a cryoSPARC project is and what was done in a workspace. It needs the tool "cryoSPARC: project and workspace summary".
 - abcfold-debug (for everyone): explains a failed, stuck or refused ABCFold job from the job's own record and logs, and gives the fix or says when staff must act. Start it with a question about an ABCFold job, or /abcfold. It needs the two ABCFold tools to be installed and switched on, and ABCFold to be installed.
-- Ready-made instrument skills (trackball-calibration, tem-control-reference, beam-centre, c2-centring) are added for you. You can switch one off; it stays off. If you delete one, it is not added again.
+- Ready-made instrument skills (trackball-calibration, tem-control-reference, beam-centre, c2-centring, condenser-stigmation, parallel-illumination) are added for you. You can switch one off; it stays off. If you delete one, it is not added again.
 - tem-control-reference: What each microscope control does and what can go wrong. The AI reads it in every TemControl session; you only need to add it here if you want to change its text, or to ask the AI about the controls in the chat.
 
 <!-- staff -->
