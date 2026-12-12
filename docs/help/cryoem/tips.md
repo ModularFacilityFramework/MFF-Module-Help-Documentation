@@ -43,6 +43,7 @@
 - rescan (staff): All datasets of the folder wait until they are really scanned again.
 
 ## cryosparc_export
+- mailtick: Untick to send this person no e-mail from this export. Their access does not change.
 - gain: Choose None only if the movies are already gain-corrected.
 - psize: Pixel size in ångström. Check it: all later processing depends on it.
 - dose: Total dose per movie, in electrons per square ångström.

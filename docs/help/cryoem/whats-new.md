@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.158)
+- Export to cryoSPARC: you can now untick anyone in "Who gets the e-mail when the export ends". Their access to the project does not change.
+
 ## 12/12/2026 (version 0.1.156)
 - Export to cryoSPARC can now pick particles (Blob Picker) and extract them. The diameter is typed, taken from earlier processing of the sample, or tuned first on part of the micrographs.
 

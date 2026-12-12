@@ -70,8 +70,8 @@ Use this when you do not know the particle size.
 
 ## E-mail when it ends {#export-notify}
 - Add MFF people and/or e-mail addresses (up to 10 addresses). Type an address and press Enter, comma, semicolon or space. Search for a person by first name, last name or user name: everyone with an active MFF account and an e-mail address can be found, including people who cannot sign in to MFF.
-- When the export is finished, or has failed, ONE e-mail goes to everyone together, all in To. That means you, the facility's copy address, everyone the project is shared with and everyone you named. It gives the project, its folder, where the export went and the result.
-- Below the box, **Who gets the e-mail when the export ends** lists each person with their address and why they get it.
+- When the export is finished, or has failed, ONE e-mail goes to everyone who is ticked, all in To. That means you, the facility's copy address, everyone the project is shared with and everyone you named. It gives the project, its folder, where the export went and the result.
+- Below the box, **Who gets the e-mail when the export ends** lists each person with their address and why they get it. Every row has an **E-mail** tick. Untick it and that person gets no e-mail from this export, whether it is you, the facility's copy address, someone the project is shared with or someone you named. Who has access to the project does not change. With every row unticked, no e-mail is sent. Choose before you press **Export to cryoSPARC**: the ticks cannot be changed for an export that has started.
 - In the export's history, each e-mail is listed with when it went and who it was sent to.
 - The list is kept with the export: it is also used if the finished e-mail is sent again.
 - An address with no MFF account only gets the e-mail if the facility's MFF-core can send to such addresses. Otherwise it is shown as not e-mailed, and the history says it was not sent.
