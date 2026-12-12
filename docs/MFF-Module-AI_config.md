@@ -283,6 +283,10 @@ microscope, after its own checks.
   - `done_check:` `action count degrees`, for example `beam_shift 2 30`: "done" is refused until at least that many
     moves of that action were applied, two of them in directions at least that many degrees apart (opposite moves
     are on one line, so they count as 0 degrees).
+  - `done_check: wobble <action> <amplitude> <percent> [<corrector>]`, e.g.
+    `done_check: wobble intensity_change 0.015 2 c2_aperture_move`: done only after frames at +amplitude and
+    -amplitude since the last move whose beam centres are within <percent> % of the width, and the action's sum back
+    at 0. With a corrector (an xy action), the module suggests its next move from the measured effect of earlier moves.
 
   How a turn is answered with `values: model`:
   - The model must choose a real action every turn: `none` and `stop` are not offered. It ends only with `done`.
@@ -330,6 +334,27 @@ Ready-made instrument skills are added by themselves: at start-up the module add
 `trackball-calibration`, `tem-control-reference` and `beam-centre` when they are missing (Advanced level, ai 0.1.178),
 so instruments work without anyone clicking Add. A skill that is already there is never changed: one switched off
 stays off. One that was ever deleted is not added again (add it by hand in Setup -> Skills if wanted).
+
+**c2-centring (ai 0.1.182):**
+- New ready-made live skill **c2-centring** (TemControl): the AI centres the C2 (condenser) aperture as the
+  microscope's "Center C2 aperture" direct alignment does. It wobbles the intensity (+0.015 and -0.015 around where it
+  started, in steps of 0.015), compares the beam's centre at both ends, and moves the aperture until the beam grows
+  and shrinks around one point. Advanced level; added and switched on automatically at start-up, like
+  trackball-calibration, tem-control-reference and beam-centre (one switched off or deleted is left as it is).
+- Actions: c2_aperture_move (dx, dy in µm), intensity_change (at most 0.02 a step), beam_shift (px), exposure (ms).
+  The operator sets the magnification and beam first; the AI changes nothing else.
+- New action **c2_aperture_move** (dx, dy in µm): at most 5 µm a move and 100 µm in a session; beyond either it is
+  refused with the reason and never reaches the microscope.
+- Hard checks: "done" is refused until a wobble since the last aperture or beam move has the two centres within 2 %
+  of the beam's width, with the intensity back at its start (TemControl sends the beam's centroid and radius on every
+  frame). A wobble step that leaves -0.015..+0.015, or goes back to an end already measured, is refused. A move of 0
+  is refused (all skills).
+- Each turn the module gives the AI the wobble results and the next action: two trial aperture moves of 2 µm, then
+  the move worked out from their measured effect, so the direction of the aperture on the picture need not be known.
+- The session stops for the operator when the beam is lost or the aperture refuses, and after 30 actions.
+- Tested on qwen4 with a simulated microscope: 8 of 8 sessions centred in 13 to 19 actions, about 0.9 s a turn.
+- tem-control-reference now has a section on c2_aperture_move (what it does, risks: clipping or losing the beam,
+  hysteresis; undo: the reverse move).
 
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes

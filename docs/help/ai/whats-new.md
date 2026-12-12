@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.182)
+- TemControl: the AI can centre the C2 aperture (new skill c2-centring), switched on by itself.
+
 ## 12/12/2026 (version 0.1.181)
 - The training-data bank takes large PNG images about five times faster.
 
