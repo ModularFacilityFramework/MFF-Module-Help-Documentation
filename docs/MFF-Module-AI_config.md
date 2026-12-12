@@ -547,6 +547,8 @@ tem-control-reference's gun file in this release). A copy a person saved is neve
 The tem-control-reference's gun file: gun_tilt_change is used on the screen current (coarse, bisection, middle;
 1 unit = 0.05196 m; done below 20 um); check first that the screen current is above 0.2 nA.
 
+parallel-illumination (0.1.189): at most 60 actions (was 30), so a slow run does not fail.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).

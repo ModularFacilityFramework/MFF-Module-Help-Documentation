@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.189)
+- TemControl's parallel illumination skill may take up to 60 steps.
+
 ## 12/12/2026 (version 0.1.188)
 - TemControl's gun tilt alignment finds the aperture's edges precisely and stops within 20 µm, as MiCo does; the AI also sees what its last actions did and TemControl's lessons.
 
