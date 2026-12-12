@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.191)
+- Beam shifts in TemControl's alignments stay within TemControl's 2 µm a move; a beam that lies off the picture is found.
+
 ## 12/12/2026 (version 0.1.190)
 - TemControl's beam alignments use the beam map TemControl measures, so each move lands where it should, in one or two steps.
 

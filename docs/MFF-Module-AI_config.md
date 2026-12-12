@@ -553,7 +553,8 @@ parallel-illumination (0.1.189): at most 60 actions (was 30), so a slow run does
 TemControl measures the beam at each step's settings and sends a BEAM MAP: crossover (absolute intensity), the slope
 of the diameter on each side of crossover (fraction of the field per 0.001 of intensity), the intensity for 0.3 of
 the field, and the beam-shift matrix (picture px for +100 nm in x and in y). The module reads it from the turn text
-or the lessons (a block that starts "BEAM MAP"), or from measurements.beam_map. On the Tundra (Microprobe HM, spot 4,
+or the lessons (a block that starts "BEAM MAP"), or from measurements.beam_map. measurements.beam_map is read first. A map is used only
+on the turn that sends it, and not at another spot size (0.1.191). On the Tundra (Microprobe HM, spot 4,
 13000x) the diameter moves about 0.04 of the field per 0.001 of intensity, so moves are small.
 
 In beam-centre, c2-centring, gun-tilt and gun-shift, the module works out every move from the map:
@@ -561,9 +562,11 @@ In beam-centre, c2-centring, gun-tilt and gun-shift, the module works out every 
   comes from measurements.intensity when TemControl sends it; otherwise the beam is taken to be above crossover
   (TemControl sets the map's intensity first). A move that changes the diameter the other way shows that the beam is
   below.
-- Beam shift: beam_shift_m (metres) = inverse matrix x the offset in px, in one move, at most 10 µm.
-- Nothing seen: intensity_set to the map's intensity for 0.3 of the field, once (intensity_set to any other value is
-  refused), then the operator. No intensity scan.
+- Beam shift: beam_shift_m (metres) = inverse matrix x the offset in px, at most 2 µm a move (TemControl's limit,
+  0.1.191); a longer shift is made in parts, each worked out again from the offset left.
+- Nothing seen: intensity_set to the map's intensity for 0.3 of the field, once (intensity_set to any other value
+  is refused). Still nothing: one intensity move, worked out from the map, to about 1.5 of the field, so that the edge
+  of a beam that lies off the picture shows (0.1.191); then the operator. No intensity scan.
 - Without a map: two measured diameters, as before, with a first trial step of 0.002.
 - One change a turn. Each turn "last_move_check" compares what the last worked-out move did with what was expected;
   more than 30 % off, the module says so and recomputes (a slope 30 % off is replaced by the measured one).
