@@ -53,6 +53,9 @@
 - lane: The cluster queue the cryoSPARC jobs run on.
 - sharing: Who has access to the destination project, and who can be added. For a new project, access is given after the last job has finished; for an existing project, at once. Access is only ever added.
 - notify: People and e-mail addresses who get an e-mail when the export is finished or has failed.
+- pick: Finds particles as round or elliptical blobs of the size you give, after the Junk Detector.
+- tune: Tries two or three particle sizes on part of the data and keeps the one giving the most particles in good 2D classes.
+- box: Side of the square cut around each particle, in pixels before cropping. Worked out from the largest diameter; you can change it.
 
 ## cryosparc
 - shared_with: A warning sign marks people who are not in the project's group.

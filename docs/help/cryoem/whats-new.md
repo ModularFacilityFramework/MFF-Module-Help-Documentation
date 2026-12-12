@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.156)
+- Export to cryoSPARC can now pick particles (Blob Picker) and extract them. The diameter is typed, taken from earlier processing of the sample, or tuned first on part of the micrographs.
+
 ## 12/12/2026 (version 0.1.154)
 - Training examples are sent even when nobody has opened the Classification view.
 

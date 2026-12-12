@@ -1,7 +1,7 @@
 ---
 title: Export to cryoSPARC
 audience: all
-updated: 11/12/2026
+updated: 12/12/2026
 ---
 
 One click makes a cryoSPARC project or workspace for a dataset, imports the movies and queues the processing.
@@ -17,7 +17,7 @@ One click makes a cryoSPARC project or workspace for a dataset, imports the movi
 3. **Gain reference**: check the choice (see [gain](cryoem/cryosparc_export#export-gain)).
 4. **Where**: a new project (choose its folder) or a new workspace in an existing project. Check the titles.
 5. **Import Movies**: check pixel size, total dose, voltage and Cs. Fill in any that are empty.
-6. **Processing**: leave the jobs ticked, or untick those you do not want.
+6. **Processing**: leave the jobs ticked, or untick those you do not want. To pick particles, tick **Blob Picker** and check the particle diameters (see [picking](cryoem/cryosparc_export#export-jobs)).
 7. **Destination and sharing**: see which project the export goes to (an existing project, or the new one with its folder), who it is shared with, and add people with the sharing panel (it is the same panel used elsewhere in MFF). Only people who have a cryoSPARC user can be added. Choose **Full** or **Read-only** (read-only only where cryoSPARC can do it).
 8. **E-mail when it ends**: add people (and, if you like, any e-mail address) who are to get an e-mail when the export is finished or has failed. You always get it yourself.
 9. Press **Export to cryoSPARC** at the bottom. If it is off, the reasons are listed under it.
@@ -43,6 +43,21 @@ Import Movies, Patch Motion Correction, Patch CTF Estimation, Curate Exposures, 
 - **CTF fit resolution cut-off**: micrographs with a worse (larger) value are left out. If you leave it empty, 7 Å is used.
 - The number of GPUs per job follows your cluster limit, at most 4.
 - **Queue the jobs at once** is ticked. Untick it to have the jobs built but not started.
+
+### Particle picking and extraction {#export-picking}
+- **Blob Picker** runs after the Junk Detector, on the denoised micrographs and with the junk mask when those jobs are ticked. It needs Curate Exposures.
+- Give the **smallest** and **largest diameter** of the particle in Å. Tick **Elliptical blob** for particles that are not round.
+- Where the sample was processed before, MFF fills the diameters in, says which job they came from, and ticks Blob Picker for you: from the newest finished Blob Picker job, or else around the diameter of a Template Picker job. It looks in the project chosen for this dataset, then in projects of earlier exports, then in projects that imported this dataset.
+- **Extract From Micrographs** cuts the particles from the motion- and CTF-corrected micrographs, not the denoised ones. **Box** and **Fourier crop** (both in pixels) are worked out from the largest diameter and the pixel size: the box is about 1.75 times the diameter, cropped to about 2.4 Å per pixel or a little finer. You can type other values (even numbers).
+
+### Tune the diameter first {#export-tune}
+Use this when you do not know the particle size.
+- Give two or three diameter windows (filled in: 60 to 100, 90 to 150 and 140 to 220 Å) and the number of micrographs to try them on (300).
+- For each window cryoSPARC picks, extracts and runs a 2D classification with 50 classes on those micrographs.
+- The window with the most particles in classes of 10 Å or better is then used on all micrographs, followed by the extraction. The box and crop follow that window.
+- The jobs must be queued. The finished e-mail and the sharing wait until the last job is done.
+- If no window gives a class of 10 Å or better, the export stops and says so. Look at the 2D classes in cryoSPARC, then export again with the diameter typed.
+- The history of exports shows the window chosen and its number of particles.
 
 ## Destination and sharing {#export-sharing}
 - **New project:** the list shows the people you choose. They are given access after the last job has finished, not when the project is made.
