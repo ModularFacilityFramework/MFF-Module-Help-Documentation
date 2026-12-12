@@ -141,7 +141,7 @@ Folders of the bank itself: `<root>/.uploads/` (chunks waiting, an hour at most)
 
 - `source.via`: `module` or `nucleo`.
 - `image.markedBy`: `source` (the source sent it) or `bank` (drawn from the label).
-- `review.status`: `unchecked`, `accepted` or `rejected`. It is set on the Training data page and is the only part of meta.json that changes.
+- `review.status`: `unchecked`, `accepted` or `rejected`. It is set on the Training data page. Only `review` changes after an example is written, and `labelledBy` and `autoLabel` when the example is corrected (see Corrections).
 - A later schema gets a new `schemaVersion`. Readers check it.
 
 ## Review and dataset versions (Training data page)
