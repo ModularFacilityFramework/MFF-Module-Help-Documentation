@@ -75,7 +75,13 @@ How a job starts:
 
 Good to know:
 - Every cryoSPARC answer shows only the projects shared with you in cryoSPARC: your project list, your jobs, workspaces and job details, and the projects an export can go into. A project that is not shared with you is answered as "not found, or not shared with you". Facility administrators and developers see all projects.
-- Only these job types can be run, only with their own settings, in a workspace you can write to. The AI never stops, clears, deletes or moves anything.
+- Only these job types can be run, only with their own settings, in a workspace you can write to.
+- When the AI carries on by itself, it clears and re-runs its own 2D jobs in that run to improve them. It never touches your other jobs, never deletes anything, and stops by itself:
+  - after two runs without a clear improvement;
+  - after five runs of one job;
+  - at a GPU time limit;
+  - on any error.
+- You can stop it at any moment: ask the AI to stop the run, or use Stop in the CryoEM module. Jobs already running are not killed.
 - At most 4 jobs started by the AI can be queued or running for you at once.
 - Only the person whose cryoSPARC account MFF signs in with can queue jobs; others can read.
 - **2D classes:** the AI cannot see the class pictures. Look at them in cryoSPARC (the AI gives the link) and tell it the class numbers to keep. The numbers start at 0; check that they match the class cards.

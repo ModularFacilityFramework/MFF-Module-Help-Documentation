@@ -31,6 +31,12 @@ A skill is a short set of instructions written by the facility for one kind of t
 ## Will it start a cryoSPARC job without asking? {#cryosparc-confirm}
 No. It first shows you a plan. Nothing is queued until you click "Yes, queue it" under that plan. If you asked it to carry on by itself, that one click also lets it queue the next steps of the run (Select 2D, a second 2D, the final selection).
 
+## How does the AI decide that a 2D run improved? {#2d-improved}
+It counts the share of particles in good classes and looks at how sharp the best classes are. A small change within the noise does not count.
+
+## Why does it run 2D on part of my particles first? {#2d-subset}
+With a very large dataset (more than 200,000 particles), it tunes the settings on a random 100,000 to save time. Then it runs once on all of them with the best settings.
+
 ## My extraction fails with "cufftAllocFailed". Will a Fourier crop fix it? {#cufft-alloc}
 Not for the extraction itself. The full box is processed first, so the crop only saves memory in later jobs (2D, refinement). For the extraction, use a smaller box (still about twice the particle size), run one job per GPU, or use a GPU with more memory. Ask the AI with /diagnose and it will look at your job.
 

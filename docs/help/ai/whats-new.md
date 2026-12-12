@@ -4,6 +4,14 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.193)
+- When you ask the AI to carry on by itself with 2D, it now tunes the 2D itself.
+  - It runs a 2D Classification, looks at the classes, then changes the settings and runs the same job again, as long as that clearly improves the result. Then it keeps the good classes.
+  - It does this twice: first to remove junk, then, on the particles it kept, to improve the good particles (tighter mask, recentring).
+  - Then it makes the final selection.
+- It writes every run, with the settings, the numbers and the reason for each change, into your chat.
+- The AI also knows each cryoSPARC job better: what it is for, what a good result looks like and what to change when it is not good.
+
 ## 12/12/2026 (version 0.1.192)
 - The AI can choose 2D classes itself, and carry on in cryoSPARC by itself after one click: Select 2D, a second 2D on the kept particles, and the final selection, with the reason for every class.
 

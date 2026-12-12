@@ -205,19 +205,6 @@ particle, ice, carbon, aggregate, noise or unclear, a clarity 0-3 and a short no
 Every class kept or dropped gets a reason (the model's view and the numbers), kept in ai_cryo_class_decisions and
 sent with Select 2D as `why` (cryoEM writes it into the job's description in cryoSPARC). The person's own choice wins.
 
-Carry on (one click): carry_on on cryosparc_export_plan, or on cryosparc_job_plan for a 2D Classification or a Select
-2D. The plan shown says that the AI will carry on by itself. After the person's click on "Yes, queue it", the start
-goes to cryoEM with carryOn and the recorded click, and cryoEM keeps a RUN. cryoEM wakes the AI as the person when a
-step ends (POST /ai/external/cryoem/run-events; stored once per run, step and status; 2xx once stored). The AI then:
-- export completed with an Extract job (picking on: pick_min_diameter_A and pick_max_diameter_A on the export plan)
-  -> a 2D Classification of 50 classes on its particles; without one, the run ends and the person is told the next steps;
-- 2D Classification completed -> judge -> Select 2D with the classes kept (none kept: stop);
-- Select 2D completed -> a second 2D Classification on the kept particles with the same number of classes;
-- that 2D completed -> judge -> the final Select 2D -> completed: the run is done (POST .../runs/:id/done).
-Any failed or killed job, a refused queue, or no class kept: the AI stops the run (POST .../runs/:id/stop; running
-jobs are never killed) and reports. Each step, with the reason for every class, is written into the chat the run was
-started from. An event the AI cannot handle yet (the model being changed) is tried again every 3 minutes, up to 10
-times. cryosparc_runs shows the person's runs; cryosparc_run_stop stops one when the person asks.
 Tables: ai_cryo_runs, ai_cryo_run_events, ai_cryo_class_decisions. The new tools are installed once with the
 cryoSPARC job tools, with the same switch, roles and audience.
 
@@ -227,6 +214,95 @@ Test routes (service "ai-test", from the server itself, as an administrator or d
 - POST /ai/test/cryo-run {asUser, runId}: the AI's side of a run (its row, events and class decisions).
 - A whole run: /ai/test/ask asking for an export or a 2D "and carry on by yourself", then /ai/test/ask with the same
   chatId and the question "Yes, queue it".
+
+### The AI's cryoSPARC runs: two 2D stages, each tuned by iteration (0.1.193)
+This is the user's design (12/12/2026). It replaces the fixed chain of 0.1.192 (2D, Select 2D, 2D, Select 2D). It needs cryoEM 0.1.167+
+(iterate, subset, run limits and iteration log).
+
+After the one click (carry_on, "Yes, queue it"), cryoEM keeps a RUN and wakes the AI when a step ends. The AI then works in two 2D stages:
+- Stage A (remove junk) starts from the export's Extract job, or from a 2D Classification the run began with.
+  - With more than 200,000 particles it first queues a random subset of 100,000 (job type subset).
+  - It tunes on the subset, then runs once on all the particles with the best settings.
+  - Starting settings: classes = particles / 1,500 (100 to 200), and a mask of 1.3 x the pick diameter when known.
+  - A faint particle class is kept in stage A, because it may be a rare view.
+- Stage B (improve the good particles) is a NEW 2D Classification on the particles kept by stage A's Select 2D.
+  - Starting settings: classes = particles / 2,000 (30 to 100), initial uncertainty factor 3, recentring on, and a mask of 1.15 x the
+    diameter.
+  - The normal class rule of 0.1.192 applies.
+
+Each iteration works like this:
+1. Judge the classes (the 0.1.192 judge; the vision model also says whether each class is centred).
+2. Measure: the share of particles in kept classes, the number of good classes, the best and median kept-class resolution, the junk share,
+   the faint share, the off-centre share, and the share of small classes.
+3. If the stage goes on, cryoEM clears the SAME job, applies the change and queues it again (POST /external/cryosparc/runs/:runId/steps/:n/iterate
+   {params, reason, stage}). Clearing only resets the job; nothing is deleted.
+
+A gain is significant when any one of these holds, and the good share has not dropped by more than 2 points:
+- the good share is up by at least 3 points;
+- the best class is better by at least 0.3 Å and 5 %;
+- (stage B only) the median good class is better by at least 0.5 Å.
+
+The changes are tried in order, each at most once a stage, starting from the best settings so far, and only when its symptom is seen.
+The parameter names are cryoEM's; cryoEM maps them to cryoSPARC's own.
+- Stage A:
+  - more classes (x 1.5) when more than 25 % of the particles are in junk classes;
+  - initial uncertainty 1 and alignment to 12 Å when the kept classes' resolutions spread widely (junk hiding in good classes);
+  - forced max over poses/shifts off, 40 online-EM iterations and a batch of 200 per class when the particle classes are faint or few;
+  - initial uncertainty 4 when there are fewer than 6 good classes.
+- Stage B:
+  - recentring on a binary mask when more than 15 % of the particle classes are off-centre;
+  - forced max off, 40 online-EM iterations and a batch of 200 when they are faint;
+  - fewer classes (x 0.7) when many classes are small;
+  - initial uncertainty 6 when there are few views;
+  - last, 3 final full iterations.
+
+A stage ends at whichever comes first:
+- 2 iterations in a row without a significant gain;
+- 5 iterations (cryoEM allows 8);
+- no change left to try;
+- 12 GPU hours of 2D in the run (cryoEM allows 24).
+
+If the last iteration is significantly worse than the best one, the job runs once more with the best settings. Then the AI queues Select 2D
+with the kept classes and their reasons. Stage B follows stage A, and the Select 2D after stage B is the final one: the run is done and
+reported.
+
+Safeguards:
+- The AI acts only on the jobs of its own run; cryoEM checks this too.
+- Iterate only after the step has ended and before anything uses the job.
+- Any failed or killed job, a 409 from cryoEM (for example limit_iterations, limit_gpu_time or stage_fixed), or no class kept stops the run
+  and is reported in the chat.
+- A 502 not_queued (cleared but not queued) is tried again after 3 minutes.
+- The person's Stop works at any moment: before every iteration the AI reads the run from cryoEM and queues nothing when it is no longer
+  running.
+
+Logging:
+- Every iteration (stage, iteration, job, settings, numbers, gain, decision, reason, GPU seconds) is stored in the new table
+  ai_cryo_iterations and written into the chat.
+- The tool cryosparc_runs shows a run's iterations.
+- POST /test/cryo-run also returns them.
+- Wake-up events are stored once per run, step, iteration and status.
+- New columns on ai_cryo_runs: plan (the stage state) and diameter_a (the pick diameter from the export plan).
+
+### Ready-made cryoSPARC skills update themselves (0.1.193)
+- At every start, an installed ready-made cryo-EM or cryoSPARC skill (tag cryoem) gets the module's newer text, and its reference files,
+  when nobody edited it. "Nobody edited it" means one of:
+  - it was added automatically;
+  - it is word for word a text the module shipped before, and its only version is the one a person added from the list.
+- An edited copy is never changed. Switched on or off stays as it was.
+- A cryo-EM skill that is not installed is not added by itself.
+- The new cryoSPARC job skills (cryosparc-job-*) are added at start-up when missing, as the instrument skills are. A deleted one is not
+  added back.
+
+### cryoSPARC job skills (0.1.193)
+There are 13 ready-made skills, one for each cryoSPARC job:
+- cryosparc-job-patch-motion, -patch-ctf, -curate-exposures, -denoiser, -junk-detector;
+- cryosparc-job-blob-picker, -inspect-picks, -extract, -2d-classification, -select-2d;
+- cryosparc-job-ab-initio, -hetero-refine, -nu-refine.
+
+Each skill gives the job's goal, its inputs and outputs, what a good result looks like, what to expect, what to change for a poor result
+(which parameter, in which direction), and the traps. They are written from the cryoSPARC guide and the cryoSPARC discussion forum; each
+lists its sources and says where the sources disagree. They are general: no site data.
+
 
 ## ABCFold job tools (ai 0.1.156)
 - Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
