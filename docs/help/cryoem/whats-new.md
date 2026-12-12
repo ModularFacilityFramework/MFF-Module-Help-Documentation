@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.164)
+- cryoSPARC export: the diameter tuning has been removed. Type the particle diameters, or let them be filled in from an earlier Blob Picker.
+
 ## 12/12/2026 (version 0.1.163)
 - cryoSPARC export: Continue and Close export are gone. To run again, press Export to cryoSPARC; your settings are kept.
 
