@@ -85,3 +85,5 @@ An export that ended early says in the history, and in its e-mail, at which step
 | Failed: followed by a job name | That job failed in cryoSPARC: look there. The project is not shared by itself |
 | Stopped at a step | Correct what the message says, then **Continue**: only what is missing is made. **Close export** if it cannot be corrected |
 | Stopped at a step: not known if done | cryoSPARC gave no clear answer. After a few minutes press **Continue**: MFF looks first and makes only what is missing |
+| Left unfinished | You closed it with **Close export**; what it had made stays in cryoSPARC |
+| Not shared | Read the reason, then use **Share now** |
