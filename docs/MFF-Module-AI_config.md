@@ -271,8 +271,34 @@ microscope, after its own checks.
   - c2-centre: before 9/15, after 12/15 (state mismatch 0/3 → 3/3), median 2.4 s either way.
   - beam-centre: 35/36 either way, median 2.2 s.
 
+- `values: model` (optional, ai 0.1.176; default `module`): the model gives each action's numbers itself, instead of a
+  gain on a measured offset. Needs `reply_form: schema`. The fields that go with it:
+  - `units:` `action=unit` pairs (for example `beam_shift=px, exposure=ms`). An action without a unit takes no
+    numbers (dx and dy are sent as 0).
+  - `xy_actions:` the actions that take two numbers, dx and dy. Every other action with a unit takes dx only (dy is 0).
+  - `action_limits:` `action=max` (meaning -max to max) or `action=min..max`, for example
+    `exposure=0.1..400, intensity_change=0.02`. px actions are also limited by `max_step_px`.
+  - `action_fields:` `action=Value1|Value2`, separated by `;`: the action's `field` and its allowed values (for
+    example `stigmator_change=Condenser|Objective|Diffraction`).
+  - `done_check:` `action count degrees`, for example `beam_shift 2 30`: "done" is refused until at least that many
+    moves of that action were applied, two of them in directions at least that many degrees apart (opposite moves
+    are on one line, so they count as 0 degrees).
+
+  How a turn is answered with `values: model`:
+  - The model must choose a real action every turn: `none` and `stop` are not offered. It ends only with `done`.
+  - The module checks every action against `action_limits`, `max_step_px`, `max_steps` and the field. An action outside
+    them is refused: the turn answers action `none` with `refused: {type, dx, dy, field?, reason}` and the reason in
+    `observation`. The model gets the refusal and its reason on the next turn.
+  - The agent's `text` (up to 3000 characters) goes to the model each turn as the instrument's readings and whether the
+    last action was applied or refused.
+  - A move the agent did not apply (`last_action.applied: false`) is given back: it does not count toward the steps or
+    `done_check`.
+  - The reply the agent gets has the same fields as for other live skills: `action {type, dx, dy, units, gain}`, plus
+    `field` for actions with `action_fields`. `gain` is always 1.
+
 A live skill is never listed, loaded or started in the chat. Ready-made live skills: `beam-centre`, `c2-centre` and
-`loop-locate` (from ai 0.1.152), group Live, Advanced level.
+`loop-locate` (from ai 0.1.152), and `trackball-calibration` (from ai 0.1.176, `values: model`, for TemControl: the AI
+finds the beam and calibrates the beam shift by itself), group Live, Advanced level.
 
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes

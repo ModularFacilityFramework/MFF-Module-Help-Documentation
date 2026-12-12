@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.176)
+- New ready-made live skill "trackball-calibration": for TemControl, the AI finds the beam on the Flucam picture by itself (opening the column valves, unblanking, exposure, intensity, spot size, magnification) and calibrates the trackball. Every limit is checked by the AI module, and an action outside them is refused with the reason.
+
 ## 12/12/2026 (version 0.1.175)
 - A training example sent with the wrong 'labelled by' can be corrected by sending it again.
 
