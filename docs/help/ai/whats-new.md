@@ -4,6 +4,9 @@ audience: all
 updated: 12/12/2026
 ---
 
+## 12/12/2026 (version 0.1.190)
+- TemControl's beam alignments use the beam map TemControl measures, so each move lands where it should, in one or two steps.
+
 ## 12/12/2026 (version 0.1.189)
 - TemControl's parallel illumination skill may take up to 60 steps.
 

@@ -549,6 +549,35 @@ The tem-control-reference's gun file: gun_tilt_change is used on the screen curr
 
 parallel-illumination (0.1.189): at most 60 actions (was 30), so a slow run does not fail.
 
+### TemControl's BEAM MAP (0.1.190)
+TemControl measures the beam at each step's settings and sends a BEAM MAP: crossover (absolute intensity), the slope
+of the diameter on each side of crossover (fraction of the field per 0.001 of intensity), the intensity for 0.3 of
+the field, and the beam-shift matrix (picture px for +100 nm in x and in y). The module reads it from the turn text
+or the lessons (a block that starts "BEAM MAP"), or from measurements.beam_map. On the Tundra (Microprobe HM, spot 4,
+13000x) the diameter moves about 0.04 of the field per 0.001 of intensity, so moves are small.
+
+In beam-centre, c2-centring, gun-tilt and gun-shift, the module works out every move from the map:
+- intensity_change = (target - diameter_fov) / the slope of the side the beam is on, ending above crossover. The side
+  comes from measurements.intensity when TemControl sends it; otherwise the beam is taken to be above crossover
+  (TemControl sets the map's intensity first). A move that changes the diameter the other way shows that the beam is
+  below.
+- Beam shift: beam_shift_m (metres) = inverse matrix x the offset in px, in one move, at most 10 µm.
+- Nothing seen: intensity_set to the map's intensity for 0.3 of the field, once (intensity_set to any other value is
+  refused), then the operator. No intensity scan.
+- Without a map: two measured diameters, as before, with a first trial step of 0.002.
+- One change a turn. Each turn "last_move_check" compares what the last worked-out move did with what was expected;
+  more than 30 % off, the module says so and recomputes (a slope 30 % off is replaced by the measured one).
+- The intensity limit in these four skills is now 0.05 a move (was 0.2). Without a map and nothing seen, intensity
+  goes to +-0.02, +-0.04, +-0.06, +-0.1, +-0.2 from where the search began, then the operator.
+- gun-tilt may take 120 actions (was 90): two passes over a wide aperture take about 70.
+
+beam-centre:
+- A beam larger than the field (diameter_fov above 1) or off the picture (offset_fov beyond 0.5) is centred with
+  beam shift first, then sized.
+- Done: diameter 0.3 (+-0.05) of the field, centre within 0.02 of the field, on a stable measurement (TemControl's
+  stable). TemControl's offset_fov and diameter_fov place a beam that is off the picture.
+- camera_max is no longer shown in these four skills: the camera saturates on any small beam.
+
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
   one picture and keeps no session (see "One-picture locate" below).
