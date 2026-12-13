@@ -4,6 +4,11 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.59)
+- MFF manages Linux accounts on every machine; the Allow and Stop buttons are gone.
+- Machines of the job system are listed first, as **GPU nodes** and **Other compute nodes**, with their partitions.
+- Where Fleet has no reading it shows nothing, or why, instead of "not available".
+
 ## 13/12/2026 (version 0.1.57)
 - Fleet finds graphics cards by itself and shows each GPU's driver, CUDA version, use, memory, temperature and programs.
 - The tick **Has an NVIDIA GPU** is gone from Settings.

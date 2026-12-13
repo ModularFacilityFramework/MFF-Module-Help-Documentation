@@ -3,7 +3,7 @@
 
 ## summary
 - status: OK, WARNING, CRITICAL, DOWN, UNKNOWN or SHUT DOWN. A machine takes the colour of its worst check.
-- group: The kind of machine: server, GPU node, storage, workstation, switch or other.
+- group: The section: GPU nodes and Other compute nodes come from SLURM, the rest from Settings. Compute nodes also show their partitions.
 - reason: Why the light is not OK.
 - cpu: How busy the processors are. Above 100% means more work is waiting than there are processor threads.
 - memory: Share of the working memory in use.
@@ -35,7 +35,7 @@
 - nickname: A friendlier name, shown with the machine's real name.
 - address: The network address or name Fleet uses to reach the machine.
 - os: What the machine is. Fleet only logs in to Linux machines.
-- group: The section the machine is listed under on the Summary.
+- group: The section the machine is listed under. For a compute node SLURM decides, whatever is chosen here.
 - network: Which of the facility's networks the machine is on.
 - expectedHostname: The name the machine should report. Leave empty if it is the same as the name.
 - muninAddress: Only if the usage monitoring answers at another address than the machine.

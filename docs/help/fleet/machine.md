@@ -14,9 +14,9 @@ At the top: the name, the light with its reason, the address, how long the machi
 Click a section title to fold it away or open it again.
 
 ## The action buttons {#actions}
-Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet and Linux account changes also need write access to Settings.
+Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.
 
-**Update**, **Reboot** and **Install NVIDIA driver** ask you to confirm: check that nobody is relying on the machine, read its notes, press the button, type the machine's name for a restart, then press **Run it**. **Join fleet**, **Update Fleet on this machine** and the Linux account buttons act as soon as you press them. The output appears on the tab while it runs. You can leave the page and come back.
+**Update**, **Reboot** and **Install NVIDIA driver** ask you to confirm: check that nobody is relying on the machine, read its notes, press the button, type the machine's name for a restart, then press **Run it**. **Join fleet** and **Update Fleet on this machine** act as soon as you press them. The output appears on the tab while it runs. You can leave the page and come back.
 
 - **Update**: installs the waiting updates without asking questions. It may remove packages. After a kernel or driver update, programs using the graphics card may stop until a restart.
 - **Reboot**: restarts the machine. Everything running on it stops at once (with Drain first, jobs of the job system are waited for).
@@ -39,7 +39,7 @@ For compute servers of the job system, if **Drain first** is ticked for the mach
 Nothing is run if the job system cannot drain the server; the reason is shown.
 
 ## Join fleet {#join-fleet}
-**Join fleet** is needed once for a machine: a new one, or one that was reinstalled. The button appears only where Fleet's software is not there. Press it and it starts: there is nothing to fill in. It installs the software and sets up the usage graphs. It changes no Linux account. You need access to both the machine tabs and Settings.
+**Join fleet** is needed once for a machine: a new one, or one that was reinstalled. The button appears only where Fleet's software is not there. Press it and it starts: there is nothing to fill in. It installs the software and sets up the usage graphs. You need access to both the machine tabs and Settings.
 
 The machine needs:
 - Debian or Ubuntu, switched on, with remote login (SSH) running;
@@ -54,12 +54,8 @@ The first time, Fleet records the machine's security key. If that key later chan
 After that you never need to join again. When the software on a machine is out of date or incomplete, Fleet updates it by itself, usually within an hour and always before an update or driver installation. It waits while other software is being installed there. **Update Fleet on this machine** appears meanwhile: press it only if you do not want to wait, or to try again after a failure.
 
 ## Linux account changes {#account-changes}
-MFF can make and manage Linux accounts on a machine, from the **Resources** page. Nothing is changed unless two switches are on; both are off to start with:
-1. on the machine: press **Allow MFF to change Linux accounts here** on its tab (you need access to the machine tabs and Settings);
-2. on the Resources page: **May MFF change it** for that machine.
-
-Try it on a spare test machine first, and keep an administrator session open on it while you try.
+MFF makes and manages Linux accounts on every machine in Fleet, from the **Resources** page. There is nothing to switch on in Fleet.
 
 MFF can then make an account, switch it off and on again, set the password of an outside person (the same as in MFF) and, where the machine's **Sign-in rule** is **enforce**, refuse sign-in to people who are not allowed on it. It never deletes an account or its files, never gives administrator rights and leaves administrators' accounts alone.
 
-**Stop MFF changing Linux accounts here** stops further changes; it does not undo those already made. To let refused people in again, first set the sign-in rule back to **only report** and make the changes listed on the Resources page, then press it.
+To let refused people in again, set the sign-in rule back to **only report** and make the changes listed on the Resources page.
