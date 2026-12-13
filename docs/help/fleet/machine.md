@@ -30,7 +30,7 @@ If the buttons are greyed out, the reason is written under them.
 ## Drain first {#drain}
 For compute servers of the job system, if **Drain first** is ticked for the machine in Settings. Before an update, restart or driver installation Fleet asks the job system to stop giving the server new jobs, and runs it only when the jobs already there have ended. That can take days; the run shows as **Waiting** and you can leave the page. Programs started outside the job system are not waited for. Afterwards the server takes jobs again.
 - **Cancel the wait**: nothing is run and the server takes jobs again.
-- **Return to the job system**: shown when Fleet left the server out of service, for example after a failed run or a driver that needs a restart. Check the machine first.
+- **Return to the job system**: shown when Fleet left the server out of service, for example after a run that failed or did not end well. Check the machine first.
 
 Nothing is run if the job system cannot drain the server; the reason is shown.
 
