@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 12/12/2026
+updated: 13/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
@@ -47,14 +47,14 @@ Yes. If the dataset already has a cryoSPARC project, the window offers to add a 
 A cryoSPARC manager presses **Remove disc** beside the warning on the cryoSPARC tab. See "A disc that is not coming back" on the [cryoSPARC page](cryoem/cryosparc#remove-disc).
 
 ## Can the AI chat start an export? {#ai-export}
-Where the AI chat is installed it can prepare one for you. It shows what it will do and starts only after you confirm. Such an export is marked "Started from AI chat".
+Where the AI chat is installed it can export a dataset for you. Ask it to, and it checks the export and queues it at once, without asking you to confirm. Such an export is marked "Started from AI chat".
 
 ## Can the AI chat run cryoSPARC jobs? {#ai-jobs}
-Where the AI chat is installed it can queue one cryoSPARC job at a time for you, in a workspace that already exists. It can queue these: Blob Picker, Extract From Micrographs, 2D Classification, Select 2D Classes, Ab-Initio Reconstruction, Non-Uniform Refinement (O symmetry), Global CTF Refinement, Local CTF Refinement and Local Resolution. It first shows you what it will queue. Nothing is made until you answer "Yes, queue it", within 15 minutes.
+Where the AI chat is installed it can queue one cryoSPARC job at a time for you, in a workspace that already exists. It can queue these: Blob Picker, Extract From Micrographs, 2D Classification, Select 2D Classes, Ab-Initio Reconstruction, Non-Uniform Refinement (O symmetry), Global CTF Refinement, Local CTF Refinement and Local Resolution. Tell it to run a job and it checks it and queues it at once, without asking you to confirm. If the job cannot be queued, the chat says why.
 - Its inputs must be completed jobs of the same workspace. Only a few settings can be chosen; the rest are cryoSPARC's own.
 - You can have at most 4 jobs from the AI chat queued or running at a time.
 - For Select 2D Classes you name the classes to keep. cryoSPARC counts them from 0. Check in cryoSPARC that the right classes were selected.
-- The AI chat never deletes, moves or copies anything, and never stops a cryoSPARC job. It clears only a 2D Classification it made in your AI run (see below). An export it prepares is shared only with people named in the plan you confirm; if none are named, it shares with nobody new. If a job could not be queued, you are told, and a job that was already made stays in the workspace, not queued.
+- The AI chat never deletes, moves or copies anything, and never stops a cryoSPARC job. It clears only a 2D Classification it made in your AI run (see below). An export from the AI chat shares with nobody new unless you ask it to. If a job could not be queued, you are told, and a job that was already made stays in the workspace, not queued.
 - At present only the person whose cryoSPARC account MFF itself uses can queue jobs this way. Others are told so.
 - The chat can also read a job's results: its state, numbers of particles, resolution, FSC and B-factor, where cryoSPARC has them.
 

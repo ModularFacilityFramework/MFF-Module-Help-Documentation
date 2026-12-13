@@ -1,13 +1,13 @@
 ---
 title: Raw data
 audience: all
-updated: 12/12/2026
+updated: 13/12/2026
 ---
 
 A record of the datasets on the facility's discs. MFF shows file names, sizes and dates; it does not change your data.
 
 ## AI runs {#ai-runs}
-The AI chat can export a dataset to cryoSPARC for you and carry on by itself. You confirm once in the chat. It then waits for the jobs, looks at the 2D classes, chooses which to keep, and queues Select 2D and further 2D Classification. It queues nothing else without asking.
+The AI chat can export a dataset to cryoSPARC for you and carry on by itself. You ask once in the chat. It then waits for the jobs, looks at the 2D classes, chooses which to keep, and queues Select 2D and further 2D Classification. It queues nothing else without asking.
 
 **AI runs**, at the top of the Raw data tab, lists your runs: when each started, the dataset, the cryoSPARC project and workspace, its state (**AI is carrying on**, **Stopped** or **Finished**) and how many jobs it queued. Open a run to see each step, its state, the classes kept and why. Class numbers are counted from 0.
 

@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 12/12/2026
+updated: 13/12/2026
 ---
+
+## 13/12/2026 (version 0.1.171)
+- The AI chat no longer asks you to answer "Yes, queue it": ask it to run a job or an export and it queues it at once.
 
 ## 12/12/2026 (version 0.1.167)
 - In an AI run the AI now tunes 2D Classification in iterations, within fixed limits. Each iteration is listed on the Raw data tab.
