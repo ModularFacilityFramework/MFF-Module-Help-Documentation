@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 09/12/2026
+updated: 13/12/2026
 ---
 
 Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
@@ -36,7 +36,7 @@ Press **Save settings**. These settings are yours alone.
 Only developers and administrators see this section. **Feature set tag** is part of the name of every feature set. Change it whenever the genetic databases or the AlphaPulldown software are updated, so features built the old and the new way are kept apart. Press **Save library settings**.
 
 ## Precompute service (staff) {#for-staff-service}
-Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.
+Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The memory per protein is used for proteins under 1,000 residues; a job with longer proteins asks for more (see [Memory by length](alphapulldown/library#precompute)). The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.
 
 ## AlphaFold 2 parameters (administrators) {#af2-weights}
 Only developers and administrators see this. **AlphaFold 2 parameters folder** is the folder that holds `params/`, used by screens run with AlphaFold-Multimer. A path ending in `/params` is accepted and shortened. Press **Save the AlphaFold 2 folder**.

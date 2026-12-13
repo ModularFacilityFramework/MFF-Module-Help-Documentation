@@ -1,8 +1,14 @@
 ---
 title: What's new
 audience: all
-updated: 11/12/2026
+updated: 13/12/2026
 ---
+
+## 13/12/2026 (version 0.1.124)
+- Library, precompute: a protein whose search fails is tried once more by itself, in a job of its own, while its batch carries on. After running out of memory, the second try asks for twice the memory. A protein that ran over its time limit is not tried again.
+- **Failed proteins** now shows each protein's length, **tried twice** when the second try failed too, and why it failed, with the memory asked for and the most used.
+- Jobs with long proteins ask for more memory: at least 160 GB from 1,000 residues, 256 GB from 2,000 and 384 GB from 3,000.
+- A preempted batch that was never sent again is now sent again too, unless its proteins are already in a later batch.
 
 ## 11/12/2026 (version 0.1.121)
 - Library, precompute: the run page now says a preempted batch is sent again by itself; only a batch sent by hand waits for **Resume**.

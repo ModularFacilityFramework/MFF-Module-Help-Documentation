@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 11/12/2026
+updated: 13/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -104,7 +104,7 @@ Before you start you see how many proteins there are, how many are already done,
 
 This is a facility service for everyone. The work runs as cluster jobs under the facility's service account, with settings chosen by the facility. The log records who started, stopped or resumed it, and anyone with this right can stop or resume any run. You can leave the page.
 
-**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, Slurm can stop (**preempt**) a precompute job. The job has then ended at once. While the run is going, the module sends its batch again as a new Slurm job by itself; the same happens when a job is lost because its computer (node) failed. What the batch had finished is kept, and the protein it was searching starts again from the beginning. The log says **sent again**, with the old job id. A job somebody sent by hand is not sent again by the module when it is preempted: its batch waits for **Resume**. Nothing half-written is kept.
+**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, Slurm can stop (**preempt**) a precompute job. The job has then ended at once. While the run is going, the module sends its batch again as a new Slurm job by itself; the same happens when a job is lost because its computer (node) failed. What the batch had finished is kept, and the protein it was searching starts again from the beginning. The log says **sent again**, with the old job id. This also covers a batch that was preempted earlier and never sent again, as long as its proteins are not already in a later batch. A job somebody sent by hand is not sent again by the module when it is preempted: its batch waits for **Resume**. Nothing half-written is kept.
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
@@ -121,7 +121,9 @@ A finished feature file is never deleted, so a protein's searches are not comput
 
 **Software set-up.** A job that cannot set up its software environment looks again 3 times. If it still fails, the run page shows **Stopped before searching:** with the reason.
 
-**Only preempted jobs, and jobs lost with their computer, are sent again by themselves.** A job that failed, was cancelled, ran out of memory or ran out of time is not sent again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended.
+**A failed protein is tried once more.** When a protein's search fails, it is tried again by itself, in a job of its own, while its batch carries on with the other proteins. If it ran out of memory, the second try asks for twice the memory (at least 160 GB, at most 600 GB). A protein that ran over its time limit is not tried again. Preempted jobs, and jobs lost with their computer, are sent again by themselves (see above). A cancelled job is not sent again by itself, and a stopped or failed run does not restart by itself. Press **Resume** when the run's jobs have all ended: it searches the proteins that are still failed.
+
+**Memory by length.** The memory per protein set in Setup is used for proteins under 1,000 residues. A job whose longest protein has 1,000 residues or more asks for at least 160 GB, from 2,000 residues at least 256 GB, and from 3,000 residues at least 384 GB. Proteins with very many relatives can need a lot of memory even when they are short.
 
 One protein failing does not fail the rest: the other proteins of the same job are searched as usual, and the job ends as completed.
 
@@ -142,6 +144,6 @@ The run window lists **Slurm jobs of the N batches still open**: one row per bat
 Jobs of the run that Slurm has but that are not tied to a batch yet are listed under the table. A job ties itself to a batch when it starts its first protein. If Slurm's queue cannot be read, the page still follows each batch in the job its own files name. Staff see every job; everyone else sees only the jobs their own account can see.
 
 ### Failed proteins {#failed}
-A protein whose search failed, or whose job ran out of memory, is listed under **Failed proteins** with the reason (the last lines of its error). A protein whose job was preempted or lost its computer is not listed here: it is shown as left and searched again. A search that failed, was cancelled, ran out of memory or ran out of time is not tried again by itself. When the run's jobs have all ended, press **Resume** (missing and failed only) to search them again.
+A protein whose search failed, or whose job ran out of memory, is listed under **Failed proteins** with its length and why it failed: **Out of memory: …** or **Failed: exit N, …**, with the memory the job asked for, the most it used, and how the search program ended. **exit 137** means the program was killed, usually for lack of memory. **tried twice** means the second try failed too. Staff and the run's owner also see the computer it ran on. A protein whose job was preempted or lost its computer is not listed here: it is shown as left and searched again.
 
-A protein that ran out of memory is searched again with the same memory as before: first ask an administrator to raise the memory in Setup. If a protein keeps failing, tell staff and give them the reason shown.
+A failed protein is tried once more by itself (see [Precompute features](#precompute)); a protein that ran over its time limit is not. While a second try is going on, the run page says how many proteins are being tried once more, and they are not counted as failed. When the run's jobs have all ended, press **Resume** (missing and failed only) to search the ones that are still failed. If a protein keeps failing, tell staff and give them the reason shown.
