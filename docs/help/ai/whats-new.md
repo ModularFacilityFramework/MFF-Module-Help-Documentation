@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.210)
+- **Clearer cryoEM training pictures.** The 2D-class and CTF pictures that cryoEM sent before its version 0.1.174 were drawn too bright in the middle. The AI's training bank now draws them again from the original images, with the same green or red frame. Nothing else in the examples changes.
+
 ## 13/12/2026 (version 0.1.209)
 - **Better 2D class selection.** The AI now drops blurred, off-centre, oversized and two-particle classes, as an experienced person would. It no longer selects from a 2D that is not good enough: it runs the 2D again with changed settings, and it stops, with a report in the chat, when nothing improves.
 

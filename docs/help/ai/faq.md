@@ -32,7 +32,7 @@ A skill is a short set of instructions written by the facility for one kind of t
 Only when you tell it to. When your message asks it to run, export or work on something, it queues it at once, with no click, and tells you what it queued. A question never starts a job. If you asked it to carry on by itself, it also queues the next steps of the run (the 2D tuned in two stages, each with its Select 2D). You can stop a run at any moment: ask the AI to stop the run, or use Stop under AI runs on CryoEM's Raw data tab.
 
 ## How does the AI decide that a 2D run improved? {#2d-improved}
-It counts the share of particles in good classes and looks at how sharp the best classes are. A small change within the noise does not count.
+It first checks that the 2D is good enough to select from. A try that is good enough always beats one that is not. Between two tries that are not good enough, it counts a gain when clearly fewer classes are kept on a first clean-up, more classes show a clear, centred particle, or the best classes get sharper. A small change within the noise does not count.
 
 ## Why does it run 2D on part of my particles first? {#2d-subset}
 With a very large dataset (more than 200,000 particles), it tunes the settings on a random 100,000 to save time. Then it runs once on all of them with the best settings.

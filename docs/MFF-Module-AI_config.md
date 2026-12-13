@@ -201,7 +201,7 @@ The user decided (12/12/2026) that the AI may choose 2D classes itself; the old 
 
 Judging 2D classes (tool cryosparc_2d_classes, reads only): the classes of a completed 2D Classification come from
 cryoEM (GET /external/cryosparc/projects/:p/jobs/:j/classes: number from 0, particles, resolutionA, png).
-- **Class judge (0.1.209, cryoRuns.judge/decide).**
+- **Class judge (0.1.209, cryoRuns.judge/decide).** Works best with cryoEM 0.1.174 or later (unclipped class pictures and the class ESS); with an older cryoEM it uses what it gets (47 of 50 expert decisions on P93 J171 without the class ESS).
   - One vision request per class picture, 4 at a time. Before this, ten per request copied one verdict across ten classes.
   - Picture measures (imageStats, on the picture at 100 px): the main density's area as a share of the inside circle; the second density's area over the first; the centre's offset from the middle (share of the box); inner detail (mid-frequency over density contrast); contrast. Each is compared with the job's own median, and only when there are 8 or more pictures.
   - Drop rules:
@@ -245,9 +245,8 @@ After the person's instruction (carry_on), cryoEM keeps a RUN and wakes the AI w
     diameter.
 
 Each iteration works like this:
-1. Judge the classes (the 0.1.192 judge; the vision model also says whether each class is centred).
-2. Measure: the share of particles in kept classes, the number of good classes, the best and median kept-class resolution, the junk share,
-   the faint share, the off-centre share, and the share of small classes.
+1. Judge the classes (the 0.1.209 judge: one picture per vision request, picture measures against the job's own classes, class ESS).
+2. Measure: the share of particles in kept classes, the share of classes kept, the number of good classes, the number and share of clear centred classes, the best and median kept-class resolution, the junk share, the off-centre share and the share of small classes; then check adequacy (below).
 3. If the stage goes on, cryoEM clears the SAME job, applies the change and queues it again (POST /external/cryosparc/runs/:runId/steps/:n/iterate
    {params, reason, stage}). Clearing only resets the job; nothing is deleted.
 

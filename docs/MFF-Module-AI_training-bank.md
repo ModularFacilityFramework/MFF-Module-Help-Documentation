@@ -151,9 +151,24 @@ Folders of the bank itself: `<root>/.uploads/` (chunks waiting, an hour at most)
 ```
 
 - `source.via`: `module` or `nucleo`.
-- `image.markedBy`: `source` (the source sent it) or `bank` (drawn from the label).
+- `image.markedBy`: `source` (the source sent it) or `bank` (drawn by the bank: from the label, or framed, see below).
+- `image.remarked` (0.1.210, only on pictures the bank drew instead of the source's): `{by: "bank", recipe: "cryoEM 0.1.174", was: "clipped picture from the source" | "none sent", date}`.
 - `review.status`: `unchecked`, `accepted` or `rejected`. It is set on the Training data page. Only `review` changes after an example is written, and `labelledBy` and `autoLabel` when the example is corrected (see Corrections).
 - A later schema gets a new `schemaVersion`. Readers check it.
+
+## cryoEM pictures from before cryoEM 0.1.174
+- Before cryoEM 0.1.174, cryoEM drew its marked pictures clipped at mean ± 3 SD, so the inside of a particle was pure white. The raw images (32-bit TIFF) were always correct.
+- From AI 0.1.210 the bank draws the marked picture itself for every `cryoem` example whose `source.version` is below 0.1.174, or has no version. It uses cryoEM 0.1.174's recipe, to the pixel:
+  - grey = the raw stretched between its 0.5 and 99.5 percentiles, taken over the finite pixels with linear interpolation (min and max when 99.5 is not above 0.5);
+  - non-finite pixels are black;
+  - doubled (nearest neighbour) when the picture is 160 px wide or less;
+  - a frame of 6 px per scale step outside the picture: green (22, 163, 74) for `selected`, `accepted` or `kept`, red (220, 38, 38) for `rejected`;
+  - JPEG quality 90, no chroma subsampling.
+- At intake, such an example's own marked picture is not used.
+- At start-up (after 2 minutes, at low CPU priority) the bank draws the pictures of the examples already stored, once. Examples already drawn are skipped (`image.remarked`).
+- Only marked.jpg and meta.json change; the label, the raw image, the review and the index row are kept. Both files are replaced by rename, so frozen dataset versions (hard links) keep the pictures they were made with.
+- The count goes to the log ("training bank: cryoEM pictures redrawn N, already redrawn N, skipped N, failed N, of N from before cryoEM 0.1.174") and into the setting `trainingBank.remarkCryoem0174`: {examples, redrawn, already, skipped, failed, seconds, at, redrawnInAll}.
+- An example whose label is not one of the four names is skipped, and one whose raw cannot be read counts as failed; neither stops the pass.
 
 ## Review and dataset versions (Training data page)
 
