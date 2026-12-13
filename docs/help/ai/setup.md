@@ -76,7 +76,7 @@ Every column sorts up or down with its two buttons. The search, the filters, the
 
 - A tool that works with MFF data always works with the asking person's own rights.
 - Below: the MFF documents the AI can read, and who may read each.
-- The cryoSPARC job tools (job types, plan, start, results) need the CryoEM module 0.1.100 or later. The start tool queues jobs only after the person's click.
+- The cryoSPARC job tools (job types, plan, start, results) need the CryoEM module 0.1.171 or later. A job or export is queued only when the person's own message in the chat asks for it.
 - **Cryo-EM: which microscope** and **Cryo-EM: which camera** read the data's own records through the CryoEM module (0.1.103 or later). They match them against the facility's microscopes, set in the CryoEM module's MICROSCOPES setting.
 - **Cryo-EM search** searches and reads the cryoSPARC forum, the cryoSPARC guide, cryoEM 101 and the RELION docs. The search words leave the facility, as for web search.
 - **cryoSPARC: job details and event log** needs the CryoEM module 0.1.104 or later.
