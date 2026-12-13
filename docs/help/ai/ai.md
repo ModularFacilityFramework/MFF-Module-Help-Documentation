@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 12/12/2026
+updated: 13/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -19,7 +19,7 @@ On the left is the list of your chats; on the right is the open chat, with the q
 If the facility has switched it on, press **🎤 Speak** and say your question. The text is written into the box, so you can check it before you send it.
 
 ### When the AI asks you something {#choices}
-Sometimes the AI needs a choice from you, for example which dataset to use or whether to go ahead. Its question ends the answer, with clickable answers under it. Click one, or type your own answer in the box.
+The AI asks only what it cannot find out itself, for example which of several datasets with similar names you mean, or a value no record holds. It never asks you to confirm, and never asks which job you meant when it can look it up. Its question ends the answer, with clickable answers under it. Click one, or type your own answer in the box.
 
 ### Think first {#think-first}
 Tick **Think first** for hard questions. The AI is slower but more careful. Its thinking is shown apart from the answer: click it to read it.
@@ -64,12 +64,14 @@ The AI can work in cryoSPARC for you, always with your own rights. Ask in your o
 - **Is it published?:** `/literature` (PDB, EMDB and papers, with the date of the search).
 
 How a job starts:
-1. The AI prepares **one job** as a plan. Nothing is made yet.
-2. It shows you the plan and asks **Queue this in cryoSPARC?**
-3. Only your click on **Yes, queue it**, as your next message and within 15 minutes, starts that plan, once. The CryoEM module checks your click again before it queues the job.
-4. The next job needs the previous one to be finished: come back and ask, or ask the AI to check (unless you asked it to carry on by itself: then it goes on alone and tells you each step in the chat).
+1. Tell the AI what to run, in your own words: for example "run a 2D classification on J170 in P93 W4", or "work on the 2D classes to get the best particle stack". It queues the job straight away. There is no plan to confirm and no click.
+2. Before anything is queued, the CryoEM module checks that your own message in this chat asked for it, in the last 15 minutes, and that the job is allowed for you.
+3. The AI then tells you what it queued: the job number, the lane and the settings. If the CryoEM module refuses, the AI tells you why.
+4. The next job needs the previous one to be finished: ask again when it is, or ask the AI to check. If you asked it to carry on by itself, it goes on alone and tells you each step in the chat.
 
-**The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It shows you the plan; once you click "Yes, queue it", it goes on without asking again: the AI tunes the 2D by itself. It first removes junk, re-running the same 2D job with changed settings while that clearly improves the result, then keeps the good classes (Select 2D). It then does the same on the kept particles to improve the good particles, and makes the final selection. It writes each step, with its reasons, into your chat. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
+It only queues what you ask for. A question ("how good is J12?") never starts a job: the AI names the next job in one sentence, and you can say "run it".
+
+**The AI can carry on by itself in cryoSPARC.** Ask it to export a dataset or run 2D classes "and carry on by yourself". It queues the first step at once and then goes on without asking: the AI tunes the 2D by itself. It first removes junk, re-running the same 2D job with changed settings while that clearly improves the result, then keeps the good classes (Select 2D). It then does the same on the kept particles to improve the good particles, and makes the final selection. It writes each step, with its reasons, into your chat. If a job fails, or no class is good enough, it stops and tells you. To stop it yourself, say "stop the run" in that chat; jobs already running in cryoSPARC carry on. Your own choice of classes always wins: tell the AI which classes to keep.
 
 **Which 2D classes should I keep?** Ask the AI, naming the 2D job. It looks at every class and tells you which to keep and why. It queues nothing unless you ask.
 
@@ -100,6 +102,7 @@ The AI does this before writing materials and methods, pipelines or anything tha
 Ask about your own cryoSPARC jobs or a processing problem, in your own words. The commands below are optional shortcuts that do the same:
 - **Where is a project and what was done in it:** just ask in your own words, for example "Where is P12 and what was done in W3?". No command is needed. `/workspace P12 W3` is an optional shortcut that does the same. The AI reads the whole workspace at once and tells you: who owns the project and who can see it, its folder, the raw data datasets it came from (with the number of movies and grid squares), what was done (exposures, picked particles, particles kept), the best map with its resolution, any orientation problem, and which jobs still have their files on disk. It also names the MFF project the cryoSPARC project belongs to (number and title), the project's MFF owner (and whether the facility set it by hand or it is only proposed), and whether the facility has checked the classification. If the MFF project is not one of yours, the answer says so without its number or title. A job whose files are gone keeps its numbers, but it cannot be used as an input until it is run again. On a big workspace this can take up to about 2 minutes. You see only projects shared with you in cryoSPARC (see [cryoSPARC from the chat](#cryosparc)).
 - **Why a job failed:** ask, for example "Why did J84 in P67 fail?", or use `/diagnose P67 J84`. The AI reads the job's error, event log and settings, checks the dataset's facts, searches the cryoSPARC forum for the same error, and says why it failed and what to do.
+- **Failed movies or micrographs:** name the job, for example "P95 J165 has some failed movies, why?". The AI diagnoses it at once. If the job you named is not the one with the micrographs (for example a Select 2D job), it says so in one line, finds the CTF job in that project with failed micrographs, and diagnoses that one: the cause, the evidence with its numbers, and what to do.
 - **Processing settings** (`/params`): box size, Fourier crop, particle diameter, picking, number of classes, symmetry and masks, worked out from your data's real pixel size and shown with the arithmetic.
 - **Is my result good?** (`/assess`): whether a result is good (2D classes, FSC and resolution, B-factor, orientation, CTF fit, ice, motion), and the next job to run.
 - Without a job number, you still get an answer first, from the cryoSPARC forum, the cryoSPARC guide and cryoEM 101. The AI then offers to check your job.

@@ -29,7 +29,7 @@ It cites only what a database or literature search returned in that answer, neve
 A skill is a short set of instructions written by the facility for one kind of task, for example the standard cryoSPARC pre-processing. When your question asks for one of those tasks, the AI follows that skill, in the facility's way of working, and the answer says which skill it used. Other questions get a direct answer without a skill. To be sure a skill is used, start it with its shortcut, for example `/cryosparc` and your dataset name.
 
 ## Will it start a cryoSPARC job without asking? {#cryosparc-confirm}
-No. It first shows you a plan. Nothing is queued until you click "Yes, queue it" under that plan. If you asked it to carry on by itself, that one click also lets it queue the next steps of the run (the 2D tuned in two stages, each with its Select 2D).
+Only when you tell it to. When your message asks it to run, export or work on something, it queues it at once, with no click, and tells you what it queued. A question never starts a job. If you asked it to carry on by itself, it also queues the next steps of the run (the 2D tuned in two stages, each with its Select 2D). You can stop a run at any moment: ask the AI to stop the run, or use Stop under AI runs on CryoEM's Raw data tab.
 
 ## How does the AI decide that a 2D run improved? {#2d-improved}
 It counts the share of particles in good classes and looks at how sharp the best classes are. A small change within the noise does not count.

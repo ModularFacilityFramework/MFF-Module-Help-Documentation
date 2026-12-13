@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.206)
+- **The AI does what you tell it.** Ask it to run a cryoSPARC job, an export or a chain and it queues it straight away, with no "Yes, queue it" click, then tells you what it queued. It no longer ends an answer by asking you something it can look up, or by offering to do more. Ask why movies failed in a job that is not a CTF job, and it finds the CTF job that lost them and explains that one.
+
 ## 13/12/2026 (version 0.1.197)
 - The AI can find out why micrographs fail CTF estimation in cryoSPARC (the 'PSA_trim normalization' error): ask it about the CTF job. It says the cause, the evidence and what to do, and can check a motion correction job before CTF for micrographs that will fail. It only reads.
 
