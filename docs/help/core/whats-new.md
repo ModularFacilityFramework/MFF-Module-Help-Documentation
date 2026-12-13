@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 13/12/2026
 ---
+
+## 13/12/2026 (version 0.1.354)
+<!-- staff -->
+- The **May MFF change it** setting on Resources is gone: MFF changes every machine that allows it. A **Test machine** tick stays until a change and the sign-in rule have been tried. See [Test machine](core/resources#linux-change).
+<!-- /staff -->
 
 ## 08/12/2026 (version 0.1.343)
 <!-- staff -->

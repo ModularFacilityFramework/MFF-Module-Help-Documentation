@@ -109,6 +109,7 @@ All of these are absent on an older core: test `typeof coreApi.<name> === 'funct
 
 **`coreApi.registerLinuxAccountsProvider({ key, machines(), check(machineId), plan(machineId, wanted), apply?(machineId, wanted, { actor }) })`**, for the one module that manages machines.
 - `machines()` → `[{ id, name, role: 'mff' | 'server' | 'workstation', state, reason, applyEnabled, wantedVersion?: 2, outsideRule?: boolean, canEndSessions?: boolean }]` (`canEndSessions` from core v0.1.340).
+- From core v0.1.354 core has no per-machine permission of its own: every machine with applyEnabled: true is changed through apply (until a change has worked on the chosen test machine, only that one).
 - Optional `removed()` (v0.1.340) → `[{ name, removedAt, accounts: [{ name, uid, enabled }] }]`: machines taken out of the module that still hold accounts. `removedAt` is ISO.
 - `plan` and `apply` answer `{ accounts: [{ name, result: 'ok' | 'change' | 'take-over' | 'conflict' | 'refused' | 'directory', reason, actions: [{ do }] }], signIn?: [{ name, allowed, allowedNow, reason }] }`; `apply` adds `done` and `error` per account. From v0.1.340 a plan entry may carry `sessions: N` (only for a disabled account); only on the **End their open sessions** button does `apply` get that one account with `enabled: false, endSessions: true`.
 - `wanted`, version 1: `{ version, protected, managedGroups, accounts: [{ name, uid, kind, group: { name, gid }, groups, enabled, takeOver, reopen, fullName, shell, home, makeHome }] }`.

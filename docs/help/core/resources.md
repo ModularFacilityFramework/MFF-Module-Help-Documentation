@@ -1,7 +1,7 @@
 ---
 title: Resources
 audience: staff
-updated: 08/12/2026
+updated: 13/12/2026
 ---
 
 Open **Users & Groups**, then **Resources**. For developers and administrators. It shows what each person, group and role gets in MFF: which modules, which pages of them, and server storage. It uses the same grants as **Setup**, **Preferences**, **Modules** and **Access**: a change made here shows there too.
@@ -32,7 +32,7 @@ Gives a person their own folder on the server, used by modules that work with fi
 On the **Users** list: whether the person can sign in to MFF. Switching it on sends them an e-mail with a link to set a password, valid 7 days. Switching it off removes their password and two-factor sign-in, and signs them out everywhere. You cannot change your own, nor that of someone whose registration still waits for approval.
 
 ## Linux accounts {#linux}
-Shown only where MFF has a module that manages machines. The **Linux account** column is about an account on the facility's Linux servers under the person's user name. MFF changes a machine only if that is switched on for it: see [May MFF change it](core/resources#linux-change).
+Shown only where MFF has a module that manages machines. The **Linux account** column is about an account on the facility's Linux servers under the person's user name. MFF changes every machine that allows it: see [Test machine](core/resources#linux-change).
 
 Ticking someone first looks on the machines:
 - if the account is already there, check it is the same person and choose **Take over**;
@@ -52,13 +52,10 @@ In the machines table, each machine has a sign-in rule. **only report** lists wh
 
 To undo, set the rule back to **only report**: MFF then lists "let them sign in" for those it refused, and making that change lifts it. Do this before switching off the machine's own permission to be changed, which lifts nothing by itself.
 
-## May MFF change it {#linux-change}
-Each machine has a setting **May MFF change it**:
-- **no, compare only** (the default): MFF looks, and changes nothing;
-- **yes, as the test machine**: MFF may change this one machine, to try it;
-- **yes**: only after a successful test.
+## Test machine {#linux-change}
+MFF changes every machine that allows it; there is nothing to switch on. A machine that only allows comparing says so under its State.
 
-Keep an administrator session open on the machine while you try it. The machine itself must also allow it.
+Before the first change, tick one machine under **Test machine**. Until a change has worked there, no other machine is changed. The sign-in rule is tried on it in the same way. While ticked, that machine gets every account and is changed only when you press **Make these changes**. Once both have worked, the column goes away. Keep an administrator session open on the test machine while you try it.
 
 New accounts are listed under **Changes waiting for your yes**, with what would be done on which machine. **Make these changes** does it. **Held back** says why something is not done: for example, a conflict on one machine means nothing is made anywhere, and accounts of outside people wait for sign-in rules. Machines that were off catch up by themselves. Switching an account off needs no second yes.
 

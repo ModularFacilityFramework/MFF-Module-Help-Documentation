@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 08/12/2026
+updated: 13/12/2026
 ---
 
 ## file-upload
@@ -25,8 +25,8 @@ updated: 08/12/2026
 - job-system (staff): Whether this person can run jobs. Open their row, choose the account (their group's is offered), check what would be run, then Add. Block stops new jobs and cancels queued ones; tick the box to cancel running ones too. Nothing is deleted. On a group or role, a tick lists its members as "to be added".
 - draining (staff): A compute server that lacks someone's account should not take jobs. With this on, MFF drains such a server (only one it is allowed to change) and brings it back when the account is there. Off, it only lists them.
 - app-pages (staff): Which of MFF's own pages the role can open. Changed under Setup, Preferences, Access.
-- linux-account (staff): An account on the facility's Linux servers under the person's user name. Machines are changed only where that is switched on. Ticking looks on the machines first; unticking deletes nothing.
-- linux-change (staff): May MFF change this machine: no, compare only (the default); yes, as the test machine; or yes, only after a successful test. Keep an administrator session open on the machine; the machine itself must also allow it.
+- linux-account (staff): An account on the facility's Linux servers under the person's user name. Every machine that allows it is changed. Ticking looks on the machines first; unticking deletes nothing.
+- linux-change (staff): Test machine: the machine changes are tried on first. Until a change has worked there, MFF changes no other machine. Keep an administrator session open on it.
 - linux-settings (staff): Where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
 
 ## tags
