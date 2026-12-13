@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.174)
+- Those pictures of 2D classes now have stronger contrast, so they are easier to judge.
+
 ## 13/12/2026 (version 0.1.173)
 - The pictures of 2D classes that the AI looks at (and those used to train it) now show the detail in the middle of each particle. Before, the brightest part was often plain white.
 
