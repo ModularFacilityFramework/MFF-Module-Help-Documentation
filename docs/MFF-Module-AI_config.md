@@ -345,8 +345,14 @@ lists its sources and says where the sources disagree. They are general: no site
 - Ready-made skill `cryosparc-error-psa-trim` (tag cryoem, Standard): added and switched on at start-up like the
   cryoSPARC job skills (`cryosparc-error-*` is treated like `cryosparc-job-*`: added when missing, kept up to date while
   nobody edited it, never added again once deleted). The skill `cryosparc-job-patch-ctf` now points to it.
-- Needs a CryoEM module with the exposure-failures route; with an older one the tool says a newer CryoEM module is needed.
+- Needs a CryoEM module with the exposure-failures route (0.1.169 or later); with an older one the tool says a newer CryoEM module is needed.
 
+From 0.1.198 the raw-frame signs come from CryoEM's mean counts per frame:
+- a last frame much brighter than the rest (seen in some recordings) is left out;
+- the count rate is the last 10 frames against the first 10, and a rise above 2 % counts;
+- a shift peak at 0-2 px between the first and last 10 frames counts as consistent;
+- the frame-to-frame step of the mean is shown only as support.
+These signs support the diagnosis; the blank images and diverged trajectories decide it. Raw movies are read for TIFF and MRC, not EER. Failures cluster on an acquisition position or grid square when it holds at least 3 failures and half of them.
 
 ## ABCFold job tools (ai 0.1.156)
 - Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
