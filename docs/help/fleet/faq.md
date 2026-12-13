@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 08/12/2026
+updated: 13/12/2026
 ---
 
 ## Why is a machine grey (UNKNOWN)? {#grey}
@@ -21,6 +21,9 @@ The reason is written under them. For example: the machine is not verified, it i
 
 ## I cannot see Settings, or Join fleet is greyed out {#access}
 You have not been given that page. Join fleet needs both the machine tabs and Settings. Ask an administrator, who grants pages in Setup, Preferences, Access.
+
+## Fleet says a key is not accepted, or sudo asks for a password {#key-or-sudo}
+Fleet signs in to machines with a key, never with a password, and needs to administer them without being asked for one. The line names the machine and what is missing. Ask the person who looks after the machines to add it.
 
 ## Why is there no NVIDIA driver button? {#nvidia}
 It appears only where Fleet has found an NVIDIA graphics card. If the machine has one, press **Collect now** on its identity card. If the button is greyed out, the reason is written under it.

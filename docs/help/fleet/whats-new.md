@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.54)
+- **Join fleet** and the other buttons no longer ask for an account or a password. Where a machine is not set up for this, Fleet says what is missing.
+
 ## 13/12/2026 (version 0.1.51)
 - **Install NVIDIA driver** now works on machines with a desktop: it closes the desktop, installs the driver, restarts the machine and checks the new driver.
 

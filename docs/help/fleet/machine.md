@@ -38,17 +38,17 @@ Nothing is run if the job system cannot drain the server; the reason is shown.
 A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account unless you allow it (see [Linux account changes](fleet/machine#account-changes)). You need access to both the machine tabs and Settings.
 
 Before you start, the machine needs:
-- Debian or Ubuntu, switched on, with remote login by password available;
-- an account that is allowed to administer it (if the account cannot, also the administrator password);
+- Debian or Ubuntu, switched on, with remote login (SSH) running;
+- the sign-in key of the account MFF runs as accepted there, and that account allowed to administer it without a password (the person who looks after the machines sets this up);
 - access to its software updates.
 
 Steps:
 1. Press **Join fleet**. Fleet says why it is offered and reads the machine's security key.
 2. If Fleet does not know the key, compare it on the machine itself with the one shown, then tick the box. Do not tick it without comparing.
-3. Enter the account name and password, then press **Install and join**.
+3. Press **Install and join**. Fleet asks for no account and no password.
 4. Follow the output. It ends with the result, including a line for Munin (the usage graphs).
 
-The passwords are used for this run only and are not saved. Running Join fleet again is safe.
+If a machine is missing the key or the permission, Fleet says so in one line with the machine's name. Running Join fleet again is safe.
 
 ## Linux account changes {#account-changes}
 MFF can make and manage Linux accounts on a machine, from the **Resources** page. Nothing is changed unless two switches are on; both are off to start with:

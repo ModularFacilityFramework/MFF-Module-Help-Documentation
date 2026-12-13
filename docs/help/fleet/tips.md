@@ -24,9 +24,6 @@
 - account_changes: Lets MFF make and change Linux accounts on this machine. Unticked, MFF only compares. Try it on a spare test machine first.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
-- account: An account on that machine that is allowed to administer it. This is not your MFF login.
-- password: The password of that account on the machine. It is not saved.
-- root_password: Only needed if the account is not allowed to administer the machine by itself.
 
 ## log
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
