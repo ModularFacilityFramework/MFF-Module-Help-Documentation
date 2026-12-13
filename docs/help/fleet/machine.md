@@ -56,6 +56,6 @@ After that you never need to join again. When the software on a machine is out o
 ## Linux account changes {#account-changes}
 MFF makes and manages Linux accounts on every machine in Fleet, from the **Resources** page. There is nothing to switch on in Fleet.
 
-MFF can then make an account, switch it off and on again, set the password of an outside person (the same as in MFF) and, where the machine's **Sign-in rule** is **enforce**, refuse sign-in to people who are not allowed on it. It never deletes an account or its files, never gives administrator rights and leaves administrators' accounts alone.
+MFF can make an account, switch it off and on again, set the password of an outside person (the same as in MFF) and, where the machine's **Sign-in rule** is **enforce**, refuse sign-in to people who are not allowed on it. It never deletes an account or its files, never gives administrator rights and leaves administrators' accounts alone.
 
 To let refused people in again, set the sign-in rule back to **only report** and make the changes listed on the Resources page.

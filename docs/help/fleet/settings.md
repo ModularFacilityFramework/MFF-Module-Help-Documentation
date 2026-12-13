@@ -21,7 +21,7 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - Change the numbers at which a light turns amber or red, then **Save limits**. **Use defaults** puts the standard values back.
 
 ## Removing a machine {#remove}
-**Remove** takes a machine off Fleet's list and keeps its action log. A machine with no such accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.
+**Remove** takes a machine off Fleet's list and keeps its action log. A machine where MFF made and took over no Linux accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.
 
 ## Accounts left on removed computers {#left-accounts}
 Lists the accounts still on computers that are no longer in Fleet. **Forget computer** deletes only this record, for example after the computer was wiped; it does not touch the computer.
