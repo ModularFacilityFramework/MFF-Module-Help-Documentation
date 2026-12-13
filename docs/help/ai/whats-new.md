@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 12/12/2026
+updated: 13/12/2026
 ---
+
+## 13/12/2026 (version 0.1.197)
+- The AI can find out why micrographs fail CTF estimation in cryoSPARC (the 'PSA_trim normalization' error): ask it about the CTF job. It says the cause, the evidence and what to do, and can check a motion correction job before CTF for micrographs that will fail. It only reads.
 
 ## 12/12/2026 (version 0.1.195)
 - For 2D classification and ab initio, the AI's box and crop table and its cryoSPARC export now crop the particles to about 2.4 Å per pixel, the same as the CryoEM module's own export.

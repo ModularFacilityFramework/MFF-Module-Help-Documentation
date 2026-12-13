@@ -328,6 +328,26 @@ Each skill gives the job's goal, its inputs and outputs, what a good result look
 lists its sources and says where the sources disagree. They are general: no site data.
 
 
+### Why micrographs fail CTF (0.1.197)
+- Tool `cryosparc_exposure_failures` (read only, queues nothing; installed once with `cryosparc_job_results`, with its switch,
+  roles and audience; one removed later stays removed). Arguments: project, job (a CTF job, or a motion job for the check
+  before CTF), movies (true: also the raw movies; slower).
+- It calls CryoEM's `GET /external/cryosparc/projects/:p/jobs/:j/exposure-failures[?movies=1]` and applies the thresholds
+  itself: largest rigid-trajectory shift above 1000 px = diverged (an infinite or not-a-number shift too); vmin = vmax = 0 =
+  blank. It answers CAUSE, EVIDENCE, WHAT TO DO:
+  - failed micrographs that are all blank, with diverged trajectories: not a CTF problem, the motion correction diverged;
+  - blank but not diverged: the movies themselves may be empty or unreadable;
+  - failed but not blank: another cause (too little signal: empty or thick ice, carbon, a broken area, low dose);
+  - a motion job alone: which micrographs will fail CTF.
+  Evidence: the CTF errors, failed against fine micrographs and the share lost, blank micrographs and whether they are the
+  same ones, the zero images, trajectory shifts of bad against good, the motion log's overflow / invalid-value warnings,
+  the EPU acquisition position or grid square they cluster on, and with movies the raw-frame signs.
+- Ready-made skill `cryosparc-error-psa-trim` (tag cryoem, Standard): added and switched on at start-up like the
+  cryoSPARC job skills (`cryosparc-error-*` is treated like `cryosparc-job-*`: added when missing, kept up to date while
+  nobody edited it, never added again once deleted). The skill `cryosparc-job-patch-ctf` now points to it.
+- Needs a CryoEM module with the exposure-failures route; with an older one the tool says a newer CryoEM module is needed.
+
+
 ## ABCFold job tools (ai 0.1.156)
 - Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
 - They call abcfold's `GET /jobs` and `GET /jobs/:id/diagnosis` through `coreApi.callModuleAsUser(<asking user's id>, 'abcfold', ...)`, as the asking user. `abcfold` is in the ai manifest's `optionalCalls`.
