@@ -14,7 +14,7 @@ At the top: the name, the light with its reason, the address, how long the machi
 Click a section title to fold it away or open it again.
 
 ## The action buttons {#actions}
-Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Join fleet buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.
+Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet and Linux account changes also need write access to Settings.
 
 1. Check that nobody is relying on the machine, and read its notes.
 2. Press the button. A window asks you to confirm.
@@ -35,28 +35,27 @@ For compute servers of the job system, if **Drain first** is ticked for the mach
 Nothing is run if the job system cannot drain the server; the reason is shown.
 
 ## Join fleet {#join-fleet}
-A green **Join fleet** button appears when a Linux machine does not have Fleet's current software: for example a new or reinstalled machine, or after Fleet has been updated. It installs the software and sets up the usage graphs. Where the facility has set it up, Join fleet also installs the part that lets MFF compare the machine's Linux accounts with what they should be. It changes no account unless you allow it (see [Linux account changes](fleet/machine#account-changes)). You need access to both the machine tabs and Settings.
+**Join fleet** is needed once for a machine: a new one, or one that was reinstalled. The button appears only where Fleet's software is not there. Press it and it starts: there is nothing to fill in. It installs the software and sets up the usage graphs. It changes no Linux account. You need access to both the machine tabs and Settings.
 
-Before you start, the machine needs:
+The machine needs:
 - Debian or Ubuntu, switched on, with remote login (SSH) running;
 - the sign-in key of the account MFF runs as accepted there, and that account allowed to administer it without a password (the person who looks after the machines sets this up);
 - access to its software updates.
 
-Steps:
-1. Press **Join fleet**. Fleet says why it is offered and reads the machine's security key.
-2. If Fleet does not know the key, compare it on the machine itself with the one shown, then tick the box. Do not tick it without comparing.
-3. Press **Install and join**. Fleet asks for no account and no password.
-4. Follow the output. It ends with the result, including a line for Munin (the usage graphs).
+Follow the output. It ends with the result, including a line for Munin (the usage graphs). If a machine is missing the key or the permission, Fleet says so in one line with the machine's name.
 
-If a machine is missing the key or the permission, Fleet says so in one line with the machine's name. Running Join fleet again is safe.
+The first time, Fleet records the machine's security key. If that key later changes, Fleet sends nothing and shows a warning; see [Settings](fleet/settings).
+
+### Fleet keeps itself up to date {#updates-itself}
+After that you never need to join again. When the software on a machine is out of date or incomplete, Fleet updates it by itself, usually within an hour and always before an update or driver installation. It waits while other software is being installed there. **Update Fleet on this machine** appears meanwhile: press it only if you do not want to wait, or to try again after a failure.
 
 ## Linux account changes {#account-changes}
 MFF can make and manage Linux accounts on a machine, from the **Resources** page. Nothing is changed unless two switches are on; both are off to start with:
-1. on the machine: tick **Let MFF change Linux accounts on this machine** in Join fleet. On a machine that already has Fleet's current software, the grey **Linux account changes** button opens the same form;
+1. on the machine: press **Allow MFF to change Linux accounts here** on its tab (you need access to the machine tabs and Settings);
 2. on the Resources page: **May MFF change it** for that machine.
 
 Try it on a spare test machine first, and keep an administrator session open on it while you try.
 
 MFF can then make an account, switch it off and on again, set the password of an outside person (the same as in MFF) and, where the machine's **Sign-in rule** is **enforce**, refuse sign-in to people who are not allowed on it. It never deletes an account or its files, never gives administrator rights and leaves administrators' accounts alone.
 
-Unticking the box stops further changes; it does not undo those already made. To let refused people in again, first set the sign-in rule back to **only report** and make the changes listed on the Resources page, then untick.
+**Stop MFF changing Linux accounts here** stops further changes; it does not undo those already made. To let refused people in again, first set the sign-in rule back to **only report** and make the changes listed on the Resources page, then press it.

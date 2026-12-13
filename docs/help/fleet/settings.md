@@ -1,7 +1,7 @@
 ---
 title: Settings
 audience: all
-updated: 08/12/2026
+updated: 13/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
@@ -21,13 +21,13 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - Change the numbers at which a light turns amber or red, then **Save limits**. **Use defaults** puts the standard values back.
 
 ## Removing a machine {#remove}
-**Remove** takes a machine off Fleet's list and keeps its action log. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** (only where Linux account changes are allowed on that machine), with the option to end sessions that are open, or **Remove, leave the accounts**. Nothing is deleted either way.
+**Remove** takes a machine off Fleet's list and keeps its action log. A machine with no such accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove** (both only where Linux account changes are allowed on that machine), or **Remove, leave the accounts**. Nothing is deleted either way.
 
 ## Accounts left on removed computers {#left-accounts}
 Lists the accounts still on computers that are no longer in Fleet. **Forget computer** deletes only this record, for example after the computer was wiped; it does not touch the computer.
 
 ## Verifying a machine {#verify}
-The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. A person is needed when Fleet has no record of the machine's security key, or when the key or the machine's name has changed. Such a machine shows a red warning.
+The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key or the machine's name has changed. Such a machine shows a red warning.
 
 1. Find out why it changed, for example a reinstall. If nobody knows, ask for help before accepting.
 2. In Settings, open **Verify** for the machine.

@@ -4,6 +4,10 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.56)
+- **Join fleet** is needed only once for a machine. Fleet then keeps its software there up to date by itself.
+- Join fleet, Linux account changes and the other buttons act as soon as you press them. Only update, restart and driver installation still ask you to confirm.
+
 ## 13/12/2026 (version 0.1.55)
 - **Update** no longer says it failed while it is still running, which could happen when the computer restarted some of its own services during the update. Press **Join fleet** on each machine to get this.
 - **Install NVIDIA driver** now switches on the graphics card health check.
