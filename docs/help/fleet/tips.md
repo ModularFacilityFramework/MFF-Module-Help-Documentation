@@ -10,7 +10,7 @@
 - diskOs: How full the system discs are.
 - diskCache: How full the discs for temporary files are.
 - diskData: How full the data storage is. It is shown but never raises a warning.
-- gpu: Number of graphics cards and how busy the busiest one is.
+- gpu: Number of graphics cards and how busy the busiest one is, or their state where the driver is not working.
 - updates: Number of software updates waiting to be installed.
 - reboot: Whether the machine needs a restart to finish an update.
 - uptime: Time since the machine was last started.
@@ -44,7 +44,6 @@
 - uncheckedNote: Say why nobody has checked this entry yet. Such a machine is never shown red while it answers.
 - checked: Whether a person has checked this entry.
 - notes: Shown to the person confirming an action, so write warnings here.
-- hasNvidia: Tick if the machine has an NVIDIA graphics card, so that a missing one is noticed.
 - enabled: Untick to stop checking the machine.
 - shutDown: Tick for a machine that is off on purpose. It is grey, not checked and has no buttons.
 - verification: Whether Fleet has confirmed this is the right machine. Its buttons stay off until then.

@@ -16,16 +16,20 @@ Click a section title to fold it away or open it again.
 ## The action buttons {#actions}
 Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet and Linux account changes also need write access to Settings.
 
-1. Check that nobody is relying on the machine, and read its notes.
-2. Press the button. A window asks you to confirm.
-3. For a restart, also type the machine's name.
-4. Press **Run it**. The output appears on the tab while it runs. You can leave the page and come back.
+**Update**, **Reboot** and **Install NVIDIA driver** ask you to confirm: check that nobody is relying on the machine, read its notes, press the button, type the machine's name for a restart, then press **Run it**. **Join fleet**, **Update Fleet on this machine** and the Linux account buttons act as soon as you press them. The output appears on the tab while it runs. You can leave the page and come back.
 
 - **Update**: installs the waiting updates without asking questions. It may remove packages. After a kernel or driver update, programs using the graphics card may stop until a restart.
 - **Reboot**: restarts the machine. Everything running on it stops at once (with Drain first, jobs of the job system are waited for).
 - **Install NVIDIA driver**: shown only on machines with an NVIDIA graphics card. It installs NVIDIA's latest driver and then **restarts the machine**. If someone is using a desktop on it, the desktop is closed first and unsaved work in it is lost. The restart ends everything running on the machine. After the restart Fleet checks that the new driver works, and the run says which version is running. A job that starts using the graphics card during the installation may fail, so hold back jobs first (or tick **Drain first** in Settings). It then switches on the graphics card health check.
 
-If the buttons are greyed out, the reason is written under them.
+If a button is greyed out, point at it to see why.
+
+## GPU {#gpu}
+Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
+- An NVIDIA card with no driver is shown with its model and "no driver installed"; **Install NVIDIA driver** installs one.
+- With a working driver you see the driver and CUDA versions, how busy each GPU is, its memory and temperature, and the programs computing on it, with who runs them.
+- "installed but not running" or "nvidia-smi does not answer" means the driver is there but not working; restarting the machine often fixes it.
+- Cards from other makers are only named.
 
 ## Drain first {#drain}
 For compute servers of the job system, if **Drain first** is ticked for the machine in Settings. Before an update, restart or driver installation Fleet asks the job system to stop giving the server new jobs, and runs it only when the jobs already there have ended. That can take days; the run shows as **Waiting** and you can leave the page. Programs started outside the job system are not waited for. Afterwards the server takes jobs again.

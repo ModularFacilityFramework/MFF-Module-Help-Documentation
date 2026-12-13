@@ -17,7 +17,7 @@ Often updates are waiting or a restart is needed. The reason next to the light s
 Data storage never raises a warning. Only system (OS) and temporary (Cache) discs do.
 
 ## Why are the buttons greyed out? {#buttons-off}
-The reason is written under them. For example: the machine is not verified, it is marked as shut down, it is not a Linux machine, or another action is running on it.
+Point at the button to see why. For example: the machine is not verified, it is marked as shut down, it is not a Linux machine, or another action is running on it.
 
 ## I cannot see Settings, or Join fleet is greyed out {#access}
 You have not been given that page. Join fleet needs both the machine tabs and Settings. Ask an administrator, who grants pages in Setup, Preferences, Access.
@@ -26,7 +26,7 @@ You have not been given that page. Join fleet needs both the machine tabs and Se
 Fleet signs in to machines with a key, never with a password, and needs to administer them without being asked for one. The line names the machine and what is missing. Ask the person who looks after the machines to add it.
 
 ## Why is there no NVIDIA driver button? {#nvidia}
-It appears only where Fleet has found an NVIDIA graphics card. If the machine has one, press **Collect now** on its identity card. If the button is greyed out, the reason is written under it.
+It appears only where the machine reports an NVIDIA graphics card. If it has one and there is no button, press **Refresh**. If the button is greyed out, point at it to see why.
 
 ## There are no usage graphs {#graphs}
 The graphs come from the facility's monitoring system. A new machine needs a little while before it has data. If Fleet says the history stopped on a date, tell the person who looks after the machines.

@@ -4,6 +4,11 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.57)
+- Fleet finds graphics cards by itself and shows each GPU's driver, CUDA version, use, memory, temperature and programs.
+- The tick **Has an NVIDIA GPU** is gone from Settings.
+- The notes written beside the buttons are gone; point at a greyed button to see why.
+
 ## 13/12/2026 (version 0.1.56)
 - **Join fleet** is needed only once for a machine. Fleet then keeps its software there up to date by itself.
 - Join fleet, Linux account changes and the other buttons act as soon as you press them. Only update, restart and driver installation still ask you to confirm.
