@@ -4,6 +4,11 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.55)
+- **Update** no longer says it failed while it is still running, which could happen when the computer restarted some of its own services during the update. Press **Join fleet** on each machine to get this.
+- **Install NVIDIA driver** now switches on the graphics card health check.
+- **Join fleet** now sets up everything needed for the usage graphs by itself.
+
 ## 13/12/2026 (version 0.1.54)
 - **Join fleet** and the other buttons no longer ask for an account or a password. Where a machine is not set up for this, Fleet says what is missing.
 

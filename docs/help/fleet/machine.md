@@ -23,7 +23,7 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 
 - **Update**: installs the waiting updates without asking questions. It may remove packages. After a kernel or driver update, programs using the graphics card may stop until a restart.
 - **Reboot**: restarts the machine. Everything running on it stops at once (with Drain first, jobs of the job system are waited for).
-- **Install NVIDIA driver**: shown only on machines with an NVIDIA graphics card. It installs NVIDIA's latest driver and then **restarts the machine**. If someone is using a desktop on it, the desktop is closed first and unsaved work in it is lost. The restart ends everything running on the machine. After the restart Fleet checks that the new driver works, and the run says which version is running. A job that starts using the graphics card during the installation may fail, so hold back jobs first (or tick **Drain first** in Settings).
+- **Install NVIDIA driver**: shown only on machines with an NVIDIA graphics card. It installs NVIDIA's latest driver and then **restarts the machine**. If someone is using a desktop on it, the desktop is closed first and unsaved work in it is lost. The restart ends everything running on the machine. After the restart Fleet checks that the new driver works, and the run says which version is running. A job that starts using the graphics card during the installation may fail, so hold back jobs first (or tick **Drain first** in Settings). It then switches on the graphics card health check.
 
 If the buttons are greyed out, the reason is written under them.
 
