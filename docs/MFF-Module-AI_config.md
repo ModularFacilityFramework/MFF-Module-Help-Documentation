@@ -229,10 +229,10 @@ After the person's instruction (carry_on), cryoEM keeps a RUN and wakes the AI w
 - Stage A (remove junk) starts from the export's Extract job, or from a 2D Classification the run began with.
   - With more than 200,000 particles it first queues a random subset of 100,000 (job type subset).
   - It tunes on the subset, then runs once on all the particles with the best settings.
-  - Starting settings: classes = particles / 1,500 (100 to 200), and a mask of 1.3 x the pick diameter when known.
+  - Starting settings: classes from the particle count (cryoRuns.classesFor, from 0.1.208: under 50k about 1,000 per class, 20-50; 100k-1M 100-200; 2-3M 200; 4-6M 300-400; at most 400 and never more than cryoEM's job-types max); from 1M particles also batchPerClass 200 and onlineEmIterations 40. Before 0.1.208: particles / 1,500 (100 to 200). A mask of 1.3 x the pick diameter when known.
   - A faint particle class is kept in stage A, because it may be a rare view.
 - Stage B (improve the good particles) is a NEW 2D Classification on the particles kept by stage A's Select 2D.
-  - Starting settings: classes = particles / 2,000 (30 to 100), initial uncertainty factor 3, recentring on, and a mask of 1.15 x the
+  - Starting settings: classes = particles / 2,000 (30 to 100) (also capped at cryoEM's job-types max from 0.1.208), initial uncertainty factor 3, recentring on, and a mask of 1.15 x the
     diameter.
   - The normal class rule of 0.1.192 applies.
 
