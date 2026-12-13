@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.209)
+- **Better 2D class selection.** The AI now drops blurred, off-centre, oversized and two-particle classes, as an experienced person would. It no longer selects from a 2D that is not good enough: it runs the 2D again with changed settings, and it stops, with a report in the chat, when nothing improves.
+
 ## 13/12/2026 (version 0.1.208)
 - **2D classes follow the number of particles.** The AI no longer runs a large particle set with cryoSPARC's default 50 classes: it chooses about 20 to 400 classes from the particle count, with a larger batch and more iterations for big sets. When it carries on by itself on a big set, it tunes on a random subset first.
 

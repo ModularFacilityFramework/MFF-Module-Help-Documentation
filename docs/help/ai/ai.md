@@ -75,6 +75,31 @@ It only queues what you ask for. A question ("how good is J12?") never starts a 
 
 **How many 2D classes?** The AI picks the number of classes from the number of particles, following the cryoSPARC guide and forum: under 50,000 particles, about 1,000 particles per class (20 to 50 classes); 100,000 to 1 million, 100 to 200; 2 to 3 million, about 200; 4 to 6 million, 300 to 400, never more than 400. From 1 million particles it also uses a larger batch (200 per class) and 40 online-EM iterations. If you ask for a number yourself, it uses yours, unless it is far too few for more than a million particles: then it uses the rule and tells you. When it carries on by itself with more than 200,000 particles, it first tunes the 2D on a random subset of 100,000 particles, then runs all of them once with the best settings and the number of classes the full set calls for.
 
+**How the AI chooses 2D classes.** The AI judges each class the way an experienced person curating classes would. It looks at every class picture on its own, and compares it with the other classes of the same job. It keeps a class only when it shows one particle, centred, with clear detail inside. It drops a class when it shows any of these:
+- ice, a carbon edge or noise;
+- a shape much bigger than the job's usual class (several particles stuck together, or ice);
+- two separate blobs (particles touching each other, or a neighbour at the edge);
+- a particle that sits off-centre;
+- a blurred or smooth picture without detail;
+- very few particles;
+- a resolution much worse than the best classes.
+
+Every class gets a short reason. You see the reasons in the chat, and cryoSPARC's Select 2D job carries them too. If you name the classes yourself, your choice wins.
+
+**When the AI re-runs a 2D instead of selecting.** When the AI carries on by itself, it checks every 2D before going on. It does not select classes from a 2D that is not good enough, and it does not go on to the next step. A 2D is not good enough when:
+- it would keep almost every class on a first clean-up (junk is then hidden inside the particle classes);
+- few classes show a clear particle;
+- the classes are blurred;
+- it has far too few classes for the number of particles.
+
+The AI then runs the 2D again with changed settings, one change at a time, always starting from the best result so far:
+- a random subset of the particles first (for a large set);
+- more classes;
+- settings that keep junk out of the particle classes;
+- slower, more careful settings for weak particles.
+
+It stops trying when two tries in a row bring no clear improvement, after 5 tries, or when the run has used its GPU time. If no try was good enough, it stops the run without selecting anything. In the chat it then lists what it tried, the numbers each try gave, and why it stopped, so you can decide what to do next. You can stop a run at any moment.
+
 **Which 2D classes should I keep?** Ask the AI, naming the 2D job. It looks at every class and tells you which to keep and why. It queues nothing unless you ask.
 
 For general rules on 2D classification (how many classes, batch size, online-EM iterations, subsets, the order of rounds), see [2D classification in cryoSPARC](cryoem/cryosparc_2d_classification).

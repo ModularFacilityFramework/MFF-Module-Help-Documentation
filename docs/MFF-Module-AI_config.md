@@ -200,13 +200,23 @@ Setup -> Model (switch permission as before):
 The user decided (12/12/2026) that the AI may choose 2D classes itself; the old "never choose classes" rule is lifted.
 
 Judging 2D classes (tool cryosparc_2d_classes, reads only): the classes of a completed 2D Classification come from
-cryoEM (GET /external/cryosparc/projects/:p/jobs/:j/classes: number from 0, particles, resolutionA, png). Each class
-average is enlarged to 256 px and shown to the vision model, 10 at a time, with fixed rules; for each class it answers
-particle, ice, carbon, aggregate, noise or unclear, a clarity 0-3 and a short note. A class is kept when:
-- the model calls it a particle with clear structure (clarity 2 or 3), or a particle seen only faintly (clarity 1, often
-  a side view) whose resolution is within 1.25 x the best particle class (at least best + 2 Å);
-- its resolution is at most 1.5 x the best particle class (at least best + 5 Å), and never worse than 25 Å;
-- it has at least 50 particles, and at least a fifth of the median particle class.
+cryoEM (GET /external/cryosparc/projects/:p/jobs/:j/classes: number from 0, particles, resolutionA, png).
+- **Class judge (0.1.209, cryoRuns.judge/decide).**
+  - One vision request per class picture, 4 at a time. Before this, ten per request copied one verdict across ten classes.
+  - Picture measures (imageStats, on the picture at 100 px): the main density's area as a share of the inside circle; the second density's area over the first; the centre's offset from the middle (share of the box); inner detail (mid-frequency over density contrast); contrast. Each is compared with the job's own median, and only when there are 8 or more pictures.
+  - Drop rules:
+    - the vision verdict is not "particle";
+    - area over 1.34 × the median;
+    - a second density at least 0.25 of the first;
+    - off-centre over 0.06 (or the vision model says so);
+    - clarity under 2;
+    - detail under 0.8 × the median;
+    - class ESS (cryoEM 0.1.173 classEss) at or below 0.8 × the job's median while the picture is also unusual (area over 1.1 ×, second density 0.1 or more, offset 0.04 or more, detail under 0.9 × or contrast under 0.6 × the median);
+    - under max(50, 0.2 × the median particle class);
+    - resolution over min(25, max(1.5 × best, best + 5)).
+  - A vision "not a particle", off-centre or blurred verdict drops a class only when the measures are also unusual (or cannot be compared). Otherwise the class is kept with a note.
+  - There is no lenient stage A.
+  - The Select 2D "why" lists the kept classes, then each dropped class with its short reason.
 Every class kept or dropped gets a reason (the model's view and the numbers), kept in ai_cryo_class_decisions and
 sent with Select 2D as `why` (cryoEM writes it into the job's description in cryoSPARC). The person's own choice wins.
 
@@ -230,11 +240,9 @@ After the person's instruction (carry_on), cryoEM keeps a RUN and wakes the AI w
   - With more than 200,000 particles it first queues a random subset of 100,000 (job type subset).
   - It tunes on the subset, then runs once on all the particles with the best settings.
   - Starting settings: classes from the particle count (cryoRuns.classesFor, from 0.1.208: under 50k about 1,000 per class, 20-50; 100k-1M 100-200; 2-3M 200; 4-6M 300-400; at most 400 and never more than cryoEM's job-types max); from 1M particles also batchPerClass 200 and onlineEmIterations 40. Before 0.1.208: particles / 1,500 (100 to 200). A mask of 1.3 x the pick diameter when known.
-  - A faint particle class is kept in stage A, because it may be a rare view.
 - Stage B (improve the good particles) is a NEW 2D Classification on the particles kept by stage A's Select 2D.
   - Starting settings: classes = particles / 2,000 (30 to 100) (also capped at cryoEM's job-types max from 0.1.208), initial uncertainty factor 3, recentring on, and a mask of 1.15 x the
     diameter.
-  - The normal class rule of 0.1.192 applies.
 
 Each iteration works like this:
 1. Judge the classes (the 0.1.192 judge; the vision model also says whether each class is centred).
@@ -243,34 +251,26 @@ Each iteration works like this:
 3. If the stage goes on, cryoEM clears the SAME job, applies the change and queues it again (POST /external/cryosparc/runs/:runId/steps/:n/iterate
    {params, reason, stage}). Clearing only resets the job; nothing is deleted.
 
-A gain is significant when any one of these holds, and the good share has not dropped by more than 2 points:
-- the good share is up by at least 3 points;
-- the best class is better by at least 0.3 Å and 5 %;
-- (stage B only) the median good class is better by at least 0.5 Å.
-
-The changes are tried in order, each at most once a stage, starting from the best settings so far, and only when its symptom is seen.
-The parameter names are cryoEM's; cryoEM maps them to cryoSPARC's own.
-- Stage A:
-  - more classes (x 1.5) when more than 25 % of the particles are in junk classes;
-  - initial uncertainty 1 and alignment to 12 Å when the kept classes' resolutions spread widely (junk hiding in good classes);
-  - forced max over poses/shifts off, 40 online-EM iterations and a batch of 200 per class when the particle classes are faint or few;
-  - initial uncertainty 4 when there are fewer than 6 good classes.
-- Stage B:
-  - recentring on a binary mask when more than 15 % of the particle classes are off-centre;
-  - forced max off, 40 online-EM iterations and a batch of 200 when they are faint;
-  - fewer classes (x 0.7) when many classes are small;
-  - initial uncertainty 6 when there are few views;
-  - last, 3 final full iterations.
-
-A stage ends at whichever comes first:
-- 2 iterations in a row without a significant gain;
-- 5 iterations (cryoEM allows 8);
-- no change left to try;
-- 12 GPU hours of 2D in the run (cryoEM allows 24).
-
-If the last iteration is significantly worse than the best one, the job runs once more with the best settings. Then the AI queues Select 2D
-with the kept classes and their reasons. Stage B follows stage A, and the Select 2D after stage B is the final one: the run is done and
-reported.
+- **Adequacy (cryoRuns.adequacyOf), after every 2D of a run.** Not adequate when:
+  - fewer than 3 classes are clear and centred;
+  - clear share under 0.5 of the particle classes;
+  - the median kept class is over 15 Å (stage A) or 12 Å (stage B);
+  - on stage A's first round (before any Select 2D), over 90 % of the classes would be kept;
+  - in stage A, fewer than half of classesFor(particles).
+- **When not adequate**, there is no Select 2D and no next stage. The fixes, each once per stage, are sent as iterate params relative to the settings the job last ran with; keys of a discarded try are sent as null:
+  - stage A:
+    - subset_first: a new subset job of the 2D's input particles, found through cryoEM's job details, when over 200,000 particles;
+    - rule_classes;
+    - more_classes (1.5 ×);
+    - lock_early (uncertaintyFactor 1, maxAlignResolutionA 12);
+    - slow_em (forceMax false, onlineEmIterations 40, batchPerClass 200);
+    - bigger_batch (batchPerClass 400);
+  - stage B: recentre (binary mask), slow_em, more_views (uncertaintyFactor 6), full_iter (fullIterations 3).
+- **Gain:** an adequate result always beats one that is not. Between two results that are not adequate, a gain is any of: 5 points fewer classes kept, 2 more clear classes, 6 points more clear share, or the best class 0.3 Å (and 5 %) better.
+- **Stops:** 2 iterations in a row without a significant gain, 5 iterations, or 12 GPU hours.
+  - If an earlier iteration was adequate, the job runs once more with those settings, then Select 2D.
+  - Otherwise the run stops with no selection, and the chat lists every iteration: settings, numbers, adequate or not with reasons, gain, and what came next.
+- **The full set after subset tuning** is checked for adequacy too. A Select 2D's result is reported as "kept N of M particles"; an empty selection stops the run.
 
 Safeguards:
 - The AI acts only on the jobs of its own run; cryoEM checks this too.
