@@ -75,6 +75,8 @@ It only queues what you ask for. A question ("how good is J12?") never starts a 
 
 **Which 2D classes should I keep?** Ask the AI, naming the 2D job. It looks at every class and tells you which to keep and why. It queues nothing unless you ask.
 
+For general rules on 2D classification (how many classes, batch size, online-EM iterations, subsets, the order of rounds), see [2D classification in cryoSPARC](cryoem/cryosparc_2d_classification).
+
 Good to know:
 - Every cryoSPARC answer shows only the projects shared with you in cryoSPARC: your project list, your jobs, workspaces and job details, and the projects an export can go into. A project that is not shared with you is answered as "not found, or not shared with you". Facility administrators and developers see all projects.
 - Only these job types can be run, only with their own settings, in a workspace you can write to.
