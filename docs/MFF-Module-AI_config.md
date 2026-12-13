@@ -354,6 +354,8 @@ From 0.1.198 the raw-frame signs come from CryoEM's mean counts per frame:
 - the frame-to-frame step of the mean is shown only as support.
 These signs support the diagnosis; the blank images and diverged trajectories decide it. Raw movies are read for TIFF and MRC, not EER. Failures cluster on an acquisition position or grid square when it holds at least 3 failures and half of them.
 
+From 0.1.200, given a job that is not a CTF or motion job (CryoEM answers 409), the tool reads that job's details. It says what the job is, from its own job record (for example a Select 2D job, which has no movies), and asks which job or project is meant, instead of diagnosing. The cryoSPARC prompt rule: a job's type comes only from a tool result for that exact project and job, never from its number, another project or the question; job numbers repeat across projects.
+
 ## ABCFold job tools (ai 0.1.156)
 - Tools "ABCFold: my jobs" and "ABCFold: why a job failed": kind "reads your MFF data", Standard level. Skill `abcfold-debug` (/abcfold).
 - They call abcfold's `GET /jobs` and `GET /jobs/:id/diagnosis` through `coreApi.callModuleAsUser(<asking user's id>, 'abcfold', ...)`, as the asking user. `abcfold` is in the ai manifest's `optionalCalls`.

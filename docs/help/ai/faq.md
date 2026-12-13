@@ -44,7 +44,7 @@ Not for the extraction itself. The full box is processed first, so the crop only
 No. Only the person asking, and only their own jobs, even for administrators.
 
 ## Patch CTF says 'Invalid scale value (0.0) for PSA_trim normalization'. Is my data bad? {#psa-trim}
-Usually only a few micrographs are affected: the motion correction left them blank, and CTF drops them. Everything else carries on as normal. Ask the AI about the CTF job; it checks which micrographs, why, and whether they come from one place on the grid.
+Usually only a few micrographs are affected: the motion correction left them blank, and CTF drops them. Everything else carries on as normal. Ask the AI about the CTF job; it checks which micrographs, why, and whether they come from one place on the grid. Give the project and the CTF job (or the motion correction job): job numbers repeat across projects, and the AI tells you if the job you named is not one that handles movies.
 
 ## The AI says it does not know why my ABCFold job failed. {#abcfold-unknown}
 It answers only from the job's record and a list of known ABCFold errors. When nothing matches, it says so and quotes the last error line: send the job number to facility staff.
