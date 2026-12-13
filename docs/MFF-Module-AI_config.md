@@ -211,9 +211,10 @@ cryoEM (GET /external/cryosparc/projects/:p/jobs/:j/classes: number from 0, part
     - off-centre over 0.06 (or the vision model says so);
     - clarity under 2;
     - detail under 0.8 × the median;
+    - class ESS at or below 0.6 × the job's median, on that alone: a very distinct object, as ice, carbon or an aggregate (0.1.211);
     - class ESS (cryoEM 0.1.173 classEss) at or below 0.8 × the job's median while the picture is also unusual (area over 1.1 ×, second density 0.1 or more, offset 0.04 or more, detail under 0.9 × or contrast under 0.6 × the median);
     - under max(50, 0.2 × the median particle class);
-    - resolution over min(25, max(1.5 × best, best + 5)).
+    - resolution over min(25, max(1.5 × best, best + 5, and, when 30 % or more of the classes sit at the best resolution (the limit of the pixel size), 1.5 × the median resolution of the particle classes)) (0.1.211).
   - A vision "not a particle", off-centre or blurred verdict drops a class only when the measures are also unusual (or cannot be compared). Otherwise the class is kept with a note.
   - There is no lenient stage A.
   - The Select 2D "why" lists the kept classes, then each dropped class with its short reason.

@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.211)
+- **2D class choice, fine-tuned on a second job.** Good classes are no longer dropped for a resolution that only looks poor next to classes at the limit of the pixel size, and ice, carbon and clumps are recognised more surely.
+
 ## 13/12/2026 (version 0.1.210)
 - **Clearer cryoEM training pictures.** The 2D-class and CTF pictures that cryoEM sent before its version 0.1.174 were drawn too bright in the middle. The AI's training bank now draws them again from the original images, with the same green or red frame. Nothing else in the examples changes.
 
