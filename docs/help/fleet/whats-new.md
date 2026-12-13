@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 08/12/2026
+updated: 13/12/2026
 ---
+
+## 13/12/2026 (version 0.1.51)
+- **Install NVIDIA driver** now works on machines with a desktop: it closes the desktop, installs the driver, restarts the machine and checks the new driver.
 
 ## 08/12/2026 (version 0.1.47)
 - The automatic page reload after an update now waits only while Join fleet holds a typed password or your tick that the key was compared. It no longer waits for an open confirmation or a security key being compared in Settings.
