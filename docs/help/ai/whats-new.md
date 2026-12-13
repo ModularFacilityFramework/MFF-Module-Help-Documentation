@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.208)
+- **2D classes follow the number of particles.** The AI no longer runs a large particle set with cryoSPARC's default 50 classes: it chooses about 20 to 400 classes from the particle count, with a larger batch and more iterations for big sets. When it carries on by itself on a big set, it tunes on a random subset first.
+
 ## 13/12/2026 (version 0.1.206)
 - **The AI does what you tell it.** Ask it to run a cryoSPARC job, an export or a chain and it queues it straight away, with no "Yes, queue it" click, then tells you what it queued. It no longer ends an answer by asking you something it can look up, or by offering to do more. Ask why movies failed in a job that is not a CTF job, and it finds the CTF job that lost them and explains that one.
 

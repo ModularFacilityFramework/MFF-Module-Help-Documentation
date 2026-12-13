@@ -53,7 +53,7 @@ With millions of particles, each try takes a long time.
 - If you see only a few distinct views, your particles may lie in a narrow range of orientations on the grid (preferred orientation).
 
 ## In MFF {#in-mff}
-Where the AI chat is installed, it can run and tune 2D classification for you in an AI run (see [AI runs](cryoem/rawdata#ai-runs)). Its settings start from the same general rules.
+Where the AI chat is installed, it can run and tune 2D classification for you in an AI run (see [AI runs](cryoem/rawdata#ai-runs)). It follows the same rules: it picks the number of classes from the particle count as in the table above, never more than 400. From 1 million particles it uses a batch of 200 per class and 40 online-EM iterations. When it carries on by itself with more than 200,000 particles, it first tunes the 2D on a random subset of 100,000 particles, then runs all of them once with the best settings. If you ask for a number of classes yourself, it uses yours, unless it is far too few for more than a million particles. See [cryoSPARC from the chat](ai/ai#cryosparc).
 
 ## Sources {#sources}
 - cryoSPARC guide, 2D Classification job: https://guide.cryosparc.com/processing-data/all-job-types-in-cryosparc/particle-curation/job-2d-classification
