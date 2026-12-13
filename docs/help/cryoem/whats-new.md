@@ -4,6 +4,9 @@ audience: all
 updated: 13/12/2026
 ---
 
+## 13/12/2026 (version 0.1.172)
+- The AI chat can now ask for up to 400 classes in a 2D Classification (it was 200), for sets of several million particles.
+
 ## 13/12/2026 (version 0.1.171)
 - The AI chat no longer asks you to answer "Yes, queue it": ask it to run a job or an export and it queues it at once.
 
