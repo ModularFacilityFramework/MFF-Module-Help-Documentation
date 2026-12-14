@@ -733,15 +733,32 @@ In beam-centre, c2-centring, gun-tilt and gun-shift, the module works out every 
   below.
 - Beam shift: beam_shift_m (metres) = inverse matrix x the offset in px, at most 2 µm a move (TemControl's limit,
   0.1.191); a longer shift is made in parts, each worked out again from the offset left.
-- Nothing seen: intensity_set to the map's intensity for 0.3 of the field, once (intensity_set to any other value
-  is refused). Still nothing: one intensity move, worked out from the map, to about 1.5 of the field, so that the edge
-  of a beam that lies off the picture shows (0.1.191); then the operator. No intensity scan.
+- Nothing seen: towards the map's intensity for 0.3 of the field, as one intensity_set when that is within a step, else in steps (0.1.212); intensity_set to any other value is refused. Still nothing: towards about 1.5 of the field, worked out from the map and walked in steps, so that the edge of a beam that lies off the picture shows (0.1.191); then the operator. No intensity scan.
 - Without a map: two measured diameters, as before, with a first trial step of 0.002.
 - One change a turn. Each turn "last_move_check" compares what the last worked-out move did with what was expected;
   more than 30 % off, the module says so and recomputes (a slope 30 % off is replaced by the measured one).
 - The intensity limit in these four skills is now 0.05 a move (was 0.2). Without a map and nothing seen, intensity
   goes to +-0.02, +-0.04, +-0.06, +-0.1, +-0.2 from where the search began, then the operator.
 - gun-tilt may take 120 actions (was 90): two passes over a wide aperture take about 70.
+
+### Intensity in steps (0.1.212)
+The beam's diameter per unit of intensity grows with magnification: about 40 fields a unit at 13,000x, and +963/-707 at 370,000x, +1284/-889 at 470,000x, +1616/-1510 at 590,000x. Crossover stays near 0.4792 in Microprobe. One jump to a predicted intensity lost the beam; steps of 0.1 of the field kept it. In every live skill that has intensity_change, after the module has worked out its next move:
+- **Step size.** An intensity move is at most measurements.beam_map.max_intensity_step, which TemControl sends every turn and refuses above 1.5 ×. Without it, the limit is 0.1 of the field over the BEAM MAP's slope on the side the beam is on.
+  - The module's own moves are cut to it ("this step, then the rest"). Steps are rounded towards zero.
+  - The AI's intensity_change or intensity_set beyond 1.5 × is refused, with the reason.
+  - An intensity_set far from the current intensity becomes a step towards it.
+- **Beam on the picture.** Before the next intensity step, a beam more than 0.15 of the field off centre is brought back with beam shift. This does not apply in three cases:
+  - c2-centring while spreading (that drift is what the aperture corrects);
+  - gun-shift at the test spot (gun shift only there);
+  - diffraction.
+- **Sideways slide.** A beam that slides more than 0.15 of the field on one intensity step is reported in the next move's reason as a misaligned condenser. Beam shift will not fix it, and the AI must say so.
+- **Gone after steps.** A beam last seen a few intensity steps ago (with nothing else changed) is walked back towards that intensity in steps. Near 1.0 of the field the beam fills the picture and no edge fits; that is not lost. At high magnification the beam is never under about 0.25 of the field at crossover.
+- **Search spread.** The "spread to about 1.5 of the field" move of the beam search is walked in steps.
+- **FocusBeam** (beam-centre) may take up to 20 intensity moves when steps are capped (6 before).
+
+The skills beam-centre, c2-centring, parallel-illumination, condenser-stigmation, gun-shift, trackball-calibration and fine-alignment-carbon say the same. They add two more rules:
+- **Magnification:** change it at the intensity already set, then walk the intensity. Reach it from the magnification below; coming from above left the beam 0.7 of the field elsewhere (lens hysteresis). Start from the beam shift centred there in this run; after a condenser alignment, old centred shifts no longer hold.
+- **Afterglow:** after a bright beam the screen glows for about 10 s. A faint disc whose camera_max falls (46 to 3) is afterglow; wait for it to fade.
 
 beam-centre:
 - A beam larger than the field (diameter_fov above 1) or off the picture (offset_fov beyond 0.5) is centred with

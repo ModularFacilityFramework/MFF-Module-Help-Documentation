@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
+
+## 14/12/2026 (version 0.1.212)
+- **Safer beam alignments at high magnification.** In TemControl's alignments the AI now changes the beam intensity in small steps and keeps the beam on the picture between them. At high magnification one large change could lose the beam. It also says when the beam slides sideways, a sign that the condenser needs aligning.
 
 ## 13/12/2026 (version 0.1.211)
 - **2D class choice, fine-tuned on a second job.** Good classes are no longer dropped for a resolution that only looks poor next to classes at the limit of the pixel size, and ice, carbon and clumps are recognised more surely.
