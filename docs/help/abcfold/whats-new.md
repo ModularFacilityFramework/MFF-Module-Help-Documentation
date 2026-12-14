@@ -4,6 +4,12 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.159)
+- ABCFold and AlphaPulldown now keep protein MSAs in one shared library, so a protein is searched for only once.
+
+## 14/12/2026 (version 0.1.158)
+- A job still waiting in the queue can be deleted from its card.
+
 ## 14/12/2026 (version 0.1.157)
 - Resubmit and Delete on each job card; long text stays inside the card. Administrators and developers can change every job. Searches of the facility's own databases work again after the databases moved.
 

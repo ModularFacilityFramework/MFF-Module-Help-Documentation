@@ -75,6 +75,8 @@ Module abcfold 0.1.156: a store set records software.alphafold3, asked from the 
 
 Module abcfold 0.1.157: replaces 0.1.154's exit code 3 and `partial`. `prepare` exits 0 or other. For local-database jobs with AlphaFold 3 it computes missing chains itself with AlphaPulldown's create_individual_features.py in MODULE_ABCFOLD_TEMPLATE_ENV, writes them to abcfold_af3db_*, then abcfold runs with no search.
 
+Module abcfold 0.1.159: features/msa-store.json names one folder msa_v1_<hash> (written by AlphaPulldown's backend). ABCFold reads and writes it when its sequence databases (name+bytes) and AlphaFold 3 version equal the site's: index/<sha256>.json, seq_<16>_af3_input.json.xz, lock .locks/seq_<16>.lock held while searching; never replaces; no MMseqs2 results; template date ignored. Otherwise it falls back to the abcfold_* sets.
+
 ## Genetic databases tab
 Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapulldown 0.1.70 or later); there is no second updater. Routes /genetic-databases and /genetic-database-jobs pass on to alphapulldown with coreApi.callModule, as the caller, behind ABCFold's page right databases (closed until granted). alphapulldown is not in requires (it requires abcfold); the manifest names it in optionalCalls for the page databases, so with core v0.1.316 or later holding that page is enough. On an older core the caller also needs their own access to AlphaPulldown.
 

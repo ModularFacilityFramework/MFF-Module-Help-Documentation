@@ -49,7 +49,7 @@ An MSA (multiple sequence alignment) is the set of related sequences the program
 
 The **MSAs & methods** section says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
 
-If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. A job that searches the facility's own databases (not MMseqs2) with AlphaFold 3 searches for the missing ones itself first and adds them to the library. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
+If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. A job that searches the facility's own databases (not MMseqs2) with AlphaFold 3 searches for the missing ones itself first and adds them to the library. If someone else's job is already searching for the same protein, yours waits for it and reuses the result. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
 
 **This job did not use the shared MSA library** means it searched as set on the Run tab. **Not recorded yet** means the job has not started writing its record.
 
@@ -59,7 +59,7 @@ If only some of your proteins are in the library, their MSAs are reused and only
 - **Clone**: copies the settings into a new job. The old job is kept.
 - **Delete**: removes the job and its files. You are asked to confirm.
 
-Each card of a failed, cancelled or unsent job has a **Resubmit** button: it runs the same inputs again straight away, with the site's current settings. Finished, failed, cancelled and unsent jobs have **Delete** on the card: a second click on **Delete J… permanently** removes the job for good; **Keep it** cancels.
+Each card of a failed, cancelled or unsent job has a **Resubmit** button: it runs the same inputs again straight away, with the site's current settings. Every job that is not with Slurm has **Delete** on its card: waiting, unsent and finished ones. A second click on **Delete J… permanently** removes the job for good; **Keep it** cancels.
 
 You see **Resubmit**, **Edit** and **Clone** only if you have the **Run** tab, and **Go to Setup** only if you have the **Setup** tab.
 
