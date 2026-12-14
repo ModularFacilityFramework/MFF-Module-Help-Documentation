@@ -44,7 +44,7 @@ When you work in a project that someone else owns and shared with you (write acc
 This needs core 0.1.355 and the SLURM module 0.1.82 or later; until then it behaves as before.
 <!-- /staff -->
 
-Everyone who can open a project, including people with read-only access, sees all the AlphaPulldown work in it, whoever made it: the screens of a bait with their results and graph, the MSA runs, the modelling runs, the sequences and the project files. Each screen or run says "made by <name>". You can look at, sort, plot and download another person's results; only the person who made a screen or run can stop, continue, delete or model it, edit its shortlist, or send its unsent jobs again, and the buttons for those are hidden on someone else's. Administrators and developers see every project's work as before.
+Everyone who can open a project, including people with read-only access, sees all the AlphaPulldown work in it, whoever made it: the screens of a bait with their results and graph, the MSA runs, the modelling runs, the sequences and the project files. Each screen or run says "made by <name>". You can look at, sort, plot and download another person's results. Only the person who made a screen or run, an administrator or a developer can stop, continue, delete or model it, edit its shortlist, or send its unsent jobs again; the buttons for those are hidden for everyone else on someone else's work. Administrators and developers see every project's work as before.
 
 ## Leaving and coming back {#your-place}
 The page remembers, for you, the tab, the project, the bait, your searches, your sorting and your unsaved changes. You can leave or reload without losing them.
