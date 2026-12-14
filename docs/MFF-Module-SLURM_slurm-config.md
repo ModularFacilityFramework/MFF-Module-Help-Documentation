@@ -445,7 +445,7 @@ endedAt, restarts }`, from `sacct -j <jobId> --json` (covers active *and*
 completed/failed jobs, unlike `squeue`). Scoped to that job's original
 submitter or an mff-core admin - `403 { error: 'Not your job', ... }`
 otherwise, `404 { error: 'Unknown job', ... }` if `jobId` was never
-submitted through this API at all. 0.1.73 on: the sender of a job still reaches it (status and cancel) after their user name changed, even if the new name is not a Slurm user; it is cancelled as the account it was sent under.
+submitted through this API at all. 0.1.73 on: the sender of a job still reaches it (status and cancel) after their user name changed, even if the new name is not a Slurm user; it is cancelled as the account it was sent under. 0.1.85 on: an administrator or developer can read and cancel any job sent through this API without being a Slurm user; it is cancelled as the account it runs as.
 
 `restarts` (0.1.69 on) is how many times Slurm has requeued the job.
 
