@@ -22,7 +22,7 @@ See [Setup](abcfold/setup#setup), [Run](abcfold/run#run) and [Results](abcfold/r
 Those with the right also have a [Genetic databases](abcfold/databases#table) tab, for the data the searches use.
 
 ## Who sees your jobs {#privacy}
-Your ABCFold jobs are shown in ABCFold only to you and to administrators and developers, who can also resubmit, rerun, edit, cancel or delete them; a job they resubmit still runs as you, in your folder. Each job also appears as an item of its Science project, with its number, name and status.
+Everyone who can read a project sees all its jobs and results in ABCFold: cards, status, scores, files, logs and report, with the maker's name. Only the person who made a job, and administrators and developers, can resubmit, rerun, edit, cancel or delete it. Others can Clone it to make a job of their own. Old jobs that belong to no project are seen only by their maker (and staff). The sbatch script in a job's files carries its maker's e-mail address. A job that administrators or developers resubmit still runs as its maker. Each job also appears as an item of its Science project, with its number, name and status.
 
 **Use MMseqs2** is ticked unless you or your Setup defaults change it. While it is ticked, your protein sequences are sent over the internet to the public ColabFold service to search for related sequences. Untick it if your sequences must not leave the facility.
 

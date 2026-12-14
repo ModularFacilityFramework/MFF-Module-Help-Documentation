@@ -9,6 +9,8 @@ Follow your jobs, read the report and get the files.
 ## Your jobs {#results}
 Each card is one job, with its number (J1, J2 and so on), name, status, project, programs and date. Click a card to open it, and use **Back to list** to return. If the chosen project has none of your jobs, the page says "No jobs of yours in this project."
 
+Everyone who can read a project sees all its jobs and results in ABCFold: cards, status, scores, files, logs and report, with the maker's name. Only the person who made a job, and administrators and developers, can resubmit, rerun, edit, cancel or delete it. Others can Clone it to make a job of their own. Old jobs that belong to no project are seen only by their maker (and staff). The sbatch script in a job's files carries its maker's e-mail address.
+
 <!-- staff -->
 **Administrators and developers** see every user's ABCFold jobs here, not only their own. Each card and each open job shows **Owner:** with the person's name and username. An empty project reads "No jobs in this project." A job in a project you cannot open shows "A project you cannot open" instead of the project name.
 

@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.163)
+- In a shared project you can now see everyone's jobs and results.
+
 ## 14/12/2026 (version 0.1.161)
 - In a shared project, jobs are now stored with the project owner; members need no storage of their own.
 

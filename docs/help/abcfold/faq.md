@@ -37,7 +37,7 @@ Slurm itself was down or not answering. While that lasts, the job waits in your 
 Jobs made before projects existed are under "Project template" in the Project picker. You can also check that the right project is chosen.
 
 ## Can other people see my jobs? {#who-sees}
-In ABCFold only you, and administrators and developers, see your jobs. Administrators and developers can also resubmit, rerun, edit, cancel or delete them; a job they resubmit still runs as you, in your folder. Their number, name and status appear as items in the Science project.
+Everyone who can read a project sees all its jobs and results in ABCFold: cards, status, scores, files, logs and report, with the maker's name. Only the person who made a job, and administrators and developers, can resubmit, rerun, edit, cancel or delete it. Others can Clone it to make a job of their own. Old jobs that belong to no project are seen only by their maker (and staff). The sbatch script in a job's files carries its maker's e-mail address. A job that administrators or developers resubmit still runs as its maker. Their number, name and status appear as items in the Science project.
 
 If the facility has a shared MSA library, your protein sequences and their MSAs are added to it and other users of the library can read and reuse them. Your name and job name are not stored there.
 

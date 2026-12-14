@@ -101,3 +101,4 @@ Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapu
 - The Genetic databases page is `"admin": true`, so it starts closed until granted.
 - `"readRoutes"` lists the two previews and the two download tickets: they are `POST`s that only look, so read is enough.
 - A queued job is not sent to the cluster while its owner has no write on Run or Results (checked with `coreApi.pageLevel`); it waits until they may write again.
+- 0.1.163: reads (list, job, status, files, download, MSAs, scores, diagnosis, report): owner, staff, or can_read on the job's project; files come from the folder recorded on the job. submit/cancel/delete: owner or staff.
