@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.161)
+- In a shared project, jobs are now stored with the project owner; members need no storage of their own.
+
 ## 14/12/2026 (version 0.1.159)
 - ABCFold and AlphaPulldown now keep protein MSAs in one shared library, so a protein is searched for only once.
 

@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 ## common
@@ -19,7 +19,7 @@ updated: 09/12/2026
 - default_templates: New jobs start with Use templates ticked.
 - account: The account your jobs are charged to on the cluster. It comes from your MFF account and cannot be changed here.
 - email: Where the cluster writes to you. It comes from your MFF account and cannot be changed here.
-- workspace_dir: Your own storage folder, where job files are kept. It is set for you and cannot be changed here.
+- workspace_dir: Your own storage folder. It is set for you and cannot be changed here. Jobs are stored with the project's owner.
 - model_params: The folder holding the AlphaFold 3 model parameters. It is one setting for the whole site, used by every AlphaFold 3 job. Only administrators and developers can change it; give the full path, starting with /. Everyone else only sees whether it is set.
 
 ## run
@@ -34,7 +34,7 @@ updated: 09/12/2026
 - models: The prediction programs to run. Tick at least one.
 - mmseqs2: Searches for related sequences with the public ColabFold service. Your sequences are sent over the internet.
 - templates: Lets the programs use known structures as a guide.
-- custom_template_path: Optional. Your own template: a file inside your workspace.
+- custom_template_path: Optional. Your own template. It is a file in your own workspace, so you need storage of your own to use one.
 - affinity: Optional Boltz-2 affinity score for one ligand: give its SMILES or CCD code and, if needed, its chain.
 - override: Lets the job write over output that is already there.
 - no_visuals: Skips the plots and the report page, so there is no Report section for this job.

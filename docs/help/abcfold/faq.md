@@ -5,7 +5,7 @@ updated: 14/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
-Choose a project you can write in: not a read-only or archived project, and not "Project template". If a message says your workspace storage is not available, or that you do not have access to the cluster, ask facility staff.
+Choose a project you can write in: not a read-only or archived project, and not "Project template". A job is stored in the storage of the project's owner. In someone else's project you only need write access to the project, not storage of your own. If a message says the project owner has no storage, ask an administrator to switch it on for the owner. If a message says your workspace storage is not available, or that you do not have access to the cluster, ask facility staff.
 
 ## Why is my job queued? {#queued}
 A few of your jobs can be with the cluster at a time; this one waits until one of them ends. You do not need to keep the page open.

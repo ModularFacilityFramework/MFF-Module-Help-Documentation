@@ -1,7 +1,7 @@
 ---
 title: Run: starting a job
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 Enter your sequences and start a job in the chosen project.
@@ -20,6 +20,8 @@ ABCFold names the chains itself: A, B, C … Z, then AA, AB …, in the order of
 
 If the facility has a shared MSA library, the job looks there before searching. See the results page, MSAs and the shared library.
 
+A job is stored in the storage of the project's owner. In someone else's project you only need write access to the project, not storage of your own. If a message says the project owner has no storage, ask an administrator to switch it on for the owner.
+
 ## Several copies of a protein {#homo-oligomer}
 To predict several chains of the same protein together, give the number of copies, from 1 to 50. For your first protein use the number next to the **Homo-oligomer** button; every further protein has its own **Copies** box on its line. So you can ask for, say, two of one protein with one of another. Every program you ticked gets those copies. Ligands stay as you entered them. The button switches the first protein between one copy and your last number.
 
@@ -31,4 +33,4 @@ Many copies make a much bigger prediction, which takes longer and may run out of
 This part is optional and is for Boltz-2 only. It asks for an affinity score for one ligand. It is separate from the ligands you list under **Sequences**.
 
 ## Advanced options and the job script {#advanced}
-Most people can leave **Advanced** alone. Click **sbatch script** to see the script that will be run; it is closed at first, and the page remembers how you left it. It is built from the form and cannot be edited. A custom template must be a file inside your own workspace.
+Most people can leave **Advanced** alone. Click **sbatch script** to see the script that will be run; it is closed at first, and the page remembers how you left it. It is built from the form and cannot be edited. A custom template is a file in your own workspace, so you need storage of your own to use one.
