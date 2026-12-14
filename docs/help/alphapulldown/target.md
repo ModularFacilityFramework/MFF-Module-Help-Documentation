@@ -1,7 +1,7 @@
 ---
 title: Bait
 audience: all
-updated: 08/12/2026
+updated: 14/12/2026
 ---
 
 Here you say what your protein or complex of interest is, check which organism it comes from, and confirm it.
@@ -10,7 +10,9 @@ Here you say what your protein or complex of interest is, check which organism i
 - A project you can write in. Without write access the page is read-only and says so.
 
 ## Choosing a bait {#choosing-a-bait}
-- The **Bait** list at the top shows the project's baits, each marked *draft* or *confirmed*.
+- The **Bait** list at the top is a large list of the project's baits. Each bait shows its name and "(confirmed)" or "(draft)". Below it, for every protein of the bait that was recognised, one line with the UniProt accession, the gene, the protein name and the organism.
+- A protein is recognised when you added it by UniProt accession, or when a pasted sequence matched a protein of the chosen proteome. Nothing is looked up when you open the list: it shows what was saved when the bait was last checked, so a bait saved before its proteome was in the library, or never checked, shows only its name.
+- Use the arrow keys, Enter and Escape as in any list.
 - **+ New bait** starts another. **Delete bait** asks you to press once more before it deletes.
 - **Bait name** is the name shown in the list. A new bait starts with the project's name.
 

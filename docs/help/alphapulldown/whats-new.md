@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.132)
+- The Bait list is larger and shows, under each bait, its recognised proteins: UniProt accession, gene, protein name and organism.
+
 ## 14/12/2026 (version 0.1.131)
 - Administrators and developers can stop, continue, delete, model and edit the shortlist of any user's screen or run, as the person who made it can.
 
