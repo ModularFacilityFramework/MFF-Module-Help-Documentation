@@ -25,6 +25,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     callModule,                           // (token, moduleId, method, path, opts) => Promise<{ok, status, data, error}> - see below
     callModuleAsUser,                     // (userId, targetModuleId, method, path, opts) => Promise<{ok, status, data, error, ...}> - background identity, see below
     getUserWorkspacePathForUserId,        // (userId) => Promise<{active, path, reason}> - background identity, see below
+    getProjectWorkspace,                  // (userOrId, projectId, { forReading }) => Promise<{active, path, reason, owner_id, owner_label, can_write}> - core v0.1.355, see "`getProjectWorkspace`"
     registerUpgradeHandler,               // (path, handler, { page?, identify? }) - WebSocket upgrade, see "WebSocket: `registerUpgradeHandler`"
     registerIdentifiedRoute,              // (path, { identify, page? }) - the module's own sign-in for a proxied application, see "Module's own sign-in"
     registerAccessRestriction,            // DEPRECATED (core v0.1.323): remove the call. See "Limiting a module or page to named accounts"
@@ -256,6 +257,9 @@ Behavior worth knowing:
 - `reason` values: `'not_configured'` (this deployment's `.env` has no `WORKSPACE_BASE_DIR` set — a sysadmin-level setting, not something an admin UI toggles), `'forbidden'` (this specific user's workspace storage access is off, or the user doesn't exist, or a filesystem error occurred).
 - **Access is per-individual-user, not role-based.** An administrator ticks a checkbox for each user directly in Users & Groups management (`setup_users.workspace_storage_enabled`) — the same table/UI that already manages a user's status. There is no group/role gate and no separate admin screen for this feature.
 - The base directory itself (`WORKSPACE_BASE_DIR`) is deliberately **not** exposed anywhere in `coreApi` — only the already-resolved, already-created per-user path is. A module never learns the shared base path, only its own caller's slice of it.
+
+### `getProjectWorkspace(userOrId, projectId, { forReading })` (core v0.1.355)
+Work inside a project is kept in the storage of the project's OWNER; the person working needs none. Returns `{ active, path, reason, owner_id, owner_label, can_write }` and never throws. `path` is the owner's workspace folder, given only to somebody who may write in the project (`forReading: true`: who may read it). Pass req.user, or a user id for work with no request (it must be an active login account). The owner needs no access to your module and no `actsAsUsers` is needed. reason: 'no_access', 'unavailable' (no projects module, or it failed), 'no_owner' (the projects module does not name the owner), 'forbidden' (the owner has no storage), 'not_configured'. The folder is per owner, not per project: make your own subfolders. Feature test: `typeof coreApi.getProjectWorkspace === 'function'`.
 
 ### `callModule(token, moduleId, method, path, opts)` — the "reach another module" primitive
 
@@ -815,11 +819,11 @@ Core v0.1.211. One module owns projects (Science); the others never import it.
   - `notified` counts the people stored (To and Cc); `emailed` counts the addresses the mail server accepted. A mail failure gives `emailed: 0` and still `ok: true`.
 - `coreApi.hasPage(userOrId, pageKey)` returns a boolean and `coreApi.listPageUsers(pageKey)` returns `[{ id, username, first_name, last_name, email }]`, for the module's own declared pages only; false / [] on anything else.
 
-A `Project` is `{ id, number, title, owner_label, access, can_write, can_manage, archived, is_template, is_personal, item_count, item_counts, updated_at }`. (`item_counts` is `{ "<moduleid>": n }`; `is_personal` is a boolean, `false` unless the provider returns `true`.) A project with `is_personal: true` (a person's own ALL place) is shown by its title only, without its number, in `ProjectTabs` and `ProjectPicker`; `number` stays in the data and is still used for sorting and search.
+A `Project` is `{ id, number, title, owner_id, owner_label, access, can_write, can_manage, archived, is_template, is_personal, item_count, item_counts, updated_at }`. (`item_counts` is `{ "<moduleid>": n }`; `is_personal` is a boolean, `false` unless the provider returns `true`.) A project with `is_personal: true` (a person's own ALL place) is shown by its title only, without its number, in `ProjectTabs` and `ProjectPicker`; `number` stays in the data and is still used for sorting and search.
 
 **Backend, owner module only: `coreApi.registerProjectsProvider(provider)`.**
-- `list(user, { scope: 'mine' | 'shared' | 'all', search, includeArchived })` returns `Project[]` — only what this user may read.
-- `get(user, id)` returns a `Project`, or `null` when it is absent **or** not readable (a thrown error with status 403 or 404 counts as `null`).
+- `list(user, { scope: 'mine' | 'shared' | 'all', search, includeArchived })` returns `Project[]` — only what this user may read. Put `owner_id`, the owner's user id, on every project (v0.1.355); without it `getProjectWorkspace` answers 'no_owner'.
+- `get(user, id)` returns a `Project`, or `null` when it is absent **or** not readable (a thrown error with status 403 or 404 counts as `null`). Put `owner_id`, the owner's user id, on every project (v0.1.355); without it `getProjectWorkspace` answers 'no_owner'.
 - `create(user, { title, description })`, optional; returns the new `Project` (flat). A `create()` error with a 4xx status keeps its message.
 - `createFor(acting, ownerUserId, { title, description }, { via })`, optional (v0.1.353); creates a project owned by ownerUserId and returns it as the acting person sees it. Answers `coreApi.projects.createFor`. It decides about the owner and the title, and refuses with an Error with a 4xx `.status` and a plain message, having written nothing.
 - `canCreate(user)`, optional; returns a boolean (default `true` when `create` exists).
@@ -831,7 +835,7 @@ A `Project` is `{ id, number, title, owner_label, access, can_write, can_manage,
 - The provider may call `coreApi.projects.*` from inside its own functions (for example `mayCreate` inside `status`): core then answers without calling that same provider function again, so they cannot loop.
 - `user` is `{ id, username, email, group_id, roles: [names] }`.
 
-Only one module may register: a second one's `register()` throws and that module is skipped. A skipped module's provider is removed. Core passes on only `id`, `number`, `title`, `owner_label`, `access` (`'read'`, `'write'`, `'owner'` or `'admin'`), `can_write`, `can_manage`, `archived`, `is_template`, `is_personal`, `item_count`, `item_counts` and `updated_at`. `can_write`, `can_manage`, `archived` and `is_template` must be `true` or `1`. Entries without an `id`, with `access` `'none'` or with `can_read` false are dropped, and a `get()` that answers another id counts as `null`.
+Only one module may register: a second one's `register()` throws and that module is skipped. A skipped module's provider is removed. Core passes on only `id`, `number`, `title`, `owner_id` (core v0.1.355; a positive user id, left out otherwise), `owner_label`, `access` (`'read'`, `'write'`, `'owner'` or `'admin'`), `can_write`, `can_manage`, `archived`, `is_template`, `is_personal`, `item_count`, `item_counts` and `updated_at`. `can_write`, `can_manage`, `archived` and `is_template` must be `true` or `1`. Entries without an `id`, with `access` `'none'` or with `can_read` false are dropped, and a `get()` that answers another id counts as `null`.
 
 **Backend, every module: `coreApi.projects`.** This is the membership check to use (for example by the `ai` module). No manifest `requires` is needed for these. In a request pass `req.user`; pass only a user the module is really acting for.
 - `available()` returns a boolean.
