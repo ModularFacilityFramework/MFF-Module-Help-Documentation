@@ -13,8 +13,3 @@ Every column sorts both ways. The search box and the filter (all, with Slurm now
 - **Cancel**: while the run is with Slurm.
 - **Resubmit**: when the run has ended or was not sent. It runs the same folder again, and BindCraft2 carries on from what it already found. Earlier logs are kept as `slurm.<job>.out` and `slurm.<job>.err`.
 - **Delete**: permanent. It removes the run and its folder with all its designs. This is the only action that asks again.
-
-<!-- staff -->
-## Everybody's runs {#everybody}
-Administrators and developers have an **Everybody's runs** switch, and can open, cancel, resubmit and delete anybody's run.
-<!-- /staff -->
