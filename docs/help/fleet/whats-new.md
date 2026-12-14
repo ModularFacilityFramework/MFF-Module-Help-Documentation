@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
+
+## 14/12/2026 (version 0.1.60)
+- The computer that runs MFF is now read like every other machine: services, updates, restart, RAID and its identity card. There is nothing to join.
 
 ## 13/12/2026 (version 0.1.59)
 - MFF manages Linux accounts on every machine; the Allow and Stop buttons are gone.

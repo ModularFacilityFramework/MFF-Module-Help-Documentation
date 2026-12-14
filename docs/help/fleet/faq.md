@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
 
 ## Why is a machine grey (UNKNOWN)? {#grey}
@@ -36,3 +36,6 @@ No. Looking and pressing Refresh only read. Only the action buttons change a mac
 
 ## Can Fleet manage Windows computers? {#windows}
 Not yet.
+
+## Is the computer that runs MFF checked too? {#mff-computer}
+Yes, like every other machine. It never needs **Join fleet**.
