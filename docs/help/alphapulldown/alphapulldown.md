@@ -67,6 +67,8 @@ When a batch of folds does not finish (failed, out of memory or stopped), a red 
 
 On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
 
+When a finished screen has failed folds, **Run the N failed folds again** appears next to **Continue the N stopped folds**. It sends only the failed folds as new jobs; folds that are done are never made again, and the screen shows their results as the new jobs finish. Only the person who made the screen, an administrator or a developer can use it.
+
 The results are open as soon as the page opens; there is nothing to expand. When a bait has several screens, the newest with finished folds is shown; **Show results** on another screen switches to it.
 
 The table has one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped). It is sorted best first by **Interface ipTM**: the best ipTM between the bait's chains and the candidate's chains. Unlike the whole-complex ipTM, it can be compared between folds of different sizes. Click a column's up or down button to sort by that column instead; your choice is kept.

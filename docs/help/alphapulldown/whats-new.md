@@ -4,6 +4,11 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.133)
+- A finished screen with failed folds has a **Run the N failed folds again** button, next to **Continue the N stopped folds**. Only the failed folds are sent again.
+- Fixed: screens whose features came from the shared store no longer fail every fold at once.
+- Fixed: job start and end times that showed as 1970 are corrected.
+
 ## 14/12/2026 (version 0.1.132)
 - The Bait list is larger and shows, under each bait, its recognised proteins: UniProt accession, gene, protein name and organism.
 
