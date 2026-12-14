@@ -741,6 +741,13 @@ In beam-centre, c2-centring, gun-tilt and gun-shift, the module works out every 
   goes to +-0.02, +-0.04, +-0.06, +-0.1, +-0.2 from where the search began, then the operator.
 - gun-tilt may take 120 actions (was 90): two passes over a wide aperture take about 70.
 
+beam-centre:
+- A beam larger than the field (diameter_fov above 1) or off the picture (offset_fov beyond 0.5) is centred with
+  beam shift first, then sized.
+- Done: diameter 0.3 (+-0.05) of the field, centre within 0.02 of the field, on a stable measurement (TemControl's
+  stable). TemControl's offset_fov and diameter_fov place a beam that is off the picture.
+- camera_max is no longer shown in these four skills: the camera saturates on any small beam.
+
 ### Intensity in steps (0.1.212)
 The beam's diameter per unit of intensity grows with magnification: about 40 fields a unit at 13,000x, and +963/-707 at 370,000x, +1284/-889 at 470,000x, +1616/-1510 at 590,000x. Crossover stays near 0.4792 in Microprobe. One jump to a predicted intensity lost the beam; steps of 0.1 of the field kept it. In every live skill that has intensity_change, after the module has worked out its next move:
 - **Step size.** An intensity move is at most measurements.beam_map.max_intensity_step, which TemControl sends every turn and refuses above 1.5 ×. Without it, the limit is 0.1 of the field over the BEAM MAP's slope on the side the beam is on.
@@ -759,13 +766,6 @@ The beam's diameter per unit of intensity grows with magnification: about 40 fie
 The skills beam-centre, c2-centring, parallel-illumination, condenser-stigmation, gun-shift, trackball-calibration and fine-alignment-carbon say the same. They add two more rules:
 - **Magnification:** change it at the intensity already set, then walk the intensity. Reach it from the magnification below; coming from above left the beam 0.7 of the field elsewhere (lens hysteresis). Start from the beam shift centred there in this run; after a condenser alignment, old centred shifts no longer hold.
 - **Afterglow:** after a bright beam the screen glows for about 10 s. A faint disc whose camera_max falls (46 to 3) is afterglow; wait for it to fade.
-
-beam-centre:
-- A beam larger than the field (diameter_fov above 1) or off the picture (offset_fov beyond 0.5) is centred with
-  beam shift first, then sized.
-- Done: diameter 0.3 (+-0.05) of the field, centre within 0.02 of the field, on a stable measurement (TemControl's
-  stable). TemControl's offset_fov and diameter_fov place a beam that is off the picture.
-- camera_max is no longer shown in these four skills: the camera saturates on any small beam.
 
 **Live skill frontmatter, reply kind (ai 0.1.152):**
 - `reply: step|locate` (default `step`). A `step` skill runs the turn-by-turn sessions above. A `locate` skill takes
