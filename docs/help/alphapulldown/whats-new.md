@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.134)
+- A screen or modelling run of another person's project is shown as last stored, with a line saying why, when its files cannot be reached just now, instead of being left out of the list.
+
 ## 14/12/2026 (version 0.1.133)
 - A finished screen with failed folds has a **Run the N failed folds again** button, next to **Continue the N stopped folds**. Only the failed folds are sent again.
 - Fixed: screens whose features came from the shared store no longer fail every fold at once.
