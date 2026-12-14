@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.139)
+- The Project template shows only your own older work, for administrators and developers too. Open a project to see everyone's work in it.
+
 ## 14/12/2026 (version 0.1.138)
 - Modelling: Open a job in a run's results to see its models with all their numbers, the structure of the chosen model (turnable, downloadable) and the job's logs, without leaving AlphaPulldown.
 

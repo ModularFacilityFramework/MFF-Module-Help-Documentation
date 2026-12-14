@@ -35,7 +35,7 @@ A tab shown as **(locked)** opens when the step before it is done.
 You can also visit **Library** first to get the proteome you need.
 
 ## Projects {#projects}
-Baits belong to a project, and one project can hold several baits. Everyone with write access to the project can change them. The **Project template** only shows older work, which can be read but not changed. The Library is not tied to a project.
+Baits belong to a project, and one project can hold several baits. Everyone with write access to the project can change them. The **Project template** only shows your own older work (work that belongs to no project), which can be read but not changed. The Library is not tied to a project.
 
 ## Working in a shared project {#shared-project}
 When you work in a project that someone else owns and shared with you (write access), everything AlphaPulldown writes for you (sequence files, MSA runs, features, screens, bait model files) is kept in the project owner's storage, not yours: you do not need workspace storage of your own. The owner must have storage switched on; if not, the page says "The owner of this project has no workspace storage ... Ask an administrator." Work outside any project, and work the owner does, is unchanged. Jobs you start run under your own account. Your own earlier work stays where it was.
