@@ -73,6 +73,8 @@ Module abcfold 0.1.154: msa_config.json has `partial` (true for local-database j
 
 Module abcfold 0.1.156: a store set records software.alphafold3, asked from the environment that runs AlphaFold 3 (MODULE_ABCFOLD_TEMPLATE_ENV, default alphafold3_alphapulldown); AlphaPulldown reuses abcfold_af3db_* sets only when it is recorded.
 
+Module abcfold 0.1.157: replaces 0.1.154's exit code 3 and `partial`. `prepare` exits 0 or other. For local-database jobs with AlphaFold 3 it computes missing chains itself with AlphaPulldown's create_individual_features.py in MODULE_ABCFOLD_TEMPLATE_ENV, writes them to abcfold_af3db_*, then abcfold runs with no search.
+
 ## Genetic databases tab
 Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapulldown 0.1.70 or later); there is no second updater. Routes /genetic-databases and /genetic-database-jobs pass on to alphapulldown with coreApi.callModule, as the caller, behind ABCFold's page right databases (closed until granted). alphapulldown is not in requires (it requires abcfold); the manifest names it in optionalCalls for the page databases, so with core v0.1.316 or later holding that page is enough. On an older core the caller also needs their own access to AlphaPulldown.
 

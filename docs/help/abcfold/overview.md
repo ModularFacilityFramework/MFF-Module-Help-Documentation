@@ -1,10 +1,10 @@
 ---
 title: ABCFold
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
-ABCFold predicts the 3D structure of proteins, and of proteins with ligands, using several prediction programs at once: AlphaFold3, Boltz, Chai-1, OpenFold3 and Protenix. You enter your sequences once, pick the programs, and compare the results in one report. Jobs run on the facility's computing cluster.
+ABCFold predicts the 3D structure of proteins, and of proteins with ligands, using several prediction programs at once: AlphaFold 3, Boltz, Chai-1, OpenFold 3 and Protenix. You enter your sequences once, pick the programs, and compare the results in one report. Jobs run on the facility's computing cluster.
 
 ## Before you start {#before-you-start}
 - Access to ABCFold, and an account that is allowed to run cluster jobs.
@@ -22,7 +22,7 @@ See [Setup](abcfold/setup#setup), [Run](abcfold/run#run) and [Results](abcfold/r
 Those with the right also have a [Genetic databases](abcfold/databases#table) tab, for the data the searches use.
 
 ## Who sees your jobs {#privacy}
-Your ABCFold jobs are shown in ABCFold only to you and to administrators and developers, who can read them but not change them. Each job also appears as an item of its Science project, with its number, name and status.
+Your ABCFold jobs are shown in ABCFold only to you and to administrators and developers, who can also resubmit, rerun, edit, cancel or delete them; a job they resubmit still runs as you, in your folder. Each job also appears as an item of its Science project, with its number, name and status.
 
 **Use MMseqs2** is ticked unless you or your Setup defaults change it. While it is ticked, your protein sequences are sent over the internet to the public ColabFold service to search for related sequences. Untick it if your sequences must not leave the facility.
 

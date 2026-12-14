@@ -12,7 +12,7 @@ Each card is one job, with its number (J1, J2 and so on), name, status, project,
 <!-- staff -->
 **Administrators and developers** see every user's ABCFold jobs here, not only their own. Each card and each open job shows **Owner:** with the person's name and username. An empty project reads "No jobs in this project." A job in a project you cannot open shows "A project you cannot open" instead of the project name.
 
-You can read anyone's job, open its report, read its logs and download its files, but only its owner can change it. On another user's job there are no **Edit**, **Cancel**, **Resubmit**, **Rerun** or **Delete** buttons, and the page says "This is another user's job: you can read it, but only its owner can change it." **Clone** still works and makes a new job of your own.
+You can read anyone's job, open its report, read its logs and download its files. You can also **Resubmit**, **Rerun**, **Edit**, cancel a queued job and **Delete** anyone's job. A job you resubmit still runs as its owner, in the owner's folder. **Clone** makes a new job of your own.
 <!-- /staff -->
 
 | Status | What it means |
@@ -49,7 +49,7 @@ An MSA (multiple sequence alignment) is the set of related sequences the program
 
 The **MSAs & methods** section says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
 
-If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. With templates and programs besides AlphaFold 3, a job that searches the facility's own databases still reuses the stored MSAs and searches only for templates. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
+If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. A job that searches the facility's own databases (not MMseqs2) with AlphaFold 3 searches for the missing ones itself first and adds them to the library. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
 
 **This job did not use the shared MSA library** means it searched as set on the Run tab. **Not recorded yet** means the job has not started writing its record.
 
@@ -58,6 +58,8 @@ If only some of your proteins are in the library, their MSAs are reused and only
 - **Rerun**: runs the same job again at once, unchanged. This also clears the old files.
 - **Clone**: copies the settings into a new job. The old job is kept.
 - **Delete**: removes the job and its files. You are asked to confirm.
+
+Each card of a failed, cancelled or unsent job has a **Resubmit** button: it runs the same inputs again straight away, with the site's current settings. Finished, failed, cancelled and unsent jobs have **Delete** on the card: a second click on **Delete J… permanently** removes the job for good; **Keep it** cancels.
 
 You see **Resubmit**, **Edit** and **Clone** only if you have the **Run** tab, and **Go to Setup** only if you have the **Setup** tab.
 

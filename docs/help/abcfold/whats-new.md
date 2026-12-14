@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.157)
+- Resubmit and Delete on each job card; long text stays inside the card. Administrators and developers can change every job. Searches of the facility's own databases work again after the databases moved.
+
 ## 14/12/2026 (version 0.1.154)
 - A job that searches the facility's own databases now reuses the stored MSAs it finds and searches only for the proteins that are missing, instead of searching for all of them again.
 
