@@ -37,6 +37,17 @@ The results table can be sorted and downloaded as CSV. For each engine it gives 
 
 **Stop** stops the whole run: it drops the jobs not yet sent to ABCFold, cancels every job still waiting in ABCFold's queue, and then cancels on the cluster the jobs ABCFold had already started. A job that has finished, or is just finishing, is left as it is. **Delete** only removes the run from this list; its jobs stay in ABCFold.
 
+### Open a job to see its models {#models}
+In a run's results table, press **Open** on a row. Everything about that fold's modelling job shows right here: you never have to go to the ABCFold module.
+
+The **Models** table lists every model each engine made for the fold: engine, seed, sample, interface ipTM, ipTM, pTM, ranking score and pLDDT. The best model of each engine is marked "best"; "clash" means atoms of that model are too close together. Sort any column with its two buttons. Click a row to show that model's structure below.
+
+### Structure {#structure}
+The picture is a line through the backbone of the chosen model, one colour per chain, or coloured by confidence (pLDDT: very high, high, low, very low). Drag it to turn it; **Reset the view** puts it back. **Download the model** saves the model file to your computer, to open in a viewer of your choice. Your choice of colour is remembered.
+
+### Logs {#logs}
+**Output log** and **Error log** show the end of the job's output and error files (the last 256 KB). A job that did not finish also shows the stage where it stopped, its exit code and the reason, above the Models table.
+
 ## Messages you may see {#messages}
 | Message | What to do |
 |---|---|
