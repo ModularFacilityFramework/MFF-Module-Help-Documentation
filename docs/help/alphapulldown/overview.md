@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown: overview
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 AlphaPulldown screens one protein or complex of interest, the **bait**, against a list of other proteins, the **candidates**, to predict which of them may interact with it.
@@ -38,6 +38,13 @@ You can also visit **Library** first to get the proteome you need.
 Baits belong to a project, and one project can hold several baits. Everyone with write access to the project can change them. The **Project template** only shows older work, which can be read but not changed. The Library is not tied to a project.
 
 You see only your own screens and modelling runs. Administrators and developers see everyone's (a bait's screens, a screen's folds, logs, shortlist and summary, and modelling runs), marked **made by** with the person's name, but cannot change them: only the owner can stop, continue, delete, model the shortlist, edit the shortlist or retry.
+
+## Working in a shared project {#shared-project}
+When you work in a project that someone else owns and shared with you (write access), everything AlphaPulldown writes for you (sequence files, MSA runs, features, screens, bait model files) is kept in the project owner's storage, not yours: you do not need workspace storage of your own. The owner must have storage switched on; if not, the page says "The owner of this project has no workspace storage ... Ask an administrator." Work outside any project, and work the owner does, is unchanged. Jobs you start run under your own account. Your own earlier work stays where it was.
+
+<!-- staff -->
+This needs core 0.1.355 and the SLURM module 0.1.82 or later; until then it behaves as before.
+<!-- /staff -->
 
 ## Leaving and coming back {#your-place}
 The page remembers, for you, the tab, the project, the bait, your searches, your sorting and your unsaved changes. You can leave or reload without losing them.

@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.129)
+- In a project someone else owns and shared with you, everything AlphaPulldown writes for you is kept in the owner's storage: you need no workspace storage of your own.
+
 ## 14/12/2026 (version 0.1.128)
 - The results of a screen open at once, best first by interface ipTM, with a graph of the scores and tick boxes to choose them.
 - The shortlists of several screens of a bait can be modelled in one go.

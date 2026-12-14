@@ -27,7 +27,7 @@ Your account, email and workspace folder are shown for information and cannot be
 Press **Save settings**. These settings are yours alone.
 
 ## If something goes wrong {#problems}
-- **Your workspace storage isn't available**: contact an administrator.
+- **Your workspace storage isn't available**: contact an administrator. In someone else's project you need no storage of your own: see [Working in a shared project](alphapulldown/overview#shared-project).
 - A message that the databases folder is **not set**: tell facility staff.
 - **Template cut-off date must be a real date**: write it as day, month, year.
 
