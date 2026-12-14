@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.61)
+- Each machine is listed once. Duplicate entries were merged into the working one, and adding one again is refused.
+
 ## 14/12/2026 (version 0.1.60)
 - The computer that runs MFF is now read like every other machine: services, updates, restart, RAID and its identity card. There is nothing to join.
 

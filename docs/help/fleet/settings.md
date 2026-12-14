@@ -1,13 +1,14 @@
 ---
 title: Settings
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
 
 ## Machines {#machines}
 - **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.
+- A machine is listed once: a second entry under the same host name is refused.
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
 
 ## Disc roles {#discs}
