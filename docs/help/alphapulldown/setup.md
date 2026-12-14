@@ -1,14 +1,14 @@
 ---
 title: Setup
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
 
 Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
 
 ## Environment {#environment}
 - **Environment manager** and **Environment name**: the software environment the jobs use. Keep the defaults unless facility staff tell you otherwise.
-- **Template cut-off date (DD/MM/YYYY)**: structure templates released after this date are not used. It is used only the first time features are built for a proteome. After that the proteome's existing set keeps its date; staff move the cut-off by changing the feature set tag in the library settings. It is today unless you set one.
+- **Template cut-off date (DD/MM/YYYY)**: structure templates released after this date are not used. It is the date given to proteins searched from now on (today unless staff set another). It no longer starts a separate set of features, and proteins already done keep theirs.
 - **Mail type**: optional, which job events send you an email, for example END,FAIL.
 
 ## Resources per protein {#resources}
@@ -33,7 +33,7 @@ Press **Save settings**. These settings are yours alone.
 
 <!-- staff -->
 ## Shared library (staff) {#for-staff}
-Only developers and administrators see this section. **Feature set tag** is part of the name of every feature set. Change it whenever the genetic databases or the AlphaPulldown software are updated, so features built the old and the new way are kept apart. Press **Save library settings**.
+Only developers and administrators see this section. **Feature set tag**: the tag is part of the name of the shared store of features (msa_<tag>_...). A change in the sequence databases starts a new store by itself. If AlphaFold 3 itself changes (its version), a job refuses to add to the old store: staff change the tag here to start a new one. The AlphaPulldown version is not part of it. Press **Save library settings**.
 
 ## Precompute service (staff) {#for-staff-service}
 Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The memory per protein is used for proteins under 1,000 residues; a job with longer proteins asks for more (see [Memory by length](alphapulldown/library#precompute)). The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.

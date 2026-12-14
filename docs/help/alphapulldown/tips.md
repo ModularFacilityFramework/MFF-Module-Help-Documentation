@@ -77,7 +77,7 @@ updated: 14/12/2026
 - at_once: Proteins searched at the same time. Multiplies the resources of one job.
 - cofold_parallel: Most prediction jobs running or waiting at once.
 - warn_length: Warn when a complex has more residues than this.
-- feature_set_tag (staff): Change it when databases or software change, so old and new features stay apart.
+- feature_set_tag (staff): Part of the shared store's name. Change it when AlphaFold 3's version changes, to start a new store; a database change starts one by itself.
 - af2_weights_dir (staff): The folder that holds params/ for AlphaFold-Multimer. Checked for the five multimer v3 files.
 
 ## speed
