@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.130)
+- Everyone who can open a project sees all the AlphaPulldown work in it, whoever made it, marked "made by". Only the person who made a screen or run can stop, continue, delete or model it.
+
 ## 14/12/2026 (version 0.1.129)
 - In a project someone else owns and shared with you, everything AlphaPulldown writes for you is kept in the owner's storage: you need no workspace storage of your own.
 
