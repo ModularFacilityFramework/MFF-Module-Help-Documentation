@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.126)
+- One shared store of features for precompute and all runs; nothing already computed is searched again.
+
 ## 14/12/2026 (version 0.1.125)
 - Proteins already searched for another proteome (for example the other Caulobacter strain) are now copied instead of searched again, and the Precompute page shows how many before you start.
 

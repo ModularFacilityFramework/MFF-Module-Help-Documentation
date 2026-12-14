@@ -83,7 +83,7 @@ Click a proteome's row (or its name) to open its ID card in a window over the ta
 The card shows organism and lineage, genome assembly, numbers of proteins (reviewed, unreviewed, named "Uncharacterized"), BUSCO, how well the proteins are supported, and UniProt's annotation scores.
 
 ## What the library holds {#held}
-For a proteome that is in the library, its ID card also shows each release held, when it was downloaded, its size, its checksums, the feature sets built from it, counts of locations and keywords, and under **For your methods** a text you can copy into a paper. Where counts say *curated* and *automatic*, they mean from reviewed and from unreviewed entries.
+For a proteome that is in the library, its ID card also shows each release held, when it was downloaded, its size, its checksums, its **Feature set** (one line, the shared store, counting the proteome's proteins that already have features; the template cut-off reads "Each protein its own"), counts of locations and keywords, and under **For your methods** a text you can copy into a paper. Where counts say *curated* and *automatic*, they mean from reviewed and from unreviewed entries.
 
 ## If something goes wrong {#problems}
 - **The download failed: …** The reason is under the button. Staff can press **Download** again.
@@ -113,11 +113,11 @@ This is a facility service for everyone. The work runs as cluster jobs under the
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
-**Templates up to** is filled in with the date of the proteome's existing set of features (the one with most features) if there is one, otherwise with today (not the date in your Setup). Change it before starting if you need another; another date starts a separate set of features. Resume keeps the run's date.
+**Templates up to** is filled in with the date of the proteome's existing set of features (the one with most features) if there is one, otherwise with today (not the date in your Setup). Change it before starting if you need another. The date applies to the templates of proteins searched now. Proteins already in the store keep theirs; Redo templates refreshes them without redoing the search. Resume keeps the run's date.
 
 - **Stop** cancels the jobs. Finished proteins are kept; half-done ones are thrown away. A job somebody sent again by hand (with its batch's submit.sh) is not cancelled: Stop says so, and that job has to be stopped in Slurm.
 - **Resume** does only the missing and failed proteins. Use it when the run's jobs have all ended.
-- A protein already done with the same databases is skipped.
+- Features are kept in one shared store, found by the protein's sequence. A protein anybody has already searched with the same databases (in a precompute, an MSA run or ABCFold, under any name or proteome) is never searched again.
 - If the cluster does not accept the job, you see why and nothing is started. Ask staff.
 
 **Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs from waiting behind hundreds of jobs.

@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
@@ -10,7 +10,7 @@ This tab screens your bait against a list of candidates. First prepare the **fea
 - Pick one of the bait's saved lists of candidates; your choice is remembered for each bait.
 - The screen needs the features of the bait's chains and of every candidate. Proteins the shared library already has features for are used as they are, so nobody searches the same protein twice. The missing ones are computed by a job in your own name and added to the shared library for everybody.
 - The panel under the list says how many proteins already have features, how many have to be searched and how long it should take. **Start** runs it. You can follow the run, and it goes on if you leave the page.
-- A bait chain you edited (a mutation, or your own sequence) is not a protein of the proteome: it is searched for your project alone and not shared.
+- A bait chain you edited (a mutation, or your own sequence) is kept in the shared store too, so it is not searched twice either. There is no **Search again** tick box.
 - You are no longer asked for a template cut-off date: a proteome keeps one shared set of features, and new proteins use its date. Staff move the cut-off by changing the feature set tag.
 - The bait and the candidates should come from one proteome. If their feature sets have different dates, the run is refused with a message saying so.
 
