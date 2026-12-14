@@ -1,0 +1,9 @@
+---
+title: What's new
+audience: all
+updated: 14/12/2026
+---
+
+## 14/12/2026 (version 0.1.4)
+- The module is now BindCraft2 (it started from a copy of ABCFold).
+- New pages: New campaign, Runs and the details of a run.
