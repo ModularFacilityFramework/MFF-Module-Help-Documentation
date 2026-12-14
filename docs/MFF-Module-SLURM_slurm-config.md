@@ -392,16 +392,19 @@ The module gives the account the access it needs to the job folder (for an Alpha
 
 Submits a job on the calling user's behalf. Body:
 
-```json
+```jsonc
 {
   "workDir": "/abs/path/to/an/already-prepared/job/directory",
-  "jobName": "optional label"
+  "jobName": "optional label",
+  "projectId": 12   // optional
 }
 ```
 
 **This module creates no file in `workDir` and reads no file's content there.** The caller prepares it, with a `submit.sh` and the job's input files, and every compute node must see it. The module checks it (below), gives the user's account access to it ("Running as the user"), and submits from it. The caller keeps ownership of what it created and must not change permissions in the folder after submitting. Because the job can write there, a caller must treat everything in the folder as the user's own input: never follow a link out of it, never execute or deserialise a file from it.
 
 **Who may submit, and from where (as of 0.1.61).** This route accepts only calls that core marks as delegated (`callModule` or `callModuleAsUser`, with `slurm` in the caller's `requires`) by these modules, each only from its own folder inside the submitting user's core workspace: `abcfold` from `module-ABCFold/...`, `alphapulldown` from `module-AlphaPulldown/...`. The list is fixed in `backend/services/slurmWorkDir.js`. Paths are compared after resolving symlinks; the module's own base folder must not be a link; `submit.sh` must be an ordinary file; `slurm.out` and `slurm.err`, if present, must be ordinary files. A direct call, also by staff, or any other module gets `403` with `reason: "caller_not_allowed"`; other refusals are `workdir_not_allowed` (403, the same for a missing folder and one elsewhere), `no_workspace` (403, or 503 on a core without workspaces), `bad_script` and `bad_output_file` (400). Nothing is submitted. Status and cancel are unchanged. Service jobs have their own rules (below).
+
+**Jobs in a project (as of 0.1.82).** Work inside a project is kept in the project owner's storage. With `projectId`, `workDir` may also be the submitter's own folder for that project in the owner's workspace (core `getProjectWorkspace`, the submitter must be able to write in the project): `abcfold`: `module-ABCFold/project-<projectId>-U<userId>-J<n>`; `alphapulldown`: any folder below `module-AlphaPulldown/project-<projectId>/u<userId>/` (an MSA run `.../msa/run-<id>` also gets `.../u<userId>/features`). `<userId>` is the submitter's MFF user id. Nothing else in the owner's workspace is accepted. Folders in the submitter's own workspace are accepted as before. The job runs as the submitter's account, which gets ACL access to the job folder and pass-through on the folders above it; rights it already had there are never lowered, and they are not removed when someone leaves the project. Refusals: `403 project_not_allowed`, `403 no_workspace` (the owner has no storage), `503 project_unavailable`, `400 bad_project_id`.
 
 The job's stdout/stderr are always written as fixed filenames - `slurm.out`
 / `slurm.err` - inside `workDir` (via `sbatch --output=... --error=...`),
