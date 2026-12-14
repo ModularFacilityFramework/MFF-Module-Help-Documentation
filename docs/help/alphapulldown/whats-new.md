@@ -4,6 +4,11 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.128)
+- The results of a screen open at once, best first by interface ipTM, with a graph of the scores and tick boxes to choose them.
+- The shortlists of several screens of a bait can be modelled in one go.
+- Saved candidate lists belong to the project and can be used by every bait of the project with the same genome.
+
 ## 14/12/2026 (version 0.1.126)
 - One shared store of features for precompute and all runs; nothing already computed is searched again.
 

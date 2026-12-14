@@ -1,7 +1,7 @@
 ---
 title: Modelling (ABCFold)
 audience: all
-updated: 07/12/2026
+updated: 14/12/2026
 ---
 
 This tab takes the promising folds of a screen further with ABCFold. It opens once the bait is confirmed. Pick one of the bait's screens that has at least one finished fold; your choice is remembered for each bait.
@@ -24,6 +24,7 @@ The table lists every finished fold with an **On the list** box, so you can add 
 - Tick one or more engines: AlphaFold 3, Boltz, Chai-1, OpenFold 3, Protenix.
 - **Seeds**: 1 to 20.
 - **Templates**: used only when AlphaFold 3 is the only engine; otherwise the box is greyed.
+- **Also model the shortlists of**, under the engine ticks, lists the other screens of this bait. Tick any to send their shortlists too. One run is made per screen, each with every engine ticked, all in one click; the button then reads **Model the N shortlists**. A screen with an empty shortlist is named in a warning and skipped: a screen with no fold on its shortlist cannot be modelled, so tick folds under **On the list** first.
 
 A line shows the number of folds × engines × seeds, and how many proteins have no stored features (ABCFold then searches for them itself). Press **Model the shortlist**.
 

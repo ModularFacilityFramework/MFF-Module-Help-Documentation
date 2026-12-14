@@ -7,7 +7,7 @@ updated: 14/12/2026
 This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
 
 ## Features {#features}
-- Pick one of the bait's saved lists of candidates; your choice is remembered for each bait.
+- Pick one of the project's saved lists of candidates (the same lists as on the Candidates tab); your choice is remembered for each bait.
 - The screen needs the features of the bait's chains and of every candidate. Proteins the shared library already has features for are used as they are, so nobody searches the same protein twice. The missing ones are computed by a job in your own name and added to the shared library for everybody.
 - The panel under the list says how many proteins already have features, how many have to be searched and how long it should take. **Start** runs it. You can follow the run, and it goes on if you leave the page.
 - A bait chain you edited (a mutation, or your own sequence) is kept in the shared store too, so it is not searched twice either. There is no **Search again** tick box.
@@ -67,18 +67,22 @@ When a batch of folds does not finish (failed, out of memory or stopped), a red 
 
 On a finished screen, **Continue the N stopped folds** puts into new jobs the folds that are **Stopped**: those a job left behind (it ran out of time or was cancelled) or whose job was never sent. Folds that are complete are never done again.
 
-Inside **Show results**, the results are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see the table with its filters and CSV button, and **Close the list** to fold it again. It is closed the first time; whether it is open or closed is remembered for you, for each bait, also after you reload the page.
+The results are open as soon as the page opens; there is nothing to expand. When a bait has several screens, the newest with finished folds is shown; **Show results** on another screen switches to it.
 
-**Show results** opens a table with one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped).
+The table has one row per fold: the candidate (accession) and protein name, the fold (point at it to see the exact chains and copies), the residues and the state (Waiting, Running, Done, Failed, Out of memory, Stopped, Too big skipped). It is sorted best first by **Interface ipTM**: the best ipTM between the bait's chains and the candidate's chains. Unlike the whole-complex ipTM, it can be compared between folds of different sizes. Click a column's up or down button to sort by that column instead; your choice is kept.
 
 | Column | Meaning |
 |---|---|
 | Interface ipTM | The best ipTM over the pairs of a bait chain and a candidate chain (the two directions averaged). Use this number to compare folds of different sizes |
-| ipSAE and pDockQ2 | Two further interface scores, from AlphaJudge |
+| ipSAE and pDockQ2 | Two further interface scores: AlphaJudge's interface values |
 | Interface PAE min | The smallest predicted aligned error between a bait chain and a candidate chain, in Å. Lower is better |
 | ipTM and pTM of the whole complex | The whole-complex ipTM depends on the size of the complex: do not compare it between folds of different sizes |
 
 Every column has two sort buttons. You can filter by state, search by accession or name, hide the controls and **Download as CSV**.
+
+**The graph.** Above the table is a graph with one strip per score, the pairs in the same order as the table (best first unless you sort otherwise). Under **Show on the graph** each score is a tick box: Interface ipTM, ipSAE, pDockQ2, Interface PAE min (lower is better), ipTM, pTM, Ranking score, AlphaJudge meta score, LIS, iLIS, pDockQ, Interface PAE mean (lower is better), Interface pLDDT, Interface ipTM mean and Fraction disordered. Only the scores your results have are offered. Interface ipTM, ipSAE, pDockQ2 and Interface PAE min are ticked to start with, and your ticks are kept. Each strip has its own scale, so the scores are not compared with each other.
+
+Point at a bar to see the pair's values. Click a bar, or the candidate's name in the table, to open that result: all its scores, the AlphaJudge values and **Download the model**.
 
 **The screen shows scores only. It does not say which candidates are real.** The AlphaFold 3 authors' rules of thumb for ipTM (above 0.8 confident, below 0.6 likely failed) are for the whole-complex ipTM of one fold; they are not a cut-off for the interface ipTM.
 

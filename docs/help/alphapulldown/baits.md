@@ -1,7 +1,7 @@
 ---
 title: Candidates
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 Candidates are the proteins that will be screened against your bait. A whole genome costs too much to screen, so this tab narrows the bait's genome to a shorter list.
@@ -11,7 +11,7 @@ Candidates are the proteins that will be screened against your bait. A whole gen
 - The bait's proteome downloaded in the **Library** tab.
 
 ## What you see {#what-you-see}
-The **starting proteome** (how many reviewed and unreviewed proteins), the bait's genes, the filters, the candidate list and your saved lists. Each filter says how many proteins are left, reviewed and unreviewed.
+The **starting proteome** (how many reviewed and unreviewed proteins), the bait's genes, the filters, the candidate list and the saved lists of this project. Each filter says how many proteins are left, reviewed and unreviewed.
 
 ## Genome annotation {#annotation}
 The first time, the gene positions (NCBI) and the protein annotation (UniProt) are fetched. This takes a short while. Some proteomes have no annotation: then only gene neighbourhood, same operon, pasted ids and hand picks work.
@@ -68,4 +68,6 @@ The list is folded to one line with its count, for example "▸ 8 candidates …
 Sortable. It shows where each gene is and why the protein was included. **Remove** takes one out; **Put them back** undoes it. Export as CSV or FASTA.
 
 ## Saving and methods {#save}
-Name the list and press **Save list**. A saved list can be opened, updated, exported or deleted. A list can hold up to 3,000 proteins. The **methods text** records every filter and its settings.
+Name the list and press **Save list**. A saved list can be opened, updated, exported or deleted. A list can hold up to 3,000 proteins.
+
+**Saved lists of this project.** A list saved on any bait of the project can be used for every other bait of the project that has the same genome (organism), with no re-creating or copying. A list that came from another bait shows **Made on bait X**. Names are unique within the project. Changing a list changes it for every bait that uses it; screens already run keep the list as it was when they ran. Deleting a list removes it for the whole project and cannot be undone, so you are asked to confirm. The AlphaPulldown tab's candidate picker offers the same lists. Lists a bait had before were moved into the project, and identical ones were merged into one. Deleting a bait does not delete the project's lists. The **methods text** records every filter and its settings.

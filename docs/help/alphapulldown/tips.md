@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 ## common
@@ -42,7 +42,7 @@ updated: 09/12/2026
 - locus_tag: The gene's systematic name in the genome annotation.
 - position: Where the gene is, its strand, and how far it is from the bait gene.
 - why: The filter or action that put this protein in the list.
-- save: Keeps the list and its filter settings for this bait.
+- save: Keeps the list and its filter settings, for every bait of this project with the same genome.
 - outside_lookup: A UniProt accession of a protein that is not in the bait's genome. Look up, then Add to the list.
 - outside_paste: A name and a sequence, plain or FASTA, 5 to 5,000 letters, for a protein that is not in the bait's genome.
 - outside_table: Proteins from outside the genome in this list, up to 200. Saved and screened with the list; not in the CSV or FASTA export yet.
