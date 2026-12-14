@@ -40,11 +40,11 @@ Baits belong to a project, and one project can hold several baits. Everyone with
 ## Working in a shared project {#shared-project}
 When you work in a project that someone else owns and shared with you (write access), everything AlphaPulldown writes for you (sequence files, MSA runs, features, screens, bait model files) is kept in the project owner's storage, not yours: you do not need workspace storage of your own. The owner must have storage switched on; if not, the page says "The owner of this project has no workspace storage ... Ask an administrator." Work outside any project, and work the owner does, is unchanged. Jobs you start run under your own account. Your own earlier work stays where it was.
 
-Everyone who can open a project, including people with read-only access, sees all the AlphaPulldown work in it, whoever made it: the screens of a bait with their results and graph, the MSA runs, the modelling runs, the sequences and the project files. Each screen or run says "made by <name>". You can look at, sort, plot and download another person's results; only the person who made a screen or run can stop, continue, delete or model it, and the buttons for those are hidden on someone else's. Administrators and developers see every project's work as before.
-
 <!-- staff -->
 This needs core 0.1.355 and the SLURM module 0.1.82 or later; until then it behaves as before.
 <!-- /staff -->
+
+Everyone who can open a project, including people with read-only access, sees all the AlphaPulldown work in it, whoever made it: the screens of a bait with their results and graph, the MSA runs, the modelling runs, the sequences and the project files. Each screen or run says "made by <name>". You can look at, sort, plot and download another person's results; only the person who made a screen or run can stop, continue, delete or model it, and the buttons for those are hidden on someone else's. Administrators and developers see every project's work as before.
 
 ## Leaving and coming back {#your-place}
 The page remembers, for you, the tab, the project, the bait, your searches, your sorting and your unsaved changes. You can leave or reload without losing them.
