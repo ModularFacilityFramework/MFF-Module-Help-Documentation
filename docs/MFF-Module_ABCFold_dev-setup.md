@@ -51,6 +51,8 @@ Module abcfold 0.1.110. The server builds submit.sh from checked form fields; a 
 
 Module abcfold 0.1.121: job scripts start with `#!/bin/bash`, no longer interactive (`-i`), which printed job-control warnings in job output. micromamba is found from the optional core .env values MODULE_ABCFOLD_MAMBA_EXE and MODULE_ABCFOLD_MAMBA_ROOT_PREFIX, else the job's environment or PATH, else asked from a throwaway interactive shell; conda likewise from PATH, CONDA_EXE or that shell. Other settings from a shell start-up file no longer reach jobs. Jobs already waiting in the queue keep their old script.
 
+Module abcfold 0.1.155: every job script exports ABCFOLD_DB_DIR (MODULE_ABCFOLD_DATABASE_DIR) and ABCFOLD_MODEL_DIR (the model folder from Setup, else .env) when set. They do something only with an ABCFold installation that reads them when it starts AlphaFold 3.
+
 ## Job folders
 Module abcfold 0.1.111. The backend creates, lists, zips and removes job folders through opened folder handles (services/jobFiles.js). Symbolic links and files with more than one hard link are not listed, served or quoted; a listing stops at 100000 files or 64 folder levels. Single downloads are streamed. job.json downloads come from the saved run parameters when the job has them. Delete and Resubmit remove the job folder. Folder permissions: see the internal notes.
 
@@ -68,6 +70,8 @@ Module abcfold 0.1.124: whether a stored MSA is reused depends only on the seque
 Module abcfold 0.1.125: for a local-database job with templates, a stored MSA whose templates are old or missing gets the template search alone redone in the job (jobscripts/redo_templates.py, run with micromamba or conda in the environment named by the optional MODULE_ABCFOLD_TEMPLATE_ENV, default alphafold3_alphapulldown, template date of the set or 30 Sep 2021). The result goes to an abcfold_* set; AlphaPulldown's files are not changed. If it cannot run, the job searches in full.
 
 Module abcfold 0.1.154: msa_config.json has `partial` (true for local-database jobs). `msa_library.py prepare` exits 0 (all MSAs present, no search), 3 (run abcfold with its search on the prepared input: AlphaFold 3 computes only the chains without MSA fields, and templates where they are left out) or anything else (search on the original input). harvest runs after every run and stores the chains recorded as computed.
+
+Module abcfold 0.1.156: a store set records software.alphafold3, asked from the environment that runs AlphaFold 3 (MODULE_ABCFOLD_TEMPLATE_ENV, default alphafold3_alphapulldown); AlphaPulldown reuses abcfold_af3db_* sets only when it is recorded.
 
 ## Genetic databases tab
 Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapulldown 0.1.70 or later); there is no second updater. Routes /genetic-databases and /genetic-database-jobs pass on to alphapulldown with coreApi.callModule, as the caller, behind ABCFold's page right databases (closed until granted). alphapulldown is not in requires (it requires abcfold); the manifest names it in optionalCalls for the page databases, so with core v0.1.316 or later holding that page is enough. On an older core the caller also needs their own access to AlphaPulldown.
