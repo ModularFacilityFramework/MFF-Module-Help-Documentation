@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -101,6 +101,11 @@ For a proteome that is in the library, its ID card also shows each release held,
 Computes the input features (sequence search, MSA, and templates) for **every protein** of a downloaded proteome into the shared library, so that nobody has to compute them again. Press **Precompute features** in the proteome's row, or open its ID window. Only people given **Library: precompute features** on MFF's Access page (Setup → Preferences → Access) see it; developers and administrators always do.
 
 Before you start you see how many proteins there are, how many are already done, and an **estimate** of time and disk space. A "rough guess" means nothing has been measured here yet. Choose **all proteins** or **reviewed only**. **Timing test (20 proteins)** runs 20 proteins of different lengths, to get real figures first.
+
+- A protein whose sequence has already been searched anywhere in the shared library is not searched again, whichever proteome or template date it was searched for. Its features are copied to this proteome instead.
+- Before you start, the "Proteins" line shows: how many there are, how many are already done for this proteome, how many were found in other feature sets (they will be copied, not searched again), and how many are left to search. If nothing is left to search, the button reads "Copy N proteins": it only copies, no cluster job is sent. A large number takes a few minutes, and the run says how many are still being copied.
+- While a run waits or runs, proteins that get finished elsewhere are copied in too, and its jobs skip them.
+- Features are only reused when they were made with the same software and sequence databases, and their templates are not newer than your "Templates up to" date. If you choose an early date on purpose, newer features are not used and those proteins are searched.
 
 This is a facility service for everyone. The work runs as cluster jobs under the facility's service account, with settings chosen by the facility. The log records who started, stopped or resumed it, and anyone with this right can stop or resume any run. You can leave the page.
 

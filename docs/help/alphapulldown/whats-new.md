@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 13/12/2026
+updated: 14/12/2026
 ---
+
+## 14/12/2026 (version 0.1.125)
+- Proteins already searched for another proteome (for example the other Caulobacter strain) are now copied instead of searched again, and the Precompute page shows how many before you start.
 
 ## 13/12/2026 (version 0.1.124)
 - Library, precompute: a protein whose search fails is tried once more by itself, in a job of its own, while its batch carries on. After running out of memory, the second try asks for twice the memory. A protein that ran over its time limit is not tried again.
