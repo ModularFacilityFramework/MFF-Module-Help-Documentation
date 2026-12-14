@@ -99,7 +99,7 @@ Set variables in the backend `.env` file:
 
 ## Installing modules
 
-On Setup → Preferences → Modules, "Available to install" lists every repo of the `ModularFacilityFramework` organisation whose default branch has a valid `module.manifest.json` with an `id`, whatever the repo is called. Repos without a usable manifest are listed in the line "Other repos in the organisation (no usable module.manifest.json ...)" and named in the backend log. The list is cached for 10 minutes; Install refreshes it. If two repos declare the same id, each is listed with its repo name and a "duplicate id" flag; they share one folder, so only one of them can be installed. (Needs `GITHUB_TOKEN`, see `docs/MFF-Core_configuration.md`.)
+On Setup → Preferences → Modules, "Available to install" lists every repo of the `ModularFacilityFramework` organisation whose default branch has a valid `module.manifest.json` with an `id`, whatever the repo is called. Repos without a usable manifest are listed in the line "Other repos in the organisation (no usable module.manifest.json ...)" and named in the backend log. The list is read from GitHub every time the page is opened. If GitHub fails or limits requests, the page shows the error; it never shows an earlier list. If two repos declare the same id, each is listed with its repo name and a "duplicate id" flag; they share one folder, so only one of them can be installed. (Needs `GITHUB_TOKEN`, see `docs/MFF-Core_configuration.md`.)
 
 A module may limit itself to certain accounts. It is then hidden from other users, developers and administrators included, but it stays on Setup → Preferences → Modules so it can still be updated or removed; the Modules and Access screens mark it with a warning.
 
