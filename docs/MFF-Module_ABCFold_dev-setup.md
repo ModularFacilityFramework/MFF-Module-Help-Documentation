@@ -67,6 +67,8 @@ Module abcfold 0.1.124: whether a stored MSA is reused depends only on the seque
 
 Module abcfold 0.1.125: for a local-database job with templates, a stored MSA whose templates are old or missing gets the template search alone redone in the job (jobscripts/redo_templates.py, run with micromamba or conda in the environment named by the optional MODULE_ABCFOLD_TEMPLATE_ENV, default alphafold3_alphapulldown, template date of the set or 30 Sep 2021). The result goes to an abcfold_* set; AlphaPulldown's files are not changed. If it cannot run, the job searches in full.
 
+Module abcfold 0.1.154: msa_config.json has `partial` (true for local-database jobs). `msa_library.py prepare` exits 0 (all MSAs present, no search), 3 (run abcfold with its search on the prepared input: AlphaFold 3 computes only the chains without MSA fields, and templates where they are left out) or anything else (search on the original input). harvest runs after every run and stores the chains recorded as computed.
+
 ## Genetic databases tab
 Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapulldown 0.1.70 or later); there is no second updater. Routes /genetic-databases and /genetic-database-jobs pass on to alphapulldown with coreApi.callModule, as the caller, behind ABCFold's page right databases (closed until granted). alphapulldown is not in requires (it requires abcfold); the manifest names it in optionalCalls for the page databases, so with core v0.1.316 or later holding that page is enough. On an older core the caller also needs their own access to AlphaPulldown.
 

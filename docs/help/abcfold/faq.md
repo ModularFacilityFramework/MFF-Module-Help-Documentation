@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
@@ -48,7 +48,7 @@ Slurm did not answer when the job was sent, so ABCFold does not know whether it 
 Now and then a program makes a file or folder that only you can open. It is then left out of **Files** and **Download all**, and **Delete** or **Resubmit** may say the job folder could not be removed. Remove or change it yourself in your workspace, in module-ABCFold, then try again.
 
 ## Why did my job search for an MSA again? {#msa-again}
-Open **MSAs & methods**. The library is used only for an exact sequence or an exact piece of at least 30 residues, made with matching databases. A single changed residue counts as a new protein. Custom templates, templates with programs besides AlphaFold 3, or a facility without a library also mean a normal search.
+Open **MSAs & methods**. The library is used only for an exact sequence or an exact piece of at least 30 residues, made with matching databases. A single changed residue counts as a new protein. A custom template, an MMseqs2 job with templates and programs besides AlphaFold 3, or a facility without a library also mean a normal search.
 
 Updating the PDB databases does not make stored MSAs old. A job that uses templates keeps the stored MSA and searches only for new templates; if that cannot be done, it searches in full.
 

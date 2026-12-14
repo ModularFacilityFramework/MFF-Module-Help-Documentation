@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
+
+## 14/12/2026 (version 0.1.154)
+- A job that searches the facility's own databases now reuses the stored MSAs it finds and searches only for the proteins that are missing, instead of searching for all of them again.
 
 ## 09/12/2026 (version 0.1.151)
 - Administrators and developers see every user's jobs on the Results tab, with the owner's name. They can read and download them, but only the owner can change a job. Other users see only their own jobs, as before.

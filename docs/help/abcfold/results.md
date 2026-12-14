@@ -1,7 +1,7 @@
 ---
 title: Results: your jobs
 audience: all
-updated: 09/12/2026
+updated: 14/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -49,7 +49,7 @@ An MSA (multiple sequence alignment) is the set of related sequences the program
 
 The **MSAs & methods** section says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
 
-The library is not used for a job with your own custom template, or with templates and any program besides AlphaFold 3 alone. A job that searches the facility's own databases (not MMseqs2) reuses library MSAs only when every protein is found.
+If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. With templates and programs besides AlphaFold 3, a job that searches the facility's own databases still reuses the stored MSAs and searches only for templates. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
 
 **This job did not use the shared MSA library** means it searched as set on the Run tab. **Not recorded yet** means the job has not started writing its record.
 
