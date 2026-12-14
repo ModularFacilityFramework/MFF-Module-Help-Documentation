@@ -4,6 +4,9 @@ audience: all
 updated: 14/12/2026
 ---
 
+## 14/12/2026 (version 0.1.135)
+- On the AlphaPulldown tab, the screens of the bait and the MSA runs of the project now show for everybody who can open the project, also when no list of candidates is saved yet and when you have read-only access (read-only viewers see the runs without the plan and the buttons).
+
 ## 14/12/2026 (version 0.1.134)
 - A screen or modelling run of another person's project is shown as last stored, with a line saying why, when its files cannot be reached just now, instead of being left out of the list.
 
