@@ -14,13 +14,13 @@ This tab has four tables. The first two list the Linux home folders, one row for
 
 Use the arrows in a column heading to sort.
 
-## Measure the sizes now {#update}
-**Measure the sizes now** measures the size of every home folder at once. You do not need to set anything up first.
+## Update: measure the sizes now {#update}
+**Update** measures the size of every home folder at once. You do not need to set anything up first. You need write access to this page to see the button (administrators and developers always have it, and an administrator can give it to others on core's Access page). People who may only look do not see it.
 - The folders are measured one after another, and each size appears in the table as soon as it is known. A full count can take several hours (about 3 hours on the real disc).
 - The page shows how many folders are done, also after you leave it and come back.
 - Until a folder's new size arrives, its earlier size and date stay.
 - If you press the button again while a count is running, nothing new starts.
-- If the page says "A count is already running on the server", someone or something else is already measuring. Press the button again when it has finished.
+- If the page says "A count is already running on the server", someone or something else is already measuring. Press **Update** again when it has finished.
 
 ## When figures are old or missing {#old-figures}
 - A count can take hours. While one runs, the line at the top says how many folders are done.

@@ -4,7 +4,7 @@ audience: all
 updated: 15/12/2026
 ---
 
-Choose when the sizes are counted by themselves. Nothing here has to be set for the home folders to be measured: you can press **Measure the sizes now** on the Home folders tab at any time.
+Choose when the sizes are counted by themselves. Nothing here has to be set for the home folders to be measured: you can press **Update** on the Home folders tab at any time.
 
 ## What to do {#what-to-do}
 1. The base folder is the folder that holds the home folders. It is the one the server's counting helper is set to, and it is shown as "(set on the server)". You do not need to choose it.
@@ -26,7 +26,7 @@ You need write access to this page to press **Sync** and **Cancel** on the Home 
 
 <!-- staff -->
 ## For staff {#for-staff}
-Counting is done by a small helper program that the administrator of the server installs once. The base folder shown on this page is the folder the helper is set to. If the Home folders tab says that the helper could not be started, is not set up correctly or is set to another base folder, ask that administrator.
+Counting is done by a small helper program that the administrator of the server installs once. The base folder shown on this page is the folder the helper is set to. If the Home folders tab says that the helper could not be started or is not set up correctly, ask that administrator. If it says the counting helper's folder changed, press **Update** again: this is rare, and happens only if the helper's own file was changed while the program was running.
 
 The sync program on the server has its own settings file. It must name the same Linux homes folder and the same folder for the copies as chosen here, or the syncs are refused.
 
