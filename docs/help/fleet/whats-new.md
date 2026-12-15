@@ -4,6 +4,9 @@ audience: all
 updated: 15/12/2026
 ---
 
+## 15/12/2026 (version 0.1.86)
+- Windows PCs: a recipe in Settings and a "Windows setup" panel on each Windows PC's tab (check what is installed and set, apply it, set an automatic sign-out).
+
 ## 15/12/2026 (version 0.1.66)
 - Windows PCs with a login name can be updated and restarted from their tab: **Windows Update: install the recommended updates now**, and a restart after ten seconds.
 

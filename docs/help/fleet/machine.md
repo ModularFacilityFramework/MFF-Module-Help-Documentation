@@ -39,6 +39,13 @@ Its action buttons (you need write access to the machine tabs):
 - **Windows Update: install the recommended updates now**: installs the recommended software updates that Windows Update lists, as the system account, and shows the PC's log while it runs. Feature upgrades and optional updates are left to a person. It never restarts the PC: the restart check says when one is needed. If the connection is lost during an update, the result is "unknown": the update keeps going on the PC.
 - **shutdown /r /t 10**: restarts the PC after ten seconds. Programs are closed and unsaved work is lost, so you type the PC's name to confirm.
 
+## Windows setup (Windows PCs) {#windows-setup}
+This panel appears on the tab of a Windows PC for people who can change Settings. The table lists every item of the Windows setup recipe, with what the PC really has now: Done, To do, Failed (with the reason) or Not read yet.
+
+"Check again" reads the PC and changes nothing. "Apply our Windows setup" does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out and never restarts the PC. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log.
+
+**Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when someone presses "Apply our Windows setup".
+
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
 - An NVIDIA card with no driver is shown with its model and "no driver installed"; **Install NVIDIA driver** installs one.

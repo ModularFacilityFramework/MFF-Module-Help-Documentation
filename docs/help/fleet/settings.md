@@ -38,3 +38,14 @@ For a Windows PC Fleet checks the PC's computer name and remembers its SSH ident
 2. In Settings, open **Verify** for the machine.
 3. Compare the key shown with the one on the machine itself.
 4. Accept it only if they are the same.
+
+## Windows setup recipe {#recipe}
+The Windows setup recipe is the list of things we want on every Windows PC in the facility. Nothing in it runs by itself. It runs on a PC only when someone with access to Settings presses "Apply our Windows setup" on that PC's own tab.
+
+**Settings:** each line has a tick. Smart App Control off, no automatic sleep on mains power, Start button and taskbar on the left, the old right-click menu, and Copilot off. They are set for everyone who already has an account on the PC and for people who sign in for the first time later. People see the change the next time they sign in. Smart App Control is not ticked at first, because once it is off Windows cannot turn it on again without resetting the PC.
+
+**Programs to install:** Google Chrome, Mozilla Firefox and WPS Office to start with. Untick one to stop installing it. To add another program, give its name, the official download address (it must start with https), the name of the company that signs the file (shown in the file's properties, under Digital Signatures), whether the file is an msi or an exe, and the silent options (an exe needs them; an msi does not). A program is installed only if the file's signature is valid and comes from the signer you wrote; otherwise it is thrown away and the line shows "Failed". Optional boxes: a checksum to compare, a file whose presence means "already installed", and Start menu entries (one per line: name | full path of the file).
+
+**Programs to remove:** Copilot is ticked to start with. Everything else is chosen from the list of programs Fleet has read from the PCs, so nobody types a name. Press "Check again" on a PC's tab to read it. Parts of Windows, Windows Security, drivers, the Microsoft Store, the NFS client, OpenSSH and our sign-in program are never in this list. Nothing is removed until you tick it here and someone presses "Apply our Windows setup". A program that no PC has any more stays ticked until you untick it.
+
+Save the recipe with the button at the bottom. Unsaved changes are kept if you leave the page.

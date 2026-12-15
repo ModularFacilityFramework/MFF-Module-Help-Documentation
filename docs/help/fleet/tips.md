@@ -23,6 +23,7 @@
 - reboot_name: Type the machine's name exactly, so that the wrong machine is not restarted.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
+- signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Apply our Windows setup.
 
 ## log
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
