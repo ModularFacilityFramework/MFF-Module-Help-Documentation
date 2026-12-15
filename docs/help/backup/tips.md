@@ -41,7 +41,7 @@
 - borg_read: When the archive was read, and with which version of Borg.
 - borg_name: What this Borg is called on its card.
 - borg_mode: Active: Run backs up and removes old archives. Archive only: kept, never run or pruned, and read without writing into it.
-- borg_sources: The folders to save, one on each line. Only folders on the server's allowed list can be chosen.
+- borg_sources: The folders to save, one per line, from the server's allowed list. A folder mounted from elsewhere inside one (for example a network share in a home folder) is not backed up.
 - borg_excludes: What to leave out, one pattern on each line, for example /var/cache/*.
 - borg_repo: The archive folder. It must already be a Borg archive and be on the server's allowed list. A run never creates it.
 - borg_compression: lz4 is fast. zstd, zlib and lzma make smaller archives but are slower.

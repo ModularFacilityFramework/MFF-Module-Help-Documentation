@@ -37,6 +37,8 @@ A run is careful:
 - It never breaks a lock.
 - It removes only archives whose name starts with what is set in **Archive name starts with**.
 
+A folder that is mounted from somewhere else inside a source folder (for example a network share inside a home folder) is not backed up.
+
 A Borg set to **Archive only**, for example for a computer that has been retired, has no **Run** button. It is read without writing into it, and it is never changed.
 
 ## Setup and Add a Borg {#setup-window}
