@@ -9,10 +9,18 @@ This tab has four tables. The first two list the Linux home folders, one row for
 ## Reading the table {#reading}
 - **Size** is the disc space used. It can differ from the length of the files added together.
 - **Files** counts everything that is not a folder. A file with several names (hard links) is counted once.
-- **Last measured** is the date of the figures in that row. Opening the page does not count anything: it shows the last saved figures.
+- **Last measured** is the date and time (dd/MM/yyyy HH:mm) that folder was last measured. Opening the page does not count anything: it shows the last saved figures.
 - **no account** means that the owner has no account on the server any more. The number shown as the user name is the old account's number.
 
 Use the arrows in a column heading to sort.
+
+## Measure the sizes now {#update}
+**Measure the sizes now** measures the size of every home folder at once. You do not need to set anything up first.
+- The folders are measured one after another, and each size appears in the table as soon as it is known. A full count can take several hours (about 3 hours on the real disc).
+- The page shows how many folders are done, also after you leave it and come back.
+- Until a folder's new size arrives, its earlier size and date stay.
+- If you press the button again while a count is running, nothing new starts.
+- If the page says "A count is already running on the server", someone or something else is already measuring. Press the button again when it has finished.
 
 ## When figures are old or missing {#old-figures}
 - A count can take hours. While one runs, the line at the top says how many folders are done.

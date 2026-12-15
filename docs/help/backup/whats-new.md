@@ -4,6 +4,9 @@ audience: all
 updated: 15/12/2026
 ---
 
+## 15/12/2026 (version 0.1.12)
+- The Home folders tab has a **Measure the sizes now** button that measures every home folder at once. The weekly schedule on Setup is now optional, and the base folder is the one the server's counting helper is set to, so nobody has to choose it.
+
 ## 15/12/2026 (version 0.1.8)
 - New **Borg** tab: one card for each Borg archive, with its state, its size and its newest archive, and a **Run** button to make a new archive and remove old ones.
 

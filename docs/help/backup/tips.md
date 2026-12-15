@@ -6,6 +6,7 @@
 - files: Everything that is not a folder. Hard links are counted once.
 - measured: When this folder was last counted in full.
 - housekeeping: Tick for a folder that is not a person's home.
+- update: Measures the size of every home folder now, one after another; a full count can take hours. Each size shows as soon as it is known. Pressing it again while a count runs starts nothing new.
 - sbldata_group: The group folder on sbl-data that the folder belongs to.
 - sbldata_folder: The name of the folder on sbl-data.
 - sbldata_user: The user name, taken from a folder name written user name_Human Name.
@@ -28,8 +29,8 @@
 - sbl01_copy: The folder inside sbl01 that holds the copies of the home folders.
 - share_days: The days on which the sizes on sbl-data and sbl01 are measured.
 - share_time: When the measuring starts, in the server's time. sbl-data first, then sbl01.
-- base_folder: The folder that holds all the home folders.
-- count_days: The days on which the home folders are counted.
+- base_folder: The folder that holds all the home folders. It is the one the server's counting helper is set to, so you do not need to choose it.
+- count_days: The days on which the home folders are counted by themselves. Optional: with none ticked, nothing is counted on a schedule.
 - count_time: When the count starts, in the server's time.
 
 ## borg
