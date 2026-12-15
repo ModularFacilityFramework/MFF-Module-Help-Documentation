@@ -21,6 +21,7 @@
 - sbl01_state: What is happening to this folder: waiting, running, done, or why the last sync failed.
 - sbl01_sync: Copies this home to sbl01 and deletes from the copy what was removed from the Linux home. One sync runs at a time.
 
+
 ## setup
 - sbldata_base: The folder where sbl-data is mounted on the server. Clear leaves the share out.
 - sbl01_mount: The folder where sbl01 is mounted on the server. Clear leaves the share out.
