@@ -6,7 +6,7 @@ updated: 04/12/2026
 
 ## common
 - year: The financial year runs from 1 August to 31 July. Everything on the tabs below belongs to the year selected here.
-- year.add: Adding a year is not built yet.
+- year.add: Makes the next financial year in one click, copying forward what is still current. The current year is not changed.
 - year.freeze: A frozen year can be read but not changed. Only facility managers and administrators can freeze or unfreeze it.
 - date: Day, month, year (dd/mm/yyyy). Type it or use the calendar.
 - sort: Sort this column up or down. Click the active button again for the usual order.
