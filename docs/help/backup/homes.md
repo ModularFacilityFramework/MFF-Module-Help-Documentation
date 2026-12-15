@@ -50,7 +50,9 @@ sbl01 holds a copy of the Linux home folders. One row for each folder, with the 
 ## Sync {#sync}
 **Sync** copies the new and changed files of that one home folder to sbl01, and deletes from the copy what has been removed from the Linux home. Nothing above or beside that folder is touched.
 
-The deletion from the copy cannot be undone, so you are asked once to confirm. Only people with write access to Setup (administrators and developers always have it) see the **Sync** and **Cancel** buttons.
+The deletion from the copy cannot be undone, so you are asked once to confirm. Only people with write access to Setup see the **Sync** and **Cancel** buttons. Administrators and developers always have it, and an administrator can give it to others on core's Access page.
+
+A network share that is mounted inside a home folder (for example an H drive) is not entered. Its contents are not copied, and anything already on sbl01 inside that folder is neither updated nor deleted.
 
 - One sync runs at a time for the whole facility, because sbl01 is on a slow network. Further clicks wait in a queue: "Waiting, number n in the queue". The queue survives a restart of the server.
 - **Cancel** takes a waiting sync out of the queue, or stops the one that is running.
@@ -60,15 +62,16 @@ The deletion from the copy cannot be undone, so you are asked once to confirm. O
 ### The states {#sync-states}
 | State | Meaning |
 |---|---|
-| Running | With the percentage done, the size so far and the number of files copied |
-| Waiting | In the queue |
+| Running | With the percentage done, the size so far and the number of files copied, for example "Running: 40%, 1.2 GiB so far, 300 files copied" |
+| Waiting | In the queue, for example "Waiting, number 2 in the queue" |
 | Done | The copy is up to date |
 | Done, n files not copied | sbl01 cannot store some file names, for example names with a backslash |
 | Some files on the Linux home could not be read; nothing was deleted from sbl01 this time | The new and changed files were copied, but nothing was removed from the copy. This run is not counted as the last successful sync |
-| Failed | With the reason (see below) |
+| Failed | "Failed:" and the reason (see below) |
 | Cancelled | Someone cancelled it |
 | Stopped before the end | The server restarted during the sync |
 | Not synced yet | Never synced |
+| Never synced from here | The folder is on sbl01, but this page has never synced it |
 
 ### When a sync fails {#sync-problems}
 The reason is shown on the row:
@@ -86,4 +89,4 @@ The names of files that could not be copied are in the server log.
 A folder that exists only on sbl01, for example an old home, is listed as "Not on Linux homes". It has no **Sync** button.
 
 ### Names that differ only in capital letters {#case-names}
-The share treats names that differ only in upper and lower case as one name, but the folders hold different things, for example `software` on the Linux homes and `Software` on sbl01. Both rows say "Not synced: ... has the same name apart from upper and lower case" and have no button. Someone has to sort the names out first.
+The share treats names that differ only in upper and lower case as one name, but the folders hold different things, for example `software` on the Linux homes and `Software` on sbl01. Both rows say "Not synced: ... has the same name apart from upper and lower case" (when several names clash, they are listed with commas) and have no button. If you press **Sync** on such a folder anyway, the page says "sbl01 treats this name as the same as another folder that differs only in upper and lower case. Sort that out first." Someone has to sort the names out first.
