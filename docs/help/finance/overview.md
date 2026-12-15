@@ -1,7 +1,7 @@
 ---
 title: Finance
 audience: all
-updated: 08/12/2026
+updated: 15/12/2026
 ---
 
 Finance holds the facility's money matters: what services cost to run, what is charged for them, grants, quotes, purchases, and how much use PhD projects pay back.
@@ -44,7 +44,9 @@ Developers can do everything an administrator can.
 - A year with a padlock is **frozen**: you can read it but nothing in it can be changed. A line under the year row says who froze it and when.
 - Some things do not belong to the year you are looking at, so you can still use them: facility profiles, opening requisition files, and importing a requisition PDF (it goes into the year of its date, and is refused if that year is frozen). In Grant tracking, each grant follows the year it was costed in.
 - Facility managers and administrators have a **Freeze** / **Unfreeze** button. Each use is recorded with the person's name.
-- **+** is for adding a year. It is not built yet and only says that it is coming.
+- **+** makes the next financial year, the one after the current year, in one click. It copies forward what is still current: the services, salary, non-salary costs, space types and rooms with their shares, equipment that still has life left in the new year, PhD recoveries, classification rules, the Usage tips per plate and the GPU allocations still running. It does **not** copy transactions, requisitions, reconciliations, quotes, Usage numbers or grants (an active grant already shows in later years). The current year stays the current year and is not changed. Then the new year opens; delete what you do not need there, for example PhD students who have finished.
+- If the next year already exists but was hidden, **+** brings it back and keeps everything already in it. A kind of data it already has, for example its own services, is left as it was and nothing is copied over it. A line says which kinds were left alone.
+- Pressing **+** again does nothing but say that the year already exists.
 - When there is no year at all, staff can type one (for example 2025-2026) and click **Create first year**.
 
 ## Things that work the same everywhere {#everywhere}

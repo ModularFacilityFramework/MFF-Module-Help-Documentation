@@ -1,7 +1,7 @@
 ---
 title: Finance questions
 audience: all
-updated: 08/12/2026
+updated: 15/12/2026
 ---
 
 ## Why can I not see a tab? {#missing-tab}
@@ -14,7 +14,7 @@ Your role does not allow the change (see [who can do what](finance/overview#who)
 Nothing in that year can be changed, including by a change made from another year that would touch it. Ask a facility manager or administrator if it needs to be unfrozen.
 
 ## How do I add a new financial year? {#new-year}
-That is not built yet. The **+** button only says it is coming.
+Click **+** at the right of the row of years. It makes the year after the current one, copying forward what is still current (see [the financial year row](finance/overview#years)). It asks nothing and opens the new year. If it says the year already exists, it was made before and nothing was copied again.
 
 ## I closed a form and lost what I typed {#lost-form}
 **Cancel** and **x** throw the form away. Leaving the page or reloading keeps most forms. Chosen files, and ticks and choices on the Reconcile sub-tab and in the email inbox, are not kept when you leave them.

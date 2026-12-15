@@ -1,7 +1,7 @@
 ---
 title: Grants
 audience: all
-updated: 04/12/2026
+updated: 15/12/2026
 ---
 
 ## What it is for {#grants}
@@ -21,6 +21,7 @@ The line belongs to the year that was selected when you added it.
 
 - **⚠ set dates** marks an old line that never had dates. It is read as the whole financial year until someone edits it.
 - **Total allocated today** adds every line running today, from all years, and compares it with the number of GPUs in the cluster. It shows how many are free, or that the cluster is **oversubscribed**.
+- When a new year is made with **+**, the GPU allocations still running are copied into it, starting on its first day. The older line then counts only up to the day before, so the same GPUs are never counted twice, and the total allocated does not change. Changing the copy changes the total only from the new year's first day.
 - **cluster size unknown** means the number of GPUs could not be read from the cluster's job system. The total allocated is still right.
 
 ## PhD student allocations (EM IT) {#grants-phd}

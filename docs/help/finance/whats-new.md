@@ -1,8 +1,11 @@
 ---
 title: What's new in Finance
 audience: all
-updated: 08/12/2026
+updated: 15/12/2026
 ---
+
+## 15/12/2026 (version 0.1.63)
+- The **+** button now makes the next financial year by copying forward what is still current: services, salary, non-salary costs, space types and rooms, equipment with life left, PhD recoveries, classification rules, the Usage setting and running GPU allocations. A year that was hidden is brought back with everything already in it. Transactions, requisitions, reconciliations, quotes, Usage numbers and grants are not copied.
 
 ## 08/12/2026 (version 0.1.60)
 - Nothing opens in a new browser tab: **Print / PDF** goes straight to the print window, and clicking a requisition file downloads it.

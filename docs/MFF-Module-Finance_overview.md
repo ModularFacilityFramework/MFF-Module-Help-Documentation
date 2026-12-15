@@ -13,7 +13,7 @@ API). Every year-scoped table has a `year_id` pointing at it; child rows (alloca
 files, reconciliation links) reach the year through their parent. Each tab has a year selector, defaulting to
 the current year, ordered oldest on the left and newest on the right (`GET /finance/years` returns `start_date`
 ascending). A "+" (add a year) button sits right of the selector, shared by every tab. It is a placeholder: it only
-shows "Adding a year is coming soon" and changes nothing. What a new year copies is still to be decided by the user.
+makes the year after the current one (`POST /years/next`) by copying forward what is still current, in one transaction: services, salary, non-salary, space types and rooms (each with its allocations), equipment with life left in the new year, PhD recoveries with their services, classification rules, the Usage tips per plate and the GPU lines still running in the new year. Not copied: transactions, requisitions, reconciliations, quotes, Usage and its logs, the freeze log, grants. The current year is only read. A hidden next year is taken over (unhidden, everything in it kept, a kind it already holds is left alone). A GPU line copied forward makes the older line count only up to the day before the new year, so GPUs are never counted twice.
 
 A year with `hidden = 1` keeps all its rows, but the module never lists it, answers `404` for it, and leaves its
 requisitions out of the reconcile screens and the REQ picker, so nothing of it shows or counts. `hidden`
@@ -177,4 +177,4 @@ read through `coreApi.getModuleConfig()`.
 
 ## Status
 
-All tabs are built except Commercial, which is a placeholder as in the old app. The Usage tab is built, MX only for now. The "+" copy-year button is not built yet. The SQL has been exercised only on a SQLite stand-in, not yet on MariaDB, and the screens have not yet been checked in a browser. Requisition files default to <default files folder> (see `MFF-Module-Finance_api-and-config.md`).
+All tabs are built except Commercial, which is a placeholder as in the old app. The Usage tab is built, MX only for now. The "+" button copies the current year forward (see Financial years). The SQL has been exercised only on a SQLite stand-in, not yet on MariaDB, and the screens have not yet been checked in a browser. Requisition files default to <default files folder> (see `MFF-Module-Finance_api-and-config.md`).
