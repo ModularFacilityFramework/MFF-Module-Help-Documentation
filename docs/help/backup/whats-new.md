@@ -4,6 +4,9 @@ audience: all
 updated: 15/12/2026
 ---
 
+## 15/12/2026 (version 0.1.8)
+- New **Borg** tab: one card for each Borg archive, with its state, its size and its newest archive, and a **Run** button to make a new archive and remove old ones.
+
 ## 15/12/2026 (version 0.1.5)
 - The Home folders tab has two new tables: what is on the University file share sbl-data, and the copy of the Linux homes on sbl01, with a **Sync** button for each home folder. Setup has the folders of the two shares and the days and time at which they are measured.
 

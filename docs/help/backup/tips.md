@@ -31,3 +31,19 @@
 - base_folder: The folder that holds all the home folders.
 - count_days: The days on which the home folders are counted.
 - count_time: When the count starts, in the server's time.
+
+## borg
+- borg_last_backup: The date of the newest archive and its age, and the result of the last run started from MFF. "Done, with warnings" means a file changed while copying, as with a running database.
+- borg_archives: How many archives there are, the newest and the oldest. Unfinished "checkpoint" archives come from a stopped run.
+- borg_size: Disc space the archive uses. The number of files is only known after a run started from MFF.
+- borg_free: Free space where the archive is. Not shown for a network share such as the University share.
+- borg_check: No check is ever run from MFF, so this shows "None recorded".
+- borg_read: When the archive was read, and with which version of Borg.
+- borg_name: What this Borg is called on its card.
+- borg_mode: Active: Run backs up and removes old archives. Archive only: kept, never run or pruned, and read without writing into it.
+- borg_sources: The folders to save, one on each line. Only folders on the server's allowed list can be chosen.
+- borg_excludes: What to leave out, one pattern on each line, for example /var/cache/*.
+- borg_repo: The archive folder. It must already be a Borg archive and be on the server's allowed list. A run never creates it.
+- borg_compression: lz4 is fast. zstd, zlib and lzma make smaller archives but are slower.
+- borg_prefix: Every archive a run makes starts with this, and removing old ones touches only these names. Two Borgs in one archive need different prefixes.
+- borg_keep: How many daily, weekly and monthly archives are kept; the rest are removed. They cannot all be 0. The disc space is not given back until a compact, which MFF does not do.
