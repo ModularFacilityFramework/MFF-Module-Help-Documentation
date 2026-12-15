@@ -1,7 +1,7 @@
 ---
 title: Summary
 audience: all
-updated: 13/12/2026
+updated: 15/12/2026
 ---
 
 All machines, in sections: **GPU nodes** and **Other compute nodes** (the machines of the job system, as SLURM lists them, with their partitions), then Workstations, Servers, Storage, Switches and Other. A machine with a graphics card that is not part of the job system is not listed as a GPU node. Compute nodes are in name order; in the other sections machines with problems come first.
@@ -12,3 +12,5 @@ All machines, in sections: **GPU nodes** and **Other compute nodes** (the machin
 - **Refresh** on a card reads that machine only. The card shows when it was read.
 
 The page also updates by itself about once a minute while it is open.
+
+A Windows PC is red ("no answer") only when it does not answer on the SSH port; these PCs do not reply to ping. Grey with a reason means it answers but Fleet cannot read it yet (not verified, login refused). Amber "answers, but SSH refuses" means the PC is on but its SSH service is not accepting Fleet. See [Windows PCs](fleet/machine#windows).

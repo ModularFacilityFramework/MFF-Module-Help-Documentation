@@ -1,8 +1,14 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 14/12/2026
+updated: 15/12/2026
 ---
+
+## 15/12/2026 (version 0.1.66)
+- Windows PCs with a login name can be updated and restarted from their tab: **Windows Update: install the recommended updates now**, and a restart after ten seconds.
+
+## 15/12/2026 (version 0.1.65)
+- Windows PCs with a login name are read: the identity card and the health checks.
 
 ## 14/12/2026 (version 0.1.61)
 - Each machine is listed once. Duplicate entries were merged into the working one, and adding one again is refused.

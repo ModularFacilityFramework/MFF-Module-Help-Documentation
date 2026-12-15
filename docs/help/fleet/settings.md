@@ -1,13 +1,15 @@
 ---
 title: Settings
 audience: all
-updated: 14/12/2026
+updated: 15/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
 
 ## Machines {#machines}
 - **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.
+- **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
+- **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until you accept the new name (see Verifying a machine).
 - A machine is listed once: a second entry under the same host name is refused.
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
 
@@ -29,6 +31,8 @@ Lists the accounts still on computers that are no longer in Fleet. **Forget comp
 
 ## Verifying a machine {#verify}
 The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key or the machine's name has changed. Such a machine shows a red warning.
+
+For a Windows PC Fleet checks the PC's computer name and remembers its SSH identity the first time it connects, as for Linux machines, and warns if either ever changes.
 
 1. Find out why it changed, for example a reinstall. If nobody knows, ask for help before accepting.
 2. In Settings, open **Verify** for the machine.

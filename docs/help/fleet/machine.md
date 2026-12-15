@@ -1,7 +1,7 @@
 ---
 title: A machine's tab
 audience: all
-updated: 13/12/2026
+updated: 15/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
@@ -23,6 +23,21 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 - **Install NVIDIA driver**: shown only on machines with an NVIDIA graphics card. It installs NVIDIA's latest driver and then **restarts the machine**. If someone is using a desktop on it, the desktop is closed first and unsaved work in it is lost. The restart ends everything running on the machine. After the restart Fleet checks that the new driver works, and the run says which version is running. A job that starts using the graphics card during the installation may fail, so hold back jobs first (or tick **Drain first** in Settings). It then switches on the graphics card health check.
 
 If a button is greyed out, point at it to see why.
+
+## Windows PCs {#windows}
+A Windows PC is read once its **Login name on the PC** is filled in under [Settings](fleet/settings#machines). Its tab shows the same top line and the same sections.
+
+- **Identity card**: the system, hardware, memory, discs, network and the last installed update.
+- **Health**: memory; each disc (C: is the system disc, and the others are data storage, as set under Discs); the drives' own health report; a few essential Windows services; Windows Security (on, real-time protection, and the age of the virus definitions); the waiting Windows updates (the PC's own list, read again about every 30 minutes); and whether a restart is waiting.
+
+The light of a Windows PC:
+- **Red, "no answer"**: only when the PC does not answer on the SSH port. These PCs do not reply to ping, so ping is not used.
+- **Grey, with a reason**: the PC answers but Fleet cannot read it yet, for example because it is not verified or the login was refused.
+- **Amber, "answers, but SSH refuses"**: the PC is on, but its SSH service is not accepting Fleet.
+
+Its action buttons (you need write access to the machine tabs):
+- **Windows Update: install the recommended updates now**: installs the recommended software updates that Windows Update lists, as the system account, and shows the PC's log while it runs. Feature upgrades and optional updates are left to a person. It never restarts the PC: the restart check says when one is needed. If the connection is lost during an update, the result is "unknown": the update keeps going on the PC.
+- **shutdown /r /t 10**: restarts the PC after ten seconds. Programs are closed and unsaved work is lost, so you type the PC's name to confirm.
 
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.

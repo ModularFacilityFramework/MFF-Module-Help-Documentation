@@ -34,10 +34,11 @@
 - name: The machine's name.
 - nickname: A friendlier name, shown with the machine's real name.
 - address: The network address or name Fleet uses to reach the machine.
-- os: What the machine is. Fleet only logs in to Linux machines.
+- os: What the machine is. Fleet logs in to Linux machines, and to Windows PCs that have a login name.
 - group: The section the machine is listed under. For a compute node SLURM decides, whatever is chosen here.
 - network: Which of the facility's networks the machine is on.
-- expectedHostname: The name the machine should report. Leave empty if it is the same as the name.
+- expectedHostname: The name the machine should report; for a Windows PC, its computer name. If it is renamed, Fleet blocks it until you accept the new name. Empty if it is the same as the name.
+- ssh_user: Windows only. The administrator account Fleet signs in with over SSH. Fill it in only for a PC set up to accept Fleet. While empty, Fleet does not sign in and shows the PC grey: nothing is read.
 - muninAddress: Only if the usage monitoring answers at another address than the machine.
 - muninName: Only if the usage graphs are kept under another name.
 - nfsExports: The shared folders this storage device offers. Leave empty to use those the Linux machines use.
