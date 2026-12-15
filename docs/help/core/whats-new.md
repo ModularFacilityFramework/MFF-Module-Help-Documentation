@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 13/12/2026
+updated: 15/12/2026
 ---
+
+## 15/12/2026 (version 0.1.358)
+- Users & Groups → Resources lists Windows PCs. The same workstation ticks decide who may sign in on them; only people with a campus login can, and the page says so for the others. Taking someone off takes effect at their next sign-in.
 
 ## 13/12/2026 (version 0.1.354)
 <!-- staff -->

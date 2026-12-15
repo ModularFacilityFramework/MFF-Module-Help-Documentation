@@ -1,7 +1,7 @@
 ---
 title: Resources
 audience: staff
-updated: 13/12/2026
+updated: 15/12/2026
 ---
 
 Open **Users & Groups**, then **Resources**. For developers and administrators. It shows what each person, group and role gets in MFF: which modules, which pages of them, and server storage. It uses the same grants as **Setup**, **Preferences**, **Modules** and **Access**: a change made here shows there too.
@@ -46,6 +46,11 @@ Accounts of outside people can be made on machines that keep them to a password 
 
 ## Workstation sign-in {#workstations}
 How many workstations a person, group or role may sign in to. Click the number and tick the workstations. A greyed tick comes from their group or role. A new tick waits under **Changes waiting for your yes**.
+
+A **Windows PC** is listed too. Only people with a campus login can sign in on it: a person without one has no tick for it, and the page says so. A group or role tick counts only for its members who have a campus login.
+
+## Windows PCs {#windows-pcs}
+A Windows PC has no account made on it. MFF only keeps the list of people who may sign in, from the same workstation ticks, and the password is checked by the campus sign-in server. In the machines table its kind is **Windows PC** and its sign-in rule reads **always applied**. A new tick waits under **Changes waiting for your yes**. Unticking someone, or switching their account off, takes them off the list at once, but it only takes effect at their next sign-in: a session that is already open stays open.
 
 ## Sign-in rule {#sign-in-rule}
 In the machines table, each machine has a sign-in rule. **only report** lists who would be let in or refused, and changes nothing. **enforce** applies it, but choosing it shuts nobody out by itself: who would be refused is listed under **Changes waiting for your yes**, and happens only on **Make these changes**. Try it on the test machine first, with an administrator session kept open there. MFF's own server lets in everyone with an account; compute servers only administrators; workstations only those ticked.
