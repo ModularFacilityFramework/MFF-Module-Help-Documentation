@@ -1,7 +1,7 @@
 ---
 title: Using Moorhen
 audience: all
-updated: 04/12/2026
+updated: 16/12/2026
 ---
 
 The Moorhen page has two tabs: **Moorhen**, where you work, and **Settings**.
@@ -22,6 +22,9 @@ After an MFF update, the page reloads by itself once your latest change is kept,
 The list shows only folders and these files. Names in grey are files your account may not read. Hidden files (names starting with a dot) are not shown. A folder shows at most 2000 entries.
 
 The folder you opened last is remembered: it is where **Save to server…** saves.
+
+## Models opened from AlphaPulldown {#open-from-alphapulldown}
+AlphaPulldown can open one or several models straight in Moorhen. Moorhen opens in the job's project and adds the models to what you already had open there. You can open up to 50 models at once, 200 MB together. If Moorhen says the models are no longer waiting, go back to AlphaPulldown and use the button again.
 
 ## Saving a model to the server {#save-to-server}
 1. First open the folder you want to save in with **File > Open from server…** (you do not have to open a file).

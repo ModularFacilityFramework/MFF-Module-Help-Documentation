@@ -1,8 +1,11 @@
 ---
 title: What's new in Moorhen
 audience: all
-updated: 08/12/2026
+updated: 16/12/2026
 ---
+
+## 16/12/2026 (version 0.1.25)
+- Open AlphaPulldown models straight in Moorhen.
 
 ## 08/12/2026 (version 0.1.23)
 - When MFF is updated while Moorhen is open, the page reloads by itself as soon as your latest change is kept, and Moorhen comes back as you left it.
