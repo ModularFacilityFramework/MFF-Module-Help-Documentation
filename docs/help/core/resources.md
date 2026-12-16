@@ -83,6 +83,8 @@ What **Save and apply** does for a person allowed for the first time: it makes t
 
 *Coming with 0.1.368:* A protected account (marked by the machine, listed under "Names MFF must never touch", or the account MFF runs as) that already exists on the app server can be added. MFF changes nothing in the account. If it is the account MFF itself runs as, MFF makes its empty windows_home folder when it is missing. For any other protected account no windows_home folder is made: it has to be made by hand.
 
+*Coming with 0.1.369:* Saving can take several minutes when an account on the computer has to be changed or deleted. If you see 'No answer came back in time', the change may still be going on: look at the list again in a few minutes before saving again.
+
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
 
