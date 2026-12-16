@@ -71,7 +71,7 @@ Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent t
 Under the boxes, each person shows how it went:
 - **Done**.
 - **Failed**, with the reason.
-- **Waiting**: the computer is off or not answering yet. It is brought into line when it is back.
+- **Waiting**: the computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which. (Coming with 0.1.372.)
 - **Blocked**: for example the user name cannot be a Linux name, or the home folder that is there belongs to another account. The reason says which. (Coming with 0.1.372.)
 
 *Coming with 0.1.372:* **Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
@@ -91,6 +91,8 @@ If somebody joins or leaves a group in a box, or their role changes, they gain o
 
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
+
+*Coming with 0.1.372:* a person taken out shows **Waiting** until the computer has confirmed that they cannot sign in there. A computer that is off has not been changed yet.
 
 Their Windows account is kept (switched off), so adding them back brings it back as it was. A deleted MFF user stays in this list with their login and date.
 

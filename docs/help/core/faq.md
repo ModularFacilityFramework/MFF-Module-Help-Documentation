@@ -31,9 +31,7 @@ Being an MFF administrator or developer gives no access to a Windows computer by
 *Coming with 0.1.372:* at present MFF cannot make the account on a Windows computer, so adding someone to a box does not yet let them sign in there.
 
 ## Why does a person show "Waiting" for a Windows computer? {#windows-waiting}
-The computer is off or not answering yet. It is brought into line when it is back.
-
-*Coming with 0.1.372:* a person also shows "Waiting" until the computer itself has reported that the account is there; the line says what is true, for example that the account is not yet made.
+*Coming with 0.1.372:* The computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.
 
 ## What does "Delete from this computer" remove? {#windows-delete}
 Only the person's Windows account on that computer, for good. Their Linux account, Linux files and windows_home folder are never deleted or changed. See [Resources](core/resources#windows-lost).
