@@ -49,14 +49,19 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
 
-## Signing in on a Windows computer {#windows-accounts}
+## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
 Nobody can sign in on a Windows computer through the Resources list at present.
 
-*Coming:* a computer is set up from its own tab here. Each computer says what it really has, read from the computer: **Set up**, **Partly set up**, **Not set up** or **Not known**, with the parts below (programs on the computer, sign-in service running, sign-in screen registered, home drive registered, reaches the server) as **Yes**, **No** or **Not read**.
+*Coming:* a computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page.
 
-**Set up this computer** installs what is missing. **Undo the setup** takes it off again and asks first, because it removes the sign-in from a computer other people may be using. A run can take up to 20 minutes (undo up to 10); only that computer's buttons wait meanwhile, and you can use other computers or leave the page. The result is shown step by step, including what failed.
+- **Set up this computer** prepares it for signing in with a university user name and password.
+- **Undo the setup** puts it back. It keeps the accounts already made and people's files.
 
-On a computer that is set up, a person who may use it (chosen under **Users & Groups → Resources → Windows computers**) types their University user name and password at the sign-in tile. The University checks the password. MFF never handles it, and it is not stored on the computer or in MFF.
+Neither button asks you to confirm. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
+
+The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server. It is read again when you open the page and the last reading is older than two minutes.
+
+On a set-up computer, **Save and apply** (under **Users & Groups → Resources → Windows computers**) makes a ticked person's account at once, and they sign in with their university user name and password. The university checks the password; MFF never handles it, and it is not stored on the computer or in MFF. On a computer that is not set up, the person reads "Recorded, waiting for the PC: it is not set up yet for signing in with a university password."
 
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
