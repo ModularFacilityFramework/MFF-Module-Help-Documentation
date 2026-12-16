@@ -1,7 +1,7 @@
 ---
 title: Resources
 audience: staff
-updated: 15/12/2026
+updated: 16/12/2026
 ---
 
 Open **Users & Groups**, then **Resources**. For developers and administrators. It shows what each person, group and role gets in MFF: which modules, which pages of them, and server storage. It uses the same grants as **Setup**, **Preferences**, **Modules** and **Access**: a change made here shows there too.
@@ -51,6 +51,38 @@ A **Windows PC** is listed too. Only people with a campus login can sign in on i
 
 ## Windows PCs {#windows-pcs}
 A Windows PC has no account made on it. MFF only keeps the list of people who may sign in, from the same workstation ticks, and the password is checked by the campus sign-in server. In the machines table its kind is **Windows PC** and its sign-in rule reads **always applied**. A new tick waits under **Changes waiting for your yes**. Unticking someone, or switching their account off, takes them off the list at once, but it only takes effect at their next sign-in: a session that is already open stays open.
+
+## Windows computers (coming with 0.1.363) {#windows-computers}
+*Coming with 0.1.363. Until then, Windows PCs work as described under Workstation sign-in and Windows PCs above.*
+
+Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The button only appears where at least one Windows computer is listed.
+
+Each computer has two boxes, filled in the same way as sharing anywhere else: pick a person or a group, then **Add**; **Remove** takes one out.
+- **Administrators**: the few people who administer that computer.
+- **Users**: everybody else who may sign in.
+
+Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
+
+Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent to the computer yet." shows until you click **Save and apply**. The draft is kept if you leave the page or reload. Only MFF administrators can change the boxes. **Save and apply** asks nothing further.
+
+Under the boxes, each person shows how it went:
+- **Done**.
+- **Failed**, with the reason.
+- **Waiting**: the computer is off or not answering yet. It is brought into line when it is back, and sign-in already answers correctly.
+- **Blocked**: for example the University number is missing, or the main group of university accounts is not set in Linux settings. The reason says which.
+
+If a person has no account anywhere yet, a **University number** field and a **Save the number** button appear in their row. Type their University number once. A no-login account is made for them on the app server only, to hold their windows_home folder; the Linux accounts on other machines are never touched.
+
+If somebody joins or leaves a group in a box, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
+
+What **Save and apply** does for a person allowed for the first time: it makes their windows_home folder on the app server if it is missing and, if they have no Linux account, a no-login account there. An existing Linux account is used as it is. Nothing on any Linux machine is changed.
+
+### No longer have access {#windows-lost}
+Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
+
+From the moment they lose access the sign-in answers no, even while the computer is off. Their Windows account is kept (switched off), so adding them back brings it back as it was. A deleted MFF user stays in this list with their login and date.
+
+**Delete from this computer** asks first, because it is permanent: the person's Windows account on that computer is removed for good. Their Linux account, Linux files and windows_home folder are never deleted or changed.
 
 ## Sign-in rule {#sign-in-rule}
 In the machines table, each machine has a sign-in rule. **only report** lists who would be let in or refused, and changes nothing. **enforce** applies it, but choosing it shuts nobody out by itself: who would be refused is listed under **Changes waiting for your yes**, and happens only on **Make these changes**. Try it on the test machine first, with an administrator session kept open there. MFF's own server lets in everyone with an account; compute servers only administrators; workstations only those ticked.

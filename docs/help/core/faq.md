@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 08/12/2026
+updated: 16/12/2026
 ---
 
 ## I do not see a module or a tab {#missing}
@@ -25,4 +25,12 @@ The user name belongs to a Linux account that MFF keeps on record with no curren
 
 ## Why is a Linux account not switched off yet? {#linux-off}
 The person's jobs are blocked first. If the job system cannot be read, open the job column's row on [Resources](core/resources#job-system) and choose **Switch off the Linux account without waiting**.
+## Why can an MFF administrator not sign in to a Windows computer? (coming with 0.1.363) {#windows-admin-cannot}
+Being an MFF administrator or developer gives no access to a Windows computer by itself. Add them to a box for that computer under [Resources](core/resources#windows-computers).
+
+## Why does a person show "Waiting" for a Windows computer? (coming with 0.1.363) {#windows-waiting}
+The computer is off or not answering yet. It is brought into line when it is back. Sign-in already answers correctly in the meantime.
+
+## What does "Delete from this computer" remove? (coming with 0.1.363) {#windows-delete}
+Only the person's Windows account on that computer, for good. Their Linux account, Linux files and windows_home folder are never deleted or changed. See [Resources](core/resources#windows-lost).
 <!-- /staff -->
