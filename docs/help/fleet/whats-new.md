@@ -5,7 +5,7 @@ updated: 16/12/2026
 ---
 
 ## 16/12/2026 (version 0.1.101)
-- A person is now shown as done for a Windows computer only after MFF has read the computer and found the account there, as ticked. Until then the screen says what is missing, for example "Account not yet made". MFF reads the computer again every hour.
+- For Windows computers MFF shows a person as done only when the computer itself confirms it. MFF cannot make accounts on Windows computers at present, so a ticked person reads "Account not yet made".
 - Linux accounts that have no login are now closed completely: nobody can sign in with them, and Windows files on the server are not affected.
 
 ## 16/12/2026 (version 0.1.98)
