@@ -55,7 +55,7 @@ Windows computers are not in the **Workstation sign-in** column. They have their
 
 Nobody can sign in on a Windows computer through this list at present. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
-**Coming with 0.1.373:** People can sign in on a computer only when it says Set up and their row says Done. They sign in with their University user name and password. This replaces the paragraph above.
+*Coming:* once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password.
 
 Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The tab is always there. With no computer it says: "No Windows computer is listed yet. The computers come from Fleet: add one there." A computer that is off, unmanaged or not read yet is listed with its state. The computers are read by themselves, shortly after a restart and then every 5 minutes, so a newly added one can take up to 5 minutes to appear.
 
