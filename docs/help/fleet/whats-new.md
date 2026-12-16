@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.95)
+- Management controllers have their own type and a link to their web page.
+
 ## 16/12/2026 (version 0.1.94)
 - The Windows setup recipe can add the facility printer.
 

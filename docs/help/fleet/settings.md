@@ -8,6 +8,7 @@ The list of machines and the limits of the traffic light. Settings is for admini
 
 ## Machines {#machines}
 - **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.
+- Among the types, **Ping only (switch)** is for a network switch and **Management controller** for a server's built-in controller (see [Management controllers](fleet/machine#management-controllers)).
 - To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. A section only groups the list: it changes nothing on the machine.
 - **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
 - **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until you accept the new name (see Verifying a machine).
