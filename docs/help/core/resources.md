@@ -53,6 +53,8 @@ Windows computers are not in the **Workstation sign-in** column. They have their
 ## Windows computers {#windows-computers}
 *Coming with 0.1.366: the three boxes described here, and the tab always showing. Until then, each computer has an **Administrators** and a **Users** box that you fill with **Add** and **Remove**, and the tab shows only where a Windows computer is listed.*
 
+**Coming with 0.1.372:** at present MFF cannot make the account on a Windows computer, so nobody can sign in there through this list. Each person's row says that the account is not made.
+
 Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The tab is always there. With no computer it says: "No Windows computer is listed yet. The computers come from Fleet: add one there." A computer that is off, unmanaged or not read yet is listed with its state. The computers are read by themselves, shortly after a restart and then every 5 minutes, so a newly added one can take up to 5 minutes to appear.
 
 The boxes are the same as under **Setup → Preferences → Access**. Each computer has:
@@ -69,14 +71,14 @@ Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent t
 Under the boxes, each person shows how it went:
 - **Done**.
 - **Failed**, with the reason.
-- **Waiting**: the computer is off or not answering yet. It is brought into line when it is back, and sign-in already answers correctly.
+- **Waiting**: the computer is off or not answering yet. It is brought into line when it is back.
 - **Blocked**: for example the user name cannot be a Linux name, or the home folder that is there belongs to another account. The reason says which. (Coming with 0.1.372.)
 
 *Coming with 0.1.372:* **Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
 
 If somebody joins or leaves a group in a box, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
 
-*Coming with 0.1.372:* A person with no Linux account gets one by itself: no login (they cannot sign in to any Linux machine with it), only to hold their files for the Windows computers, with a home folder and windows_home. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
+*Coming with 0.1.372:* A person with no Linux account gets one by itself, only to hold their files for the Windows computers, with a home folder and windows_home. The account made for them cannot be used to sign in to any Linux machine. It has no password of its own and is closed, so the University password and SSH keys are refused too, and it has no command line. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
 
 *Coming with 0.1.367:*
 - After **Save and apply**, "Saved and applied." appears only when everyone is done. Otherwise the message names each person who is Blocked, Failed or Waiting, with the reason. **Delete from this computer** answers the same way.
@@ -90,7 +92,7 @@ If somebody joins or leaves a group in a box, or their role changes, they gain o
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
 
-From the moment they lose access the sign-in answers no, even while the computer is off. Their Windows account is kept (switched off), so adding them back brings it back as it was. A deleted MFF user stays in this list with their login and date.
+Their Windows account is kept (switched off), so adding them back brings it back as it was. A deleted MFF user stays in this list with their login and date.
 
 **Delete from this computer** asks first, because it is permanent: the person's Windows account on that computer is removed for good. Their Linux account, Linux files and windows_home folder are never deleted or changed.
 

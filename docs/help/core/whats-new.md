@@ -8,7 +8,7 @@ updated: 16/12/2026
 - Windows computers have their own tab under Users & Groups → Resources, with two boxes each: **Administrators** and **Users**. They are no longer in the **Workstation sign-in** column, and the "Windows PCs: changes waiting for your yes" box is gone; the earlier ticks became **Users**. A list of people who no longer have access shows how it went for each, with **Delete from this computer**. See [Windows computers](core/resources#windows-computers).
 
 ## 15/12/2026 (version 0.1.358)
-- Users & Groups → Resources lists Windows PCs. The same workstation ticks decide who may sign in on them; only people with a campus login can, and the page says so for the others. Taking someone off takes effect at their next sign-in.
+- Users & Groups → Resources lists Windows PCs. At present MFF cannot make the account on a Windows computer, so nobody can sign in there through this list.
 
 ## 13/12/2026 (version 0.1.354)
 <!-- staff -->

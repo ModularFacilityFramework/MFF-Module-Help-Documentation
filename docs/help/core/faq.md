@@ -28,8 +28,10 @@ The person's jobs are blocked first. If the job system cannot be read, open the 
 ## Why can an MFF administrator not sign in to a Windows computer? {#windows-admin-cannot}
 Being an MFF administrator or developer gives no access to a Windows computer by itself. Add them to a box for that computer under [Resources](core/resources#windows-computers).
 
+*Coming with 0.1.372:* at present MFF cannot make the account on a Windows computer, so adding someone to a box does not yet let them sign in there.
+
 ## Why does a person show "Waiting" for a Windows computer? {#windows-waiting}
-The computer is off or not answering yet. It is brought into line when it is back. Sign-in already answers correctly in the meantime.
+The computer is off or not answering yet. It is brought into line when it is back.
 
 *Coming with 0.1.372:* a person also shows "Waiting" until the computer itself has reported that the account is there; the line says what is true, for example that the account is not yet made.
 
