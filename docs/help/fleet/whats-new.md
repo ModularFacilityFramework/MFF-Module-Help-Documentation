@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.99)
+- Changes to who can sign in to a Windows computer now reach the computer reliably. If MFF cannot get through, it tries again less and less often and stops after about three days; use Save and apply again to restart it.
+
 ## 16/12/2026 (version 0.1.98)
 - For a Windows computer, MFF now says whether the PC cannot be reached, would not let Fleet log in, or was reached but did not finish in time, instead of saying that it does not answer in every case.
 
