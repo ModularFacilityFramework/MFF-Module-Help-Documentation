@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.97)
+- The Windows setup recipe now adds the facility printer with colour and two-sided printing, set to A4, and replaces the earlier version of it on any PC that has it.
+
 ## 16/12/2026 (version 0.1.96)
 - The Windows setup recipe now adds the right facility printer, the HP Color LaserJet M552, and removes the Brother printer from any PC that was given it by mistake.
 

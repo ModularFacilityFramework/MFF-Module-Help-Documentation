@@ -49,4 +49,4 @@
 - enabled: Untick to stop checking the machine.
 - shutDown: Tick for a machine that is off on purpose. It is grey, not checked and has no buttons.
 - verification: Whether Fleet has confirmed this is the right machine. Its buttons stay off until then.
-- printerAddress: The network address of the facility printer (numbers or a host name). Change it here if the printer moves.
+- printerAddress: The network address of the facility printer (numbers or a host name). Change it here if the printer moves; it is used when the printer is added to a PC.
