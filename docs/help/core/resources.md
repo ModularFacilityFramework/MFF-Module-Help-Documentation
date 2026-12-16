@@ -85,6 +85,8 @@ What **Save and apply** does for a person allowed for the first time: it makes t
 
 *Coming with 0.1.369:* Saving can take several minutes when an account on the computer has to be changed or deleted. If you see 'No answer came back in time', the change may still be going on: look at the list again in a few minutes before saving again.
 
+*Coming with 0.1.370:* Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
+
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
 
