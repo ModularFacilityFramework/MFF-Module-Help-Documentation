@@ -28,7 +28,7 @@ updated: 13/12/2026
 - linux-account (staff): An account on the facility's Linux servers under the person's user name. Every machine that allows it is changed. Ticking looks on the machines first; unticking deletes nothing.
 - linux-change (staff): Test machine: the machine changes are tried on first. Until a change has worked there, MFF changes no other machine. Keep an administrator session open on it.
 - linux-settings (staff): Where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
-- windows-computers (staff): Who may sign in at each Windows computer: two boxes, Administrators and Users. Nothing is sent until you click Save and apply.
+- windows-computers (staff): Who may sign in at each Windows computer. Click or drag names between Administrators, Users and No access, then Save and apply. Before 0.1.366: use Add and Remove.
 
 ## tags
 - name: A short word or two. Everyone who can sign in sees it.

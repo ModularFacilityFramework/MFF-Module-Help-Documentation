@@ -51,11 +51,16 @@ How many workstations a person, group or role may sign in to. Click the number a
 Windows computers are not in the **Workstation sign-in** column. They have their own tab, with two boxes for each computer: see [Windows computers](core/resources#windows-computers).
 
 ## Windows computers {#windows-computers}
-Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The button only appears where at least one Windows computer is listed.
+*Coming with 0.1.366: the three boxes described here, and the tab always showing. Until then, each computer has an **Administrators** and a **Users** box that you fill with **Add** and **Remove**, and the tab shows only where a Windows computer is listed.*
 
-Each computer has two boxes, filled in the same way as sharing anywhere else: pick a person or a group, then **Add**; **Remove** takes one out.
-- **Administrators**: the few people who administer that computer.
-- **Users**: everybody else who may sign in.
+Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The tab is always there. With no computer it says: "No Windows computer is listed yet. The computers come from Fleet: add one there." A computer that is off, unmanaged or not read yet is listed with its state. The computers are read by themselves, shortly after a restart and then every 5 minutes, so a newly added one can take up to 5 minutes to appear.
+
+The boxes are the same as under **Setup → Preferences → Access**. Each computer has:
+- **Administrators** (the small box): the few people who administer that computer.
+- **Users** (the big box): everybody else who may sign in.
+- **No access**: every other role, group and person.
+
+Click a name in **No access** to add it to **Users**, or drag it to **Administrators** to make an administrator. Drag a name between boxes to move it. To take one out, click it in its box or drag it to **No access**. Roles can be chosen too. Then click **Save and apply**.
 
 Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
 
@@ -108,7 +113,7 @@ What the button says:
 Accounts nobody signs in to. Type a name, press **Look up**, then add it or take it over.
 
 ## Machines and settings {#machines}
-**Machines and settings** shows what each machine last said; **Check machines now** asks them again. **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
+**Machines and settings** shows what each machine last said; **Check machines now** asks them again. (Coming with 0.1.366: that button goes, and the machines are read by themselves, shortly after a restart and then every 5 minutes.) **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
 
 ## The app's own pages {#app-pages}
 On the **Roles** list: which of MFF's own pages each role can open. This is changed under **Setup**, **Preferences**, **Access**: see [Access](core/access).
