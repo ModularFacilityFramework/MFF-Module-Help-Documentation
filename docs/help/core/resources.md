@@ -90,7 +90,7 @@ If somebody joins or leaves a group in a box, or their role changes, they gain o
 *Coming with 0.1.370:* Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
 
 ### No longer have access {#windows-lost}
-Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
+Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer has not yet confirmed it (from 0.1.372).
 
 *Coming with 0.1.372:* a person taken out shows **Waiting** until the computer has confirmed that they cannot sign in there. A computer that is off has not been changed yet.
 
