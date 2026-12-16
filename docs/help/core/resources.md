@@ -53,7 +53,7 @@ Windows computers are not in the **Workstation sign-in** column. They have their
 ## Windows computers {#windows-computers}
 *Coming with 0.1.366: the three boxes described here, and the tab always showing. Until then, each computer has an **Administrators** and a **Users** box that you fill with **Add** and **Remove**, and the tab shows only where a Windows computer is listed.*
 
-**Coming with 0.1.372:** at present MFF cannot make the account on a Windows computer, so nobody can sign in there through this list. Each person's row says that the account is not made.
+Nobody can sign in on a Windows computer through this list at present. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
 Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The tab is always there. With no computer it says: "No Windows computer is listed yet. The computers come from Fleet: add one there." A computer that is off, unmanaged or not read yet is listed with its state. The computers are read by themselves, shortly after a restart and then every 5 minutes, so a newly added one can take up to 5 minutes to appear.
 
