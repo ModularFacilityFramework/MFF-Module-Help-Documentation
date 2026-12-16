@@ -1,12 +1,28 @@
 ---
 title: Summary
 audience: all
-updated: 09/12/2026
+updated: 16/12/2026
 ---
 
 This tab ranks the finished folds of a screen, with the results of your modelling runs beside them. It opens once the bait is confirmed. Pick one of the bait's screens that has a finished fold; your choice is remembered for each bait.
 
 It shows stored numbers only: open the [Modelling](alphapulldown/modelling#results) tab to bring running jobs up to date.
+
+## Above the table
+Three parts, each with **Show** and **Hide**, which are remembered.
+
+### Graphs of the scores {#graphs}
+- How the interface ipTM is spread over the finished folds, with the 0.6 cut-off.
+- Interface ipTM against ipSAE, with the best folds in the main colour.
+- The best folds side by side.
+
+Point at a bar or a point to see its numbers.
+
+### The 10 best folds in 3D {#models}
+The 10 best folds by interface ipTM are loaded in a view you can turn, the same one as on the [Modelling](alphapulldown/modelling#structure) tab. Choose the fold in the drop-down, and drag to turn it.
+
+### Materials and methods {#methods}
+A passage for a paper, written from what was recorded for this screen: the proteome, the software and database versions of the features, the predictor and its settings, the numbers finished and the modelling runs. **Copy** copies it. What was not recorded, such as the AlphaJudge and ABCFold versions, is listed under it and never made up.
 
 ## The table
 The filters and the table are folded to one line with their count, for example "▸ 8 candidates, 120 folds … Open the list". Press **Open the list** to see them and **Close the list** to fold them again; the explanation lines above stay visible. It is closed the first time; whether it is open or closed is remembered for you, for each screen, also after you reload the page.
@@ -22,6 +38,8 @@ One row per finished fold. The controls (bait alone, candidate alone) are not ro
 | Engines passing | How many engines reach an ipTM of at least the shortlist's **Least ipTM** |
 
 A line above the table gives, for each engine, the rank correlation of its interface ipTM with the screen's (it needs 3 folds). Rows on the shortlist are in bold.
+
+Each finished result has a tick box in the **Send** column, and **Send to ABCFold (n ticked)** sends the ticked ones, as on the [AlphaPulldown](alphapulldown/alphapulldown#results) tab.
 
 Click a row to see all folds of that candidate in the screen, with the controls of the same size (bait only, candidate only) under them.
 

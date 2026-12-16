@@ -1,7 +1,7 @@
 ---
 title: Modelling (ABCFold)
 audience: all
-updated: 14/12/2026
+updated: 16/12/2026
 ---
 
 This tab takes the promising folds of a screen further with ABCFold. It opens once the bait is confirmed. Pick one of the bait's screens that has at least one finished fold; your choice is remembered for each bait.
@@ -33,7 +33,9 @@ One row per run, with how many jobs are done, running, waiting and failed, and t
 
 ABCFold runs a few of your jobs at a time and queues the rest, so a big run takes hours. It keeps going when you close the browser. Opening the tab brings the list up to date and sends the jobs not yet sent.
 
-The results table can be sorted and downloaded as CSV. For each engine it gives the interface ipTM, the ipTM and the ranking score, next to the screen's interface ipTM. The interface ipTM of a model with several chains is only a guide: ABCFold has checked these values on a single chain only.
+Each run's line also says where its folds came from: the shortlist, ticked by hand, the best folds sent by hand, or the best folds sent automatically (see [The best folds for ABCFold](alphapulldown/alphapulldown#best)).
+
+The results table can be sorted and downloaded as CSV. For each engine it gives the interface ipTM, the ipTM and the ranking score, next to the screen's interface ipTM. **Place on the screen** is the fold's place among all finished folds of the screen by interface ipTM (1 is the best). The interface ipTM of a model with several chains is only a guide: ABCFold has checked these values on a single chain only.
 
 **Stop** stops the whole run: it drops the jobs not yet sent to ABCFold, cancels every job still waiting in ABCFold's queue, and then cancels on the cluster the jobs ABCFold had already started. A job that has finished, or is just finishing, is left as it is. **Delete** only removes the run from this list; its jobs stay in ABCFold.
 
@@ -41,6 +43,8 @@ The results table can be sorted and downloaded as CSV. For each engine it gives 
 In a run's results table, press **Open** on a row. Everything about that fold's modelling job shows right here: you never have to go to the ABCFold module.
 
 The **Models** table lists every model each engine made for the fold: engine, seed, sample, interface ipTM, ipTM, pTM, ranking score and pLDDT. The best model of each engine is marked "best"; "clash" means atoms of that model are too close together. Sort any column with its two buttons. Click a row to show that model's structure below.
+
+**Open the ABCFold report in a new tab** opens ABCFold's report for the job. A fresh link is asked for each time; if the job has no report, a message says so.
 
 ### Structure {#structure}
 The picture is a line through the backbone of the chosen model, one colour per chain, or coloured by confidence (pLDDT: very high, high, low, very low). Drag it to turn it; **Reset the view** puts it back. **Download the model** saves the model file to your computer, to open in a viewer of your choice. Your choice of colour is remembered.

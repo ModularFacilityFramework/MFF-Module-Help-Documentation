@@ -1,8 +1,20 @@
 ---
 title: What's new
 audience: all
-updated: 14/12/2026
+updated: 16/12/2026
 ---
+
+## 16/12/2026 (version 0.1.142)
+- Modelling: opening a job has a new button, **Open the ABCFold report in a new tab**.
+
+## 16/12/2026 (version 0.1.141)
+- Tick finished results and send them all to ABCFold at once, from the AlphaPulldown and Summary tabs.
+- When a screen has ended, its best folds (interface ipTM 0.6 or more, at most 10) are sent to ABCFold by themselves. You can also send them again by hand.
+- Summary: graphs of the scores, the 10 best folds in 3D, and a materials and methods passage to copy.
+- Modelling: each run says where its folds came from, and the results show each fold's place on the screen.
+
+## 16/12/2026 (version 0.1.140)
+- Switching bait or run no longer shows the old one's results mixed in.
 
 ## 14/12/2026 (version 0.1.139)
 - The Project template shows only your own older work, for administrators and developers too. Open a project to see everyone's work in it.

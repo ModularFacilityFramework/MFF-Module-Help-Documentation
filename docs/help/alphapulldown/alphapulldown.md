@@ -1,7 +1,7 @@
 ---
 title: AlphaPulldown
 audience: all
-updated: 14/12/2026
+updated: 16/12/2026
 ---
 
 This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
@@ -81,6 +81,15 @@ The table has one row per fold: the candidate (accession) and protein name, the 
 | ipTM and pTM of the whole complex | The whole-complex ipTM depends on the size of the complex: do not compare it between folds of different sizes |
 
 Every column has two sort buttons. You can filter by state, search by accession or name, hide the controls and **Download as CSV**.
+
+**Send results to ABCFold.** Every finished result has a tick box in the **Send** column. **Send to ABCFold (n ticked)**, next to **Download as CSV**, sends all the ticked results at once, with AlphaFold 3, 1 seed and templates on, as one modelling run named after the screen followed by "(chosen)". You can send any number, and no question is asked first. Your ticks are remembered. The run appears on the [Modelling](alphapulldown/modelling#results) tab.
+
+### The best folds for ABCFold {#best}
+When a screen has ended, its best folds are sent to ABCFold (AlphaFold 3) by themselves: the finished results with an interface ipTM of at least 0.6, the 10 best of them. If fewer pass, fewer are sent; if none pass, none are sent.
+
+This part lists those folds with their place and interface ipTM, and says when they were sent, automatically or by hand. **Send the best to ABCFold** sends them again at any time, as a new run each time.
+
+The automatic sending happens once for each screen, the next time the person who made the screen opens the page after it has ended. Nothing is sent while nobody has the page open. **Run the N failed folds again** does not send them again. Whether this part is open or closed is remembered.
 
 **The graph.** Above the table is a graph with one strip per score, the pairs in the same order as the table (best first unless you sort otherwise). Under **Show on the graph** each score is a tick box: Interface ipTM, ipSAE, pDockQ2, Interface PAE min (lower is better), ipTM, pTM, Ranking score, AlphaJudge meta score, LIS, iLIS, pDockQ, Interface PAE mean (lower is better), Interface pLDDT, Interface ipTM mean and Fraction disordered. Only the scores your results have are offered. Interface ipTM, ipSAE, pDockQ2 and Interface PAE min are ticked to start with, and your ticks are kept. Each strip has its own scale, so the scores are not compared with each other.
 
