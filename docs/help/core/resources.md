@@ -78,6 +78,10 @@ If somebody joins or leaves a group in a box, or their role changes, they gain o
 
 What **Save and apply** does for a person allowed for the first time: it makes their windows_home folder on the app server if it is missing and, if they have no Linux account, a no-login account there. An existing Linux account is used as it is. Nothing on any Linux machine is changed.
 
+*Coming with 0.1.367:*
+- After **Save and apply**, "Saved and applied." appears only when everyone is done. Otherwise the message names each person who is Blocked, Failed or Waiting, with the reason. **Delete from this computer** answers the same way.
+- A person whose Linux account is protected (marked by the machine, listed under "Names MFF must never touch", or the account MFF runs as) and already exists on the app server can be added to a Windows computer, as user or administrator. MFF changes nothing in their Linux account and does not make a windows_home folder in it.
+
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer is off and is told when it is back.
 
