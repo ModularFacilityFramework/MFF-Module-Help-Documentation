@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.111)
+- Coming: on Windows computers that are set up, university accounts sign in with the university password only; Windows' own password box no longer appears for them.
+
 ## 16/12/2026 (version 0.1.110)
 - Coming: Windows computers that are set up will start the sign-in screen with the university password box, also on your own account tile.
 

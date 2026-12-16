@@ -59,16 +59,17 @@ Nobody can sign in on a Windows computer through the Resources list at present.
 
 **Set up this computer** does not ask you to confirm; **Undo the setup** asks first, with **Cancel** and **Undo the setup**. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
 
-The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, and Fleet's tile is the default (the note says which tile is the default). It is read again when you open the page and the last reading is older than two minutes.
+The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, Fleet's tile is the default (the note says which tile is the default), and Windows' password box is off for Fleet's accounts. It is read again when you open the page and the last reading is older than two minutes.
 
 On a set-up computer, **Save and apply** (under **Users & Groups → Resources → Windows computers**) makes a ticked person's account at once, and they sign in with their university user name and password. The university checks the password; MFF never handles it, and it is not stored on the computer or in MFF. On a computer that is not set up, the person reads "Recorded, waiting for the PC: it is not set up yet for signing in with a university password."
 
-*Coming:* after **Set up this computer**, the sign-in and lock screens start with Fleet's box:
-- On your own account's tile, type your university password.
-- If you have no account on that computer yet, pick **Other user** and type your university user name and password.
-- Windows' own way in stays for the local administrator accounts: pick that account on the screen and type its local password, or under **Other user** choose **Sign-in options** and the key icon.
+*Coming:* after **Set up this computer**, accounts that Fleet made have no Windows password box on the sign-in and lock screens.
+- Type your university user name and password, on your own account's tile or under **Other user**, and nothing else.
+- The computer's own accounts (the local administrators) keep Windows' password box and sign in as before.
+- If the sign-in service or the network is down, people with a university account cannot sign in until it is back. A local administrator still can.
+- To let a second person in on a locked computer, pick their name (or **Other user**) on the locked screen, or use **Switch user**.
 
-**Undo the setup** puts the previous default back. After an update to Fleet, press **Set up this computer** again so that the computer gets the new version.
+**Undo the setup** puts the screen back as it was. After an update to Fleet, press **Set up this computer** again so that the computer gets the new version.
 
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
