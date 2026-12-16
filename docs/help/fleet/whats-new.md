@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.96)
+- The Windows setup recipe now adds the right facility printer, the HP Color LaserJet M552, and removes the Brother printer from any PC that was given it by mistake.
+
 ## 16/12/2026 (version 0.1.95)
 - Management controllers have their own type and a link to their web page.
 
