@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.93)
+- The health page now shows real storage only; memory and system areas no longer appear as discs or raise warnings.
+
 ## 16/12/2026 (version 0.1.91)
 - A new section, Windows workstations, groups the facility's Windows PCs.
 
