@@ -91,6 +91,14 @@ This part lists those folds with their place and interface ipTM, and says when t
 
 The automatic sending happens once for each screen, the next time the person who made the screen opens the page after it has ended. Nothing is sent while nobody has the page open. **Run the N failed folds again** does not send them again. Whether this part is open or closed is remembered.
 
+### Open in Moorhen {#open-in-moorhen}
+These buttons show only to people who have the Moorhen module.
+- **Open the ticked in Moorhen**, on the screen results and on the [Summary](alphapulldown/summary) table: opens the finished folds you ticked, with the same tick boxes as **Send**.
+- **Open this model in Moorhen** and **Open the N loaded in Moorhen**: on the Summary, with the 10 best folds in 3D.
+- **Open in Moorhen**, next to **Download the model** in an opened [job](alphapulldown/modelling#structure): opens the model shown.
+
+The same browser tab goes to the Moorhen page, and the models are added to the chosen project. You can open at most 50 models at once, 200 MB together; the page says so if you chose too many. If Moorhen refuses, its reason shows next to the button. "Update Moorhen" shows when the installed Moorhen is too old for this.
+
 **The graph.** Above the table is a graph with one strip per score, the pairs in the same order as the table (best first unless you sort otherwise). Under **Show on the graph** each score is a tick box: Interface ipTM, ipSAE, pDockQ2, Interface PAE min (lower is better), ipTM, pTM, Ranking score, AlphaJudge meta score, LIS, iLIS, pDockQ, Interface PAE mean (lower is better), Interface pLDDT, Interface ipTM mean and Fraction disordered. Only the scores your results have are offered. Interface ipTM, ipSAE, pDockQ2 and Interface PAE min are ticked to start with, and your ticks are kept. Each strip has its own scale, so the scores are not compared with each other.
 
 Point at a bar to see the pair's values. Click a bar, or the candidate's name in the table, to open that result: all its scores, the AlphaJudge values and **Download the model**.

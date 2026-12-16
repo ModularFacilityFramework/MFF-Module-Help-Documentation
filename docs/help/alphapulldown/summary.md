@@ -19,7 +19,7 @@ Three parts, each with **Show** and **Hide**, which are remembered.
 Point at a bar or a point to see its numbers.
 
 ### The 10 best folds in 3D {#models}
-The 10 best folds by interface ipTM are loaded in a view you can turn, the same one as on the [Modelling](alphapulldown/modelling#structure) tab. Choose the fold in the drop-down, and drag to turn it.
+The 10 best folds by interface ipTM are loaded in a view you can turn, the same one as on the [Modelling](alphapulldown/modelling#structure) tab. Choose the fold in the drop-down, and drag to turn it. If you have the Moorhen module, **Open this model in Moorhen** opens the model shown, and **Open the N loaded in Moorhen** opens all the loaded best folds (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)).
 
 ### Materials and methods {#methods}
 A passage for a paper, written from what was recorded for this screen: the proteome, the software and database versions of the features, the predictor and its settings, the numbers finished and the modelling runs. **Copy** copies it. What was not recorded, such as the AlphaJudge and ABCFold versions, is listed under it and never made up.
@@ -39,7 +39,7 @@ One row per finished fold. The controls (bait alone, candidate alone) are not ro
 
 A line above the table gives, for each engine, the rank correlation of its interface ipTM with the screen's (it needs 3 folds). Rows on the shortlist are in bold.
 
-Each finished result has a tick box in the **Send** column, and **Send to ABCFold (n ticked)** sends the ticked ones, as on the [AlphaPulldown](alphapulldown/alphapulldown#results) tab.
+Each finished result has a tick box in the **Send** column, and **Send to ABCFold (n ticked)** sends the ticked ones, as on the [AlphaPulldown](alphapulldown/alphapulldown#results) tab. With the Moorhen module, **Open the ticked in Moorhen** opens the ticked finished folds.
 
 Click a row to see all folds of that candidate in the screen, with the controls of the same size (bait only, candidate only) under them.
 

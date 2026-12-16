@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.143)
+- **Open in Moorhen**: open one or several models straight in Moorhen, from the Summary, the screen results and an opened job (for people who have the Moorhen module).
+
 ## 16/12/2026 (version 0.1.142)
 - Modelling: opening a job has a new button, **Open the ABCFold report in a new tab**.
 

@@ -24,7 +24,7 @@ The list shows only folders and these files. Names in grey are files your accoun
 The folder you opened last is remembered: it is where **Save to server…** saves.
 
 ## Models opened from AlphaPulldown {#open-from-alphapulldown}
-AlphaPulldown can open one or several models straight in Moorhen. Moorhen opens in the job's project and adds the models to what you already had open there. You can open up to 50 models at once, 200 MB together. If Moorhen says the models are no longer waiting, go back to AlphaPulldown and use the button again.
+AlphaPulldown can open one or several models straight in Moorhen. Moorhen opens in the job's project and adds the models to what you already had open there. You can open up to 50 models at once, 200 MB together. If Moorhen says the models are no longer waiting, go back to AlphaPulldown and use the button again. The buttons are called **Open in Moorhen**, **Open this model in Moorhen**, **Open the N loaded in Moorhen** and **Open the ticked in Moorhen**.
 
 ## Saving a model to the server {#save-to-server}
 1. First open the folder you want to save in with **File > Open from server…** (you do not have to open a file).
