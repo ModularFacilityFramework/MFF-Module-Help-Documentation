@@ -31,6 +31,8 @@ Being an MFF administrator or developer gives no access to a Windows computer by
 ## Why does a person show "Waiting" for a Windows computer? {#windows-waiting}
 The computer is off or not answering yet. It is brought into line when it is back. Sign-in already answers correctly in the meantime.
 
+*Coming with 0.1.372:* a person also shows "Waiting" until the computer itself has reported that the account is there; the line says what is true, for example that the account is not yet made.
+
 ## What does "Delete from this computer" remove? {#windows-delete}
 Only the person's Windows account on that computer, for good. Their Linux account, Linux files and windows_home folder are never deleted or changed. See [Resources](core/resources#windows-lost).
 <!-- /staff -->

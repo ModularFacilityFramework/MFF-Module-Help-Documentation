@@ -70,13 +70,13 @@ Under the boxes, each person shows how it went:
 - **Done**.
 - **Failed**, with the reason.
 - **Waiting**: the computer is off or not answering yet. It is brought into line when it is back, and sign-in already answers correctly.
-- **Blocked**: for example the University number is missing, or the main group of university accounts is not set in Linux settings. The reason says which.
+- **Blocked**: for example the user name cannot be a Linux name, or the home folder that is there belongs to another account. The reason says which. (Coming with 0.1.372.)
 
-If a person has no account anywhere yet, a **University number** field and a **Save the number** button appear in their row. Type their University number once. A no-login account is made for them on the app server only, to hold their windows_home folder; the Linux accounts on other machines are never touched.
+*Coming with 0.1.372:* **Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
 
 If somebody joins or leaves a group in a box, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
 
-What **Save and apply** does for a person allowed for the first time: it makes their windows_home folder on the app server if it is missing and, if they have no Linux account, a no-login account there. An existing Linux account is used as it is. Nothing on any Linux machine is changed.
+*Coming with 0.1.372:* A person with no Linux account gets one by itself: no login (they cannot sign in to any Linux machine with it), only to hold their files for the Windows computers, with a home folder and windows_home. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
 
 *Coming with 0.1.367:*
 - After **Save and apply**, "Saved and applied." appears only when everyone is done. Otherwise the message names each person who is Blocked, Failed or Waiting, with the reason. **Delete from this computer** answers the same way.
