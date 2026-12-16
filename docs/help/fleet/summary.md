@@ -1,10 +1,10 @@
 ---
 title: Summary
 audience: all
-updated: 15/12/2026
+updated: 16/12/2026
 ---
 
-All machines, in sections: **GPU nodes** and **Other compute nodes** (the machines of the job system, as SLURM lists them, with their partitions), then Workstations, Servers, Storage, Switches and Other. A machine with a graphics card that is not part of the job system is not listed as a GPU node. Compute nodes are in name order; in the other sections machines with problems come first.
+All machines, in sections: **GPU nodes** and **Other compute nodes** (the machines of the job system, as SLURM lists them, with their partitions), then Workstations, Windows workstations, Servers, Storage, Switches and Other. A machine with a graphics card that is not part of the job system is not listed as a GPU node. Compute nodes are in name order; in the other sections machines with problems come first.
 
 - The **counters** show how many machines have each light. Click one to show only those machines; click it again, or **Show all**, to see everything.
 - **Table view** and **Card view** switch between a sortable table and cards. In the table, use the two arrows in a column heading to sort.

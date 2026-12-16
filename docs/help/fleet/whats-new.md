@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 15/12/2026
+updated: 16/12/2026
 ---
+
+## 16/12/2026 (version 0.1.91)
+- A new section, Windows workstations, groups the facility's Windows PCs.
 
 ## 15/12/2026 (version 0.1.86)
 - Windows PCs: a recipe in Settings and a "Windows setup" panel on each Windows PC's tab (check what is installed and set, apply it, set an automatic sign-out).
