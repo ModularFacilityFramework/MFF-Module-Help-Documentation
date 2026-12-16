@@ -4,6 +4,10 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.101)
+- A person is now shown as done for a Windows computer only after MFF has read the computer and found the account there, as ticked. Until then the screen says what is missing, for example "Account not yet made". MFF reads the computer again every hour.
+- Linux accounts that have no login are now closed completely: nobody can sign in with them, and Windows files on the server are not affected.
+
 ## 16/12/2026 (version 0.1.99)
 - Changes to who can sign in to a Windows computer now reach the computer reliably. If MFF cannot get through, it tries again less and less often and stops after about three days; use Save and apply again to restart it.
 
