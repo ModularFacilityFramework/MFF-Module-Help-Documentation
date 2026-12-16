@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.112)
+- Coming: on Windows computers that are set up, the sign-in screen shows each person once, under their own name; university accounts type their university password.
+
 ## 16/12/2026 (version 0.1.107)
 - A Windows computer's page in Fleet has a new panel, **Sign-in program**: **Set up this computer** prepares it for signing in with a university user name and password, **Undo the setup** puts it back, and the panel shows what the computer has.
 

@@ -59,9 +59,17 @@ Nobody can sign in on a Windows computer through the Resources list at present.
 
 **Set up this computer** does not ask you to confirm; **Undo the setup** asks first, with **Cancel** and **Undo the setup**. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
 
-The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server. It is read again when you open the page and the last reading is older than two minutes.
+The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, and One entry per account on the sign-in screen (its note says why Windows' own password box stays, when it does). It is read again when you open the page and the last reading is older than two minutes.
 
 On a set-up computer, **Save and apply** (under **Users & Groups → Resources → Windows computers**) makes a ticked person's account at once, and they sign in with their university user name and password. The university checks the password; MFF never handles it, and it is not stored on the computer or in MFF. On a computer that is not set up, the person reads "Recorded, waiting for the PC: it is not set up yet for signing in with a university password."
+
+*Coming:* after **Set up this computer**, the sign-in and locked screens show each person once, under their own name.
+- People with a university account pick their name and type their university password.
+- The computer's own accounts (the local administrators) pick their name and type that computer's password, also when the network or the sign-in service is down.
+- To let a second person in on a locked computer, pick their name on the locked screen or use **Switch user**.
+- Someone new has no name on the screen until they are on the computer's list and Fleet has reached the computer.
+
+**Undo the setup** puts the screen back as it was. If nobody can sign in at a computer, press it and restart the computer.
 
 After an update to Fleet, press **Set up this computer** again so that the computer gets the new version.
 
