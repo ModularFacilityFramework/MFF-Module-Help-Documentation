@@ -42,7 +42,7 @@ Its action buttons (you need write access to the machine tabs):
 ## Windows setup (Windows PCs) {#windows-setup}
 This panel appears on the tab of a Windows PC for people who can change Settings. The table lists every item of the Windows setup recipe, with what the PC really has now: Done, To do, Failed (with the reason) or Not read yet.
 
-"Check again" reads the PC and changes nothing. "Apply our Windows setup" does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out and never restarts the PC. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log.
+"Check again" reads the PC and changes nothing. "Apply our Windows setup" does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out and never restarts the PC. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log. The **Printer** line says whether the facility printer is there, or that the PC cannot reach it.
 
 **Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when someone presses "Apply our Windows setup".
 
