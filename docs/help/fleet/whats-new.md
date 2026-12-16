@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.113)
+- Coming: Fixed: deleting a person from a Windows computer now works for people who have signed in on it.
+
 ## 16/12/2026 (version 0.1.112)
 - Coming: on Windows computers that are set up, the sign-in screen shows each person once, under their own name; university accounts type their university password.
 
