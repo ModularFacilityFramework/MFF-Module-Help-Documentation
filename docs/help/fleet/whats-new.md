@@ -4,6 +4,9 @@ audience: all
 updated: 16/12/2026
 ---
 
+## 16/12/2026 (version 0.1.98)
+- For a Windows computer, MFF now says whether the PC cannot be reached, would not let Fleet log in, or was reached but did not finish in time, instead of saying that it does not answer in every case.
+
 ## 16/12/2026 (version 0.1.97)
 - The Windows setup recipe now adds the facility printer with colour and two-sided printing, set to A4, and replaces the earlier version of it on any PC that has it.
 
