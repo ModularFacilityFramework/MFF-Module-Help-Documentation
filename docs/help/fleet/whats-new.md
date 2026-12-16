@@ -5,7 +5,7 @@ updated: 16/12/2026
 ---
 
 ## 16/12/2026 (version 0.1.110)
-- Windows computers that are set up now start the sign-in screen with the university password box, also on your own account tile.
+- Coming: Windows computers that are set up will start the sign-in screen with the university password box, also on your own account tile.
 
 ## 16/12/2026 (version 0.1.107)
 - A Windows computer's page in Fleet has a new panel, **Sign-in program**: **Set up this computer** prepares it for signing in with a university user name and password, **Undo the setup** puts it back, and the panel shows what the computer has.
