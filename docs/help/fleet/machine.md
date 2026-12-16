@@ -49,8 +49,14 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
 
-## Accounts on a Windows computer {#windows-accounts}
-At present MFF cannot make accounts on Windows computers, so nobody can sign in there through the Resources list.
+## Signing in on a Windows computer {#windows-accounts}
+Nobody can sign in on a Windows computer through the Resources list at present.
+
+*Coming:* a computer is set up from its own tab here. Each computer says what it really has, read from the computer: **Set up**, **Partly set up**, **Not set up** or **Not known**, with the parts below (programs on the computer, sign-in service running, sign-in screen registered, home drive registered, reaches the server) as **Yes**, **No** or **Not read**.
+
+**Set up this computer** installs what is missing. **Undo the setup** takes it off again and asks first, because it removes the sign-in from a computer other people may be using. A run can take up to 20 minutes (undo up to 10); only that computer's buttons wait meanwhile, and you can use other computers or leave the page. The result is shown step by step, including what failed.
+
+On a computer that is set up, a person who may use it (chosen under **Users & Groups → Resources → Windows computers**) types their University user name and password at the sign-in tile. The University checks the password. MFF never handles it, and it is not stored on the computer or in MFF.
 
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.

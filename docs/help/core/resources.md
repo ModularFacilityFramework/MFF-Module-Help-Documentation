@@ -92,9 +92,7 @@ If somebody joins or leaves a group in a box, or their role changes, they gain o
 *Coming with 0.1.370:* Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
 
 ### Setting up a computer {#windows-setting-up}
-*Coming with 0.1.373.* Each computer says what it really has, read from the computer: **Set up**, **Partly set up**, **Not set up** or **Not known**, with the parts below (programs on the computer, sign-in service running, sign-in screen registered, home drive registered, reaches the server) as **Yes**, **No** or **Not read**.
-
-**Set up this computer** installs what is missing. **Undo the setup** takes it off again and asks first, because it removes the sign-in from a computer other people may be using. A run can take up to 20 minutes (undo up to 10); only that computer's buttons wait meanwhile, and you can use the other computers or leave the page. The result is shown step by step, including what failed.
+*Coming.* A computer is set up from its own tab in Fleet, not from this list: this list only says who may use which computer. See [Signing in on a Windows computer](fleet/machine#windows-accounts).
 
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer has not yet confirmed it (from 0.1.372).
