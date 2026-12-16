@@ -47,14 +47,10 @@ Accounts of outside people can be made on machines that keep them to a password 
 ## Workstation sign-in {#workstations}
 How many workstations a person, group or role may sign in to. Click the number and tick the workstations. A greyed tick comes from their group or role. A new tick waits under **Changes waiting for your yes**.
 
-A **Windows PC** is listed too. Only people with a campus login can sign in on it: a person without one has no tick for it, and the page says so. A group or role tick counts only for its members who have a campus login.
-
 ## Windows PCs {#windows-pcs}
-A Windows PC has no account made on it. MFF only keeps the list of people who may sign in, from the same workstation ticks, and the password is checked by the campus sign-in server. In the machines table its kind is **Windows PC** and its sign-in rule reads **always applied**. A new tick waits under **Changes waiting for your yes**. Unticking someone, or switching their account off, takes them off the list at once, but it only takes effect at their next sign-in: a session that is already open stays open.
+Windows computers are not in the **Workstation sign-in** column. They have their own tab, with two boxes for each computer: see [Windows computers](core/resources#windows-computers).
 
-## Windows computers (coming with 0.1.363) {#windows-computers}
-*Coming with 0.1.363. Until then, Windows PCs work as described under Workstation sign-in and Windows PCs above.*
-
+## Windows computers {#windows-computers}
 Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The button only appears where at least one Windows computer is listed.
 
 Each computer has two boxes, filled in the same way as sharing anywhere else: pick a person or a group, then **Add**; **Remove** takes one out.
