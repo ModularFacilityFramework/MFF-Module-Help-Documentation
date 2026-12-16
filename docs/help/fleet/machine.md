@@ -49,6 +49,17 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
 
+## Accounts on a Windows computer {#windows-accounts}
+**Save and apply** (under **Users & Groups → Resources → Windows computers**) makes an account on that computer for everybody ticked, as administrator or not as ticked. It is an account of that computer only: the university password is not used there.
+
+**A new account cannot be used to sign in yet.** How the first password is given to people has not been decided, so a new account is shown as "Account made, cannot sign in yet" until then.
+
+People sign in at the usual Windows sign-in screen, and Windows asks each person to choose their own password at their first sign-in.
+
+- **Drive H:** is the person's home folder on the MFF server, and Desktop, Documents, Downloads, Pictures, Music and Videos are kept in it. If the computer cannot use it, they stay on the computer.
+- Unticking a person switches their account off; their files stay. **Delete from this computer** removes the account and its files on that computer, not the files on the server.
+- A Linux account without a login cannot be used to sign in to the servers at all, by password or by key. Windows files on the server are not affected.
+
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
 - An NVIDIA card with no driver is shown with its model and "no driver installed"; **Install NVIDIA driver** installs one.
