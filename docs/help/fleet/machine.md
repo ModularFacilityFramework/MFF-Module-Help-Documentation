@@ -52,12 +52,12 @@ A management controller (the small built-in computer that looks after a server) 
 ## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
 Nobody can sign in on a Windows computer through the Resources list at present.
 
-*Coming:* a computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page.
+*Coming:* a computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
 - **Set up this computer** prepares it for signing in with a university user name and password.
 - **Undo the setup** puts it back. It keeps the accounts already made and people's files.
 
-Neither button asks you to confirm. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
+**Set up this computer** does not ask you to confirm; **Undo the setup** asks first, with **Cancel** and **Undo the setup**. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
 
 The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server. It is read again when you open the page and the last reading is older than two minutes.
 
