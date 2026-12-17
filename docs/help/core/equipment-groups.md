@@ -13,14 +13,14 @@ Developers, administrators and facility managers can make changes here. Facility
 *Coming with 0.1.383:* a group that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer, because its members get administrator rights on that computer. This covers putting people in or taking them out, saving, archiving and restoring. The group's page says so, and its buttons are off for others. Facility managers manage all other equipment groups as before.
 
 ## Add a group {#add}
-Choose **Add an equipment group**, fill it in and press **Create**.
+*Coming with 0.1.386:* choose **Add an equipment group**: an empty form opens. Fill it in and press **Create**. The form closes and the new group is in the list.
 
 - **Name**: the name of the group.
 - **Equipment**: picked from Lab's equipment list. If Lab is not there, or you cannot open Lab's Equipment page, the group works by its name.
 - **Booking needed**: tick it if this equipment must be booked.
 
 ## Change a group {#change}
-Open a group by clicking its name. **Save** keeps changes to the name, equipment or booking; **Undo changes** drops them.
+*Coming with 0.1.386:* open a group by clicking its name. It shows the equipment and whether booking is needed. Press **Edit** to change the name, equipment or booking, then **Save**, or **Cancel** to leave it as it was.
 
 ## People {#people}
 *Coming with 0.1.385:* this is the same list as when you share something. **In this group** lists the people in it; **Remove** takes someone out at once. Under **Add people**, type a name in the search box and press **Add**; someone already in the group shows **Added**. No question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".

@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.386)
+- Coming with 0.1.386: a new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.
+
 ## 17/12/2026 (version 0.1.385)
 - Coming with 0.1.385: [equipment groups](core/equipment-groups#people) add and remove people the same way as sharing.
 
