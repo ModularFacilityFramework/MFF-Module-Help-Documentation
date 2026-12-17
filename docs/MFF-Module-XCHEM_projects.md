@@ -1,6 +1,6 @@
 # XCHEM: projects and campaigns
 
-State at XCHEM v0.1.23. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
+State at XCHEM v0.1.24. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
 
 ## Access
 - The manifest declares one page, `"pages": [{ "key": "overview", "label": "Overview" }]`, closed by default: it is granted under Setup, Preferences, Access (`docs/MFF-Core_module-access.md`).
@@ -21,3 +21,6 @@ State at XCHEM v0.1.23. Needs MFF-core 0.1.227 or later and the Science module (
 
 ## Rule for future create or change routes
 Such a route takes `coreApi.requirePage` for its page. The browser lock is only a screen aid: the server must also check `coreApi.projects` (write access; refuse the Project template and archived projects) before creating or changing a campaign, and the forms go inside `coreApi.ui.ProjectTask`.
+
+## Daily report
+`backend/dailyReport.js` registers with `coreApi.registerDailyReport` (core 0.1.379, area `data`). It answers the number of campaigns created that day ("N fragment-screening campaigns were started.", light ok, nothing under needs), or nothing when none were; a count only, no names.
