@@ -4,6 +4,10 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.117)
+- Coming: on a Windows computer's page, **Join Fleet** prepares it for signing in with a university password. After that, Fleet keeps it up to date by itself when Fleet is updated, without restarting it or signing anyone out. **Update Fleet join** appears only while an update is still required.
+- Coming: **Undo the setup** no longer asks you to confirm.
+
 ## 17/12/2026 (version 0.1.115)
 - Coming: Fixed: on a Windows computer that is set up, the H: drive now also appears for people who are administrators of that computer.
 

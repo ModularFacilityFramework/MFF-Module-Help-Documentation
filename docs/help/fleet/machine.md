@@ -54,24 +54,33 @@ Nobody can sign in on a Windows computer through the Resources list at present.
 
 *Coming:* a computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
-- **Set up this computer** prepares it for signing in with a university user name and password.
-- **Undo the setup** puts it back. It keeps the accounts already made and people's files.
+**Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password.
 
-**Set up this computer** does not ask you to confirm; **Undo the setup** asks first, with **Cancel** and **Undo the setup**. Both can be pressed again safely: a half set-up computer is finished, not started again. The progress shows live in the run output on the page. If a restart of the computer is asked for, restart it and press **Set up this computer** again.
+Once a computer has joined, the panel says one of:
 
-The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, and One entry per account on the sign-in screen (its note says why Windows' own password box stays, when it does). It is read again when you open the page and the last reading is older than two minutes.
+- **Joined, up to date**, with the version and date. There is no button to press.
+- **Update required**, with why, and the button **Update Fleet join**.
 
-On a set-up computer, **Save and apply** (under **Users & Groups → Resources → Windows computers**) makes a ticked person's account at once, and they sign in with their university user name and password. The university checks the password; MFF never handles it, and it is not stored on the computer or in MFF. On a computer that is not set up, the person reads "Recorded, waiting for the PC: it is not set up yet for signing in with a university password."
+When Fleet itself is updated, it updates every joined computer by itself. A computer that is switched off or cannot be reached is updated when it can be reached again. Until then its page shows **Update required** and, if the last try failed, why. A try that failed is repeated after half an hour (the computer was not reached) or six hours. An update never restarts a computer and signs nobody out: the page says when a restart is needed for something to take effect, and some changes are used from each person's next sign-in. If an update fails part-way, Fleet puts back what worked before.
 
-*Coming:* after **Set up this computer**, the sign-in and locked screens show each person once, under their own name.
+Fleet does not put things back by itself when somebody has taken them off the computer by hand: the page then shows **Update Fleet join**. A newer version of Fleet does put them back, so to keep a computer out, press **Undo the setup**.
+
+**Undo the setup** takes the sign-in program off and puts the sign-in screen back as it was. Accounts already made and people's files stay, and the computer is no longer joined.
+
+Neither button asks you to confirm, and both can be pressed again safely. The progress shows live on the page.
+
+The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, and One entry per account on the sign-in screen (its note says why Windows' own password box stays, when it does; on a new computer it stays until the first university account is made). It is read again when you open the page and the last reading is older than two minutes.
+
+On a joined computer, **Save and apply** (under **Users & Groups → Resources → Windows computers**) makes a ticked person's account at once, and they sign in with their university user name and password. The university checks the password; MFF never handles it, and it is not stored on the computer or in MFF. On a computer that is not set up, the person reads "Recorded, waiting for the PC: it is not set up yet for signing in with a university password."
+
+*Coming:* on a joined computer, the sign-in and locked screens show each person once, under their own name.
+
 - People with a university account pick their name and type their university password.
 - The computer's own accounts (the local administrators) pick their name and type that computer's password, also when the network or the sign-in service is down.
 - To let a second person in on a locked computer, pick their name on the locked screen or use **Switch user**.
 - Someone new has no name on the screen until they are on the computer's list and Fleet has reached the computer.
 
-**Undo the setup** puts the screen back as it was. If nobody can sign in at a computer, press it and restart the computer.
-
-After an update to Fleet, press **Set up this computer** again so that the computer gets the new version.
+If nobody can sign in at a computer, press **Undo the setup** and restart the computer.
 
 ## GPU {#gpu}
 Fleet asks the machine itself what graphics cards it has, every time it reads its health. Nothing has to be set up. A machine without one shows nothing about it.
