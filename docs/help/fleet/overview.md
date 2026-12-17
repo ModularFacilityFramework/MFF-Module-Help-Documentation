@@ -1,7 +1,7 @@
 ---
 title: Fleet
 audience: all
-updated: 13/12/2026
+updated: 17/12/2026
 ---
 
 Fleet shows how the facility's computers and storage are doing, and lets people with the right access update, restart and set up the Linux ones.
@@ -35,3 +35,6 @@ Each light has its own colour, shape and word. A machine takes the colour of its
 | **SHUT DOWN** | The machine is off on purpose. It is not checked. |
 
 Fleet reads the machines only while someone has a Fleet page open. An old reading that got no answer shows as UNKNOWN, not DOWN.
+
+## Fleet in the daily report {#daily-report}
+*Coming:* just after midnight Fleet looks at the machines and tells MFF's daily report what it finds: machines not answering and failed checks (problems, or "to watch"), updates waiting, restarts needed, and the fullest system discs. It describes the machines as they are at that moment, not what happened during the day. To stop something being reported, set it under Settings: mark a machine "Shut down on purpose" or switch its monitoring off, set a disc as data storage (data storage has no limit), or change the limits.

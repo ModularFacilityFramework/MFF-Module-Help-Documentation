@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.121)
+- Coming: Fleet is part of MFF's daily report: machines not answering, failed checks, updates and restarts needed, and the fullest system discs.
+
 ## 17/12/2026 (version 0.1.120)
 - Coming: every Windows computer has a Restart button. It says who is signed in before restarting, then shows when the computer is back, or that it has not come back.
 
