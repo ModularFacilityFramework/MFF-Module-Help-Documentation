@@ -1,7 +1,7 @@
 ---
 title: Facility settings
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 The facility part of the **Settings** sub-tab of CCP4i2. Only people given the module's `admin` page (on the Access page) see it.
@@ -29,6 +29,9 @@ Each setting the module reads from the server's configuration, shown as **set** 
 ## Running servers {#running-servers}
 Everyone's CCP4i2 server: the person, its state, version, start time and last use. You can sort every column.
 - **Stop** stops that person's server. Their jobs keep running, and their server starts again when they next open CCP4i2.
+
+## In the daily report {#daily-report}
+CCP4i2 adds to MFF's daily report only when there is something to say: nobody can start CCP4i2 because a part is missing, CCP4i2 did not start for someone (and they have not managed to start it since), or new CCP4i2 projects were made.
 
 ## If something is Missing {#missing}
 How to install and update CCP4i2 is in the module's README and the facility's own install notes. Ask the person who installs MFF.
