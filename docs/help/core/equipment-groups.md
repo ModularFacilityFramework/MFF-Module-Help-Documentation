@@ -1,0 +1,35 @@
+---
+title: Equipment groups
+audience: staff
+updated: 17/12/2026
+---
+
+*Coming with 0.1.378:* everything on this page.
+
+Open **Users & Groups**, then **Equipment groups**. An equipment group is for the people who use one piece of equipment. It is separate from a research group: everyone keeps one research group and can be in any number of equipment groups. PIs, storage and computing allowances are not affected.
+
+Developers, administrators and facility managers can make changes here. Facility staff can look.
+
+## Add a group {#add}
+Choose **Add an equipment group**, fill it in and press **Create**.
+
+- **Name**: the name of the group.
+- **Equipment**: picked from Lab's equipment list. If Lab is not there, or you cannot open Lab's Equipment page, the group works by its name.
+- **Booking needed**: tick it if this equipment must be booked.
+
+## Change a group {#change}
+Open a group by clicking its name. **Save** keeps changes to the name, equipment or booking; **Undo changes** drops them.
+
+## People {#people}
+**Add a person** adds them at once. **Take out** removes them at once. No question is asked. An account that is not active stays listed but does not count.
+
+## Archive {#archive}
+Nobody gets access through an archived group. **Restore** brings it back. **Show archived** lists the archived groups.
+
+## Computers {#computers}
+**Computers** shows each Windows computer the group is on, as users or as administrators, and for each member **Done**, **Waiting**, **Failed** or **Blocked**, with the reason. An administrator puts a group on a computer under **Users & Groups**, then **Resources**, then [Windows computers](core/resources#windows-computers).
+
+## Questions {#questions}
+- **Does a new member need a Linux account first?** No. If they have none, one that cannot be used to sign in to a Linux machine is made by itself when the group is on a computer.
+- **Why is someone Blocked?** The reason is beside the name. An outside person with no campus login cannot sign in to a Windows computer.
+- **Are files deleted when someone is taken out?** No.

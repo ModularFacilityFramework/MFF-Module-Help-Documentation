@@ -1,7 +1,7 @@
 ---
 title: Resources
 audience: staff
-updated: 16/12/2026
+updated: 17/12/2026
 ---
 
 Open **Users & Groups**, then **Resources**. For developers and administrators. It shows what each person, group and role gets in MFF: which modules, which pages of them, and server storage. It uses the same grants as **Setup**, **Preferences**, **Modules** and **Access**: a change made here shows there too.
@@ -65,6 +65,8 @@ The boxes are the same as under **Setup → Preferences → Access**. Each compu
 - **No access**: every other role, group and person.
 
 Click a name in **No access** to add it to **Users**, or drag it to **Administrators** to make an administrator. Drag a name between boxes to move it. To take one out, click it in its box or drag it to **No access**. Roles can be chosen too. Then click **Save and apply**.
+
+*Coming with 0.1.378:* the **Users** and **Administrators** boxes also take [equipment groups](core/equipment-groups), shown with a microscope icon. Members follow the group.
 
 Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
 

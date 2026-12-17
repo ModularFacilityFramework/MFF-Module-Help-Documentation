@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 16/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.378)
+- Coming with 0.1.378: [equipment groups](core/equipment-groups) under Users & Groups, for the people who use one piece of equipment, and Windows computer access that follows them.
 
 ## 16/12/2026 (version 0.1.363)
 - Windows computers have their own tab under Users & Groups → Resources, with two boxes each: **Administrators** and **Users**. They are no longer in the **Workstation sign-in** column, and the "Windows PCs: changes waiting for your yes" box is gone; the earlier ticks became **Users**. A list of people who no longer have access shows how it went for each, with **Delete from this computer**. See [Windows computers](core/resources#windows-computers).

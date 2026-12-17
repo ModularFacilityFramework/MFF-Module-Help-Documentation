@@ -242,6 +242,19 @@ const byGroup = await coreApi.listGroupPis();
 ```
 A group can have several PIs, exactly one primary. See `docs/MFF-Core_db-schema.md` (`setup_group_pis`).
 
+### Equipment groups: `coreApi.equipment` (core v0.1.376)
+
+Coming: pushed, not deployed. Guard every use with `coreApi.equipment &&`. All calls are async.
+
+- `forUser(userOrId)`: `{ all, equipment: [{ key, equipmentId, name, bookingNeeded, groups: [{ id, name }] }] }`. `all` is true for a developer or administrator. `key` is `"lab:<id>"`, or `"group:<id>"` when the group has no equipment.
+- `mayUse(userOrId, keyOrEquipmentId)`: boolean; false on any doubt.
+- `groups()`: `[{ id, name, key, equipmentId, equipmentName, bookingNeeded, archived, memberIds }]`.
+- `members(groupId)`: the active members, no-login accounts included.
+- `groupsOf(userOrId)`: the person's groups.
+- `groupsUsing(equipmentId)`: `[{ id, name, archived }]`.
+
+Only active accounts in a group that is not archived count.
+
 ### `getUserWorkspacePath(user)`
 
 ```js

@@ -31,6 +31,13 @@ Seeded roles: `developer` (break-glass superuser, see `SUPERUSER_ROLE` in `.env`
 
 Several PIs per group, exactly one primary per group (kept by the app, not by the database). Created automatically at startup if missing; at startup, groups whose `pi_email` matches a user are linked to that user once, as the primary PI.
 
+### setup_equipment_groups and setup_equipment_group_members (core v0.1.378, coming)
+`setup_equipment_groups`: id, name (unique), equipment_id, equipment_name, booking_needed, created_at, archived_at.
+
+`setup_equipment_group_members`: group_id, user_id, created_at.
+
+`core_linux_windows_access.subject_type` and `core_linux_windows_people.source` also take `'equipment'`.
+
 ### setup_job_positions
 - id BIGINT AUTO_INCREMENT PK
 - name VARCHAR(100) NOT NULL UNIQUE
