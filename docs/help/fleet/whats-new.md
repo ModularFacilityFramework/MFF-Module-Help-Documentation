@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.124)
+- Coming: Fleet now reads every machine once a day at 23:30, so the daily report has that day's state.
+
 ## 17/12/2026 (version 0.1.123)
 - Coming: Fleet is part of MFF's daily report, with a link to each machine that needs someone. A machine can be left out of it in Settings.
 
