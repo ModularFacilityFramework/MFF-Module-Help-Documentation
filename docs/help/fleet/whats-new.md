@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.126)
+- Coming: Fixed: a Windows computer that had been updated correctly was recorded as failed, which stopped the next computer from being updated.
+
 ## 17/12/2026 (version 0.1.124)
 - Fleet now reads every machine once a day at 23:30, so the daily report has that day's state.
 
