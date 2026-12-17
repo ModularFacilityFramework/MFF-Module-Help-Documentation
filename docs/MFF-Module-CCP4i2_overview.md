@@ -28,7 +28,6 @@ Module `ccp4i2`, v0.1.3. CCP4i2 React, the new CCP4i2 web interface (https://git
 ## Server setup
 1. **`.env`** (core's `App_backend/.env`, then restart the backend). The values: see the internal notes.
    - `MODULE_CCP4I2_APP_DIR`: the unpacked CCP4i2 React desktop app (holds `resources/app.asar`);
-   - `MODULE_CCP4I2_CCP4_DIR`: CCP4 10;
    - `MODULE_CCP4I2_BACKEND_DIR`: the folder of ccp4i2 backend versions;
    - optional `MODULE_CCP4I2_HELPER_PATH` and `MODULE_CCP4I2_CACHE_DIR`. The module unpacks `app.asar` in the cache folder, about 1.2 GB per version.
 2. **Backend**, once per CCP4i2 version: `scripts/install-backend.sh <CCP4 10> <backend folder> <version>` from the module repo. It installs ccp4i2 and its pinned dependencies into `<backend folder>/<version>` with `pip --target`, so CCP4's own Python is not changed.
