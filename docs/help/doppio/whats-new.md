@@ -1,8 +1,11 @@
 ---
 title: What's new in Doppio
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.84)
+- MFF's daily report now includes a line about Doppio sessions (coming with the daily report).
 
 ## 08/12/2026 (version 0.1.82)
 - **Open Doppio in a new tab** is gone. Doppio's own buttons and links work as they do in Doppio.

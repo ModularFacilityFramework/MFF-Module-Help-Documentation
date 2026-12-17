@@ -1,7 +1,7 @@
 ---
 title: Doppio
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
 
 Doppio is CCP-EM's program for processing cryo-electron microscopy data in a web browser. In MFF you start your own Doppio and work in it on the Doppio page.
@@ -21,3 +21,6 @@ More on [starting and stopping](doppio/doppio#start-and-stop).
 
 ## Your projects and files {#your-files}
 Doppio uses your own projects and settings in your home folder on the server. They are not linked to MFF projects. The first time you start it, Doppio makes a new project for you.
+
+## In the daily report {#daily-report}
+Coming. MFF's daily report has one line from Doppio: how many Doppio sessions finished, how many failed to start, and how many were still running at the end of the day, with a graph of sessions started per day over 14 days. A session is your Doppio from when it is started until it stops. Jobs run inside Doppio are not counted, and the report names nobody.

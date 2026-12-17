@@ -93,3 +93,5 @@ Read and write levels (08/12/2026): tested with a stand-in for core, not a real 
 Not tested: a real MFF core, HTTPS and a second computer, the server's real account switching, a second user's account, running a Doppio job, stopping while a job runs, uploads and downloads, job reports, a production Doppio installation.
 
 Moorhen does not start inside the frame (it needs a cross-origin isolated page) and writes errors to the browser console there.
+
+0.1.84: registers a daily report part (area prediction) from doppio_servers only; nothing new is recorded and there is no setting.
