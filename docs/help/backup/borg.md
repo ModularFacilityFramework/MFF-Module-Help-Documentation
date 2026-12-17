@@ -86,4 +86,4 @@ The card says which one.
 No. MFF reads, makes and removes archives. It never checks one and never restores one.
 
 ## In the daily report {#daily-report}
-*Coming:* the daily report says which backups finished, failed or did not run. Every Borg that is not **Archive only** is expected to back up each night. "Did not run" means the archive was looked at after the night was over and had nothing new; "No backup recorded" means MFF does not know. Copies of home folders to the second share are listed when they finished or failed.
+*Coming:* The daily report covers only backups run in MFF and copies to the second share made from MFF. Backups made outside MFF (by a scheduled job on the server) are not included. It says which finished, failed or did not start, and names a Borg that nobody ran. "Did not start" means the run was refused, or was still waiting in the queue at the end of the day. Archive-only Borgs are left out. "No backup recorded in MFF" means nothing was run or copied from MFF that day.
