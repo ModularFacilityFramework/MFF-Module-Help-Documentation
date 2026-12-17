@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 14/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.7)
+- Coming: BindCraft2 now appears in the daily report. It says how many campaigns finished, failed, are running and are waiting, lists the campaigns that failed (with the reason) and the ones that have waited 12 hours or more for a GPU, and shows a small graph of campaigns sent per day.
 
 ## 14/12/2026 (version 0.1.6)
 - The Runs page shows only your own campaigns.
