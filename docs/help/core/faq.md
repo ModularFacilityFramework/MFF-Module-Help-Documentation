@@ -26,7 +26,7 @@ The user name belongs to a Linux account that MFF keeps on record with no curren
 ## Why is a Linux account not switched off yet? {#linux-off}
 The person's jobs are blocked first. If the job system cannot be read, open the job column's row on [Resources](core/resources#job-system) and choose **Switch off the Linux account without waiting**.
 ## Why can an MFF administrator not sign in to a Windows computer? {#windows-admin-cannot}
-Being an MFF administrator or developer gives no access to a Windows computer by itself. Add them to **Users** or **Administrators** for that computer under [Resources](core/resources#windows-computers).
+Being an MFF administrator or developer gives no access to a Windows computer by itself. Add them to a box for that computer under [Resources](core/resources#windows-computers).
 
 Once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 

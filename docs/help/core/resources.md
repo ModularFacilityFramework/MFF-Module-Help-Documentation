@@ -48,22 +48,27 @@ Accounts of outside people can be made on machines that keep them to a password 
 How many workstations a person, group or role may sign in to. Click the number and tick the workstations. A greyed tick comes from their group or role. A new tick waits under **Changes waiting for your yes**.
 
 ## Windows PCs {#windows-pcs}
-Windows computers are not in the **Workstation sign-in** column. They have their own tab, with two lists for each computer (coming with 0.1.387): see [Windows computers](core/resources#windows-computers).
+Windows computers are not in the **Workstation sign-in** column. They have their own tab, with two boxes for each computer: see [Windows computers](core/resources#windows-computers).
 
 ## Windows computers {#windows-computers}
 Once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
 Open **Users & Groups**, then **Resources**, then **Windows computers**. Here you choose who may sign in at each Windows computer, and who is an administrator there. The tab is always there. With no computer it says: "No Windows computer is listed yet. The computers come from Fleet: add one there." A computer that is off, unmanaged or not read yet is listed with its state. The computers are read by themselves, shortly after a restart and then every 5 minutes, so a newly added one can take up to 5 minutes to appear.
 
-*Coming with 0.1.387:* each computer has two lists, **Administrators** and **Users**. People, groups and equipment groups are added and removed in each as when you share something. Adding someone to one list takes them out of the other; the name says where they are now. Roles are shown as coloured labels: click one under **Roles with no access** to add it to **User roles**, drag it to **Administrator roles** for administrators, click it to take it out. Then click **Save and apply**.
+The boxes are the same as under **Setup → Preferences → Access**. Each computer has:
+- **Administrators** (the small box): the few people who administer that computer.
+- **Users** (the big box): everybody else who may sign in.
+- **No access**: every other role, group and person.
 
-The few people who administer a computer go in **Administrators**; everybody else who may sign in goes in **Users**. [Equipment groups](core/equipment-groups) are shown with a microscope icon, and their members follow the group.
+Click a name in **No access** to add it to **Users**, or drag it to **Administrators** to make an administrator. Drag a name between boxes to move it. To take one out, click it in its box or drag it to **No access**. Roles can be chosen too. Then click **Save and apply**.
 
-Both lists start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
+The **Users** and **Administrators** boxes also take [equipment groups](core/equipment-groups), shown with a microscope icon. Members follow the group.
 
-Changes in the lists are only a draft. "Unsaved changes: nothing has been sent to the computer yet." shows until you click **Save and apply**. The draft is kept if you leave the page or reload. Only MFF administrators can change the lists. **Save and apply** asks nothing further.
+Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
 
-Under the lists, each person shows how it went:
+Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent to the computer yet." shows until you click **Save and apply**. The draft is kept if you leave the page or reload. Only MFF administrators can change the boxes. **Save and apply** asks nothing further.
+
+Under the boxes, each person shows how it went:
 - **Done**.
 - **Failed**, with the reason.
 - **Waiting**: the computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.
@@ -71,7 +76,7 @@ Under the lists, each person shows how it went:
 
 **Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
 
-If somebody joins or leaves a group in a list, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
+If somebody joins or leaves a group in a box, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
 
 A person with no Linux account gets one by itself, only to hold their files for the Windows computers, with a home folder and windows_home. The account made for them cannot be used to sign in to any Linux machine. It has no password of its own and is closed, so the University password and SSH keys are refused too, and it has no command line. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
 
@@ -81,13 +86,13 @@ A protected account (marked by the machine, listed under "Names MFF must never t
 
 Saving can take several minutes when an account on the computer has to be changed or deleted. If you see 'No answer came back in time', the change may still be going on: look at the list again in a few minutes before saving again.
 
-Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the lists of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
+Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
 
 ### Setting up a computer {#windows-setting-up}
 A computer is set up from its own tab in Fleet, not from this list: this list only says who may use which computer. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
 
 ### No longer have access {#windows-lost}
-Lists people who had access and lost it. The reason is one of "Removed from the list", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer has not yet confirmed it (from 0.1.372).
+Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer has not yet confirmed it (from 0.1.372).
 
 A person taken out shows **Waiting** until the computer has confirmed that they cannot sign in there. A computer that is off has not been changed yet.
 

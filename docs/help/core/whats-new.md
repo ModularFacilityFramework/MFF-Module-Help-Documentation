@@ -4,9 +4,6 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.387)
-- Coming with 0.1.387: people are added the same way as when you share something: search a name and press **Add**, **Remove** to take it off. This covers Windows computers, access, daily reports, groups' PIs, notifications, collaboration and tickets.
-
 ## 17/12/2026 (version 0.1.386)
 - A new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.
 
