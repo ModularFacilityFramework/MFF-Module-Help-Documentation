@@ -1,8 +1,13 @@
 ---
 title: What's new in MX
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+<!-- staff -->
+## 17/12/2026
+- MX now adds its part to the daily report: how many plate requests were made, plates given a barcode and raw datasets recorded for the first time, and what is waiting for somebody (requests to answer, CrystalEye links that failed, folders that could not be scanned). Counts only, no names.
+<!-- /staff -->
 
 ## 08/12/2026 (version 0.1.33)
 - **Remove** (folder), **Stop scan** and **Cancel request** happen as soon as you click. MX no longer asks "are you sure".
