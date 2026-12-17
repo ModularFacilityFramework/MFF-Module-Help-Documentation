@@ -922,13 +922,19 @@ Core v0.1.349:
 
 `<coreApi.ui.PeopleBoxes />` chooses several people, with one box per choice and a "not in" box. A click on a name in the "not in" box adds it; a click on a name in a box takes it out; names can be dragged between boxes.
 
-- `boxes`: `[{ key, title, main, max, empty, hint, locked, lockedHint, accepts }]` (`accepts` from core v0.1.390).
-- `outTitle`, `outEmpty`, `outHint`: the "not in" box.
-- `value`: `{ <box key>: [{ type, id, label, fixed }] }`.
-- Either `onChange(value, { item, from, to })`, which may return a promise, or a draft that is saved: `saved`, `onSave`, `rememberAs`, with `saveLabel`, `busyLabel`, `busyText`, `unsavedText`, `busy`.
-- Who is offered: `choices`, or core's directory with `groups`, `extra`, `includeNoLogin`, `forMail`. `mayOffer(entry)` filters them; the directory's own record is `entry.raw`.
+- `boxes`: `[{ key, title, main, max, empty, hint, locked, lockedHint, accepts }]`.
+  - `key`: must not contain `:` and must not be `'available'`.
+  - `main`: the box a click in the "not in" box adds to (default: the last box). It is drawn big, under or beside the small ones.
+  - `max`: how many fit; when the box is full, the one there moves to the main box.
+  - `empty`: the text of an empty box. `hint`: the tooltip of its names.
+  - `locked`: names that are always in it; `lockedHint` goes with them.
+  - `accepts(entry)` returning `false`: the entry cannot be put into this box (core v0.1.390).
+- `outTitle`, `outEmpty`, `outHint`: the same for the "not in" box.
+- `value`: `{ <box key>: [{ type, id, label, fixed }] }`. `label` is shown when the entry is not among the choices; a `fixed` entry cannot be moved.
+- `onChange(value, { item: { type, id }, from, to })`: `from` and `to` are box keys, `null` for "not in". It may return a promise: the boxes wait, and show why it failed.
+- Saved mode, instead of `value` and `onChange`: `saved`, `onSave(value)`, `rememberAs`. Changes are a draft kept per user and marked unsaved until the Save button; a failure, or `onSave` giving `false`, keeps the draft. `saveLabel`, `busyLabel`, `busyText`, `unsavedText`, `busy`.
+- Who is offered: `choices` (the page's own list, instead of core's), else core's directory, with `groups` (offer groups), `extra` (own entries `[{ type, id, name }]`, for example "Everyone"; core v0.1.390), `includeNoLogin`, `forMail`. `mayOffer(entry)` returning `false` leaves one out of "not in"; an entry from core's list has `.raw`.
 - `readOnly`, `disabled`, `note`, `children`.
-- Own entry types: core v0.1.390.
 
 ### People, group and job position pickers: `UserPicker`, `GroupPicker`, `JobPositionPicker`
 
