@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 16/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.146)
+- Coming with 0.1.146: administrators set the shared library, genetic databases and AlphaFold 3 parameters folders on the Setup page.
 
 ## 16/12/2026 (version 0.1.143)
 - **Open in Moorhen**: open one or several models straight in Moorhen, from the Summary, the screen results and an opened job (for people who have the Moorhen module).

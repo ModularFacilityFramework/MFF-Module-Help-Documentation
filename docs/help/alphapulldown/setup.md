@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 14/12/2026
+updated: 17/12/2026
 ---
 
 Your own settings for your jobs. The feature run of the **AlphaPulldown** tab is a job in your own name and uses the values of the person who starts it: the software environment, the resources per protein and, only as described below, the template date. Precompute features does not use them. The screen uses only the software environment and the mail setting from here.
@@ -28,7 +28,7 @@ Press **Save settings**. These settings are yours alone.
 
 ## If something goes wrong {#problems}
 - **Your workspace storage isn't available**: contact an administrator. In someone else's project you need no storage of your own: see [Working in a shared project](alphapulldown/overview#shared-project).
-- A message that the databases folder is **not set**: tell facility staff.
+- A message that the databases folder is **not set**, or that an administrator sets it in **Setup**: tell facility staff.
 - **Template cut-off date must be a real date**: write it as day, month, year.
 
 <!-- staff -->
@@ -37,6 +37,15 @@ Only developers and administrators see this section. **Feature set tag**: the ta
 
 ## Precompute service (staff) {#for-staff-service}
 Only developers and administrators see this. It sets what the cluster jobs of **Precompute features** ask for: environment manager and name, CPUs, memory and wall time per protein. The memory per protein is used for proteins under 1,000 residues; a job with longer proteins asks for more (see [Memory by length](alphapulldown/library#precompute)). The queue cannot be chosen: these jobs always go to **bulk**, where other work goes first. The environment must work for the facility's service account. Press **Save service settings**.
+
+## Site folders (administrators) {#site-folders}
+*Coming with 0.1.146:* only developers and administrators see this. It holds three folders of the site: the **Shared library folder**, the **Genetic databases folder** and the **AlphaFold 3 parameters folder**.
+
+- **Which value is used**: a folder saved on this page is the one used. Until one is saved, the value in the server's configuration is, so a site that has only that setting works as before.
+- **Clearing a box**: empty it and save to go back to the configuration value.
+- **Under each box** the page shows which folder is in use and where it comes from (saved here, or the server configuration). It shows a red message when none is usable.
+- **When saving is refused**: a folder must be a full path (letters, digits, dots, dashes and underscores) that exists on the server. If one is refused, nothing is saved.
+- **Saving moves no files.** Put the files in place first. Jobs already running look for their folders inside the library, so change the library folder only when nothing is running.
 
 ## AlphaFold 2 parameters (administrators) {#af2-weights}
 Only developers and administrators see this. **AlphaFold 2 parameters folder** is the folder that holds `params/`, used by screens run with AlphaFold-Multimer. A path ending in `/params` is accepted and shortened. Press **Save the AlphaFold 2 folder**.

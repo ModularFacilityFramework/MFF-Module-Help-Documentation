@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 14/12/2026
+updated: 17/12/2026
 ---
 
 ## common
@@ -79,6 +79,9 @@ updated: 14/12/2026
 - warn_length: Warn when a complex has more residues than this.
 - feature_set_tag (staff): Part of the shared store's name. Change it when AlphaFold 3's version changes, to start a new store; a database change starts one by itself.
 - af2_weights_dir (staff): The folder that holds params/ for AlphaFold-Multimer. Checked for the five multimer v3 files.
+- library_dir (staff): Shared library folder: holds every UniProt proteome and every feature set.
+- genetic_databases_dir (staff): Genetic databases folder: the databases the feature search reads.
+- af3_weights_dir (staff): AlphaFold 3 parameters folder: the model parameters the screen's AlphaFold 3 jobs use.
 
 ## speed
 - confidence (staff): No estimate under 5 finished jobs, Low from 5 to 29, Good from 30.

@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 14/12/2026
+updated: 17/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -94,7 +94,7 @@ For a proteome that is in the library, its ID card also shows each release held,
 <!-- staff -->
 ## For staff {#for-staff}
 - **Remove this release** on the ID card deletes that release for everyone. Features already computed from it are kept. It is greyed while a project uses its proteins. Only developers and administrators have the button.
-- A folder that is not set must be put into MFF's configuration by whoever runs the server, followed by a restart. The warning on the page names the setting.
+- A folder that is not set must be put into MFF's configuration by whoever runs the server, followed by a restart. The warning on the page names the setting. *Coming with 0.1.146:* an administrator sets it instead under [Site folders](alphapulldown/setup#site-folders) on the Setup page, with no restart; the server's configuration is used until one is saved there.
 <!-- /staff -->
 
 ## Precompute features {#precompute}
