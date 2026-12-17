@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 15/12/2026
+updated: 17/12/2026
 ---
 
 Choose when the sizes are counted by themselves. Nothing here has to be set for the home folders to be measured: you can press **Update** on the Home folders tab at any time.
@@ -13,14 +13,14 @@ Choose when the sizes are counted by themselves. Nothing here has to be set for 
 
 Choose a quiet time, such as a weekend night: a count reads every home folder.
 
-## sbl-data and sbl01 {#shares}
+## File share and second storage server {#shares}
 Choose each folder with the folder picker. **Clear** leaves that share out.
-- **sbl-data folder**: where sbl-data is mounted on the server.
-- **sbl01 folder**: where sbl01 is mounted on the server.
-- **Folder for the copies**: the folder inside sbl01 that holds the copies of the home folders.
+- **File share folder**: where the file share is mounted on the server.
+- **Second storage server: mount folder**: where the second storage server is mounted on the server.
+- **Copy of the Linux homes on the second server**: the folder on that server that holds the copies of the home folders.
 
 ### When the shares are measured {#share-times}
-Tick the days and choose the time at which the sizes on the shares are measured. sbl-data is measured first, then sbl01. As for the home folders, the schedule is optional: with no day ticked, nothing is measured on a schedule.
+Tick the days and choose the time at which the sizes on the shares are measured. The file share is measured first, then the second storage server. As for the home folders, the schedule is optional: with no day ticked, nothing is measured on a schedule.
 
 You need write access to this page to press **Sync** and **Cancel** on the Home folders tab (administrators and developers always have it).
 
