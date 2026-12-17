@@ -1,7 +1,7 @@
 ---
 title: Spending
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## What it is for {#spending}
@@ -50,7 +50,7 @@ Rules run in their **Order** number; if several match, the later one wins. Capit
 
 One PO has one requisition. One requisition can serve several POs.
 
-Ticks and choices that are not yet confirmed are lost if you leave this sub-tab.
+*Coming with 0.1.67:* ticks, and what you chose or typed in an open reconcile window, are still there when you come back.
 
 ## Summary {#spending-summary}
 Totals for the year: reconciled and not yet reconciled amounts, unclassified transactions, requisitions, and EM and MX spend against the Costing Model's budgets. Excluded rows count nowhere. EM and MX spend count reconciled transactions only.
