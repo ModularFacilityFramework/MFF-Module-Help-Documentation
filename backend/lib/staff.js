@@ -5,4 +5,4 @@ const STAFF_ROLES = ['developer', 'administrator', 'facility_manager', 'facility
 
 const isStaff = user => (user?.roles || []).some(role => STAFF_ROLES.includes(role));
 
-module.exports = { STAFF_ROLES, isStaff };
+module.exports = { isStaff };

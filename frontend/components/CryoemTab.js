@@ -9,11 +9,10 @@ const SECTIONS = [
   { key: 'sessions', title: 'Session outcomes', component: SessionOutcomes }
 ];
 const isClosed = value => Array.isArray(value);
-const NoHelp = () => null;
 
 function CryoemTab({ coreApi }) {
   const { usePageState, useModuleAccess } = coreApi;
-  const HelpIcon = coreApi.ui.HelpIcon || NoHelp;
+  const { HelpIcon } = coreApi.ui;
   // The server accepts changes only with the "cryoemedit" page, so offer them only then.
   const { pages } = useModuleAccess('help');
   const canWrite = pages === null || pages.includes('cryoemedit');

@@ -56,7 +56,7 @@ export const partHeadings = parts => (parts || [])
   .map(p => ({ level: p.level, title: p.title, anchor: p.anchor }));
 
 // The help page a wiki title is, or null: MFF:Lab/benches -> { module: 'lab', page: 'benches' }.
-export function helpOfWikiTitle(title) {
+function helpOfWikiTitle(title) {
   const found = /^MFF:([^/]+)\/([^/]+)$/.exec(String(title).replace(/_/g, ' '));
   if (!found || ['Developer', 'Facility'].includes(found[1])) return null;
   const module = `${found[1].charAt(0).toLowerCase()}${found[1].slice(1)}`.replace(/ /g, '_');

@@ -21,7 +21,6 @@ const HOLES = [
 const emptyHole = () => Object.fromEntries(HOLES.map(([column]) => [column, '']));
 const isDraft = value => value === null
   || (typeof value === 'object' && typeof value.magnification === 'string' && Array.isArray(value.holeSizes));
-const NoTip = () => null;
 const smallInput = { ...inputStyle, width: '9em' };
 
 // Hole columns sort a magnification by its smallest value in that column.
@@ -29,8 +28,7 @@ const smallest = (row, column) => (row.holeSizes.length ? Math.min(...row.holeSi
 
 function Magnifications({ coreApi, canWrite }) {
   const { useSortedRows } = coreApi;
-  const { SortHeader, TagPicker } = coreApi.ui; // TagPicker: core v0.1.307
-  const HelpTip = coreApi.ui.HelpTip || NoTip;
+  const { SortHeader, TagPicker, HelpTip } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/magnifications', 'help.cryoem.magnificationDraft', isDraft);
   const { rows, draft } = form;
 
@@ -68,11 +66,9 @@ function Magnifications({ coreApi, canWrite }) {
             <label>Magnification (k){' '}
               <input style={smallInput} maxLength={50} required value={draft.magnification} onChange={e => form.set({ magnification: e.target.value })} />
             </label>
-            {TagPicker && (
-              // One tag per magnification: the last one picked wins.
-              <TagPicker label="Tag" value={draft.core_tag_id ? [draft.core_tag_id] : []}
-                onChange={ids => form.set({ core_tag_id: ids.length ? ids[ids.length - 1] : null })} />
-            )}
+            {/* One tag per magnification: the last one picked wins. */}
+            <TagPicker label="Tag" value={draft.core_tag_id ? [draft.core_tag_id] : []}
+              onChange={ids => form.set({ core_tag_id: ids.length ? ids[ids.length - 1] : null })} />
             {NUMBERS.map(([column, label, step]) => (
               <label key={column}>{label}{' '}{number(draft[column], v => form.set({ [column]: v }), step, label, true)}</label>
             ))}

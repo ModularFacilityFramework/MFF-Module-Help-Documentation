@@ -8,7 +8,7 @@ const GIVE_UP_MS = 10 * 60 * 1000;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function whenDatabaseReady(pool, { log = () => {}, wait = sleep, giveUpMs = GIVE_UP_MS } = {}) {
+async function whenDatabaseReady(pool, { log = () => {} } = {}) {
   let pause = FIRST_WAIT_MS;
   let waited = 0;
   for (let tries = 1; ; tries += 1) {
@@ -16,9 +16,9 @@ async function whenDatabaseReady(pool, { log = () => {}, wait = sleep, giveUpMs 
       await pool.query('SELECT 1');
       return tries;
     } catch (err) {
-      if (waited >= giveUpMs) throw new Error(`The database could not be reached: ${err.message}`);
+      if (waited >= GIVE_UP_MS) throw new Error(`The database could not be reached: ${err.message}`);
       log(`the database is not ready (${err.message}); trying again in ${pause / 1000} s.`);
-      await wait(pause);
+      await sleep(pause);
       waited += pause;
       pause = Math.min(pause * 2, MAX_WAIT_MS);
     }

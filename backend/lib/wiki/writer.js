@@ -81,7 +81,7 @@ const escapeAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
 const hashOf = (file, text) => crypto.createHash('sha256').update(`${convert.CONVERTER_VERSION}\0${file}\0${text}`).digest('hex');
 
-function createWriter({ pool, wiki, getConfig = () => ({}), onWritten = () => {}, wait }) {
+function createWriter({ pool, wiki, getConfig = () => ({}), onWritten = () => {} }) {
   let running = null;
   // A run that failed before it could record itself (kept until the next run).
   let lastFailure = null;
@@ -116,7 +116,7 @@ function createWriter({ pool, wiki, getConfig = () => ({}), onWritten = () => {}
 
   async function work({ reason, by, log }) {
     const startedAt = new Date().toISOString();
-    await whenDatabaseReady(pool, { log: line => log(`Wiki: ${line}`), ...(wait ? { wait } : {}) });
+    await whenDatabaseReady(pool, { log: line => log(`Wiki: ${line}`) });
     const head = ((await git(['rev-parse', 'HEAD'])) || '').trim() || null;
     const subject = ((await git(['log', '-1', '--format=%h %s'])) || '').trim();
     const summary = subject ? `MFF docs ${subject}`.slice(0, 250) : 'MFF docs';
@@ -252,4 +252,4 @@ function describe(result) {
   return { message: `Wiki: ${parts}${failed}.`, failed: result.failed };
 }
 
-module.exports = { createWriter, describe, docFiles, REPO, DOCS };
+module.exports = { createWriter, describe, DOCS };

@@ -57,11 +57,8 @@ const contentPanelStyle = {
 
 const loadingStyle = { textAlign: 'center', padding: '20px' };
 
-// Older cores have no help components.
-const NoHelpIcon = () => null;
-
 function Dashboard({ coreApi }) {
-  const HelpIcon = coreApi.ui?.HelpIcon || NoHelpIcon;
+  const { HelpIcon } = coreApi.ui;
   const { usePageState, useModuleAccess } = coreApi;
   const { loading, pages } = useModuleAccess('help');
   const [activeTab, setActiveTab] = usePageState('help.dashboard.tab', 'read', TABS.map(t => t.key));

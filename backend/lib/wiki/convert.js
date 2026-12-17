@@ -149,6 +149,6 @@ async function convert(file, text) {
 }
 
 module.exports = {
-  CONVERTER_VERSION, STAFF_CATEGORY, NOTES, MODULE, PAGE,
-  norm, titleOf, helpPageOf, helpTitle, devTitle, frontMatter, convert, pandoc, protect, prepare
+  CONVERTER_VERSION, STAFF_CATEGORY, NOTES, MODULE,
+  norm, titleOf, helpPageOf, helpTitle, convert
 };

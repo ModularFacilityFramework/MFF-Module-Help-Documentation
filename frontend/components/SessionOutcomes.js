@@ -23,12 +23,10 @@ const NUMBERS = [
 // The table shows the range as one column, after the total.
 const SHOWN = NUMBERS.filter(n => n[2]).flatMap(n => (n[0] === 'particles_total' ? [n, ['range', '', 'Range']] : [n]));
 const isDraft = value => value === null || (typeof value === 'object' && typeof value.microscope === 'string');
-const NoTip = () => null;
 
 function SessionOutcomes({ coreApi, canWrite }) {
   const { useSortedRows, dates } = coreApi;
-  const { SortHeader, DateInput } = coreApi.ui;
-  const HelpTip = coreApi.ui.HelpTip || NoTip;
+  const { SortHeader, DateInput, HelpTip } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/sessions', 'help.cryoem.sessionDraft', isDraft);
   const { rows, draft } = form;
 

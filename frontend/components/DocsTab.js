@@ -13,7 +13,6 @@ import WikiEditor, { isEditing } from './WikiEditor';
 import { HELP_PATH, START, docKey, isDoc, plainDoc, readLink, linkSearch, afterSave } from './docs';
 import { inputStyle, buttonStyle, toolbarStyle, mutedStyle, GENERAL } from './ui';
 
-const NoHelp = () => null;
 const KEPT_PLACES = 50;
 const isFind = value => typeof value?.q === 'string' && typeof value.open === 'boolean';
 const isList = value => Array.isArray(value) && value.every(v => typeof v === 'string');
@@ -44,7 +43,7 @@ const noticeStyle = { ...mutedStyle, border: '1px solid var(--line)', borderRadi
 function DocsTab({ coreApi, wiki = null }) {
   const { api, usePageState, dates } = coreApi;
   const wikiMode = !!wiki?.enabled;
-  const HelpTip = coreApi.ui.HelpTip || NoHelp;
+  const { HelpTip } = coreApi.ui;
   const location = useLocation();
   const navigate = useNavigate();
   const helpHref = useHref(HELP_PATH);

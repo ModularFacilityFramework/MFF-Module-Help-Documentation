@@ -106,7 +106,7 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
     <article>
       <h2 style={{ fontSize: '20px', margin: '0 0 4px' }}>{loaded.title}</h2>
       <p style={mutedStyle}>
-        {[where, ...loaded.about(moduleLabel)].filter(Boolean).join(' · ')} {copyButton('', 'Copy a link to this page')}
+        {[where, ...loaded.about()].filter(Boolean).join(' · ')} {copyButton('', 'Copy a link to this page')}
       </p>
       {mayEdit && loaded.fromDocs && (
         <p style={mutedStyle}>This page comes from the MFF documentation and is replaced at each update, so it cannot be edited here. Facility notes can be added below it.</p>

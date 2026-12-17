@@ -14,8 +14,8 @@ const sectionStyle = { ...mutedStyle, fontWeight: 600, textTransform: 'uppercase
 const categoryStyle = { ...moduleStyle, fontWeight: 'normal' };
 
 // Keys of the open groups that are not modules.
-export const DEVELOPER_GROUP = 'wiki:developer';
-export const categoryGroup = name => `wiki:category:${name}`;
+const DEVELOPER_GROUP = 'wiki:developer';
+const categoryGroup = name => `wiki:category:${name}`;
 
 // `wikiIndex`: the wiki's contents ({ developer, facility }) or null.
 function DocsTree({ coreApi, modules, wikiIndex, current, open, onToggle, onOpen }) {

@@ -88,4 +88,4 @@ function createSource({ wiki, reader, dates }) {
   };
 }
 
-module.exports = { createSource, fileModules, filePages };
+module.exports = { createSource };

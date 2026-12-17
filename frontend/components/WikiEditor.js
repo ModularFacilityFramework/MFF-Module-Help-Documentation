@@ -16,8 +16,6 @@ const fieldStyle = { display: 'block', marginBottom: '8px', fontSize: '13px' };
 const textStyle = { ...inputStyle, width: '100%', boxSizing: 'border-box', fontFamily: 'monospace', fontSize: '13px', minHeight: '24em' };
 const boxesStyle = { display: 'flex', flexWrap: 'wrap', gap: '4px 14px', margin: '4px 0 8px', fontSize: '13px' };
 const previewStyle = { border: '1px solid var(--line)', borderRadius: '4px', padding: '8px 12px', margin: '8px 0' };
-const NoHelp = () => null;
-const noHold = () => {};
 
 export const isEditing = value => value === null || (typeof value === 'object'
   && typeof value.title === 'string' && typeof value.isNew === 'boolean' && typeof value.loaded === 'boolean');
@@ -34,8 +32,8 @@ function setCategory(text, name, on) {
 // `state`/`setState`: the edit in page state; `onDone(title)` after a save,
 // `onCancel()`. The parent gives it a new `key` for each page opened.
 function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
-  const { api } = coreApi;
-  const HelpTip = coreApi.ui?.HelpTip || NoHelp;
+  const { api, useHoldReload } = coreApi;
+  const { HelpTip } = coreApi.ui;
   const tip = key => <HelpTip module="help" tab="editwiki" tipKey={key} />;
   const [text, setText] = useState(state.wikitext || '');
   const [modules, setModules] = useState([]);
@@ -47,7 +45,6 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
   const fetched = useRef(false);
   const big = text.length > KEPT_CHARS;
   const dirty = !!state.dirty;
-  const useHoldReload = coreApi.useHoldReload || noHold; // older core
   useHoldReload(dirty && big, 'A wiki page is being edited.');
 
   const update = patch => setState(prev => ({ ...prev, ...patch }));
@@ -102,7 +99,7 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
     })
       .then(res => {
         setConflict(null);
-        coreApi.refreshHelp?.();
+        coreApi.refreshHelp();
         onDone(res.data.title);
       })
       .catch(err => {

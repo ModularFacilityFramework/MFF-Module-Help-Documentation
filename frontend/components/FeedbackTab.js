@@ -7,13 +7,11 @@ import {
 
 const KIND_LABELS = { problem: 'Problem', useful: 'Useful', not_useful: 'Not useful' };
 const FILTERS = { open: 'Problems to deal with', problems: 'All problems', all: 'Everything' };
-const NoHelp = () => null;
 
 function FeedbackTab({ coreApi }) {
   const { api, usePageState, useSortedRows, dates } = coreApi;
   const { SortHeader } = coreApi.ui;
-  const HelpIcon = coreApi.ui.HelpIcon || NoHelp;
-  const HelpTip = coreApi.ui.HelpTip || NoHelp;
+  const { HelpIcon, HelpTip } = coreApi.ui;
   const [rows, setRows] = useState(null);
   const [filter, setFilter] = usePageState('help.feedback.filter', 'open', Object.keys(FILTERS));
   const [error, setError] = useState('');

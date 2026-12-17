@@ -171,4 +171,4 @@ function imageSources(html) {
   return [...new Set(parseHtml(html).querySelectorAll('img').map(img => img.getAttribute('src')).filter(Boolean))];
 }
 
-module.exports = { readPage, imageSources, escapeHtml, slug, wikiHref };
+module.exports = { readPage, imageSources };

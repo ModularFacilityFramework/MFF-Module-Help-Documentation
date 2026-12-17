@@ -1,6 +1,6 @@
 // CryoEM reference: the magnification table with its hole sizes, and session
 // outcomes. `pool` is this module's own database; `coreTags` is core's shared
-// tags (coreApi.tags, core v0.1.307), missing on an older core.
+// tags (coreApi.tags).
 
 // [column, label, kind, max]. 'count' is a whole number, others have decimals.
 const MAGNIFICATION_NUMBERS = [
@@ -96,7 +96,7 @@ async function listMagnifications(pool, coreTags) {
     pool.query(`SELECT id, magnification_id, ${HOLE_NUMBERS.map(s => s[0]).join(', ')} FROM help_hole_sizes ORDER BY hole_size, id`)
   ]);
   const ids = [...new Set(rows.map(r => r.core_tag_id).filter(Boolean))];
-  const names = coreTags && ids.length ? await coreTags.get(ids) : [];
+  const names = ids.length ? await coreTags.get(ids) : [];
   const nameOf = new Map(names.map(t => [t.id, t.name]));
   return rows.map(row => ({ ...row, tag: nameOf.get(row.core_tag_id) || '', holeSizes: holes.filter(h => h.magnification_id === row.id) }));
 }
@@ -126,7 +126,7 @@ async function change(db, table, columns, value, id, version) {
 // id null creates; returns the id, or null when the version no longer matches.
 async function saveMagnification(pool, id, version, value, coreTags) {
   // A tag deleted since the form was opened is simply no tag.
-  if (value.core_tag_id !== null && coreTags && (await coreTags.get([value.core_tag_id])).length === 0) value.core_tag_id = null;
+  if (value.core_tag_id !== null && (await coreTags.get([value.core_tag_id])).length === 0) value.core_tag_id = null;
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();

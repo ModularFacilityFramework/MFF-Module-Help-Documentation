@@ -62,9 +62,7 @@ module.exports = function register(coreApi) {
 
   // Update all (and Install / Update) writes the docs to the wiki once this
   // module's new code is running.
-  if (typeof coreApi.registerUpdateStep === 'function') {
-    coreApi.registerUpdateStep(async ({ log = () => {} } = {}) => describe(await writer.run({ reason: 'update', log })));
-  }
+  coreApi.registerUpdateStep(async ({ log = () => {} } = {}) => describe(await writer.run({ reason: 'update', log })));
 
   registerHelpProvider(coreApi, moduleApi, { source });
   const router = express.Router();

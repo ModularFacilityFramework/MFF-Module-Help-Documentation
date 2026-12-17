@@ -135,7 +135,7 @@ function createClient(getConfig) {
     return { type, buffer };
   }
 
-  return { enabled, call, write, queryAll, fetchFile, siteUrl: () => conf()?.url || '' };
+  return { enabled, call, write, queryAll, fetchFile };
 }
 
-module.exports = { createClient, WikiError };
+module.exports = { createClient };

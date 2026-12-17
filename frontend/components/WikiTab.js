@@ -9,7 +9,6 @@ import {
 
 const REASONS = { update: 'Update', 'write-again': 'Write again' };
 const POLL_MS = 5000;
-const NoHelp = () => null;
 const sectionTitle = { fontSize: '15px', margin: '16px 0 6px' };
 
 function Failed({ coreApi, rows }) {
@@ -60,8 +59,7 @@ function Edits({ coreApi, rows }) {
 
 function WikiTab({ coreApi }) {
   const { api, dates } = coreApi;
-  const HelpIcon = coreApi.ui.HelpIcon || NoHelp;
-  const HelpTip = coreApi.ui.HelpTip || NoHelp;
+  const { HelpIcon, HelpTip } = coreApi.ui;
   const [status, setStatus] = useState(null);
   const [edits, setEdits] = useState(null);
   const [error, setError] = useState('');

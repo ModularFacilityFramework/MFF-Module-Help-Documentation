@@ -76,4 +76,4 @@ async function store(coreApi, user, input) {
   return { ok: true };
 }
 
-module.exports = { add, MAX_MESSAGE };
+module.exports = { add };

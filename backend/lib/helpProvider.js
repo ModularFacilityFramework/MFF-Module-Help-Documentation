@@ -7,7 +7,6 @@ const feedback = require('./feedback');
 
 // coreApi is core's own object; moduleApi is the same with this module's pool.
 module.exports = function registerHelpProvider(coreApi, moduleApi, { source }) {
-  if (typeof coreApi.registerHelpProvider !== 'function') return; // older core
   coreApi.registerHelpProvider({
     feedback: async (user, message) => {
       const result = await feedback.add(moduleApi, user, message);
