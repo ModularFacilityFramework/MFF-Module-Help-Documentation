@@ -20,10 +20,13 @@ Drag your booking to another time or day. It moves at once. Click it to change i
 ## Cancel {#cancel}
 Click your booking, then press **Cancel booking**. The time is free again at once.
 
+## Past times {#past}
+You cannot book a time that has passed, or move a booking there. Once your booking has started you cannot move or cancel it, but you can change its end, for example to finish early: click it, change **End** and press **Save**. A finished booking cannot be changed.
+
 ## Other weeks {#dates}
 Use **Previous**, **Today**, **Next** or the date box.
 
 <!-- staff -->
 ## For staff {#for-staff}
-Administrators and developers can move, change and cancel anyone's booking, and can book for someone else with **Booked for**, including people who have no MFF login.
+Administrators and developers can move, change and cancel anyone's booking, and can book for someone else with **Booked for**, including people who have no MFF login. They can also make and correct bookings in the past.
 <!-- /staff -->
