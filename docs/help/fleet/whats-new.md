@@ -33,7 +33,7 @@ updated: 17/12/2026
 - A Windows computer's page in Fleet has a new panel, **Sign-in program**: **Set up this computer** prepares it for signing in with a university user name and password, **Undo the setup** puts it back, and the panel shows what the computer has.
 
 ## 16/12/2026 (version 0.1.101)
-- For Windows computers MFF shows a person as done only when the computer itself confirms it. Nobody can sign in on a Windows computer at present.
+- For Windows computers MFF shows a person as done only when the computer itself confirms it.
 - Linux accounts that have no login are now closed completely: nobody can sign in with them, and Windows files on the server are not affected.
 
 ## 16/12/2026 (version 0.1.98)

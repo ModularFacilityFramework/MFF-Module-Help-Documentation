@@ -6,7 +6,7 @@ updated: 17/12/2026
 
 Book facility equipment, for example an SPR or an Echo.
 
-**Coming:** booking starts when equipment groups are available in your MFF. Until then Bookings says that booking is not available yet.
+**Coming:** booking comes with the Bookings update (version 0.1.18). Until then Bookings says that booking is not available yet.
 
 ## Where to find it {#where}
 Choose **Bookings** in the MFF menu (icon "Bk").

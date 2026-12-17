@@ -50,8 +50,6 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
 
 ## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
-Nobody can sign in on a Windows computer through the Resources list at present.
-
 A computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
 **Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password.

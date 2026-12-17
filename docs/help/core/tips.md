@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 13/12/2026
+updated: 17/12/2026
 ---
 
 ## file-upload
@@ -28,7 +28,7 @@ updated: 13/12/2026
 - linux-account (staff): An account on the facility's Linux servers under the person's user name. Every machine that allows it is changed. Ticking looks on the machines first; unticking deletes nothing.
 - linux-change (staff): Test machine: the machine changes are tried on first. Until a change has worked there, MFF changes no other machine. Keep an administrator session open on it.
 - linux-settings (staff): Where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
-- windows-computers (staff): Choose who may sign in at each Windows computer, then Save and apply. Nobody can sign in through this list at present; each row says why.
+- windows-computers (staff): Choose who may sign in at each Windows computer, then Save and apply. Sign-in works once the computer is set up in Fleet and the row says Done.
 
 ## tags
 - name: A short word or two. Everyone who can sign in sees it.

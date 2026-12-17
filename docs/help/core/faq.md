@@ -28,14 +28,10 @@ The person's jobs are blocked first. If the job system cannot be read, open the 
 ## Why can an MFF administrator not sign in to a Windows computer? {#windows-admin-cannot}
 Being an MFF administrator or developer gives no access to a Windows computer by itself. Add them to a box for that computer under [Resources](core/resources#windows-computers).
 
-Nobody can sign in on a Windows computer through this list at present. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
+Once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
-*Coming:* once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password.
-
-## Why can nobody sign in on a Windows computer? {#windows-nobody}
-Nobody can sign in through this list at present.
-
-*Coming:* the computer must have been set up from its tab in Fleet, and the person's row must say **Done**; the rows say what is missing. People then sign in with their University user name and password. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
+## Why can somebody not sign in on a Windows computer? {#windows-nobody}
+The computer must have been set up from its tab in Fleet, and the person's row must say **Done**; the rows say what is missing. People then sign in with their University user name and password. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
 
 ## Why does a person show "Waiting" for a Windows computer? {#windows-waiting}
 The computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.

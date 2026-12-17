@@ -23,7 +23,7 @@ updated: 17/12/2026
 - Windows computers have their own tab under Users & Groups → Resources, with two boxes each: **Administrators** and **Users**. They are no longer in the **Workstation sign-in** column, and the "Windows PCs: changes waiting for your yes" box is gone; the earlier ticks became **Users**. A list of people who no longer have access shows how it went for each, with **Delete from this computer**. See [Windows computers](core/resources#windows-computers).
 
 ## 15/12/2026 (version 0.1.358)
-- Users & Groups → Resources lists Windows PCs. Nobody can sign in on a Windows computer through this list at present. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
+- Users & Groups → Resources lists Windows PCs. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
 ## 13/12/2026 (version 0.1.354)
 <!-- staff -->

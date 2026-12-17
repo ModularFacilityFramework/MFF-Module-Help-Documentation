@@ -5,7 +5,7 @@ updated: 17/12/2026
 ---
 
 ## Can I book an instrument here? {#can-i-book}
-This is coming. It works once equipment groups are available in your MFF.
+This is coming with the Bookings update (version 0.1.18).
 
 ## Why do I see no equipment? {#no-things}
 You are not in an equipment group. Ask facility staff to add you.
