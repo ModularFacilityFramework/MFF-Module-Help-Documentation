@@ -451,7 +451,7 @@ For a password or key that an administrator sets on one of the module's own page
 Coming: pushed, not deployed. Guard with `coreApi.registerDailyReport &&`.
 
 - `area`: `'computing'`, `'prediction'`, `'data'` or `'people'`; anything else goes under "Other".
-- Core calls `build({ day, from, to })` for one day (`day` is `'YYYY-MM-DD'`; `from` and `to` are Dates in server time, `to` not included), with a 60 s limit.
+- Core calls `build({ day, from, to, jobStates })` for one day (`day` is `'YYYY-MM-DD'`; `from` and `to` are Dates in server time, `to` not included), with a 60 s limit.
 - Return `null` when there is nothing to say, or `{ light, sentence, needs, figures, links, graph }`:
   - `light`: `'problem'`, `'watch'` or `'ok'`.
   - `sentence`: up to 300 characters.
@@ -467,6 +467,13 @@ Coming: pushed, not deployed. Guard with `coreApi.registerDailyReport &&`.
 - `path` is a page of MFF starting with one `/`; other paths are dropped.
 - A throw, a wrong answer or no answer in time shows "did not answer".
 - Accepted states must not be reported as problems.
+
+`jobStates(ids)` (core v0.1.380, coming):
+
+- Takes up to 1000 positive job numbers and gives rows `{ jobId, state, startedAt, endedAt, reason, requeued }`. Times are epoch seconds or `null`. Unknown ids are left out.
+- A job with `requeued` set must never be counted as failed.
+- It rejects on bad input, after 20 s, or when Slurm cannot be read. It is `null` without SLURM.
+- SLURM provides it with `coreApi.registerJobStates(async ids => rows)`, accepted from the module `slurm` only.
 
 ### Work after an update: `registerUpdateStep(step)` (every module, core v0.1.322)
 

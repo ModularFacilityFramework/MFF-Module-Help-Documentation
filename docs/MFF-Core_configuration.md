@@ -75,6 +75,7 @@ Modules
   notes); otherwise Nucleo refuses the requests. Restart the backend after a change.
 - `SCREEN_STATS_DIR` (optional, core v0.1.348) — the folder for the Nucleo screens' timing log, `screen-stats-DDMMYYYY.jsonl` (default `App_backend/logs/`). See "Timing log" in `MFF-Core_screens.md`.
 - `SYSTEMD_SERVICE_NAME` (default `mff-core-backend.service`) — the systemd unit name used only in the manual restart command (`sudo systemctl restart <SYSTEMD_SERVICE_NAME>`) shown when the backend cannot restart itself after a module Install/Update/Remove (status `needs_manual_restart`). The automatic restart does not use it (it detects the unit). Set it to the real unit name if it is not the default; the installer writes it. See `docs/MFF-Core_module-install-finalize.md`.
+- `CHROME_PATH` (optional, core v0.1.381, coming) — the Chrome or Chromium that makes the daily report's PDF. When deploying, install Chrome or Chromium on the server; without it the report is e-mailed with no PDF.
 - `MODULE_<ID>_*` — per-module values (module id upper-cased), added to this same `.env`, either by an admin or written by core itself (for example `MODULE_<ID>_DB_HOST`/`_USER`/`_PASSWORD`/`_NAME`). A module reads its own namespace through `coreApi.getModuleConfig()`. See `docs/MFF-Core_env-policy.md`.
 
 ## Secrets Management

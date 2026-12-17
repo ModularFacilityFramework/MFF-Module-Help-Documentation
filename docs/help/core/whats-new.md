@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.381)
+- Coming with 0.1.381: a [daily report](core/daily-reports) of what happened the day before, e-mailed with a PDF, and a page that keeps every report.
+
 ## 17/12/2026 (version 0.1.378)
 - Coming with 0.1.378: [equipment groups](core/equipment-groups) under Users & Groups, for the people who use one piece of equipment, and Windows computer access that follows them.
 

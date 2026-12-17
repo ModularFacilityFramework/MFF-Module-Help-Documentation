@@ -179,6 +179,12 @@ New in core v0.1.315: the user names administrators have blocked (`docs/MFF-Core
 
 Written once by `install/setup-database.js`, never updated afterward. See `docs/MFF-Core_predetermined-mode.md`.
 
+### Daily reports (core v0.1.381, coming)
+- `core_daily_reports`: the reports that are kept.
+- `core_daily_report_sends`: the e-mailing of each report.
+- `core_daily_report_recipients`: who receives the report.
+- `core_signin_failures`: failed sign-ins, for MFF's own line in the report.
+
 ### core_settings
 Facility-wide settings changed in the UI, one row per key (core v0.1.227). In `schema.sql`; on an updated deployment core creates it on the first change.
 - setting_key VARCHAR(64) PK

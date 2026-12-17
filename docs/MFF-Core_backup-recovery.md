@@ -16,7 +16,7 @@ The repository includes scripts that implement simple, production‑friendly bac
 
 - `scripts/db_backup.sh` — exports the database using `mysqldump` and compresses the result.
 - `scripts/db_restore.sh` — restores a dump created by `db_backup.sh`.
-- `scripts/files_backup.sh` — archives the uploads directory as a tar.gz.
+- `scripts/files_backup.sh` — archives the uploads directory as a tar.gz. From core v0.1.381 (coming) it also includes the daily reports' PDFs, which are stored encrypted in `App_backend/daily-reports/`.
 - `scripts/backup.env.example` — template for configuration.
 
 Backups are written under `backups/` in the repo by default. You can override locations in `scripts/backup.env`.
