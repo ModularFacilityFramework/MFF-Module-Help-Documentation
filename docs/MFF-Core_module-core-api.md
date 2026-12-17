@@ -446,6 +446,28 @@ For a password or key that an administrator sets on one of the module's own page
 - Removing a module leaves its secrets.
 - Use this, not page state, for a secret entered in the app. Config set by an administrator in `App_backend/.env` still comes through `getModuleConfig()`.
 
+### A module's part of the daily report: `registerDailyReport(build, { area })` (core v0.1.379)
+
+Coming: pushed, not deployed. Guard with `coreApi.registerDailyReport &&`.
+
+- `area`: `'computing'`, `'prediction'`, `'data'` or `'people'`; anything else goes under "Other".
+- Core calls `build({ day, from, to })` for one day (`day` is `'YYYY-MM-DD'`; `from` and `to` are Dates in server time, `to` not included), with a 60 s limit.
+- Return `null` when there is nothing to say, or `{ light, sentence, needs, figures, links, graph }`:
+  - `light`: `'problem'`, `'watch'` or `'ok'`.
+  - `sentence`: up to 300 characters.
+  - `needs`: up to 10 `{ text, link: { label, path } }`.
+  - `figures`: up to 4 `{ label, value }`.
+  - `links`: up to 4 `{ label, path }`.
+  - `graph`, one of:
+    - `{ type: 'bars', title, labels, series: [{ name, values, bad }] }` (at most 3 series and 31 labels)
+    - `{ type: 'line', title, labels, values, goal }`
+    - `{ type: 'meters', title, rows: [{ name, percent, light }] }` (at most 8 rows)
+    - `{ type: 'nights', title, labels, lights }` (at most 14)
+- A label `'YYYY-MM-DD'` is shown as dd/MM. Dates in the module's own text are written day month year.
+- `path` is a page of MFF starting with one `/`; other paths are dropped.
+- A throw, a wrong answer or no answer in time shows "did not answer".
+- Accepted states must not be reported as problems.
+
 ### Work after an update: `registerUpdateStep(step)` (every module, core v0.1.322)
 
 Test with `typeof coreApi.registerUpdateStep === 'function'`.
