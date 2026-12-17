@@ -1,6 +1,6 @@
 # XCHEM: projects and campaigns
 
-State at XCHEM v0.1.21. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
+State at XCHEM v0.1.22. Needs MFF-core 0.1.227 or later and the Science module (manifest `"requires": ["science"]`). XCHEM is for fragment-screening campaigns; so far they can only be listed, not created.
 
 ## Access
 - The manifest declares one page, `"pages": [{ "key": "overview", "label": "Overview" }]`, closed by default: it is granted under Setup, Preferences, Access (`docs/MFF-Core_module-access.md`).
@@ -12,6 +12,7 @@ State at XCHEM v0.1.21. Needs MFF-core 0.1.227 or later and the Science module (
 - Core's `coreApi.ui.ProjectTabs` (`rememberAs="xchem.dashboard"`, `moduleId="xchem"`) is at the top of the XCHEM page. XCHEM's own tab (Overview) is shown inside it. See `docs/MFF-Core_module-core-api.md`, "Projects".
 - Overview lists the campaigns of the selected project (columns Campaign, Status, Created; sortable). Nothing project-specific is shown until the project selection has loaded.
 - Kept per user: the selected project, the XCHEM tab (`xchem.dashboard.tab`) and the sort of the campaign table (`xchem.campaigns.table`).
+- The menu page is registered with `underModule: 'mx'` (core 0.1.240). Users who see MX reach XCHEM through the entry under MX (`/xchem`); XCHEM then has no permanent Dashboard tab, and `/dashboard?tab=xchem` opens `/xchem`. Users who do not see MX keep the Dashboard tab and an ordinary menu entry. XCHEM does not require MX.
 
 ## Backend
 - `GET /api/xchem/campaigns?project_id=N`: needs a logged-in user with the `overview` page. 200 with the project's campaigns (`id, project_id, title, status, created_at`, newest first) when `coreApi.projects.access` gives `can_read`; 403 without the page; 404 `Project not found` when the project cannot be read; 400 without a valid `project_id`; 503 when projects are not available; 500 on an error (a short message; the detail goes to the server log).

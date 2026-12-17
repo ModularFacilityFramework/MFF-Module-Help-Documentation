@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.22)
+- XCHEM is now listed under MX in the left menu. If you do not have MX, it stays where it was.
 
 ## 04/12/2026 (version 0.1.18)
 - Who can use XCHEM's Overview page is now set by an administrator with the rest of MFF's access settings. XCHEM's own Page Access tab has gone. The campaign list itself is protected too.
