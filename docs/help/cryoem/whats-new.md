@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 13/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.175)
+- Coming: CryoEM now writes its part of MFF's daily report: one line with the sessions and movies collected in the day that ended and any new processing errors, and a graph of movies per day. It appears once MFF's daily report is installed.
 
 ## 13/12/2026 (version 0.1.174)
 - Those pictures of 2D classes now have stronger contrast, so they are easier to judge.

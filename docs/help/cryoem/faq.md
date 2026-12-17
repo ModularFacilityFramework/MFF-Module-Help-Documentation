@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 13/12/2026
+updated: 17/12/2026
 ---
 
 ## I cannot see a tab. Why? {#missing-tab}
@@ -81,3 +81,9 @@ It reads what the data's own files say and tells you what it found. It does not 
 ## Why can I not change this user name? {#rename-refused}
 CryoEM copies its export e-mails to that user name (setting EXPORT_MAIL_COPY). Clear the setting, change the name, then set the new one. After a rename, the person is matched to their cryoSPARC account by the new user name, or else by e-mail address.
 <!-- /staff -->
+
+## Why does the daily report say there is no movie count yet, or "at least" so many movies? {#report-movies}
+*Coming with the daily report:* movies are counted from what the Raw data tab last saw. If a folder has not been scanned since that day ended, the report cannot know everything collected in it. Press **Rescan** on the Raw data folders to bring the records up to date.
+
+## What does the daily report count as a processing error? {#report-errors}
+*Coming with the daily report:* only what went wrong on that day: an EPU import or copy that failed (or left files behind), a folder scan that failed, an export to cryoSPARC that stopped, and a cryoSPARC job started by the AI that failed. Older problems, broken links and storage that is away are not repeated.
