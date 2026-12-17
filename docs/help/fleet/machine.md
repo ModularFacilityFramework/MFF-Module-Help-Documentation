@@ -54,7 +54,7 @@ Nobody can sign in on a Windows computer through the Resources list at present.
 
 *Coming:* a computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
-**Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password.
+*Coming:* **Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password. Everything below in this section about joining, updating and Undo the setup is coming with it.
 
 Once a computer has joined, the panel says one of:
 
