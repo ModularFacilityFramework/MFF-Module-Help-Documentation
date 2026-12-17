@@ -6,8 +6,8 @@ Module `crystaleye`. Needs core v0.1.227 or later and `"requires": ["science"]`.
 - From module 0.1.47 the page is only CrystalEye's own window: core's ScreenHost with app `crystaleye`, screen `mainwindow`, the desktop program's window drawn from its screens (left panel; views Plate map, Whole plate picture, Drop, Imaging history, Drop information, Plate list, Location; Tools > Setup with Plate links and Scoring). The manifest's `nucleoScreens` lists the 12 screens (`mainwindow`, `setupwindow`, `leftpanel`, `platemapview`, `wholeplateview`, `dropview`, `historyview`, `dropinfoview`, `platelistview`, `locationview`, `platelinksview`, `scoringview`) for the page `plates`. It needs a core with ScreenHost and Nucleo grants for all 12 screens. The tab came in 0.1.46.
 - "RockMaker users" stays as a second tab, for administrators (page `rockmaker_users`).
 - Removed in 0.1.47: the hand-built (React) Plates and Setup tabs, and with them `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`) on this page. `MFF-Module-Crystaleye_views.md` describes them as they were.
-- Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `setup` and `rockmaker_users`, and every route checks `coreApi.requirePage`. The plate-link routes need `setup`; `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist. From module 0.1.44 (core v0.1.328) the manifest has `"accessLevels": true` and `setup` and `rockmaker_users` are `"admin": true`: `GET` routes need read, all others write, and the screens hide edit controls when `useModuleAccess().canWrite(page)` is false (`frontend/components/access.js`).
-- Routes deleted in 0.1.47: `GET /crystaleye/plates`, `GET /crystaleye/view/plate`, `/view/conditions`, `/view/location`, `/view/setup` and `PUT /crystaleye/setup/scoring`. `GET /crystaleye/setup/plate-links`, `POST /crystaleye/plate-links/folder` and `POST /crystaleye/plate-links/unlink` are no longer used by any screen but stay for now.
+- Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `rockmaker_users` and `sent_emails` (the unused page `setup` was removed in 0.1.55), and every route checks `coreApi.requirePage`. `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist. From module 0.1.44 (core v0.1.328) the manifest has `"accessLevels": true` and `rockmaker_users` is `"admin": true`: `GET` routes need read, all others write, and the screens hide edit controls when `useModuleAccess().canWrite(page)` is false (`frontend/components/access.js`).
+- Routes deleted in 0.1.47: `GET /crystaleye/plates`, `GET /crystaleye/view/plate`, `/view/conditions`, `/view/location`, `/view/setup` and `PUT /crystaleye/setup/scoring`.
 - There are no create forms yet. When there are, they go inside `coreApi.ui.ProjectTask` and follow `selection.canCreate`.
 
 ## Menu
@@ -24,15 +24,11 @@ The exact rules for `underModule` are in MFF-Core_module-ui-guide.md.
 ## Plate links (v0.1.14, list routes from v0.1.15, not deployed)
 Which MFF project a crystallisation plate belongs to is kept in the module's table `crystaleye_plate_links`: one row per plate barcode, so one project at a time. The plates themselves stay in RockMaker/RockImager. The project's plate list in CrystalEye shows the linked plates. In the Project template a person sees only the plates they linked, unless they own it or are an administrator or developer. For who sees a plate's details (v0.1.26), see "Who sees a plate's details" in `MFF-Module-Crystaleye_views.md`.
 
-Columns: `barcode`, `rockmaker_plate_id`, `project_id` (MFF project id, not the P-0001 number), `source` (`folder` | `plate` | `mx_request`), `source_ref` (folder: `"<RockMaker TreeNode.ID>:<readable path>"`; mx_request: MX's request id), `linked_by` (MFF user id; empty when a desktop tool wrote the row), `linked_by_name`, `linked_at`, `removed_at`, `removed_by_name`. Times are UTC. Rows are never deleted. The CrystalEye desktop tools are to write the same table through Nucleo (not built). Their writes do not update Science's project item list; how else they differ from MFF's own: see the internal notes.
+Columns: `barcode`, `rockmaker_plate_id`, `project_id` (MFF project id, not the P-0001 number), `source` (`folder` | `plate` | `mx_request`), `source_ref` (folder: `"<RockMaker TreeNode.ID>:<readable path>"`; mx_request: MX's request id), `linked_by` (MFF user id; empty when a desktop tool wrote the row), `linked_by_name`, `linked_at`, `removed_at`, `removed_by_name`. Times are UTC. Rows are never deleted. From 0.1.55 the module writes only `mx_request` links; `folder` and `plate` links are written by CrystalEye's tools, in the same table. Their writes do not update Science's project item list; how else they differ from MFF's own: see the internal notes.
 
 **Which link replaces which:** a folder link (bulk) never replaces a plate or mx_request link to another project. A plate link (by hand) replaces any link to another project. An mx_request link replaces folder and plate links, never another request's.
 
-**Routes for people with the `setup` page**, who also need write access to the target project and to the project a plate is moved or removed from:
-- `GET /crystaleye/plate-links?projectId=&source=`
-- `POST /crystaleye/plate-links` `{projectId, source: "folder"|"plate", folder: {id, path} (folder only), plates: [{barcode, rockmakerPlateId?}]}`, at most 500 plates
-- `DELETE /crystaleye/plate-links/:barcode`
-- Further `setup` routes for the web setup screen: see "Plate links setup screen (web)".
+The tables `crystaleye_plates` and `crystaleye_folders` remain, unused.
 
 Links to archived projects and to the Project template are refused.
 
@@ -43,27 +39,8 @@ Links to archived projects and to the Project template are refused.
 
 Answers: `{linked: [barcode], skipped: [{barcode, reason, projectId}], itemsNotUpdated}`. Reasons: `linked_individually`, `in_another_request`, `no_write_access_to_current_project`.
 
-## Plate links setup screen (web) (v0.1.20 to v0.1.46; screen removed in 0.1.47, routes kept for now)
-CrystalEye module, "Setup" tab, page "Plate links" (removed in 0.1.47; plate links are now in the window's Tools > Setup). Shown to people with the `setup` page. It does not follow the project tabs at the top.
-
-From v0.1.26 the folders and plates are read live from RockMaker. A user whom CrystalEye's tools do not count as staff is listed their own plates only (staff: see "Who sees a plate's details" in `MFF-Module-Crystaleye_views.md`). If RockMaker cannot be read, linked plates are still shown.
-
-- Left: the RockMaker folder tree with a search box. Each folder shows its number of plates (subfolders included) and its project(s): "P-0007", "P-0007 (2 of 3)" or "2 projects".
-- Right: the plates of the chosen folder and its subfolders (all plates when none is chosen), searchable over every column and sortable: barcode, name, owner, folder, created, MFF project, how linked ("Folder", "This plate", "MX request"). At most 1000 rows are drawn; search or choose a folder to see the rest.
-- Bottom: a searchable, sortable list of the projects that take plates (writable by you, not archived, not the Project template) and the buttons "Link folder", "Link selected plates", "Unlink". The last two act only on ticked plates that are in the table. No confirmation is asked.
-- Kept per user: chosen folder, open folders, the three searches, ticked plates, chosen project, and the sort of both tables.
-- Dates are shown `dd/MM/yyyy` through core's `coreApi.dates` (core 0.1.247 or later); on an older core the screen leaves dates blank and says so.
-
-Routes (page `setup`):
-- `GET /crystaleye/setup/plate-links` -> `{ folders:[{id,parentId,name,path}], plates:[{barcode,rockmakerPlateId,name,ownerName,folderId,folderPath,createdAt,link|null}], listedAt, listError, seesAllPlates, projects:[{id,number,title,ownerLabel,takesPlates}] }`. From v0.1.26: `listedAt` is the time RockMaker was read for this answer (an API value, ISO 8601 UTC). It is null when RockMaker could not be read, and `listError` `{error, reason}` then says why; `listError` is null otherwise. `listedAt` can also be null if the tools' answer carries no read time. `seesAllPlates` is true only when the list was read and CrystalEye's tools count the caller as staff; otherwise false.
-- `POST /crystaleye/plate-links/folder` `{ projectId, folderId }` -> `{ linked, skipped, itemsNotUpdated, itemsPending? }`. Links every plate in the folder and its subfolders, as listed live from RockMaker (v0.1.26), as a folder link; plates linked one by one or by an MX request keep their project (reason `linked_individually`); barcodes that cannot be linked are skipped (`invalid_barcode`). 404 unknown folder; 400 no plates or more than 5000.
-- `POST /crystaleye/plate-links/unlink` `{ barcodes: 1-500 }` -> `{ unlinked, skipped:[{barcode,reason,projectId}], itemsNotUpdated, itemsPending? }`. Reasons: `not_linked`, `no_write_access_to_current_project`, `changed_meanwhile`.
-- Link and unlink calls that change more than 100 Science project listings now answer first and finish the listings afterwards; `itemsPending` says how many. This also applies to `POST /crystaleye/plate-links`.
-
-From v0.1.26 no copy of RockMaker's plates and folders is used. The tables `crystaleye_plates` and `crystaleye_folders` remain, unused.
-
 ## Plate format and screen lists (for MX), read live from RockMaker (v0.1.21, not deployed)
-CrystalEye does not copy or store these lists. Each call to its routes runs a Nucleo quick request through `coreApi.nucleo.quick` (needs core 0.1.246 or later), for the calling user. The module manifest declares them under `"nucleoQuick"`: app `crystaleye`, requests `formats.list`, `screens.list`, `barcode.check`. Nucleo 0.15.0 or later must also allow them (server setup). v0.1.26 uses more quick requests: see "Needs" in `MFF-Module-Crystaleye_views.md`.
+CrystalEye does not copy or store these lists. Each call to its routes runs a Nucleo quick request through `coreApi.nucleo.quick` (needs core 0.1.246 or later), for the calling user. The module manifest declares them under `"nucleoQuick"`: app `crystaleye`, requests `formats.list`, `screens.list`, `barcode.check`, `usermap.list` and `usermap.set` (the last two for the RockMaker users tab). Nucleo 0.15.0 or later must also allow them (server setup).
 
 Routes, callable only by the MX module:
 - `GET /crystaleye/external/containers` -> `{ containers:[{id,name,rows,columns,drops}], listedAt }`. Formats that RockMaker has disabled or that take no drop are left out.

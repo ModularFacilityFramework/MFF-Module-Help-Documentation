@@ -7,6 +7,8 @@ Module `crystaleye`, v0.1.26 (not deployed). For project tabs, plate links and t
 **Not in MFF yet:** pictures, manual scoring and crystal marking. These are in the desktop window only.
 
 ## Needs
+As it was at v0.1.26. From 0.1.55 the module's quick requests are only `formats.list`, `screens.list`, `barcode.check`, `usermap.list` and `usermap.set`.
+
 - Core 0.1.247 or later.
 - Nucleo 0.15.0 or later, with these quick requests allowed for MFF and listed in the module's manifest: `user.current`, `setup.saved`, `setup.save`, `usermap.list`, `usermap.set`, `plates.list`, `plate.inspections`, `plate.wells`, `plate.scores`, `plate.conditions`, `plate.location`, `links.plates`, `formats.list`, `screens.list` and `barcode.check` (`setup.get` is no longer used).
 - From v0.1.32 the module installs into the MX module (core 0.1.283 or later, `mx` installed).
@@ -41,7 +43,7 @@ A drop's colour is the mean of the ticked models' counted results on the 0-9 sca
 
 ## Setup tab
 The Setup tab has three pages.
-- **Plate links:** see "Plate links setup screen (web)" in `MFF-Module-Crystaleye_projects.md`.
+- **Plate links:** which project each plate belongs to (see "Plate links" in `MFF-Module-Crystaleye_projects.md`).
 - **Scoring:** the one scoring setup, shared with the desktop window: the score list (0-9, descriptions and colours), the colour threshold and the mapping of each model's classes. It is read and saved through `setup.saved` / `setup.save`, and CrystalEye's tools decide who may save: not all facility staff, but the same staff as for "All".
 - **RockMaker users** (v0.1.28; page `rockmaker_users` on core's Access page): which RockMaker user an MFF user is. Read and saved through `usermap.list` / `usermap.set`.
 
@@ -58,5 +60,3 @@ v0.1.35 registers the widgets `PlateMapWidget` and `HeatLegend` for CrystalEye's
 | `GET /view/setup` | Any user of the module |
 | `PUT /setup/scoring` | Body `{ setup, basedOn }`. Page `setup`; CrystalEye's tools still decide who may save (see "Setup tab"). `409` if the setup was changed meanwhile |
 | `GET /user-map`, `PUT /user-map` | The "RockMaker users" page (v0.1.28). Page `rockmaker_users`; CrystalEye's tools still decide who may save |
-
-`POST /plate-links/folder` now uses the plate list read live from RockMaker.
