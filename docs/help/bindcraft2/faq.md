@@ -13,9 +13,11 @@ From version 0.1.5, the first campaign you run on each type of GPU takes longer:
 ## What does BindCraft2 say in the daily report? {#daily-report}
 *Coming:* BindCraft2's part of MFF's daily report works like this.
 
-- Finished and failed are the campaigns whose end was recorded on that day. Running and waiting are the campaigns still with the cluster.
-- The state of a campaign is saved when someone opens the Runs page. If nobody has looked at a campaign for about 6 hours, the report says that it was not looked at lately, instead of guessing.
-- A campaign you cancelled yourself, or one that the cluster put back in the queue, is not counted as failed.
+- The report asks the cluster for the state and end time of the campaigns that are not finished when the report is made. So finished and failed are counted on the day they really ended, even if nobody opened the Runs page.
+- A campaign the cluster put back in the queue (for example after another job pushed it out) is waiting again; it is not counted as failed and not as "waited a long time".
+- If the cluster cannot be read at that moment, the report says "Slurm could not be read just now" and does not show zero.
+- Only if the report cannot ask the cluster at all (for example an older MFF), it uses what was last saved, and a campaign nobody looked at for about 6 hours is listed as "not looked at lately".
+- A campaign you cancelled yourself is not counted as failed.
 - A campaign that could not be sent to the cluster is not in the report.
 - Dates in the report are written day month year.
 - The report is shown to people who can open the BindCraft2 module.
