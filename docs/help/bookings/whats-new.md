@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.15)
+- Coming: book equipment on a week or day calendar, with a list of your own bookings.
 
 ## 08/12/2026 (version 0.1.13)
 - Who can see Bookings is now set only on MFF's Access page. The Page Access tab has gone.

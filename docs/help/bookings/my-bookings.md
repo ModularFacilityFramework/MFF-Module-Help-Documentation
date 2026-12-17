@@ -1,0 +1,13 @@
+---
+title: My bookings
+audience: all
+updated: 17/12/2026
+---
+
+**Coming.** Your bookings, in two tables: coming and past. This includes bookings staff made for you.
+
+## Change or cancel {#change}
+In the coming table press **Change** to edit a booking, or **Cancel booking** to free the time. It happens at once.
+
+## Sorting {#sorting}
+Each column heading has two sort buttons, one for each direction. MFF remembers your choice.

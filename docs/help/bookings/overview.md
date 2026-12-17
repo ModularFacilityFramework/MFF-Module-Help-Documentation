@@ -1,27 +1,33 @@
 ---
 title: Bookings
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
-Bookings is the MFF module for booking facility instruments. **Booking is not available yet:** you cannot see instruments, make a booking or change one here. This help describes what is on screen today.
+Book facility equipment, for example an SPR or an Echo.
+
+**Coming:** booking starts when equipment groups are available in your MFF. Until then Bookings says that booking is not available yet.
 
 ## Where to find it {#where}
 Choose **Bookings** in the MFF menu (icon "Bk").
 
 ## Getting help {#help}
-Open the **Help** tab, or press the **?** on the Bookings page to read about it beside your work.
+Open the **Help** tab, or press a **?** on a Bookings screen.
 
-## The Overview page {#overview-tab}
-Overview is a first, empty page for the module. You will normally see **No things yet.** There is nothing to fill in or press.
+## The three tabs {#overview-tab}
+- **Week**: one piece of equipment, Monday to Sunday.
+- **Day**: all your equipment side by side.
+- **My bookings**: your coming and past bookings.
 
-## Who can see it {#tabs}
-Developers and administrators always can. Everyone else has to be given access. If you do not see Bookings and think you should, ask facility staff.
+## Which equipment you see {#tabs}
+You see the equipment of the equipment groups you are in. If you see none, or one is missing, ask facility staff to add you to the group. Administrators and developers see all equipment.
+
+Equipment that does not need booking shows **No booking needed**.
 
 <!-- staff -->
-Access is set on MFF's **Access** page. A person needs access to the Bookings module and to its **Overview** page. **Read** is enough: there is nothing to change on it yet.
+People are put into equipment groups in **Users and groups**, where booking is also switched on or off for each group. A person also needs access to Bookings on MFF's **Access** page.
 <!-- /staff -->
 
 ## If something goes wrong {#problems}
 - **Loading...** stays on screen: reload the page in your browser.
-- A red error message appears in place of the page: reload the page. If it comes back, tell facility staff what the message says.
+- A red message appears: it says why the booking was refused. If you do not understand it, tell facility staff what it says.
