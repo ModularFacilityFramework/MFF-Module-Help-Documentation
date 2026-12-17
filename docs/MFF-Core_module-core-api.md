@@ -695,7 +695,7 @@ You get core's raw connection pool because some things (like the two functions a
     useHoldReload, holdReload, onBeforeReload, // hold off, or act before, the automatic page reload after an update - see "Automatic reload after an update" (core v0.1.266)
     registerProjectsProvider,                  // (provider) => void - owner module only (Science); fallback when the server has no provider, see "Projects"
     useProjectStatus, notifyProjectsChanged,   // does this person have a project; tell core's project components something changed - see "Projects"
-    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
+    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, PeopleBoxes, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
     dates,                                     // day-month-year date formatting - see "Dates" (core v0.1.247)
     useSortedRows, sortRows, naturalCompare,   // natural table sorting - see "Sortable tables"
     getAllRoles,                               // () => Promise<string[]>
@@ -909,12 +909,26 @@ ProjectPicker is for dialogs; the layer at the top of a module page is `ProjectT
 
 **`<coreApi.ui.ShareDialog title levels=[{ value, label }] loadGrants() onGrant({ type, id, level }) onRevoke({ type, id }) onClose />`.** Generic: the owner module supplies what a grant is. `loadGrants()` returns `[{ type: 'user' | 'group', id, label, level }]`. Candidates come from `GET /directory` (`docs/MFF-Core_api.md`).
 
+**Core v0.1.390 (coming): `ShareDialog` draws boxes of names.** The props are the same. There is one box per level (the first level is the big box, and a click adds there; the others are small, above it, highest first) and **Not shared with**. With no levels there are two boxes. It has no search box, level drop-down or Add / Remove button.
+
 Core v0.1.349:
 - The grants it lists may be any `{ type, id, label, level }`, but **Add** offers MFF people and groups only.
 - `candidateFilter(type, candidate) => boolean` (optional; `type` is `'user'` or `'group'`): who is offered under **Add**. People already shared with stay listed.
 - `showGroups` (default `true`): `false` offers no groups.
 - `inline` (default `false`): `true` shows it as a panel in the page (role `group`), with no overlay and no close button.
 - If the module's own `onGrant` or `onRevoke` throws an `Error`, its message is shown. Before, only a failed request's message showed, and anything else showed "The change was not saved."
+
+### People in boxes of names: `PeopleBoxes` (core v0.1.389, coming)
+
+`<coreApi.ui.PeopleBoxes />` chooses several people, with one box per choice and a "not in" box. A click on a name in the "not in" box adds it; a click on a name in a box takes it out; names can be dragged between boxes.
+
+- `boxes`: `[{ key, title, main, max, empty, hint, locked, lockedHint, accepts }]` (`accepts` from core v0.1.390).
+- `outTitle`, `outEmpty`, `outHint`: the "not in" box.
+- `value`: `{ <box key>: [{ type, id, label, fixed }] }`.
+- Either `onChange(value, { item, from, to })`, which may return a promise, or a draft that is saved: `saved`, `onSave`, `rememberAs`, with `saveLabel`, `busyLabel`, `busyText`, `unsavedText`, `busy`.
+- Who is offered: `choices`, or core's directory with `groups`, `extra`, `includeNoLogin`, `forMail`. `mayOffer(entry)` filters them; the directory's own record is `entry.raw`.
+- `readOnly`, `disabled`, `note`, `children`.
+- Own entry types: core v0.1.390.
 
 ### People, group and job position pickers: `UserPicker`, `GroupPicker`, `JobPositionPicker`
 
@@ -926,6 +940,7 @@ Core v0.1.213. Use these instead of writing your own drop-down; they follow the 
 - Searchable. The label is "First Last (username)"; a no-login contact gets " - no login" and a stored person who has since been disabled gets " (inactive)". Sorted by first name, then last name.
 - By default it offers active accounts that can log in. `includeNoLogin` also offers active no-login contacts. `forMail` (core v0.1.351) offers every active account that has an e-mail address, whatever its `account_type` (no-login included), for choosing people to e-mail; accounts with no address are left out. Inactive accounts and pending registrations are never offered for a new choice. A stored `value` is looked up by id and still shown even if the person has been disabled since.
 - `rememberAs` is a page-state key (see "`usePageState`"); it is used only when no `value` is passed.
+- **Core v0.1.390 (coming):** `mode="multi"` draws two boxes of names (titled with `label`, else **Chosen**, and **Not chosen**); `placeholder` is not used, and `disabled` shows only the chosen. The people part of `PeopleAndEmails` is the same. `mayOffer(user)` returning `false` leaves a person out of those offered, in both modes.
 - `showUsername` (default `true`, core v0.1.215). `showUsername={false}` shows "First Last" instead of "First Last (username)" in the list rows, the chosen chip and the chip's Remove label. The " - no login" and " (inactive)" tags stay, the search still matches the username, and a user with no name still shows the username.
 
 **`<coreApi.ui.GroupPicker value onChange />`** — `value` is a group id; `onChange(id|null, { id, label })`. Non-archived groups only. A plain select, no free text.

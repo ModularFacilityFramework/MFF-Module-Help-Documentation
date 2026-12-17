@@ -4,6 +4,12 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.390)
+- Coming with 0.1.390: people are chosen with boxes of names everywhere: click a name to add it or take it out, or drag it between boxes. This covers sharing, daily report recipients, notification lists, a group's PIs and collaboration.
+
+## 17/12/2026 (version 0.1.389)
+- Coming with 0.1.389: the people of an [equipment group](core/equipment-groups#people) are chosen in two boxes of names.
+
 ## 17/12/2026 (version 0.1.386)
 - A new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.
 

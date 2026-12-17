@@ -21,7 +21,7 @@ Choose **Add an equipment group**: an empty form opens. Fill it in and press **C
 Open a group by clicking its name. It shows the equipment and whether booking is needed. Press **Edit** to change the name, equipment or booking, then **Save**, or **Cancel** to leave it as it was.
 
 ## People {#people}
-This is the same list as when you share something. **In this group** lists the people in it; **Remove** takes someone out at once. Under **Add people**, type a name in the search box and press **Add**; someone already in the group shows **Added**. No question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".
+*Coming with 0.1.389:* two boxes, **In this group** and **Not in this group**. Click a name in the "not in" box (**Not in this group**) to add it; click a name in a box to take it out, or drag it between boxes. A move is saved at once and no question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".
 
 ## Archive {#archive}
 Nobody gets access through an archived group. **Restore** brings it back. **Show archived** lists the archived groups.

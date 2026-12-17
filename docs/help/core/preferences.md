@@ -1,13 +1,15 @@
 ---
 title: Preferences
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 Open **Setup**, then **Preferences**. Which sections you see depends on your role.
 
 ## Notifications {#notifications}
 Who receives e-mail about new tickets and new feedback, who receives project information, and who looks after new accounts. Who receives these e-mails is set for the whole facility, by administrators, managers and staff.
+
+*Coming with 0.1.390:* each of the three lists has two boxes, **Recipients** and **Not a recipient**. Click a name in the "not in" box (**Not a recipient**) to add it; click a name in a box to take it out, or drag it between boxes. Saved at once. Developers, administrators and facility managers are locked in and cannot be taken out.
 
 ## Appearance {#appearance}
 **Profile Image** is your own picture, chosen from the files you have uploaded. The logos and the browser tab icon are for the whole facility, and only an administrator can change them.

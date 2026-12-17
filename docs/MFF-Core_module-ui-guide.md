@@ -27,6 +27,8 @@ The Dashboard tabs, and the left-sidebar entries that come after the fixed "Dash
 
 ### Lists of people
 
+People are chosen with `coreApi.ui.PeopleBoxes` (several) or the single `coreApi.ui.UserPicker` (one) only; no module makes its own list of people. (`PeopleBoxes`: core v0.1.389, coming.)
+
 Every list of people a module shows (tables, pickers, exports) is sorted by first name, then last name, case-insensitive, as core's own lists are. Where a username is shown, label the person "First Last (username)". `coreApi.listUsers()` already returns users in that order (`docs/MFF-Core_module-core-api.md`, "`listUsers()`").
 
 ### Page state

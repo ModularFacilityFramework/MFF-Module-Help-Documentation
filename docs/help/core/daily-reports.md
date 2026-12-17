@@ -24,7 +24,7 @@ Every report, by date. Search by date, module or words; each column has two sort
 **Make today's report now** reports on today so far and e-mails it to you only. It is marked **test** in the list. If it takes long it carries on by itself and appears in the list.
 
 ## Who receives it {#recipients}
-Developers and administrators add or remove people here: active accounts with an e-mail address. The list starts empty, so nobody is e-mailed until someone is added.
+Developers and administrators add or remove people here: active accounts with an e-mail address. *Coming with 0.1.390:* two boxes, **Receives it** and **Does not receive it**. Click a name in the "not in" box (**Does not receive it**) to add it; click a name in a box to take it out, or drag it between boxes. Saved at once. The list starts empty, so nobody is e-mailed until someone is added.
 
 ## Questions {#questions}
 - **Why is no PDF attached?** The server has no Chrome or Chromium to make it, or making it failed. The e-mail is still sent.
