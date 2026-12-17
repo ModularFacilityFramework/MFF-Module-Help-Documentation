@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.383)
+- Coming with 0.1.383: an [equipment group](core/equipment-groups) that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer.
+
 ## 17/12/2026 (version 0.1.381)
 - Coming with 0.1.381: a [daily report](core/daily-reports) of what happened the day before, e-mailed with a PDF, and a page that keeps every report.
 
