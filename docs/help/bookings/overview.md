@@ -6,8 +6,6 @@ updated: 17/12/2026
 
 Book facility equipment, for example an SPR or an Echo.
 
-**Coming:** booking comes with the Bookings update (version 0.1.18). Until then Bookings says that booking is not available yet.
-
 ## Where to find it {#where}
 Choose **Bookings** in the MFF menu (icon "Bk").
 
@@ -29,7 +27,7 @@ People are put into equipment groups in **Users and groups**, where booking is a
 <!-- /staff -->
 
 ## In the daily report {#daily-report}
-**Coming.** MFF's daily report has one line from Bookings: how many bookings there are today. It names nobody.
+MFF's daily report has one line from Bookings: how many bookings there are today. It names nobody.
 
 ## If something goes wrong {#problems}
 - **Loading...** stays on screen: reload the page in your browser.

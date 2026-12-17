@@ -4,7 +4,7 @@ audience: all
 updated: 17/12/2026
 ---
 
-**Coming.** A week of one piece of equipment. Your bookings are coloured; other people's show their name.
+A week of one piece of equipment. Your bookings are coloured; other people's show their name.
 
 ## Book {#book}
 1. Choose the equipment.

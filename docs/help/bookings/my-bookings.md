@@ -4,7 +4,7 @@ audience: all
 updated: 17/12/2026
 ---
 
-**Coming.** Your bookings, in two tables: coming and past. This includes bookings staff made for you.
+Your bookings, in two tables: coming and past. This includes bookings staff made for you.
 
 ## Change or cancel {#change}
 In the coming table press **Change** to edit a booking, or **Cancel booking** to free the time. It happens at once. A booking that has already started has no **Cancel booking** button: press **Change** to end it early.

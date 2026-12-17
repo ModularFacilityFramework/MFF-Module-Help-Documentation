@@ -5,7 +5,7 @@ updated: 17/12/2026
 ---
 
 ## Can I book an instrument here? {#can-i-book}
-This is coming with the Bookings update (version 0.1.18).
+Yes: you can book the equipment of the equipment groups you are in.
 
 ## Why do I see no equipment? {#no-things}
 You are not in an equipment group. Ask facility staff to add you.
