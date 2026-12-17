@@ -1,7 +1,7 @@
 ---
 title: AI
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
 
 The AI tab is a chat with an AI that runs on the facility's own computers. It helps with your work at the facility: structural biology (cryo-EM, crystallography, biophysics), data processing, papers, grants, materials and methods, and how to use MFF and the facility.
@@ -33,3 +33,22 @@ The AI tab is a chat with an AI that runs on the facility's own computers. It he
 - It says where each fact comes from: a tool, the docs, a skill, or its own knowledge.
 - It only helps with work at the facility and science. It politely declines other topics.
 - Each sub-tab has its own help page: Chat (the AI tab), Training data and Setup. The "?" icons on the pages open the right place.
+
+## The AI in the daily report {#daily-report}
+*Coming:* one sentence says what happened on the day that ended and how many questions were asked, for example "The AI model ran the whole of 16/12/2026; 14 questions asked."
+
+The sentence can also say that:
+
+- the AI model was not available for some questions;
+- the model was changed that day;
+- the model was restarted that day;
+- it cannot be confirmed that the model ran all day. The AI keeps no history of the model's health: it says "ran the whole of" only when the model server has not restarted since before that day, no question found it unavailable and the model was not changed.
+
+Items to look at, each with a link to the AI:
+
+- the AI model is not answering now (the report is marked as a problem);
+- the model's state could not be read;
+- answers that ended with an error that day;
+- a change of the model that failed that day.
+
+It shows the number of questions and errors, and a graph of questions per day for the last 14 days. "Questions" counts every answer the AI gave or tried to give, including **Answer again**. The report holds counts only: never the text of a question or an answer, and nobody's name.
