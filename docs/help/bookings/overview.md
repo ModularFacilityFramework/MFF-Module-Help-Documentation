@@ -28,6 +28,9 @@ Equipment that does not need booking shows **No booking needed**.
 People are put into equipment groups in **Users and groups**, where booking is also switched on or off for each group. A person also needs access to Bookings on MFF's **Access** page.
 <!-- /staff -->
 
+## In the daily report {#daily-report}
+**Coming.** MFF's daily report has one line from Bookings: how many bookings there are today. It names nobody.
+
 ## If something goes wrong {#problems}
 - **Loading...** stays on screen: reload the page in your browser.
 - A red message appears: it says why the booking was refused. If you do not understand it, tell facility staff what it says.
