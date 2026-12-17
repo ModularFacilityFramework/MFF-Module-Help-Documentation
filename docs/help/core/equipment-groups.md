@@ -8,7 +8,7 @@ Open **Users & Groups**, then **Equipment groups**. An equipment group is for th
 
 Developers, administrators and facility managers can make changes here. Facility staff can look.
 
-A group that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer, because its members get administrator rights on that computer. This covers putting people in or taking them out, saving, archiving and restoring. The group's page says so, and its buttons are off for others. Facility managers manage all other equipment groups as before.
+A group that is in a Windows computer's **Administrators** list can be changed only by an administrator or developer, because its members get administrator rights on that computer. This covers putting people in or taking them out, saving, archiving and restoring. The group's page says so, and its buttons are off for others. Facility managers manage all other equipment groups as before.
 
 ## Add a group {#add}
 Choose **Add an equipment group**: an empty form opens. Fill it in and press **Create**. The form closes and the new group is in the list.

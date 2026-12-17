@@ -1,7 +1,7 @@
 ---
 title: Support tickets
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
 
 ## Open a ticket {#new}
@@ -17,5 +17,5 @@ You and the facility team. Other users do not see it in their list.
 
 <!-- staff -->
 ## For the team {#staff}
-You see every ticket. You can respond, assign it to a colleague and mark it resolved or open. Administrators and facility managers can delete it.
+You see every ticket. You can respond, assign it to a colleague (coming with 0.1.387: type a name in **Assign to...** and click it) and mark it resolved or open. Administrators and facility managers can delete it.
 <!-- /staff -->
