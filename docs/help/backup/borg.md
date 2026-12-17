@@ -1,7 +1,7 @@
 ---
 title: Borg
 audience: all
-updated: 15/12/2026
+updated: 17/12/2026
 ---
 
 This tab shows the Borg archives of the facility, one card for each, and can make a new archive. It is for administrators and developers, and for anyone the Access page gives the page `borg` to.
@@ -84,3 +84,6 @@ The card says which one.
 
 ### Does it check or restore an archive? {#check-restore}
 No. MFF reads, makes and removes archives. It never checks one and never restores one.
+
+## In the daily report {#daily-report}
+*Coming:* the daily report says which backups finished, failed or did not run. Every Borg that is not **Archive only** is expected to back up each night. "Did not run" means the archive was looked at after the night was over and had nothing new; "No backup recorded" means MFF does not know. Copies of home folders to the second share are listed when they finished or failed.

@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 15/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.14)
+- Coming: the daily report says which backups finished, failed or did not run. See [Borg](backup/borg#daily-report).
 
 ## 15/12/2026 (version 0.1.12)
 - The Home folders tab has an **Update** button that measures every home folder at once. The weekly schedule on Setup is now optional, and the base folder is the one the server's counting helper is set to, so nobody has to choose it.
