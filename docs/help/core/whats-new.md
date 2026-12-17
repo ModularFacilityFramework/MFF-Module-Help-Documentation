@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.385)
+- Coming with 0.1.385: [equipment groups](core/equipment-groups#people) add and remove people the same way as sharing.
+
 ## 17/12/2026 (version 0.1.383)
 - Coming with 0.1.383: an [equipment group](core/equipment-groups) that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer.
 

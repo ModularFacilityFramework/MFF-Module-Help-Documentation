@@ -23,7 +23,7 @@ Choose **Add an equipment group**, fill it in and press **Create**.
 Open a group by clicking its name. **Save** keeps changes to the name, equipment or booking; **Undo changes** drops them.
 
 ## People {#people}
-**Add a person** adds them at once. **Take out** removes them at once. No question is asked. An account that is not active stays listed but does not count.
+*Coming with 0.1.385:* this is the same list as when you share something. **In this group** lists the people in it; **Remove** takes someone out at once. Under **Add people**, type a name in the search box and press **Add**; someone already in the group shows **Added**. No question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".
 
 ## Archive {#archive}
 Nobody gets access through an archived group. **Restore** brings it back. **Show archived** lists the archived groups.
@@ -34,4 +34,4 @@ Nobody gets access through an archived group. **Restore** brings it back. **Show
 ## Questions {#questions}
 - **Does a new member need a Linux account first?** No. If they have none, one that cannot be used to sign in to a Linux machine is made by itself when the group is on a computer.
 - **Why is someone Blocked?** The reason is beside the name. An outside person with no campus login cannot sign in to a Windows computer.
-- **Are files deleted when someone is taken out?** No.
+- **Are files deleted when someone is removed?** No.
