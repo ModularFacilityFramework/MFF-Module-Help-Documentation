@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+<!-- staff -->
+## 17/12/2026 (version 0.1.1059)
+- The daily report has a line for Help & documentation: problems reported on help pages and those still waiting, wiki edits saved in MFF, and pages written to the wiki or that failed. Counts only, no names.
+<!-- /staff -->
 
 ## 08/12/2026 (version 0.1.632)
 - **Write articles** is gone. Articles are pages of the facility wiki only, written and changed with **Edit wiki**.

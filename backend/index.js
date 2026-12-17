@@ -15,6 +15,7 @@ const { createWriter, describe } = require('./lib/wiki/writer');
 const { createEditor } = require('./lib/wiki/editor');
 const { whenDatabaseReady } = require('./lib/dbReady');
 const { createSource } = require('./lib/wiki/source');
+const buildDailyReport = require('./dailyReport');
 
 // "Write articles" is gone: articles live on the wiki only. Its two tables are
 // no longer in schema.sql; drop them here once, but only while they are empty.
@@ -63,6 +64,13 @@ module.exports = function register(coreApi) {
   // Update all (and Install / Update) writes the docs to the wiki once this
   // module's new code is running.
   coreApi.registerUpdateStep(async ({ log = () => {} } = {}) => describe(await writer.run({ reason: 'update', log })));
+
+  // Our part of core's daily report. A fault here must not stop the module.
+  try {
+    coreApi.registerDailyReport(buildDailyReport({ pool, writer }), { area: 'people' });
+  } catch (err) {
+    console.warn('help: no daily report:', err.message);
+  }
 
   registerHelpProvider(coreApi, moduleApi, { source });
   const router = express.Router();
