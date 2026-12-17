@@ -1,7 +1,7 @@
 ---
 title: The AI tab
 audience: all
-updated: 13/12/2026
+updated: 17/12/2026
 ---
 
 The AI tab has sub-tabs. Everyone with access sees **Chat**, described here. **Training data** and **Setup** appear only for people the facility has given those pages, and have help pages of their own.
@@ -14,6 +14,8 @@ On the left is the list of your chats; on the right is the open chat, with the q
 2. The answer is written as you watch. **Stop** ends it early; what was written so far is kept.
 3. You can type and send a new question at any time, even while an answer is being written. **Stop and send** stops the answer and sends your new question.
 4. You can leave the page or reload it while an answer is being written. The answer goes on, and the page picks it up again when you come back.
+
+*Coming with 0.1.215:* a table in an answer has two sort buttons on each column. The choice is remembered for that table.
 
 ### Speaking your question {#speak}
 If the facility has switched it on, press **🎤 Speak** and say your question. The text is written into the box, so you can check it before you send it.
@@ -164,3 +166,5 @@ Beside the model name you see the level. **Standard** (most people) sees only yo
 
 ## Your page is remembered {#remembered}
 The AI tab remembers the sub-tab you were on, the open chat, a half-typed question, your filters and sort order, and open or closed sections, also after a reload or a new login.
+
+*Coming with 0.1.215:* it also remembers the skill you opened from the chat, the saved version you are reading (**Setup**, **Identity** and **Skills**) and a question you are editing.

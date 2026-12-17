@@ -1,7 +1,7 @@
 ---
 title: Training data
 audience: all
-updated: 12/12/2026
+updated: 17/12/2026
 ---
 
 The Training data sub-tab of the AI tab has four sub-tabs:
@@ -110,3 +110,5 @@ Keys do nothing while you are typing in a field.
 
 ### Your page is remembered {#remembered}
 Your filters, sort order, the open record, the drawing tool, an unsaved correction and verdicts not sent yet are kept if you leave the page or reload it.
+
+*Coming with 0.1.215:* so are the earlier revision of a record you are reading, "show all marks", an unsaved review note on a training example, and how many pages **Show more** opened in Nucleo records.

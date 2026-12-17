@@ -4,6 +4,12 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.215)
+- Coming with 0.1.215: tables inside the AI's answers have two sort buttons on each column, and the choice is remembered for that table.
+- Coming with 0.1.215: the training record's events table also sorts by its **Data** column.
+- Coming with 0.1.215: more is remembered when you leave the page or reload: the skill you opened from the chat, the saved version you are reading (Setup, Identity and Skills), an earlier revision of a training record and "show all marks", a question you are editing, an unsaved review note on a training example, and how many pages **Show more** opened in Nucleo records.
+- Coming with 0.1.215: stored dates inside tool results, training settings, subjects and record data are shown as dd/MM/yyyy.
+
 ## 17/12/2026 (version 0.1.213)
 - The daily report now has a part for the AI (under Computing).
 
