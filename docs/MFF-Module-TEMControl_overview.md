@@ -93,5 +93,8 @@ become 502.
 After a Nucleo restart, a command that was delivered but not yet acknowledged is delivered again with the same id.
 The agent must ignore an id it has already received, so that nothing is executed twice.
 
+## Daily report
+`backend/dailyReport.js` registers with `coreApi.registerDailyReport` (area `data`, core v0.1.379). It reads Nucleo's `GET .../stream` for the day that ended (up to 200 pages of 500); nothing is sent or stored. It answers `null` when no command was sent or failed, or Nucleo is not set up, and says "At least" when the record no longer reaches back to the start of the day. The light is `watch` when a command failed. It links to `/temcontrol`.
+
 ## Later
 The real TemControl screens will be generated from TemControl's Qt `.ui` files by Nucleo's converter (`ui-screens.md`), including live video.

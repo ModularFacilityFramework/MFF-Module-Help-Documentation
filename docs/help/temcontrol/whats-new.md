@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 17/12/2026
 ---
+
+<!-- staff -->
+## 17/12/2026 (version 0.1.53)
+- The facility's daily report now has a TemControl line: how many commands were sent to the microscope the day before, and how many failed. If the microscope was not used, TemControl is listed under **Nothing to report**.
+<!-- /staff -->
 
 ## 09/12/2026 (version 0.1.49)
 - The page uses the real microscope by itself when the instrument service has it; before, it needed a server setting.
