@@ -28,7 +28,7 @@ Module `moorhen`, v0.1.8. Moorhen (https://moorhen.org), the Coot-based molecula
 
 ## Settings tab
 - **Everyone**: the Moorhen build you use (facility default, Stable or Dev), and your own extra server folders (absolute paths, opened as your own account).
-- **Administrators** (page `admin`): the facility's default build, and a read-only view of the site configuration. From 0.1.26 (coming) they set the default build, the folders for everyone and the monomer library folder.
+- **Administrators** (page `admin`): the facility's default build, and a read-only view of the site configuration.
 - The two builds: Stable is npm `moorhen` 1.1.6 (the release moorhen.org serves) and Dev is npm `moorhen@1.2.0-beta.0` (the newest pre-release). Both are installed with the module and served by MFF; nothing is loaded from moorhen.org.
 
 ## Site configuration
@@ -37,7 +37,6 @@ Core's `.env`, set by the server administrator and read with `getModuleConfig`:
 - `MODULE_MOORHEN_ROOTS`: folders everyone may open from, comma-separated; `~` is each user's own home. Unset: users have only their own extra folders.
 - `MODULE_MOORHEN_MONOMER_LIBRARY`: the CCP4 monomer library folder (ligand restraints). Unset: Moorhen's bundled monomers only.
 - Without a value, the app says "not configured"; nothing is guessed. The values: see the internal notes.
-- From 0.1.26 (coming): `MODULE_MOORHEN_ROOTS` and `MODULE_MOORHEN_MONOMER_LIBRARY` in core's `.env` count only until a value is saved on the Settings tab (stored in `moorhen_settings`; a saved empty value means none; at most 20 folders). `MODULE_MOORHEN_HELPER_PATH` stays `.env` only.
 
 ## Server setup
 - **Apps origin**: Moorhen runs on core's second address (`APPS_ORIGIN`, `APPS_BACKEND_PORT`; see `MFF-Core_configuration.md`). Every viewer response carries:

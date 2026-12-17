@@ -1,11 +1,8 @@
 ---
 title: What's new in Moorhen
 audience: all
-updated: 17/12/2026
+updated: 16/12/2026
 ---
-
-## 17/12/2026 (version 0.1.26)
-- Coming with 0.1.26: Moorhen administrators can now set the folders for everyone and the CCP4 monomer library folder on the Settings tab.
 
 ## 16/12/2026 (version 0.1.25)
 - Open AlphaPulldown models straight in Moorhen.

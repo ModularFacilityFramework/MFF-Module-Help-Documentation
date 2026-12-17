@@ -1,7 +1,7 @@
 ---
 title: Moorhen tips
 audience: all
-updated: 17/12/2026
+updated: 04/12/2026
 ---
 
 ## common
@@ -23,6 +23,4 @@ updated: 17/12/2026
 
 ## admin
 - default-build: The Moorhen version everyone gets unless they choose their own on the Settings tab.
-- site-folders: Folders every Moorhen user can open files from, one per line. ~ is each user's own home.
-- monomer-library: The CCP4 monomer library folder, used for ligand restraints.
-- site-settings: Server settings of Moorhen and whether they work. "not configured" means that part is off.
+- site-settings: Server settings made when the module was installed. Read-only here. "not configured" means that part is off.
