@@ -8,6 +8,7 @@ The list of machines and the limits of the traffic light. Settings is for admini
 
 ## Machines {#machines}
 - **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.
+- *Coming:* **Leave out of the daily report**: the machine is not mentioned in MFF's daily report; monitoring, traffic light and alerts stay as they are.
 - Among the types, **Ping only (switch)** is for a network switch and **Management controller** for a server's built-in controller (see [Management controllers](fleet/machine#management-controllers)).
 - To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. A section only groups the list: it changes nothing on the machine.
 - **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
@@ -24,9 +25,6 @@ The list of machines and the limits of the traffic light. Settings is for admini
 
 ## Traffic-light limits {#limits}
 - Change the numbers at which a light turns amber or red, then **Save limits**. **Use defaults** puts the standard values back.
-
-## Not reported in the daily report {#daily-report}
-*Coming:* problems listed here are left out of the daily report. Three tick boxes cover full data storage discs, Windows computers that are switched off or asleep, and Windows computers with no login name. The table holds your own entries: a machine (or any machine) and words from the problem, such as the name of a disc; with no words, everything about that machine is left out. **Do not report** adds an entry and **Report again** removes it; changes are saved at once. You need write access to Settings. Some entries are listed from the start. Machines marked "Shut down on purpose" or with monitoring off are never reported either.
 
 ## Removing a machine {#remove}
 **Remove** takes a machine off Fleet's list and keeps its action log. A machine where MFF made and took over no Linux accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.

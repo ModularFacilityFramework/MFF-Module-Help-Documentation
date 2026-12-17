@@ -4,8 +4,8 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.122)
-- Coming: Fleet is part of MFF's daily report, with a link to each machine that needs someone. Settings has a list of what is never reported.
+## 17/12/2026 (version 0.1.123)
+- Coming: Fleet is part of MFF's daily report, with a link to each machine that needs someone. A machine can be left out of it in Settings.
 
 ## 17/12/2026 (version 0.1.120)
 - Coming: every Windows computer has a Restart button. It says who is signed in before restarting, then shows when the computer is back, or that it has not come back.
