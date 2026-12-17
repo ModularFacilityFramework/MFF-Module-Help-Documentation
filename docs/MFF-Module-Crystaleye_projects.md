@@ -70,6 +70,9 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 - Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab, with `test: { address, isDefault }`.
 - Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51): sets the test address; `''` sends to the plate owners.
 
+## Daily report (v0.1.56, core v0.1.379)
+`backend/dailyReport.js` registers area `data`. For the day that ended it gives one sentence counting new plate imagings (e-mailed to the owner / to the test address / failed, from `crystaleye_mail_log` by the time the e-mail was handled), drop scores given, crystals marked and plates linked to a project. Failed e-mails make the light `watch` and add a `needs` entry linking to `/crystaleye`. Nothing that day: `null`.
+
 ## User names in the tables
 The tables name people by MFF username. With core v0.1.327 a rename updates them all (`backend/services/userRename.js`); a new name over 64 characters is refused.
 
