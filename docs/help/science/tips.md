@@ -1,7 +1,7 @@
 ---
 title: Science tips
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
 
 ## common
@@ -13,12 +13,12 @@ updated: 04/12/2026
 - projects.show_archived: Tick to include archived projects. Archived projects keep everything but are not offered in pickers.
 - projects.title: A short name everyone will recognise. The owner can change it later.
 - projects.description: What the project is about. Optional, and can be changed later.
-- projects.share_with: People or groups to share the new project with. Optional; the owner can change it later on the Sharing tab.
+- projects.share_with: People or groups to share the new project with: click or drag a name into a box. Optional. Nothing is saved until Create.
 - projects.items: How many jobs and records other modules have added to this project.
 - projects.your_access: Owner, Admin (administrators and developers), Write (can run jobs and record work) or Read (can look only).
 - project.folder: Where this project's files are kept, if your facility has set up project folders.
 - items.status: The state the module gave the job or record, for example running or done.
-- sharing.level: Read lets someone look at the project. Write also lets them run jobs and record work in it.
+- sharing.level: Read lets someone look at the project. Write also lets them run jobs and record work in it. Each move between the boxes is saved at once.
 - sharing.hand_over: Gives the project to a new owner. You stay on it with Write access.
 - delete.confirm_number: Type the project number exactly to confirm. Deleting cannot be undone; files and module data are kept.
 - materials.kind: Protein, complex (several chains together, such as a ribosome) or ligand.
@@ -37,6 +37,6 @@ updated: 04/12/2026
 - samples.function: What the sample does or is for, in a few words. Optional.
 - samples.source_organism: The organism the sample or its gene comes from. Optional.
 - samples.expression_organism: The organism it is expressed or produced in, for example E. coli. Optional.
-- samples.pis: The PIs responsible for this sample. Only people whose job position is PI are offered.
-- samples.users: The people who work with this sample. Being named lets them see the declaration.
+- samples.pis: The PIs responsible for this sample. Click a name in Not chosen to add it. Only people whose job position is PI are offered.
+- samples.users: The people who work with this sample. Click a name in Not chosen to add it. Being named lets them see the declaration.
 - samples.project: The project the sample belongs to. You can choose projects you have Write access to.

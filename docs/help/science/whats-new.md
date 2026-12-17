@@ -1,8 +1,11 @@
 ---
 title: What's new in Science
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.39)
+- Coming with 0.1.39: sharing a project and choosing a sample's PIs and users is done in boxes of names: click or drag a name. The type list, search box and **Add** and **Remove** buttons on the Sharing tab are gone.
 
 ## 08/12/2026 (version 0.1.31)
 - No more "are you sure?" questions: removing or lowering a share, handing a project over and making a project your ALL place happen as soon as you click. Only deleting a project, a material or a sample declaration still asks first, because it cannot be undone.

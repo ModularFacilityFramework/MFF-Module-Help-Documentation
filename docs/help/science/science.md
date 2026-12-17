@@ -1,7 +1,7 @@
 ---
 title: Science
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Proteins, complexes & ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
@@ -16,7 +16,7 @@ The list of projects you can see.
 ## Creating a project {#create-project}
 1. Click **+ New project**. If you do not see it, you need to ask for your first project (see [Project requests](science/science#requests)).
 2. Enter a **Title** and, if you like, a **Description**.
-3. Under **Share with**, add users or groups now if you want, each as **Read** or **Write (can run jobs)**. Nobody is chosen at first, and you can change this later.
+3. *Coming with 0.1.39:* under **Share with** are the same boxes as on the [Sharing tab](science/science#sharing): add users or groups now if you want. Nothing is saved until **Create**. Nobody is chosen at first, and you can change this later.
 4. Click **Create**. You are the owner.
 
 A half-filled form is kept if you leave the page and come back.
@@ -43,7 +43,8 @@ The sample declarations of this project: the same list and form as the **Sample 
 
 ## Inside a project: Sharing {#sharing}
 - Shows the owner and everyone the project is shared with, directly or through a group, with their level.
-- The owner, administrators and developers can add a user or a group, change a level or remove someone. Each change applies at once and is recorded on the History tab.
+- *Coming with 0.1.39:* there are two boxes, **Write (can run jobs)** (the small one) and **Read** (the big one), with **Not shared** below. Users and groups are both there.
+- The owner, administrators and developers can change the sharing: click a name in **Not shared** to add it to **Read**, or drag names between the boxes. To take one out, click it in its box or drag it to **Not shared**. Each move is saved at once and recorded on the History tab. For everyone else the boxes are read-only.
 - Access adds up: if someone has Read directly and Write through their group, they have Write.
 - If removing someone, or lowering them to Read, leaves them with no project at all, a note afterwards says who: they will have to ask for a new one.
 - **Hand the project over**: the owner can give the project to someone else. You stay on it with Write access.
@@ -75,7 +76,7 @@ A sample declaration says what a sample is and who it belongs to, inside a proje
 To declare a sample:
 1. Click **+ New sample declaration**. You need Write access to a project; the Project template and archived projects cannot hold declarations.
 2. Choose the **Project** and enter the **Sample name (acronym)**. Fill in the other fields you know.
-3. Add the PIs and users with **Choose...** and **Add**. Remove one with ×.
+3. *Coming with 0.1.39:* choose people in the boxes **PIs** (principal investigators) and **Users**: click a name in **Not chosen** to add it, or click it in its box to take it out. They are saved with **Create**, or with **Save** when you edit.
 4. Click **Create**.
 
 - **Edit** and **Delete** are offered to people with Write access on the declaration's project, and to administrators and developers. If the project was deleted, the person who made the declaration can still edit or delete it.
@@ -103,7 +104,7 @@ People who approve projects see **Requests to decide**, and a count on the tab.
 - Who may approve requests is set on core's Access page: the page "Approve project requests". Administrators and developers always may.
 - Administrators and developers have full access to every project. Facility managers and facility staff have the access they are given, like everyone else, but can create projects without asking.
 - An administrator or developer can make one project they own, shared with nobody, their **ALL place**: Overview tab, **Make this my ALL place**. It is renamed "ALL", shown without its number, and cannot be shared, handed over, archived or deleted while it is an ALL place.
-- On the Project template, the Sharing tab also offers **Everyone**, to let every user read or write it.
+- *Coming with 0.1.39:* on the Project template, the Sharing tab has a drop-down of its own, **Everyone (all users)**: **Not shared**, **Read** or **Write (can run jobs)**.
 <!-- /staff -->
 
 ## If a tab is missing or read-only {#page-access}
