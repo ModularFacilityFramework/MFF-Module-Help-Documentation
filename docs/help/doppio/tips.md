@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## common
@@ -15,3 +15,6 @@ updated: 08/12/2026
 - started: When this Doppio was started.
 - ended: When your last Doppio stopped.
 - idle_stop (staff): How long Doppio may be unused before it is stopped. It is not stopped while a job it started on the server is still running.
+- running_user (staff): Whose Doppio this is.
+- running_since (staff): When it was started (day/month/year and time). '(starting)' means it is not ready yet.
+- running_stop (staff): Ends this person's Doppio straight away. Unsaved work in it is lost.
