@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## Why is my job still waiting? {#faq-waiting}
@@ -36,3 +36,6 @@ Jobs run under the server account and cluster user that have your current user n
 
 ## I can open a tab but there are no buttons to change anything {#faq-look-only}
 Your access to that tab is to look only. Ask facility staff if you need to make changes.
+
+## What is in the SLURM part of the daily report? {#faq-daily-report}
+*Coming:* jobs that finished and failed that day (a cancelled job counts as neither), jobs running and waiting at the end of the day, and nodes that are down or drained, with the reason. It is marked as a problem when a node is down, and to watch when a node is drained, a job failed because of its node, or something could not be read. A node accepted on the **Runtime** tab is not counted.

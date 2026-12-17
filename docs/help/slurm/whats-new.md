@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026
+- Coming: the daily report now has a SLURM part: jobs finished, failed, running and waiting, nodes down or drained with the reason, and jobs per day for the last 14 days.
+- Coming: **Runtime** tab: **Accept** leaves a node that is meant to be out of service out of the daily report.
 
 ## 08/12/2026 (version 0.1.76)
 <!-- staff -->
