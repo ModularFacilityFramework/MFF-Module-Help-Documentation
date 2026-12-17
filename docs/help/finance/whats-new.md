@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.68)
+- Coming with 0.1.68: people and groups are chosen with the same search boxes as the rest of MFF.
+
 ## 17/12/2026 (version 0.1.67)
 - Coming with 0.1.67: ticks, the open reconcile and import windows and the email inbox choices are remembered when you leave the page or reload. The inbox Action column, the ticks column and the lines of an opened reconciliation can be sorted.
 

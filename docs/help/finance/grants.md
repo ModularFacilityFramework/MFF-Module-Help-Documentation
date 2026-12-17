@@ -1,7 +1,7 @@
 ---
 title: Grants
 audience: all
-updated: 15/12/2026
+updated: 17/12/2026
 ---
 
 ## What it is for {#grants}
@@ -31,7 +31,7 @@ You cannot edit this list. It shows the PhD students who have a quantity of the 
 A grant moves through three lists: **Costed**, **Active** and **Archived**.
 
 1. Click **+ Add grant**.
-2. Fill in at least the **Funder**, the **Costing year**, the **Length** (1 to 20 years) and the **Rate type** (Direct or FEC).
+2. Fill in at least the **Funder**, the **Costing year**, the **Length** (1 to 20 years) and the **Rate type** (Direct or FEC). *Coming with 0.1.68:* for the **Contact name**, pick a person, or type a name and choose **Use "<name>" (not in the app)**; the last word of a typed name is taken as the last name. The email is still typed.
 3. Give the quantity of each service costed, per year of the grant.
 4. Click **Save**. The grant appears under **Costed**.
 5. Click **Activate** when it starts, or **Archive** when it is over or not wanted. **Restore** brings an archived grant back to Active.

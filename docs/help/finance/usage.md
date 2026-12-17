@@ -1,7 +1,7 @@
 ---
 title: Usage
 audience: all
-updated: 04/12/2026
+updated: 17/12/2026
 ---
 
 ## What it is for {#usage}
@@ -29,7 +29,7 @@ Each person's login has one row of their own in a year. **Edit** and **Delete** 
 ## Move tips to another group (managers) {#usage-move}
 Use this when someone did plates for another group.
 1. Click **Move** on the row.
-2. Choose the group, the number of tips (or plates, or **All**) and the rate.
+2. Choose the group, the number of tips (or plates, or **All**) and the rate. *Coming with 0.1.68:* the list has all groups, and the person's own group is named under the box.
 3. Click **Move**.
 
 The moved part appears in the other group's table, marked "for" that group. To undo, **Move** it back to the person's own group. **Delete** on a moved row removes those tips altogether. Every move is listed under **Move history** at the bottom.

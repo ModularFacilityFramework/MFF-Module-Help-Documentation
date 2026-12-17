@@ -1,7 +1,7 @@
 ---
 title: Quotes
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## What it is for {#quotes}
@@ -13,7 +13,7 @@ updated: 08/12/2026
 ## Write a quote {#quotes-write}
 1. Click **+ New quote**.
 2. Choose the **Facility profile** and the dates.
-3. Choose a **PI** to fill in the client's name and email, or type the client's details.
+3. Choose a **PI** to fill in the client's name and email, or type the client's details. *Coming with 0.1.68:* for **Client name**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
 4. Add lines. **+ Add a service line** takes the year's rate; choose **FEC** or **Direct**. **+ Free-text line** is for anything else. You can change the unit price.
 5. Tick **VAT** on the lines that carry it and check the **VAT rate**.
 6. Click **Save draft**. The quote gets its number, such as Q-2026-01.

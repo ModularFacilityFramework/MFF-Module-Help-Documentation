@@ -1,7 +1,7 @@
 ---
 title: Finance
 audience: all
-updated: 15/12/2026
+updated: 17/12/2026
 ---
 
 Finance holds the facility's money matters: what services cost to run, what is charged for them, grants, quotes, purchases, and how much use PhD projects pay back.
@@ -38,6 +38,9 @@ The Costing Model comes first for a new year: Quotes, Usage, Recovery and the sp
 - **Managers only:** GPU allocations, everything that changes the Usage tab, adding and editing facility profiles, and freezing a year. Only administrators delete facility profiles.
 
 Developers can do everything an administrator can.
+
+## Choosing people {#choosing-people}
+*Coming with 0.1.68:* wherever a person is chosen, click the box, search by name and click the person. The chosen name can be removed and replaced. **PI** boxes offer PIs only, and **Prepared by** offers facility staff only.
 
 ## The financial year row {#years}
 - Click a year to show it. Years run from oldest on the left to newest on the right.

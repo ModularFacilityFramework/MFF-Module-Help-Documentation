@@ -19,6 +19,8 @@ Costing items on this tab are the **Non-Salary** items of the year's Costing Mod
 ## Requisitions {#spending-requisitions}
 **Import PDF:** choose the requisition PDF and any attachments (up to 10 files, 30 MB each), then click **Import**. The REQ goes into the financial year of its date of request. If that REQ is already there you can **Replace existing** or **Only add the files**. Replacing removes the old items and anything entered on the old one.
 
+*Coming with 0.1.68:* for a requisition's **Pre-approved by**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
+
 **Email inbox** lists requisitions waiting there. Choose what to do with each and click **Process**.
 
 Both buttons stay while you look at a frozen year, because each REQ goes into the year of its own date. A REQ dated in a frozen year is refused.
