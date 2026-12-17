@@ -94,4 +94,4 @@ Not tested: a real MFF core, HTTPS and a second computer, the server's real acco
 
 Moorhen does not start inside the frame (it needs a cross-origin isolated page) and writes errors to the browser console there.
 
-0.1.84: registers a daily report part (area prediction) from doppio_servers only; nothing new is recorded and there is no setting.
+0.1.85: registers a daily report part (area prediction) from doppio_servers only (people whose Doppio was up and used that day, and failed starts); nothing new is recorded and there is no setting.
