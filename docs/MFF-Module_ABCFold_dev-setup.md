@@ -102,5 +102,3 @@ Module abcfold 0.1.122. ABCFold shows AlphaPulldown's genetic databases (alphapu
 - `"readRoutes"` lists the two previews and the two download tickets: they are `POST`s that only look, so read is enough.
 - A queued job is not sent to the cluster while its owner has no write on Run or Results (checked with `coreApi.pageLevel`); it waits until they may write again.
 - 0.1.163: reads (list, job, status, files, download, MSAs, scores, diagnosis, report): owner, staff, or can_read on the job's project; files come from the folder recorded on the job. submit/cancel/delete: owner or staff.
-
-Module abcfold 0.1.168 (coming): DATABASE_DIR and LIBRARY_DIR are set on the Setup page (abcfold_site_settings 'database_dir', 'library_dir'), like 'model_params'. The MODULE_ABCFOLD_* value counts only while none is saved there. PUT /site-settings takes any of modelParams, databaseDir, libraryDir.

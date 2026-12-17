@@ -4,9 +4,6 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.168)
-- Coming with 0.1.168: the sequence database folder and the shared MSA library folder are now set on the Setup page, next to the model parameters folder.
-
 ## 17/12/2026 (version 0.1.166)
 - ABCFold adds its part to the daily report: predictions finished, failed and waiting, with a link to each failed one. See [Daily report](abcfold/results#daily-report).
 
