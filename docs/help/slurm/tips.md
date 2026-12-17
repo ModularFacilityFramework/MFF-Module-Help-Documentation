@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## common
@@ -38,7 +38,7 @@ updated: 08/12/2026
 - avg_pending: Average number of jobs waiting in the period.
 
 ## users
-- user_name: The same name the person uses to log in.
+- user_name: Pick a person, or type the name of a Linux account that has no MFF login.
 - account: The cluster account the person is added to.
 - mff: Whether the cluster user also has an MFF user, and its status.
 - limits: Each account the user is in, with any limits set there.

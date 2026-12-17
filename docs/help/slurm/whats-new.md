@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.91)
+- Coming with 0.1.91: **Add user...** on the **Users** tab has a person picker.
+
 ## 17/12/2026 (version 0.1.89)
 - The daily report now has a SLURM part: jobs finished, failed, running and waiting, nodes down or drained with the reason, and jobs per day for the last 7 days.
 - The report names 5 or more failures of one kind (for example cryoSPARC jobs of one project).
