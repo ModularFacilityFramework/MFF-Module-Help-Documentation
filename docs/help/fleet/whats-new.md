@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.120)
+- Coming: every Windows computer has a Restart button. It says who is signed in before restarting, then shows when the computer is back, or that it has not come back.
+
 ## 17/12/2026 (version 0.1.117)
 - Coming: on a Windows computer's page, **Join Fleet** prepares it for signing in with a university password. After that, Fleet keeps it up to date by itself when Fleet is updated, without restarting it or signing anyone out. **Update Fleet join** appears only while an update is still required.
 - Coming: **Undo the setup** no longer asks you to confirm.

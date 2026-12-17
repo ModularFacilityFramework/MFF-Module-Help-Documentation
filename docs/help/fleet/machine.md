@@ -37,7 +37,7 @@ The light of a Windows PC:
 
 Its action buttons (you need write access to the machine tabs):
 - **Windows Update: install the recommended updates now**: installs the recommended software updates that Windows Update lists, as the system account, and shows the PC's log while it runs. Feature upgrades and optional updates are left to a person. It never restarts the PC: the restart check says when one is needed. If the connection is lost during an update, the result is "unknown": the update keeps going on the PC.
-- **shutdown /r /t 10**: restarts the PC after ten seconds. Programs are closed and unsaved work is lost, so you type the PC's name to confirm.
+- **Restart**: *Coming:* restarts the computer. Every Windows computer in Fleet has this button. You are asked once, and the question says who is signed in now; programs are closed after ten seconds and unsaved work is lost. The page then says **Restarting**, and **Back** once the computer answers again. If after 15 minutes it has not come back, or has not restarted, the page says so. It cannot be restarted while something else is running on it (joining or updating Fleet, the Windows setup, an account change, a Windows update): the button is greyed out or the reason is shown. On a computer with no login name in Settings, or one marked as shut down, the button is greyed out. Fleet has no button that shuts a computer down. At present the button is labelled **shutdown /r /t 10**, and you type the PC's name to confirm.
 
 ## Windows setup (Windows PCs) {#windows-setup}
 This panel appears on the tab of a Windows PC for people who can change Settings. The table lists every item of the Windows setup recipe, with what the PC really has now: Done, To do, Failed (with the reason) or Not read yet.
