@@ -20,7 +20,7 @@ updated: 17/12/2026
 - account: The account your jobs are charged to on the cluster. It comes from your MFF account and cannot be changed here.
 - email: Where the cluster writes to you. It comes from your MFF account and cannot be changed here.
 - workspace_dir: Your own storage folder. It is set for you and cannot be changed here. Jobs are stored with the project's owner.
-- model_params: The folder holding the AlphaFold 3 model parameters. It is one setting for the whole site, used by every AlphaFold 3 job. Only administrators and developers can change it; give the full path, starting with /. Everyone else only sees whether it is set.
+- model_params: The folder with the AlphaFold 3 model parameters, used by every AlphaFold 3 job. Only administrators and developers can change it; give the full path, starting with /.
 - database_dir: The local sequence database, used by jobs that do not use MMseqs2 and to check MSA library versions. One setting for the whole site; give the full path, starting with /.
 - library_dir: Where finished alignments are kept and reused. Give the same folder as AlphaPulldown. One setting for the whole site; give the full path, starting with /.
 
