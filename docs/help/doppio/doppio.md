@@ -1,7 +1,7 @@
 ---
 title: The Doppio page
 audience: all
-updated: 17/12/2026
+updated: 08/12/2026
 ---
 
 Here you start and stop your own Doppio and work in it. People who have been given **Doppio setup** also see a second tab of that name.
@@ -61,7 +61,4 @@ The **Doppio setup** tab explains how Doppio is run. It is shown only to people 
 - **Who can use Doppio**, and who sees **Doppio setup**, is set on MFF's Access page (Setup → Preferences → Access).
 - **Stop an unused Doppio** sets how long Doppio may be unused before it is stopped. Choose the time and press **Save**. **Discard changes** drops an unsaved choice.
 - Doppio cannot be started, stopped or opened while you view MFF as another user.
-
-## Running now {#running}
-*Coming with 0.1.86:* administrators and developers see this list under Doppio setup. It shows everybody's Doppio that is running: whose it is and since when. **Stop** ends that person's Doppio straight away, and anything not saved in it is lost. Jobs it has already started carry on. The person then sees 'Stopped by an administrator.' on their Doppio tab. Another person's Doppio cannot be opened from here or anywhere else.
 <!-- /staff -->

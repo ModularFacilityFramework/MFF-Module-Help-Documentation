@@ -4,9 +4,6 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.86)
-- Coming with 0.1.86: administrators and developers can now see everybody's running Doppio and stop it, under Doppio setup.
-
 ## 17/12/2026 (version 0.1.85)
 - MFF's daily report now says how many people used Doppio, and lists Doppio starts that failed.
 
