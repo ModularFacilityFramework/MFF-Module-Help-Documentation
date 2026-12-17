@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.26)
+- Coming: with equipment groups, you see the equipment you can use. Staff still see all of it.
+- Coming: equipment used by a group cannot be deleted; you can retire it instead.
 
 ## 08/12/2026 (version 0.1.23)
 - Buttons such as **Cancel**, **Check out** and **Archive** now act at once, without asking. Only deleting still asks, because it cannot be undone.

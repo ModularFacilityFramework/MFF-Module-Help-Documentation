@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
 
 ## How do I check an item back in? {#check-in}
@@ -18,6 +18,9 @@ A chosen file is sent only when you press Save. If you left the page first, choo
 
 ## A tab says "Not available yet." Is something wrong? {#empty}
 No. Consumables, IT and Resources are not built yet.
+
+## Why do I see no equipment, or only some of it? {#yours}
+*Coming:* you see the equipment of the equipment groups you are in. Ask facility staff to add you to the right group.
 
 ## I cannot see Lab at all. What do I do? {#no-lab}
 Ask facility staff. Your account has to be given the module.
