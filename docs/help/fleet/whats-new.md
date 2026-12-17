@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.115)
+- Coming: Fixed: on a Windows computer that is set up, the H: drive now also appears for people who are administrators of that computer.
+
 ## 17/12/2026 (version 0.1.114)
 - Coming: a machine's page now shows a gauge for each slice of a split GPU card.
 
