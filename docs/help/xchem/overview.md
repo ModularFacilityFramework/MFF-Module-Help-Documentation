@@ -13,7 +13,7 @@ At the moment XCHEM shows the list of campaigns for the project you choose. You 
 - You need to be able to see at least one project.
 
 ## How to start {#how-to-start}
-1. Open **XCHEM** in the left menu, listed under **MX**. If you do not have MX, XCHEM has its own place in the menu and a tab on the Dashboard.
+1. Open **XCHEM** from the left menu, or choose the **XCHEM** tab on the Dashboard. *Coming:* XCHEM will be listed in the left menu under **MX**. If you do not have MX, XCHEM will keep its own place in the menu and a tab on the Dashboard.
 2. Choose your project with the project picker near the top of the page.
 3. The **Overview** tab lists that project's campaigns.
 
