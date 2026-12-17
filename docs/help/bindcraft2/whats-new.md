@@ -4,9 +4,6 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.11)
-- Coming with 0.1.11: new **Setup** tab for administrators: the server folders BindCraft2 uses are set there. The values that were used until now were saved there automatically, so nothing changes for campaigns.
-
 ## 17/12/2026 (version 0.1.8)
 - The daily report asks the cluster what happened, so campaigns are counted as finished or failed on the day they really ended, even if nobody opened the Runs page.
 

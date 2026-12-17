@@ -21,6 +21,3 @@ BindCraft2's part of MFF's daily report works like this.
 - A campaign that could not be sent to the cluster is not in the report.
 - Dates in the report are written day month year.
 - The report is shown to people who can open the BindCraft2 module.
-
-## Where do I change the folders BindCraft2 uses? {#folders}
-*Coming with 0.1.11:* on the [Setup tab](bindcraft2/setup), for administrators and others given that page. A change applies from the next campaign sent.
