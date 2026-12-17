@@ -1,7 +1,7 @@
 ---
 title: Results: jobs
 audience: all
-updated: 14/12/2026
+updated: 17/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -66,6 +66,9 @@ Each card of a failed, cancelled or unsent job has a **Resubmit** button: it run
 You see **Resubmit**, **Edit** and **Clone** only if you have the **Run** tab, and **Go to Setup** only if you have the **Setup** tab.
 
 Download anything you want to keep before you use Resubmit, Rerun or Delete.
+
+## Daily report {#daily-report}
+*Coming with the next update:* ABCFold adds its part to the daily report: how many predictions finished and failed on that day, and how many are waiting now. A prediction you cancelled is not counted as failed, and one that the cluster restarts by itself is not either. Each failed prediction is listed, with a link that opens that job in Results. A graph shows how many predictions were asked for on each of the last 14 days. Predictions that ended before this update are not counted as finished or failed.
 
 ## If something goes wrong {#problems}
 Open the job: **Why it failed** and the **stderr** section usually give the reason. See also the questions page.
