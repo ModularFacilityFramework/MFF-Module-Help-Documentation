@@ -4,6 +4,9 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.28)
+- Coming: Lab has a line in the daily report: broken items, items in maintenance and bottles past their expiry date.
+
 ## 17/12/2026 (version 0.1.27)
 - Coming: with equipment groups, if you can only look at equipment you see the equipment you can use. Staff and anyone who can change equipment still see all of it.
 
