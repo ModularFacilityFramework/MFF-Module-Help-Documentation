@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 17/12/2026
 ---
+
+<!-- staff -->
+## 17/12/2026 (version 0.1.70)
+- The daily report now has a line for PanDDA2 Inspect: the decisions saved that day and whether the app was updated. If the last app update failed, it asks for the update to be run again.
+<!-- /staff -->
 
 <!-- staff -->
 ## 08/12/2026 (version 0.1.68)
