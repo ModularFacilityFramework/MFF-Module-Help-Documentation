@@ -20,7 +20,7 @@ A chosen file is sent only when you press Save. If you left the page first, choo
 No. Consumables, IT and Resources are not built yet.
 
 ## Why do I see no equipment, or only some of it? {#yours}
-*Coming:* you see the equipment of the equipment groups you are in. Ask facility staff to add you to the right group.
+*Coming:* you can only look at this page, so you see the equipment of the equipment groups you are in. Ask facility staff to add you to the right group.
 
 ## I cannot see Lab at all. What do I do? {#no-lab}
 Ask facility staff. Your account has to be given the module.

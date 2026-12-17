@@ -7,7 +7,7 @@ updated: 17/12/2026
 The instrument register. Each line is one piece of equipment. Use the arrows in a column heading to sort.
 
 ## Which equipment you see {#yours}
-*Coming:* facility staff, facility managers, administrators and developers see all equipment. Everyone else sees only the equipment of the equipment groups they are in. If something you use is missing, ask facility staff.
+*Coming:* facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
 
 ## With read access {#read-only}
 Choose **View** on a line to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.

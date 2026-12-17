@@ -4,8 +4,10 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 17/12/2026 (version 0.1.27)
+- Coming: with equipment groups, if you can only look at equipment you see the equipment you can use. Staff and anyone who can change equipment still see all of it.
+
 ## 17/12/2026 (version 0.1.26)
-- Coming: with equipment groups, you see the equipment you can use. Staff still see all of it.
 - Coming: equipment used by a group cannot be deleted; you can retire it instead.
 
 ## 08/12/2026 (version 0.1.23)
