@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 16/12/2026
+updated: 17/12/2026
 ---
+
+## 17/12/2026 (version 0.1.114)
+- Coming: a machine's page now shows a gauge for each slice of a split GPU card.
 
 ## 16/12/2026 (version 0.1.113)
 - Coming: Fixed: deleting a person from a Windows computer now works for people who have signed in on it.

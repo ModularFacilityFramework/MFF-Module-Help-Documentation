@@ -1,7 +1,7 @@
 ---
 title: A machine's tab
 audience: all
-updated: 16/12/2026
+updated: 17/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
@@ -79,6 +79,8 @@ Fleet asks the machine itself what graphics cards it has, every time it reads it
 - With a working driver you see the driver and CUDA versions, how busy each GPU is, its memory and temperature, and the programs computing on it, with who runs them.
 - "installed but not running" or "nvidia-smi does not answer" means the driver is there but not working; restarting the machine often fixes it.
 - Cards from other makers are only named.
+
+*Coming:* some GPU cards are split into slices (MIG), and each slice is used like a small GPU of its own. On the machine's page, under Gauges, each slice of a split card has its own gauge, grouped under its card. The figure is how busy the slice's processors are, and the memory used is written below. Where how busy it is cannot be read, the gauge shows the memory used instead and says busy: not available. The temperature belongs to the whole card and is written beside the card's name.
 
 ## Drain first {#drain}
 For compute servers of the job system, if **Drain first** is ticked for the machine in Settings. Before an update, restart or driver installation Fleet asks the job system to stop giving the server new jobs, and runs it only when the jobs already there have ended. That can take days; the run shows as **Waiting** and you can leave the page. Programs started outside the job system are not waited for. Afterwards the server takes jobs again.
