@@ -10,7 +10,7 @@ Immediate changes to partitions and nodes. You see this tab if it has been given
 - **Edit** a partition: its state, longest job time or nodes.
 - **Drain** a node: running jobs finish and no new jobs start. Give a short reason.
 - **Resume** a node: return it to service.
-- *Coming:* **Accept** a node that is down or drained and meant to stay that way: it is left out of the daily report. Nothing changes on the cluster. **Report again** puts it back. The node is also reported again if its state or reason changes.
+- **Accept** a node that is down or drained and meant to stay that way: it is left out of the daily report. Nothing changes on the cluster. **Report again** puts it back. The node is also reported again if its state or reason changes.
 
 A change is made as soon as you save it or press the button. A message then says what was done, or why it was refused.
 

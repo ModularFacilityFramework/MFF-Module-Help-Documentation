@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 16/12/2026
+updated: 17/12/2026
 ---
 
 ## I do not see a module or a tab {#missing}
@@ -38,7 +38,7 @@ Nobody can sign in through this list at present.
 *Coming:* the computer must have been set up from its tab in Fleet, and the person's row must say **Done**; the rows say what is missing. People then sign in with their University user name and password. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
 
 ## Why does a person show "Waiting" for a Windows computer? {#windows-waiting}
-*Coming with 0.1.372:* The computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.
+The computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.
 
 ## What does "Delete from this computer" remove? {#windows-delete}
 Only the person's Windows account on that computer, for good. Their Linux account, Linux files and windows_home folder are never deleted or changed. See [Resources](core/resources#windows-lost).

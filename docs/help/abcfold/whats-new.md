@@ -5,7 +5,7 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.166)
-- Coming with the next update: ABCFold adds its part to the daily report: predictions finished, failed and waiting, with a link to each failed one. See [Daily report](abcfold/results#daily-report).
+- ABCFold adds its part to the daily report: predictions finished, failed and waiting, with a link to each failed one. See [Daily report](abcfold/results#daily-report).
 
 ## 14/12/2026 (version 0.1.163)
 - In a shared project you can now see everyone's jobs and results.

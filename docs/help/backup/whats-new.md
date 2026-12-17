@@ -5,7 +5,7 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.15)
-- Coming: The daily report covers only backups run in MFF and copies to the second storage server made from MFF. Backups made outside MFF (by a scheduled job on the server) are not included. It says which finished, failed or did not start, and names a Borg that nobody ran. "Did not start" means the run was refused, or was still waiting in the queue at the end of the day. Archive-only Borgs are left out. A day with nothing run is fine (green) and reads "No backup run from MFF." See [Borg](backup/borg#daily-report).
+- The daily report covers only backups run in MFF and copies to the second storage server made from MFF. Backups made outside MFF (by a scheduled job on the server) are not included. It says which finished, failed or did not start, and names a Borg that nobody ran. "Did not start" means the run was refused, or was still waiting in the queue at the end of the day. Archive-only Borgs are left out. A day with nothing run is fine (green) and reads "No backup run from MFF." See [Borg](backup/borg#daily-report).
 
 ## 15/12/2026 (version 0.1.12)
 - The Home folders tab has an **Update** button that measures every home folder at once. The weekly schedule on Setup is now optional, and the base folder is the one the server's counting helper is set to, so nobody has to choose it.

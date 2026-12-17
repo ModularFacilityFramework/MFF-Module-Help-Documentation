@@ -11,7 +11,7 @@ Slurm did not accept the job; the reason is on the run. Open the run and press *
 From version 0.1.5, the first campaign you run on each type of GPU takes longer: BindCraft2 prepares itself once for that GPU and keeps the result in a private store of your own. Your later campaigns on that type of GPU start faster.
 
 ## What does BindCraft2 say in the daily report? {#daily-report}
-*Coming:* BindCraft2's part of MFF's daily report works like this.
+BindCraft2's part of MFF's daily report works like this.
 
 - The report asks the cluster for the state and end time of the campaigns that are not finished when the report is made. So finished and failed are counted on the day they really ended, even if nobody opened the Runs page.
 - A campaign the cluster put back in the queue (for example after another job pushed it out) is waiting again; it is not counted as failed and not as "waited a long time".

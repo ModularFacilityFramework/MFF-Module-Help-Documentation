@@ -68,7 +68,7 @@ You see **Resubmit**, **Edit** and **Clone** only if you have the **Run** tab, a
 Download anything you want to keep before you use Resubmit, Rerun or Delete.
 
 ## Daily report {#daily-report}
-*Coming with the next update:* ABCFold adds its part to the daily report: how many predictions finished and failed on that day, and how many are waiting now. A prediction you cancelled is not counted as failed, and one that the cluster restarts by itself is not either. Each failed prediction is listed, with a link that opens that job in Results. A graph shows how many predictions were asked for on each of the last 14 days. Predictions that ended before this update are not counted as finished or failed.
+ABCFold adds its part to the daily report: how many predictions finished and failed on that day, and how many are waiting now. A prediction you cancelled is not counted as failed, and one that the cluster restarts by itself is not either. Each failed prediction is listed, with a link that opens that job in Results. A graph shows how many predictions were asked for on each of the last 14 days. Predictions that ended before this update are not counted as finished or failed.
 
 ## If something goes wrong {#problems}
 Open the job: **Why it failed** and the **stderr** section usually give the reason. See also the questions page.

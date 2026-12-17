@@ -4,8 +4,6 @@ audience: all
 updated: 17/12/2026
 ---
 
-*Coming with 0.1.381:* everything on this page.
-
 ## What it is {#what}
 Just after midnight MFF asks each installed module what happened the day before, keeps a report and e-mails it with a PDF.
 

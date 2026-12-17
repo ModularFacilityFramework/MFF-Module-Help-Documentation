@@ -7,7 +7,7 @@ updated: 17/12/2026
 The instrument register. Each line is one piece of equipment. Use the arrows in a column heading to sort.
 
 ## Which equipment you see {#yours}
-*Coming:* facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
+Facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
 
 ## With read access {#read-only}
 Choose **View** on a line to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
@@ -22,7 +22,7 @@ A form you have not saved is still there if you leave the page or reload.
 - **Copy**: a new item with the same details and "(Copy)" added to the name. The barcode and the files are not copied.
 - **Check out**: sets the status to In Use. Lab does not record who or when. To check it back in, edit the item and set the status.
 - **Archive**: sets the status to Retired. The item stays in the list.
-- **Delete**: removes the item and its attached files. This cannot be undone. *Coming:* an item that an equipment group uses cannot be deleted: Lab says which group and offers **Mark it as retired** instead.
+- **Delete**: removes the item and its attached files. This cannot be undone. An item that an equipment group uses cannot be deleted: Lab says which group and offers **Mark it as retired** instead.
 
 ## Manual and SOP files {#files}
 Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50 MB. **Download** in the list or in the form saves a copy on your computer.
@@ -38,5 +38,5 @@ Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50
 - **That barcode is already used by another item.**: each barcode is used once, across all equipment and tools.
 - **This item has been changed since you started editing it.**: someone else saved it. Saving replaces their changes with what is in your form. Cancel and edit again to see theirs.
 - **... has not been set up. Ask an administrator.**: files cannot be used until the facility has set up the folder.
-- *Coming:* **This item is used by the equipment group …, so it cannot be deleted.**: choose **Mark it as retired**, or have the item taken out of the group first.
-- *Coming:* **Your equipment list could not be checked.** or **Lab could not check whether an equipment group uses this item**: try again. If it stays, tell facility staff.
+- **This item is used by the equipment group …, so it cannot be deleted.**: choose **Mark it as retired**, or have the item taken out of the group first.
+- **Your equipment list could not be checked.** or **Lab could not check whether an equipment group uses this item**: try again. If it stays, tell facility staff.

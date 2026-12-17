@@ -51,8 +51,6 @@ How many workstations a person, group or role may sign in to. Click the number a
 Windows computers are not in the **Workstation sign-in** column. They have their own tab, with two boxes for each computer: see [Windows computers](core/resources#windows-computers).
 
 ## Windows computers {#windows-computers}
-*Coming with 0.1.366: the three boxes described here, and the tab always showing. Until then, each computer has an **Administrators** and a **Users** box that you fill with **Add** and **Remove**, and the tab shows only where a Windows computer is listed.*
-
 Nobody can sign in on a Windows computer through this list at present. Each person's row says how far their account is: for example that it is not made, or that it is made but cannot be signed into yet.
 
 *Coming:* once a computer has been set up from its tab in Fleet, and a person's row says Done, they can sign in there with their University user name and password.
@@ -66,7 +64,7 @@ The boxes are the same as under **Setup → Preferences → Access**. Each compu
 
 Click a name in **No access** to add it to **Users**, or drag it to **Administrators** to make an administrator. Drag a name between boxes to move it. To take one out, click it in its box or drag it to **No access**. Roles can be chosen too. Then click **Save and apply**.
 
-*Coming with 0.1.378:* the **Users** and **Administrators** boxes also take [equipment groups](core/equipment-groups), shown with a microscope icon. Members follow the group.
+The **Users** and **Administrators** boxes also take [equipment groups](core/equipment-groups), shown with a microscope icon. Members follow the group.
 
 Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
 
@@ -75,31 +73,30 @@ Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent t
 Under the boxes, each person shows how it went:
 - **Done**.
 - **Failed**, with the reason.
-- **Waiting**: the computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which. (Coming with 0.1.372.)
-- **Blocked**: for example the user name cannot be a Linux name, or the home folder that is there belongs to another account. The reason says which. (Coming with 0.1.372.)
+- **Waiting**: the computer has not yet confirmed what was asked, for example because it is off or the account is not made. The row says which.
+- **Blocked**: for example the user name cannot be a Linux name, or the home folder that is there belongs to another account. The reason says which.
 
-*Coming with 0.1.372:* **Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
+**Done** means the computer itself has reported that the account is there. Until then the person shows **Waiting** with what is true, for example that the account is not yet made.
 
 If somebody joins or leaves a group in a box, or their role changes, they gain or lose access without another **Save and apply** (within about a minute).
 
-*Coming with 0.1.372:* A person with no Linux account gets one by itself, only to hold their files for the Windows computers, with a home folder and windows_home. The account made for them cannot be used to sign in to any Linux machine. It has no password of its own and is closed, so the University password and SSH keys are refused too, and it has no command line. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
+A person with no Linux account gets one by itself, only to hold their files for the Windows computers, with a home folder and windows_home. The account made for them cannot be used to sign in to any Linux machine. It has no password of its own and is closed, so the University password and SSH keys are refused too, and it has no command line. An existing account is used as it is; only a missing folder is made in it. MFF never deletes or renames a Linux account or home folder. New folders use the place and main group most accounts on the app server already use; both can be set in Linux settings ("Machines and settings", Linux settings: the home folder, and "Main group of university accounts").
 
-*Coming with 0.1.367:*
-- After **Save and apply**, "Saved and applied." appears only when everyone is done. Otherwise the message names each person who is Blocked, Failed or Waiting, with the reason. **Delete from this computer** answers the same way.
+After **Save and apply**, "Saved and applied." appears only when everyone is done. Otherwise the message names each person who is Blocked, Failed or Waiting, with the reason. **Delete from this computer** answers the same way.
 
-*Coming with 0.1.368:* A protected account (marked by the machine, listed under "Names MFF must never touch", or the account MFF runs as) that already exists on the app server can be added. MFF changes nothing in the account. If it is the account MFF itself runs as, MFF makes its empty windows_home folder when it is missing. For any other protected account no windows_home folder is made: it has to be made by hand.
+A protected account (marked by the machine, listed under "Names MFF must never touch", or the account MFF runs as) that already exists on the app server can be added. MFF changes nothing in the account. If it is the account MFF itself runs as, MFF makes its empty windows_home folder when it is missing. For any other protected account no windows_home folder is made: it has to be made by hand.
 
-*Coming with 0.1.369:* Saving can take several minutes when an account on the computer has to be changed or deleted. If you see 'No answer came back in time', the change may still be going on: look at the list again in a few minutes before saving again.
+Saving can take several minutes when an account on the computer has to be changed or deleted. If you see 'No answer came back in time', the change may still be going on: look at the list again in a few minutes before saving again.
 
-*Coming with 0.1.370:* Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
+Saving one computer holds only that computer. Its button reads "Saving and applying…" until the answer comes, usually within a minute, and the answer appears under the button. You can change and save the other computers meanwhile. If you change the boxes of the computer while it is being saved, the newer change is not sent: it stays marked as unsaved until you click **Save and apply** again.
 
 ### Setting up a computer {#windows-setting-up}
-*Coming.* A computer is set up from its own tab in Fleet, not from this list: this list only says who may use which computer. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
+A computer is set up from its own tab in Fleet, not from this list: this list only says who may use which computer. See [Signing in on a Windows computer](fleet/machine#signing-in-on-a-windows-computer).
 
 ### No longer have access {#windows-lost}
 Lists people who had access and lost it. The reason is one of "Taken out of a box", "Left the group or role", "MFF user disabled" or "MFF user deleted". The columns are Person, Login, Since (dd/MM/yyyy), Why, and On the computer: **Blocked** means they cannot sign in; **Waiting** means the computer has not yet confirmed it (from 0.1.372).
 
-*Coming with 0.1.372:* a person taken out shows **Waiting** until the computer has confirmed that they cannot sign in there. A computer that is off has not been changed yet.
+A person taken out shows **Waiting** until the computer has confirmed that they cannot sign in there. A computer that is off has not been changed yet.
 
 Their Windows account is kept (switched off), so adding them back brings it back as it was. A deleted MFF user stays in this list with their login and date.
 
@@ -133,7 +130,7 @@ What the button says:
 Accounts nobody signs in to. Type a name, press **Look up**, then add it or take it over.
 
 ## Machines and settings {#machines}
-**Machines and settings** shows what each machine last said; **Check machines now** asks them again. (Coming with 0.1.366: that button goes, and the machines are read by themselves, shortly after a restart and then every 5 minutes.) **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
+**Machines and settings** shows what each machine last said. The machines are read by themselves, shortly after a restart and then every 5 minutes. **Removed machines that still hold accounts** lists machines taken out of the fleet module that still have accounts on them. The settings: where home folders go, the main group of university accounts (name:number), the extra groups every person gets, and the names MFF must never touch.
 
 ## The app's own pages {#app-pages}
 On the **Roles** list: which of MFF's own pages each role can open. This is changed under **Setup**, **Preferences**, **Access**: see [Access](core/access).

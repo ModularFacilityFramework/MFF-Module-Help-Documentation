@@ -35,7 +35,7 @@ The AI tab is a chat with an AI that runs on the facility's own computers. It he
 - Each sub-tab has its own help page: Chat (the AI tab), Training data and Setup. The "?" icons on the pages open the right place.
 
 ## The AI in the daily report {#daily-report}
-*Coming:* one sentence says what happened on the day that ended and how many questions were asked, for example "The AI model ran the whole of 16/12/2026; 14 questions asked."
+One sentence says what happened on the day that ended and how many questions were asked, for example "The AI model ran the whole of 16/12/2026; 14 questions asked."
 
 The sentence can also say that:
 

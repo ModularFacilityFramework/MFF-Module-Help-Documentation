@@ -5,7 +5,7 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.85)
-- MFF's daily report now says how many people used Doppio, and lists Doppio starts that failed (coming with the daily report).
+- MFF's daily report now says how many people used Doppio, and lists Doppio starts that failed.
 
 ## 08/12/2026 (version 0.1.82)
 - **Open Doppio in a new tab** is gone. Doppio's own buttons and links work as they do in Doppio.

@@ -23,4 +23,4 @@ More on [starting and stopping](doppio/doppio#start-and-stop).
 Doppio uses your own projects and settings in your home folder on the server. They are not linked to MFF projects. The first time you start it, Doppio makes a new project for you.
 
 ## In the daily report {#daily-report}
-Coming. MFF's daily report has one line from Doppio: how many people used Doppio that day. A Doppio that failed to start is listed with a link to Doppio. Jobs run inside Doppio are not counted, and the report names nobody.
+MFF's daily report has one line from Doppio: how many people used Doppio that day. A Doppio that failed to start is listed with a link to Doppio. Jobs run inside Doppio are not counted, and the report names nobody.

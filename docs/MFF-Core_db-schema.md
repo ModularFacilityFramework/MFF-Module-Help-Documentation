@@ -31,7 +31,7 @@ Seeded roles: `developer` (break-glass superuser, see `SUPERUSER_ROLE` in `.env`
 
 Several PIs per group, exactly one primary per group (kept by the app, not by the database). Created automatically at startup if missing; at startup, groups whose `pi_email` matches a user are linked to that user once, as the primary PI.
 
-### setup_equipment_groups and setup_equipment_group_members (core v0.1.378, coming)
+### setup_equipment_groups and setup_equipment_group_members (core v0.1.378)
 `setup_equipment_groups`: id, name (unique), equipment_id, equipment_name, booking_needed, created_at, archived_at.
 
 `setup_equipment_group_members`: group_id, user_id, created_at.
@@ -179,7 +179,7 @@ New in core v0.1.315: the user names administrators have blocked (`docs/MFF-Core
 
 Written once by `install/setup-database.js`, never updated afterward. See `docs/MFF-Core_predetermined-mode.md`.
 
-### Daily reports (core v0.1.381, coming)
+### Daily reports (core v0.1.381)
 - `core_daily_reports`: the reports that are kept.
 - `core_daily_report_sends`: the e-mailing of each report.
 - `core_daily_report_recipients`: who receives the report.

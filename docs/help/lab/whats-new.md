@@ -5,13 +5,13 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.28)
-- Coming: Lab has a line in the daily report: broken items, items in maintenance and bottles past their expiry date.
+- Lab has a line in the daily report: broken items, items in maintenance and bottles past their expiry date.
 
 ## 17/12/2026 (version 0.1.27)
-- Coming: with equipment groups, if you can only look at equipment you see the equipment you can use. Staff and anyone who can change equipment still see all of it.
+- With equipment groups, if you can only look at equipment you see the equipment you can use. Staff and anyone who can change equipment still see all of it.
 
 ## 17/12/2026 (version 0.1.26)
-- Coming: equipment used by a group cannot be deleted; you can retire it instead.
+- Equipment used by a group cannot be deleted; you can retire it instead.
 
 ## 08/12/2026 (version 0.1.23)
 - Buttons such as **Cancel**, **Check out** and **Archive** now act at once, without asking. Only deleting still asks, because it cannot be undone.

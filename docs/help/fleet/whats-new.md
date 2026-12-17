@@ -5,29 +5,29 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.124)
-- Coming: Fleet now reads every machine once a day at 23:30, so the daily report has that day's state.
+- Fleet now reads every machine once a day at 23:30, so the daily report has that day's state.
 
 ## 17/12/2026 (version 0.1.123)
-- Coming: Fleet is part of MFF's daily report, with a link to each machine that needs someone. A machine can be left out of it in Settings.
+- Fleet is part of MFF's daily report, with a link to each machine that needs someone. A machine can be left out of it in Settings.
 
 ## 17/12/2026 (version 0.1.120)
-- Coming: every Windows computer has a Restart button. It says who is signed in before restarting, then shows when the computer is back, or that it has not come back.
+- Every Windows computer has a Restart button. It says who is signed in before restarting, then shows when the computer is back, or that it has not come back.
 
 ## 17/12/2026 (version 0.1.117)
-- Coming: on a Windows computer's page, **Join Fleet** prepares it for signing in with a university password. After that, Fleet keeps it up to date by itself when Fleet is updated, without restarting it or signing anyone out. **Update Fleet join** appears only while an update is still required.
-- Coming: **Undo the setup** no longer asks you to confirm.
+- On a Windows computer's page, **Join Fleet** prepares it for signing in with a university password. After that, Fleet keeps it up to date by itself when Fleet is updated, without restarting it or signing anyone out. **Update Fleet join** appears only while an update is still required.
+- **Undo the setup** no longer asks you to confirm.
 
 ## 17/12/2026 (version 0.1.115)
-- Coming: Fixed: on a Windows computer that is set up, the H: drive now also appears for people who are administrators of that computer.
+- Fixed: on a Windows computer that is set up, the H: drive now also appears for people who are administrators of that computer.
 
 ## 17/12/2026 (version 0.1.114)
-- Coming: a machine's page now shows a gauge for each slice of a split GPU card.
+- A machine's page now shows a gauge for each slice of a split GPU card.
 
 ## 16/12/2026 (version 0.1.113)
-- Coming: Fixed: deleting a person from a Windows computer now works for people who have signed in on it.
+- Fixed: deleting a person from a Windows computer now works for people who have signed in on it.
 
 ## 16/12/2026 (version 0.1.112)
-- Coming: on Windows computers that are set up, the sign-in screen shows each person once, under their own name; university accounts type their university password.
+- On Windows computers that are set up, the sign-in screen shows each person once, under their own name; university accounts type their university password.
 
 ## 16/12/2026 (version 0.1.107)
 - A Windows computer's page in Fleet has a new panel, **Sign-in program**: **Set up this computer** prepares it for signing in with a university user name and password, **Undo the setup** puts it back, and the panel shows what the computer has.

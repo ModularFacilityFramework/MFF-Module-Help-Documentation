@@ -5,19 +5,19 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.386)
-- Coming with 0.1.386: a new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.
+- A new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.
 
 ## 17/12/2026 (version 0.1.385)
-- Coming with 0.1.385: [equipment groups](core/equipment-groups#people) add and remove people the same way as sharing.
+- [Equipment groups](core/equipment-groups#people) add and remove people the same way as sharing.
 
 ## 17/12/2026 (version 0.1.383)
-- Coming with 0.1.383: an [equipment group](core/equipment-groups) that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer.
+- An [equipment group](core/equipment-groups) that is in a Windows computer's **Administrators** box can be changed only by an administrator or developer.
 
 ## 17/12/2026 (version 0.1.381)
-- Coming with 0.1.381: a [daily report](core/daily-reports) of what happened the day before, e-mailed with a PDF, and a page that keeps every report.
+- A [daily report](core/daily-reports) of what happened the day before, e-mailed with a PDF, and a page that keeps every report.
 
 ## 17/12/2026 (version 0.1.378)
-- Coming with 0.1.378: [equipment groups](core/equipment-groups) under Users & Groups, for the people who use one piece of equipment, and Windows computer access that follows them.
+- [Equipment groups](core/equipment-groups) under Users & Groups, for the people who use one piece of equipment, and Windows computer access that follows them.
 
 ## 16/12/2026 (version 0.1.363)
 - Windows computers have their own tab under Users & Groups → Resources, with two boxes each: **Administrators** and **Users**. They are no longer in the **Workstation sign-in** column, and the "Windows PCs: changes waiting for your yes" box is gone; the earlier ticks became **Users**. A list of people who no longer have access shows how it went for each, with **Delete from this computer**. See [Windows computers](core/resources#windows-computers).

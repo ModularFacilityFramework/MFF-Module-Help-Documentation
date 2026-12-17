@@ -5,9 +5,9 @@ updated: 17/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.89)
-- Coming: the daily report now has a SLURM part: jobs finished, failed, running and waiting, nodes down or drained with the reason, and jobs per day for the last 7 days.
-- Coming: the report names 5 or more failures of one kind (for example cryoSPARC jobs of one project).
-- Coming: **Runtime** tab: **Accept** leaves a node that is meant to be out of service out of the daily report.
+- The daily report now has a SLURM part: jobs finished, failed, running and waiting, nodes down or drained with the reason, and jobs per day for the last 7 days.
+- The report names 5 or more failures of one kind (for example cryoSPARC jobs of one project).
+- **Runtime** tab: **Accept** leaves a node that is meant to be out of service out of the daily report.
 
 ## 08/12/2026 (version 0.1.76)
 <!-- staff -->

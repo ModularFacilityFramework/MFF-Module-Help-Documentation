@@ -21,7 +21,7 @@ You see only the tabs you have been given access to. A tab is given to you as **
 Lab remembers where you were: the tab, the inner tab, the search, the sort order, open details and a form you had not saved. This also works after a reload.
 
 ## Lab in the daily report {#daily-report}
-*Coming:* Lab gives one line to MFF's daily report: how much equipment and how many tools are marked broken, how many items are in maintenance, and how many chemical bottles are past their expiry date. It asks you to look when something is broken or past its date. It gives numbers only, no names. When there is nothing to report, Lab says nothing.
+Lab gives one line to MFF's daily report: how much equipment and how many tools are marked broken, how many items are in maintenance, and how many chemical bottles are past their expiry date. It asks you to look when something is broken or past its date. It gives numbers only, no names. When there is nothing to report, Lab says nothing.
 
 <!-- staff -->
 ## Giving access to a tab {#access}
