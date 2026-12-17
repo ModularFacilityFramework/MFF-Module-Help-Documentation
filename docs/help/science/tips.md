@@ -31,7 +31,6 @@ updated: 17/12/2026
 - requests.purpose: A few lines on what the project is for, so the approver can decide.
 - requests.group: The research group the project belongs to. Optional.
 - requests.pi: Your PI or supervisor. Optional. Type a name and pick it; only PIs are offered.
-- setup.data_folder (staff): New projects get their folder under this one. Full path of an existing folder. Empty: the server settings' folder is used.
 - requests.status: Waiting, Approved, Declined or Cancelled.
 - requests.note: An optional note to the person when you decide their request.
 - samples.sample_name: A short name or acronym for the sample, for example ABC1. Required, at most 100 characters.

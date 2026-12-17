@@ -4,9 +4,8 @@ audience: all
 updated: 17/12/2026
 ---
 
-## 17/12/2026 (version 0.1.40)
-- Coming with 0.1.40: on a project request you pick your PI by typing the name.
-- Coming with 0.1.40: new **Setup** tab for administrators, where the data folder for new projects is set.
+## 17/12/2026 (version 0.1.41)
+- Coming with 0.1.41: on a project request you pick your PI by typing the name.
 
 ## 17/12/2026 (version 0.1.39)
 - Coming with 0.1.39: sharing a project and choosing a sample's PIs and users is done in boxes of names: click or drag a name. The type list, search box and **Add** and **Remove** buttons on the Sharing tab are gone.

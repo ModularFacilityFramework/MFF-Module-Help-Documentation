@@ -88,7 +88,7 @@ To declare a sample:
 ## Project requests {#requests}
 Ask for a project when you cannot create one yourself.
 1. Under **Request a project**, enter a **Title** and **What is it for?** (a few lines).
-2. Optionally choose a **Group** and your **PI**. *Coming with 0.1.40:* for the PI, type a name and pick it. Only PIs are offered, one person or none.
+2. Optionally choose a **Group** and your **PI**. *Coming with 0.1.41:* for the PI, type a name and pick it. Only PIs are offered, one person or none.
 3. Click **Send request**. It shows under **My requests** as **Waiting**.
 4. When it is decided, you see a note in Science (and an MFF notification). If approved, the project exists with you as its owner. If declined, the note may say why.
 
@@ -105,15 +105,6 @@ People who approve projects see **Requests to decide**, and a count on the tab.
 - Administrators and developers have full access to every project. Facility managers and facility staff have the access they are given, like everyone else, but can create projects without asking.
 - An administrator or developer can make one project they own, shared with nobody, their **ALL place**: Overview tab, **Make this my ALL place**. It is renamed "ALL", shown without its number, and cannot be shared, handed over, archived or deleted while it is an ALL place.
 - *Coming with 0.1.39:* on the Project template, the Sharing tab has a drop-down of its own, **Everyone (all users)**: **Not shared**, **Read** or **Write (can run jobs)**.
-<!-- /staff -->
-
-<!-- staff -->
-## Setup {#setup}
-*Coming with 0.1.40:* the **Setup** tab is seen by administrators and developers, and by anyone given that page on core's Access page. It has one field, **Data folder on the server**, and **Save**.
-
-- New projects get their folder under this folder. Projects that already exist keep theirs. Science does not create, move or delete any folder when you save.
-- Give the full path. The folder must already exist on the server, or saving is refused.
-- Until a folder is saved here, the one in the server settings counts. Empty the field and save to go back to it.
 <!-- /staff -->
 
 ## If a tab is missing or read-only {#page-access}
