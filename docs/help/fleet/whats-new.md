@@ -4,6 +4,13 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.165)
+- The machines table in Settings is one list in sections, with a heading for each (the same order as the Summary page). The Section column is gone. For a Windows PC there are two new columns: **Access** (the groups that give access through its Lab equipment, and how many people may sign in) and **Administrators**. The search box also finds people by these names.
+
+## 18/12/2026 (version 0.1.164)
+- Nothing in Fleet opens a form at the top of a page any more. **Add machine**, **Edit**, **Verify**, **Discs**, **Remove**, **Edit limits**, **Add a program** and the sign-out rule of a Windows PC each open as a window over the page. **Cancel**, the × and Escape close it without saving, and what you typed is kept; **Discard my changes** throws it away.
+- Summary has a **Search machines** box next to the Card and Table buttons.
+
 ## 18/12/2026 (version 0.1.163)
 - The **Windows Update** button now follows the **Updates** line. When the last search says "No updates to install", the button is greyed out, and pointing at it shows when it was searched. While Fleet is searching Windows Update (or has not searched yet) the button is also greyed out and says so. It is enabled when the search found updates to install, and stays enabled if the search failed, so you can still try. To search again, press **Refresh**.
 

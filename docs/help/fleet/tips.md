@@ -34,6 +34,8 @@
 - drainFirst: Wait for the job system to free this compute server before an update, restart or driver installation.
 - end_sessions: Also signs these people out of this computer. Unsaved work in their sessions is lost.
 - name: The machine's name.
+- access: The groups that give access to this Windows PC through its Lab equipment, and how many people may sign in. Point at the cell for the members. Set only in core.
+- admins: Who is an administrator of this Windows PC, as set in the Administrators box of the Windows computers page of core. Point at the cell for the full names.
 - nickname: A friendlier name, shown with the machine's real name.
 - address: The network address or name Fleet uses to reach the machine.
 - os: What the machine is. Fleet logs in to Linux machines, and to Windows PCs that have a login name.

@@ -7,10 +7,14 @@ updated: 18/12/2026
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
 
 ## Machines {#machines}
-- **Add machine** and **Edit**: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes; **Discard** drops them. An unsaved form is kept if you leave the page.
+The machines table is one list in sections, with a heading for each: GPU nodes, Other compute nodes, Workstations, Windows workstations, Servers, Storage, Switches and Other, the same categories and order as the Summary page. The number of machines is in each heading. Sorting a column sorts inside each section. The search box above the table also finds people by the names in the **Access** and **Administrators** columns.
+
+For a Windows PC there are two columns. **Access** shows the groups that give access to the PC through its Lab equipment (point at the cell to see each group's members) and how many people may sign in. **Administrators** shows who is an administrator of the PC, as set in the Administrators box of the Windows computers page of core. Names are short (first names; two people with the same first name get the first letter of the last name), and pointing at a cell shows the full names. Nothing is changed here: access and administrators are set only in core. A Windows PC with no Lab equipment linked shows no group. Other machines show a dash.
+
+- **Add machine** (above the table) and **Edit** (on the machine's own row) open the machine window: name, nickname, address, type, section, notes and a few options. **Save** keeps the changes and closes it. Nothing in Fleet opens a form at the top of a page: each opens as a window over the page. **Cancel**, the × and Escape close it without saving. What you typed and did not save is kept for next time; **Discard my changes** in the window throws it away.
 - **Leave out of the daily report**: the machine is not mentioned in MFF's daily report; monitoring, traffic light and alerts stay as they are.
 - Among the types, **Ping only (switch)** is for a network switch and **Management controller** for a server's built-in controller (see [Management controllers](fleet/machine#management-controllers)).
-- To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. A section only groups the list: it changes nothing on the machine.
+- To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. The section is changed in the machine's Edit window; the table has no Section column, the heading says it. A section only groups the list: it changes nothing on the machine.
 - **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
 - **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. Fleet never takes the name a machine reports. For a Windows PC the name Fleet expects is the name of its record in the DHCP list, and Fleet gives a renamed PC that name itself (see [The name of a Windows PC](fleet/machine#windows-name)). Any other machine that reports another name is blocked until it has the right name.
 - A machine is listed once: a second entry under the same host name is refused.
@@ -26,14 +30,14 @@ A Windows computer can be attached to one piece of Lab equipment. Choose it in t
 When you change the equipment and save, the computer is updated at once; if it is off, it is brought into line when it answers again. The screen then says "Computer brought into line: N done, M failed", followed by the failed logins with their reason, then the ones waiting for the computer. If the equipment has no group, nobody gets in through it. Only Windows computers have this box.
 
 ## Disc roles {#discs}
-- **Discs**: choose whether each disc is for the system (OS), temporary files (Cache) or data (Data storage). Only OS and Cache discs raise a warning when they fill up. A change is saved at once.
+- **Discs** opens **Disc roles**: choose whether each disc is for the system (OS), temporary files (Cache) or data (Data storage). Only OS and Cache discs raise a warning when they fill up. A change is saved at once, and **Close** closes the window.
 
 ## Other buttons {#other}
-- **Verify**: see Verifying a machine below.
-- **Remove**: see [Removing a machine](fleet/settings#remove) below.
+- **Verify** opens **SSH verification**: see Verifying a machine below.
+- **Remove** opens **Remove <machine>** with its buttons: see [Removing a machine](fleet/settings#remove) below.
 
 ## Traffic-light limits {#limits}
-- Change the numbers at which a light turns amber or red, then **Save limits**. **Use defaults** puts the standard values back.
+- The box lists the limits with an **Edit limits** button. The window has **Cancel**, **Use defaults** (puts the standard values back) and **Save limits**. Change the numbers at which a light turns amber or red, then **Save limits**.
 
 ## Removing a machine {#remove}
 **Remove** takes a machine off Fleet's list and keeps its action log. A machine where MFF made and took over no Linux accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.
@@ -68,7 +72,7 @@ The Windows setup recipe is the list of things we want on every Windows PC in th
 
 For all three, **Check again** shows whether a PC has them and **Update Fleet setup** does them.
 
-**Programs to install:** Google Chrome, Mozilla Firefox and WPS Office to start with. Untick one to stop installing it. To add another program, give its name, the official download address (it must start with https), the name of the company that signs the file (shown in the file's properties, under Digital Signatures), whether the file is an msi or an exe, and the silent options (an exe needs them; an msi does not). A program is installed only if the file's signature is valid and comes from the signer you wrote; otherwise it is thrown away and the line shows "Failed". Optional boxes: a checksum to compare, a file whose presence means "already installed", and Start menu entries (one per line: name | full path of the file).
+**Programs to install:** Google Chrome, Mozilla Firefox and WPS Office to start with. Untick one to stop installing it. To add another program, press **Add a program** (above the list of programs to install) to open a window, and give its name, the official download address (it must start with https), the name of the company that signs the file (shown in the file's properties, under Digital Signatures), whether the file is an msi or an exe, and the silent options (an exe needs them; an msi does not). A program is installed only if the file's signature is valid and comes from the signer you wrote; otherwise it is thrown away and the line shows "Failed". Optional boxes: a checksum to compare, a file whose presence means "already installed", and Start menu entries (one per line: name | full path of the file).
 
 **Programs to remove:** Copilot is ticked to start with. Everything else is chosen from the list of programs Fleet has read from the PCs, so nobody types a name. Press "Check again" on a PC's tab to read it. Parts of Windows, Windows Security, drivers, the Microsoft Store, the NFS client, OpenSSH and our sign-in program are never in this list. Nothing is removed until you tick it here and someone presses **Update Fleet setup**. A program that no PC has any more stays ticked until you untick it.
 

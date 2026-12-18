@@ -78,7 +78,7 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 
 **Folders that Fleet does not delete:** an old Desktop folder in a person's Linux home (windows_home/Desktop) stays. Windows cannot delete it while it is the person's Desktop (until their next sign-in), and it cannot delete files with a colon in the name, such as "name.exe:Zone.Identifier". Those have to be removed from Linux by the person.
 
-**Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when the setup button runs.
+**Sign-out rule of this PC** is one line with an **Edit** button. The window has the rule's fields and **Save the rule**. **Cancel**, the × and Escape close it without saving. The rule: "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when the setup button runs.
 
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
