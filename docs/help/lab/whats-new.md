@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.33)
+- If you can change equipment, **Make unavailable** on a card sets a period (start, end, reason and a note) in which nobody can book the item. Bookings already in that time are not deleted: Lab lists them so you can contact the people. The card shows the period to everyone who can see the item, and **Cancel** ends it. Needs the Bookings module.
+
 ## 18/12/2026 (version 0.1.31)
 - Each equipment card has a **Booking required** tick box if you can change equipment. Ticking it makes every equipment group that uses the item ask for a booking. Everyone else sees a **Booking required** label on the card when the item needs one. Needs MFF-core 0.1.394 or later.
 

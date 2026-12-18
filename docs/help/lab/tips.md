@@ -14,6 +14,10 @@
 - sop_file: One SOP: PDF, Word, text, JPG or PNG, up to 50 MB.
 - picture_file: Picture file: a JPG, PNG or WebP photo of the item. It is shown at the top of its card to everyone who can see the item. Choose a file, or pick one from the cloud files. Save the item first to pick a cloud file. Remove takes it off the card.
 - booking_needed: Booking required: tick it and every equipment group that uses this item asks for a booking. Only people who can change equipment see the tick box. It is not shown for an item that no equipment group uses.
+- unavailable_start: Start: the day and time from which nobody can book the item (dd/MM/yyyy HH:mm).
+- unavailable_end: End: the day and time from which the item can be booked again (dd/MM/yyyy HH:mm).
+- unavailable_reason: Reason: Maintenance, Training, Malfunctioning, Calibration, Repair or Other. Everyone who can see the item sees it on the card.
+- unavailable_note: Note: optional, up to 500 characters. Required when the reason is Other.
 - cloud_browse: Attach a copy of a file from the shared folder on the server.
 
 ## tools

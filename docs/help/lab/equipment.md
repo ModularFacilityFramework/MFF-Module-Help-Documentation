@@ -17,6 +17,19 @@ With write access, each card has a **Booking required** tick box. Tick it and ev
 
 Needs MFF-core 0.1.394 or later. On an older core nothing about booking is shown.
 
+## Make an item unavailable {#unavailable}
+With write access, **Make unavailable** opens a small window. Fill in:
+
+- **Start** and **End**: day, month, year and time (dd/MM/yyyy HH:mm).
+- **Reason**: Maintenance, Training, Malfunctioning, Calibration, Repair or Other.
+- **Note**: optional, up to 500 characters. It is required when the reason is Other.
+
+**Save** makes it so that nobody can book the item in that period. Bookings keeps the item. Bookings that were already inside the period are not deleted: after you save, the window lists them (person, start and end) so you can contact them.
+
+The card then shows **Unavailable: <reason> until <date and time>**, or **Unavailable from <date and time> until <date and time>: <reason>** for a period that has not started. Everyone who can see the item sees this on the card. With write access there is a **Cancel** button beside it that ends the period.
+
+This needs the Bookings module. Without it nothing is shown, and **Save** says Bookings could not be reached.
+
 ## With read access {#read-only}
 Choose **View** on a card to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
 
