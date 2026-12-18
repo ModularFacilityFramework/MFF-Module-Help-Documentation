@@ -276,7 +276,7 @@ Ticket "staff" roles (`developer`, `administrator`, `facility_manager`, `facilit
 
 ## Requests (`/requests`, core v0.1.410)
 
-A request is a "Request a feature or change" sent from the header button of any page. It has the number `REQ-<id>`, its text, the page and tab the person was on, the project if the page shows one, the person's name and the time. A user sees only their own requests and can add notes; administrators and developers see all, set the state (Open, In progress, Declined), assign it and write notes.
+A request is a "Request a feature or change" sent from the button just left of the help **?** of a page. It has the number `REQ-<id>`, its text, the page and tab the person was on, the project if the page shows one, the person's name and the time. A user sees only their own requests and can add notes; administrators and developers see all, set the state (Open, In progress, Declined), assign it and write notes.
 
 - `GET /requests/open` — Protected (administrator or developer) — read-only: the requests that are still open, for the production debug session. The same list is the database view `core_requests_open`.
 

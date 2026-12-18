@@ -7,7 +7,7 @@ updated: 18/12/2026
 If you would like something added or changed in MFF, tell us. You do not need to know which page or module it belongs to.
 
 ## Send a request {#send}
-1. Press **Request a feature or change** in the bar at the top of any page, just left of the search icon.
+1. Press **Request a feature or change**, the small outlined button just left of the round **?** at the top of the page. A page with no **?** has no such button.
 2. A window opens with one box, **What would you like added or changed?** Write it in your own words.
 3. Press **Send**. For a few seconds the window says "Saved as REQ-12" (your number will differ). Keep the number if you want to ask about it.
 
