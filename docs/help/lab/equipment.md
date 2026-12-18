@@ -7,7 +7,10 @@ updated: 18/12/2026
 The instrument register. Each item is one card.
 
 ## The cards {#cards}
-A card shows the item's picture (an empty grey space if it has none), its name and status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
+A card is small. The picture is a small thumbnail on the left, a quarter of the card (an empty grey space if the item has none), with the text beside it: the name, then the serial number and maker under it, the status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
+
+## Search {#search}
+Type any words in the search box above the cards to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card. Your search is kept for next time. **Clear** removes it.
 
 ## Which equipment you see {#yours}
 Facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
@@ -36,9 +39,7 @@ Choose **View** on a card to see all of an item's details, including notes; **Cl
 What you may change depends on the access you were given on the Access page. Adding, editing, archiving and deleting items, and attaching or removing files, need write access. With read access you can only look and download.
 
 ## Add or edit {#add}
-Choose **+ Add equipment**, or **Edit** on a card. Only the name is required. A barcode can belong to one item only. **Save** keeps the changes. **Cancel** closes the form and throws away what you typed. If you open another form instead, what you typed is kept and comes back when you open this one again (a chosen file has to be chosen again).
-
-A form you have not saved is still there if you leave the page or reload.
+Choose **+ Add equipment**, or **Edit** on a card. Only the name is required. A barcode can belong to one item only. The form opens in a popup over the page. **Save** keeps the changes and closes it. **Cancel** or Escape closes it without saving. What you typed is kept if you reload before closing, and comes back when you open the form again (a chosen file has to be chosen again).
 
 ## The buttons on a card {#actions}
 With read access a card has **View** only. With write access it has the buttons below.
@@ -64,7 +65,7 @@ Each item can have one picture: a JPG, PNG or WebP photo. It is shown at the top
 - **Remove**: takes the picture off the card when you press **Save**. **Keep** takes that back.
 
 ## Cloud browse {#cloud}
-**Cloud browse** lists a shared folder on the server and attaches a copy of the file you **Select**, at once. It works for the manual, the SOP and the picture. The original stays where it is. Save a new item first. **← Back** goes up a folder, **Close** shuts the list.
+**Cloud browse** lists a shared folder on the server and attaches a copy of the file you **Select**, at once. It works for the manual, the SOP and the picture. The original stays where it is. Save a new item first. The list opens as a popup in place of the edit popup, and **Close** returns you to the edit popup. **← Back** goes up a folder.
 
 ## Messages {#messages}
 - **That barcode is already used by another item.**: each barcode is used once, across all equipment and tools.

@@ -19,6 +19,7 @@
 - unavailable_reason: Reason: Maintenance, Training, Malfunctioning, Calibration, Repair or Other. Everyone who can see the item sees it on the card.
 - unavailable_note: Note: optional, up to 500 characters. Required when the reason is Other.
 - cloud_browse: Attach a copy of a file from the shared folder on the server.
+- search: Type any words to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card. Your search is kept for next time. Clear removes it.
 
 ## tools
 - name: What people call the item. Required.

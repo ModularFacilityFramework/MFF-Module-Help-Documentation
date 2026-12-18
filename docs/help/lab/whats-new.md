@@ -4,6 +4,11 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.36)
+- Equipment: a search box above the cards shows only the cards that have all the words you type (name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods, file names). Your search is kept for next time.
+- **Add equipment** and **Edit** now open in a popup over the page. **Save** closes it; **Cancel** or Escape closes it without saving. The cloud file window also opens as a popup, in place of the edit popup, and **Close** returns to it.
+- Cards are smaller: a small thumbnail on the left and the text beside it, with the serial number and maker under the name.
+
 ## 18/12/2026 (version 0.1.33)
 - If you can change equipment, **Make unavailable** on a card sets a period (start, end, reason and a note) in which nobody can book the item. Bookings already in that time are not deleted: Lab lists them so you can contact the people. The card shows the period to everyone who can see the item, and **Cancel** ends it. Needs the Bookings module.
 
