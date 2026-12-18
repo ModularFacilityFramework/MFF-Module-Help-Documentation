@@ -417,12 +417,12 @@ The one shared way to show a program (a web application the module runs or proxi
 
 ```js
 const app = coreApi.createEmbeddedApp({
-    router, target,                 // the module's express router, and the program's address
+    router, target,                 // the module's express router, and the program's address (or a function, see below)
     path: '/app',                   // default; the mount is <mountPath><path>
     rootPaths: [],                  // addresses the program uses at its own root, or '*'
     cookies: 'hold',                // 'hold' (default) or 'pass'
     root: false,                    // true: the program owns every address of the apps origin that no module owns
-    prepare, upstream, upstreamResponse, injectScript, page,
+    prepare, upstream, upstreamResponse, injectScript, intercept, transformHtml, responseHeaders, page,
     ticketGuards: [],
     websocket: true,                // default
     sessionMinutes: 480,            // maximum 1440
@@ -432,7 +432,7 @@ const app = coreApi.createEmbeddedApp({
 ```
 - **Manifest, path mode:** `"identifiedRoutes": [{ "path": "<path>", "origin": "apps" }]` and `"websocket": true` (unless `websocket: false`). **Root mode** (`root: true`) needs no manifest entry.
 - **Root mode:** the program is served as it is at every address of the apps origin that no module owns. Only ONE program per deployment. It needs `APPS_ORIGIN` and `APPS_BACKEND_PORT`, and the web server must forward every path and the WebSocket upgrades of the apps address to that port.
-- **Ticket route:** `POST <mount><path>-ticket`. Core's sign-in, module access; refused in "view as"; `409` with a plain message when there is no apps address. It answers `{ url, base, expiresIn: 60 }` (`base` from core v0.1.418: the program's path under the apps address, `''` in root mode). The first GET with the ticket sets the HttpOnly cookie and redirects to the same address without it. Cookie `Path`: `/api/<mount><path>` in path mode, `/` in root mode (the reserved address `/__mff/open`). Every later request and WebSocket is checked by core: the person, module access and the cross-site rule.
+- **Ticket route:** `POST <mount><path>-ticket`. Core's sign-in, module access; refused in "view as"; `409` with a plain message when there is no apps address. It answers `{ url, base, expiresIn: 60 }` (`base` from core v0.1.418: the program's path under the apps address, `''` in root mode). The first GET with the ticket sets the HttpOnly cookie and answers a `303` to a clean path, so the program's address never has a query string. Cookie `Path`: `/api/<mount><path>` in path mode, `/` in root mode (the reserved address `/__mff/open`). Every later request and WebSocket is checked by core: the person, module access and the cross-site rule.
 - **Reopening where the person was** (core v0.1.418): core puts a script, `<base>/__mff/track.js`, in every HTML page it proxies (in root mode at the reserved path `/__mff/track.js`). In a frame, it tells the page around it the address inside the program. `ui.EmbeddedApp` keeps that address per user (page state `core.embedded.<ticketPath>`) and the next ticket opens the program there. The `to` prop, when given, wins. A kept address that the program refuses is forgotten.
 - **Cookies:** with `cookies: 'hold'` the program's own cookies stay on the server and the browser's cookies are never sent to it.
 - **Hooks:**
@@ -440,6 +440,11 @@ const app = coreApi.createEmbeddedApp({
   - `upstream({ user, req, session: { data }, path }) -> { headers?, cookies? }`: on every request.
   - `upstreamResponse({ user, req, session: { data }, path, status, location, headers }) -> { retryWith: { cookies: { name: value } } } | null` (core v0.1.417): called after the program answers `401`, `403` or a redirect with a `Location`. With `retryWith`, core stores the cookies in the held jar and asks the program again ONCE, for a request with no body (GET or HEAD). Any other request is answered as it was, and the next one carries the new cookies.
   - `injectScript({ user, req, session })`: returns JS text, served at `<base>/__mff/inject.js`.
+  - `intercept({ user, req, res, session: { data }, path })` (core v0.1.419): returns `true` when the module has answered a route of its own under the program's address. Core has read no body, and sign-in and access are already checked. A falsy return lets the request go on to the program.
+  - `transformHtml({ user, req, session: { data }, path, html }) -> html` (core v0.1.419): called for every HTML page, before core's own scripts are added.
+- **`responseHeaders`** (core v0.1.419): `{ name: value }`, set on every answer over the program's own headers (for example `Document-Isolation-Policy`).
+- **`target`** may be a function (core v0.1.419): it gets `{ user, req, session }` and is asked on every request.
+- Request bodies are streamed to the program, not parsed.
 - **Path mode:** addresses in `rootPaths` are moved under the proxy: HTML `src`, `href`, `action`, `poster` and `formaction`, `Location`, and a script that wraps `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `history` and the `src`/`href`/`action` setters. Limits: addresses built inside the program's own JS or CSS files are not moved, and `location.pathname` shows the proxy path.
 - Core drops the program's `X-Frame-Options`, CSP `frame-ancestors` and `Referrer-Policy`.
 - **Changing held cookies:** `app.setCookies(userId, { name: value | null })` (core v0.1.417) replaces or removes (`null`) held cookies in every open session of that person.
