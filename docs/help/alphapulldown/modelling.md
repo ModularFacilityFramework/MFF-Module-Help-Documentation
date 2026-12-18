@@ -48,7 +48,12 @@ The **Models** table lists every model each engine made for the fold: engine, se
 **Open the ABCFold report in a new tab** opens ABCFold's report for the job. A fresh link is asked for each time; if the job has no report, a message says so.
 
 ### Structure {#structure}
-The picture is a line through the backbone of the chosen model, one colour per chain, or coloured by confidence (pLDDT: very high, high, low, very low). Drag it to turn it; **Reset the view** puts it back. **Download the model** saves the model file to your computer, to open in a viewer of your choice. With the Moorhen module, **Open in Moorhen** next to it opens the model shown in Moorhen (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)). Your choice of colour is remembered.
+The model is shown in MFF's structure viewer: the model's see-through surface (about 35 % transparent) with the backbone trace inside it. Above it are **Colour by** (Chain, pLDDT confidence, or B-factor), **Surface** (on or off) and **Reset view**. Drag to turn the model, scroll to zoom, and drag with the right button to move it. Your choice of colour and surface is remembered. It needs MFF-core 0.1.409 or later. The same viewer is used under a fold on the Screen tab and for the best folds on the Summary tab.
+
+**Download the model** saves the model file to your computer, to open in a viewer of your choice. With the Moorhen module, **Open in Moorhen** next to it opens the model shown in Moorhen (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)). Your choice of colour is remembered.
+
+### ABCFold report {#report}
+ABCFold's own HTML report of the job is shown right here, in the job's details. It appears when the job is done; before that the section says the report comes when the job has finished, and it says "No report yet." if ABCFold has none. **Open the ABCFold report in a new tab** is still there for a full-size view.
 
 ### Logs {#logs}
 **Output log** and **Error log** show the end of the job's output and error files (the last 256 KB). A job that did not finish also shows the stage where it stopped, its exit code and the reason, above the Models table. In the list of jobs, a job that ended badly shows the reason under its state; opening it shows **This job did not finish** with the stage it stopped at, ABCFold's reason and the exit code.

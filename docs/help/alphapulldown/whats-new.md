@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.158)
+- The 3D view of a model is now MFF's structure viewer: a see-through surface with the backbone inside, **Colour by** (chain, pLDDT, B-factor), **Surface** and **Reset view**, remembered for you. It is used on the Modelling, Screen and Summary tabs. Needs MFF-core 0.1.409.
+- A job's details have a new section, **ABCFold report**, showing ABCFold's own report right there once the job is done. The button to open it in a new tab is still there.
+
 ## 18/12/2026 (version 0.1.157)
 - The result of a fold sent to ABCFold now shows on the Screen tab too: a new **ABCFold** column in the results table (the state, and the ipTM and pTM of the best model when it is done), and **Result from ABCFold** in the fold's details, with the ranked models, the 3D view, the report button and the logs. It is still in the Modelling tab as well.
 

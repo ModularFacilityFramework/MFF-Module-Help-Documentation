@@ -19,7 +19,7 @@ Three parts, each with **Show** and **Hide**, which are remembered.
 Point at a bar or a point to see its numbers.
 
 ### The 10 best folds in 3D {#models}
-The 10 best folds by interface ipTM are loaded in a view you can turn, the same one as on the [Modelling](alphapulldown/modelling#structure) tab. Choose the fold in the drop-down, and drag to turn it. If you have the Moorhen module, **Open this model in Moorhen** opens the model shown, and **Open the N loaded in Moorhen** opens all the loaded best folds (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)).
+The 10 best folds by interface ipTM are loaded in MFF's structure viewer (a see-through surface with the backbone inside; **Colour by**, **Surface** and **Reset view** above it, remembered for you), the same one as on the [Modelling](alphapulldown/modelling#structure) tab. Choose the fold in the drop-down, and drag to turn it. If you have the Moorhen module, **Open this model in Moorhen** opens the model shown, and **Open the N loaded in Moorhen** opens all the loaded best folds (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)).
 
 ### Materials and methods {#methods}
 A passage for a paper, written from what was recorded for this screen: the proteome, the software and database versions of the features, the predictor and its settings, the numbers finished and the modelling runs. **Copy** copies it. What was not recorded, such as the AlphaJudge and ABCFold versions, is listed under it and never made up.
