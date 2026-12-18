@@ -1,13 +1,13 @@
 ---
 title: Borg
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 This tab shows the Borg archives of the facility, one card for each, and can make a new archive. It is for administrators and developers, and for anyone the Access page gives the page `borg` to.
 
 ## The cards {#cards}
-Each card shows the last **saved** read of the archive, with its date. Opening the page reads nothing. The server reads every archive every 6 hours, after a run, and after the settings of that Borg are changed.
+Each card shows the last **saved** read of the archive, with its date. It also has the rows **Folders backed up** (every source folder, one on each line), **Left out** (every pattern, only if there are any) and **Archive location**. Everyone who can see the tab sees them. Opening the page reads nothing. The server reads every archive every 6 hours, after a run, and after the settings of that Borg are changed.
 
 A read that cannot be made does not replace the last good figures: the card keeps them and says so. An archive that is empty, missing, not mounted or locked is never shown as healthy, and never as 0.
 
@@ -42,7 +42,7 @@ A folder that is mounted from somewhere else inside a source folder (for example
 A Borg set to **Archive only**, for example for a computer that has been retired, has no **Run** button. It is read without writing into it, and it is never changed.
 
 ## Setup and Add a Borg {#setup-window}
-The **Setup** button of a card opens a window with the settings of that Borg. **Add a Borg** adds a card. The settings are:
+The **Setup** button of a card opens a window with the settings of that Borg. The window is wide, and its folder boxes show every line. **Add a Borg** adds a card. The settings are:
 - **Name**: what the card is called.
 - **What it does**: **Active**, where **Run** backs up and removes old archives, or **Archive only**, where the archive is kept, never run and never pruned.
 - **Source folders**: the folders to save, one on each line. Only folders on the server's allowed list can be chosen.

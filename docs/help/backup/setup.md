@@ -1,12 +1,14 @@
 ---
 title: Setup
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 Choose when the sizes are counted by themselves. Nothing here has to be set for the home folders to be measured: you can press **Update** on the Home folders tab at any time.
 
 ## What to do {#what-to-do}
+The settings on this page show as read-only lines with an **Edit** button. **Edit** opens a window with the same fields. **Save** closes it. **Cancel**, the × and Escape close it without saving.
+
 1. The base folder is the folder that holds the home folders. It is the one the server's counting helper is set to, and it is shown as "(set on the server)". You do not need to choose it.
 2. If you want the home folders counted by themselves every week, tick the days and choose the time. The schedule is optional: with no day ticked, nothing is counted on a schedule.
 3. Press **Save**.
