@@ -51,7 +51,7 @@ The **Models** table lists every model each engine made for the fold: engine, se
 The picture is a line through the backbone of the chosen model, one colour per chain, or coloured by confidence (pLDDT: very high, high, low, very low). Drag it to turn it; **Reset the view** puts it back. **Download the model** saves the model file to your computer, to open in a viewer of your choice. With the Moorhen module, **Open in Moorhen** next to it opens the model shown in Moorhen (see [Open in Moorhen](alphapulldown/alphapulldown#open-in-moorhen)). Your choice of colour is remembered.
 
 ### Logs {#logs}
-**Output log** and **Error log** show the end of the job's output and error files (the last 256 KB). A job that did not finish also shows the stage where it stopped, its exit code and the reason, above the Models table.
+**Output log** and **Error log** show the end of the job's output and error files (the last 256 KB). A job that did not finish also shows the stage where it stopped, its exit code and the reason, above the Models table. In the list of jobs, a job that ended badly shows the reason under its state; opening it shows **This job did not finish** with the stage it stopped at, ABCFold's reason and the exit code.
 
 ## Messages you may see {#messages}
 | Message | What to do |

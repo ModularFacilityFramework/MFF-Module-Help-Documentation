@@ -451,6 +451,20 @@ submitted through this API at all. 0.1.73 on: the sender of a job still reaches 
 
 `restarts` (0.1.69 on) is how many times Slurm has requeued the job.
 
+From 0.1.98 a job that has ended also answers 7 optional fields. A job that is still pending, running or requeued answers only the original fields (`jobId`, `state`, `reason`, `exitCode`, `submittedAt`, `startedAt`, `endedAt`, `restarts`). Times are epoch seconds.
+
+| Field | Meaning |
+|---|---|
+| `exitSignal` | The signal number that ended the job, or `null`. |
+| `exitStatus` | An array of Slurm words such as `SUCCESS`, `ERROR`, `SIGNALED`, or `null`. |
+| `derivedExitCode` | A number, or `null`. |
+| `elapsedSeconds` | How long the job ran, or `null`. |
+| `nodes` | The node list as a string, or `null`. |
+| `cancelledBy` | The Linux account name of whoever cancelled it, or `null`. |
+| `stepStates` | The distinct state words of the job's steps; `[]` if none. An `OUT_OF_MEMORY` step shows here while `state` may be `FAILED`. |
+
+The same fields come from `GET /api/slurm/external/jobs/:jobId` (the external API used by abcfold, doppio and alphapulldown).
+
 A job that Slurm requeues after a preemption or a node failure is not reported as finished: it answers `PENDING`, `RUNNING` or `COMPLETING`, and can be cancelled. `exitCode` means something only for a finished state. If accounting says `PREEMPTED` or `NODE_FAIL` and the controller cannot be asked, the answer is `502`: try again.
 
 A service job belongs to its module: it can be read and cancelled through that module for any of its users (the module decides which), and by an administrator or developer. It is not readable by its sender through another module or directly.

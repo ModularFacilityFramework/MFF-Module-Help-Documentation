@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.155)
+- Everything that fails now says why: a feature run that ended badly (a red line on its card, and **Details**), a fold that failed (its last log line, and **Why it failed**), a batch of a screen that did not finish, a modelling job (the reason under its state, and **This job did not finish**), and the failed proteins and preempted jobs under a precompute run.
+
 ## 18/12/2026 (version 0.1.153)
 - The Library tab has a **Precompute progress** block at the top, for people who may precompute: every run that is going or ended in the last 7 days, with the proteins done, failed ones, Slurm batches, the rate, the estimated finish and the start. It refreshes by itself.
 

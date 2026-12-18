@@ -19,6 +19,8 @@ One line for each run:
 - **Estimated finish**: the date and time, and how long is left. It is shown only for a run that is going. The first figure is a guess until enough proteins are done.
 - **Started**: when the run started, and when it ended for a run that has ended.
 
+Under a run, the proteins that failed are listed by what they said ("3 failed: ..."). Then comes how often Slurm preempted the run's jobs, with the last time and the work lost; a preempted batch is sent again by itself. Then comes Slurm's own problem line.
+
 Every column has the two sort buttons, and your choice is kept. The block refreshes by itself every 15 seconds while a run is going, and every minute otherwise.
 
 ## Before you start {#before-you-start}
