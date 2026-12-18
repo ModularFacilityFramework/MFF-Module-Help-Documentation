@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.152)
+- **Join Fleet** now has three steps and no separate restart step: the PC's name becomes its DHCP name (if it had another name and nobody is signed in, Fleet restarts the PC and waits up to 15 minutes until it answers again, then goes on); the sign-in setup; our Windows setup. If the PC does not come back, Join Fleet stops there and says so. While the PC restarts, its page says "Restarting ... Fleet waits for it to answer again" instead of "It is asleep, switched off or disconnected". Only one run at a time works on a PC: while Join Fleet runs, Fleet's own rename leaves the PC alone and the PC's other buttons are refused with "Join Fleet is running on this computer: it may restart it. Try again when it has ended."
+
 ## 18/12/2026 (version 0.1.151)
 - A PC that reports another name than Fleet expects is given the name of its record in the DHCP list by Fleet itself, without waiting for the next check: when you open its page, when Fleet starts, and at every regular pass of Fleet. The red line says what Fleet is doing or why it could not, and has no button for the name. **Join Fleet** is never refused for a name: it gives the PC its name as its first step, and when it cannot it stops there and says why in the Action log.
 

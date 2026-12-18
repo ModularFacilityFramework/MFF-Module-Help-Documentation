@@ -25,7 +25,7 @@ Fleet never takes the name a machine reports: a machine's name is always the one
 ## The name of a Windows PC {#windows-name}
 A Windows PC's name is the name of its record in the DHCP server's list (dhcpd.conf on the MFF server, matched by the PC's address, or by its network card's MAC address). Fleet only reads that list. When you add a Windows PC in Settings, the name Fleet expects is that name.
 
-A PC that reports another name than Fleet expects (Windows picks a random one after a reinstall) is given the name of its record in the DHCP list by Fleet itself, without waiting for the next check: when you open its page, when Fleet starts, and at every regular pass of Fleet (the page tries again at most every two minutes). Fleet restarts the PC only if nobody is signed in (the PC takes the new name at the restart). If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)", with the reason when it could not.
+A PC that reports another name than Fleet expects (Windows picks a random one after a reinstall) is given the name of its record in the DHCP list by Fleet itself, without waiting for the next check: when you open its page, when Fleet starts, and at every regular pass of Fleet (the page tries again at most every two minutes). Fleet restarts the PC only if nobody is signed in (the PC takes the new name at the restart). If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. In **Join Fleet** the restart is part of step 1: Fleet waits until the PC answers again (up to 15 minutes) before it goes on. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)", with the reason when it could not.
 
 The red line on the machine's page says what Fleet is doing or why it could not:
 - "Fleet is giving this PC the name <name> now".
@@ -56,7 +56,7 @@ A Windows PC is read once its **Login name on the PC** is filled in under [Setti
 - **Health**: memory; each disc (C: is the system disc, and the others are data storage, as set under Discs); the drives' own health report; a few essential Windows services; Windows Security (on, real-time protection, and the age of the virus definitions); the waiting Windows updates (the PC's own list, read again about every 30 minutes); and whether a restart is waiting.
 
 The light of a Windows PC:
-- **Red, "no answer"**: only when the PC does not answer on the SSH port. These PCs do not reply to ping, so ping is not used.
+- **Red, "no answer"**: only when the PC does not answer on the SSH port. These PCs do not reply to ping, so ping is not used. While Fleet has restarted a PC for its new name, the page says "Restarting (Fleet restarted it at <date time> for its new name). Fleet waits for it to answer again." instead of "It is asleep, switched off or disconnected".
 - **Grey, with a reason**: the PC answers but Fleet cannot read it yet, for example because it is not verified or the login was refused.
 - **Amber, "answers, but SSH refuses"**: the PC is on, but its SSH service is not accepting Fleet.
 
@@ -67,7 +67,7 @@ Its action buttons (you need write access to the machine tabs):
 ## Windows setup (Windows PCs) {#windows-setup}
 This panel appears on the tab of a Windows PC for people who can change Settings. The table lists every item of the Windows setup recipe, with what the PC really has now: Done, To do, Failed (with the reason) or Not read yet.
 
-"Check again" reads the PC and changes nothing. The recipe is applied by **Join Fleet** (see Signing in on a Windows computer below), which does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out, and it restarts the PC only after a rename, when nobody is signed in. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log. The **Printer** line says whether the facility printer is there, or that the PC cannot reach it.
+"Check again" reads the PC and changes nothing. The recipe is applied by **Join Fleet** (see Signing in on a Windows computer below), which does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out, and it restarts the PC only after a rename, when nobody is signed in, and then waits for it to come back. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log. The **Printer** line says whether the facility printer is there, or that the PC cannot reach it.
 
 **Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when **Join Fleet** runs.
 
@@ -79,14 +79,15 @@ A computer is set up from its own tab here, in the panel **Sign-in program**, no
 
 On a joined computer the Desktop is local to that PC: the sign-in program no longer points it into the person's Linux home. Documents, Downloads, Pictures, Music and Videos still live in windows_home there. A computer whose sign-in setup is out of date must be brought up to date with **Join Fleet** (see below), otherwise the old program points the Desktop away again at the next sign-in. The recipe tick **Desktop on each PC, not on the file server** in Settings puts back people who already had it there.
 
-On a Windows PC's page there is one button, **Join Fleet**. One click does everything, in order:
+On a Windows PC's page there is one button, **Join Fleet**. One click does everything, in three steps:
 
-1. The PC's name becomes its name in the DHCP list (see The name of a Windows PC above; a PC with no record keeps its name).
+1. The PC's name becomes its name in the DHCP list (see The name of a Windows PC above; a PC with no record keeps its name). If it had another name and nobody is signed in, Fleet restarts the PC for the new name and waits until it answers again (up to 15 minutes), with a line "Restart the PC so that it takes its new name" in the Action log, and the run then goes on with the next step. If somebody is signed in, the PC is not restarted and takes the name at its next restart. If the PC does not come back, Join Fleet stops there and says so ("Not back: ...").
 2. The sign-in setup, so that people can sign in with a university user name and password (left out when it is up to date).
 3. Our Windows setup: the whole recipe from Settings, doing what is not done yet.
-4. If the PC was renamed and nobody is signed in, it restarts so that it takes the new name (otherwise it takes the name at its next restart).
 
 Each step has its own line in the Action log, and the run has a line "Join Fleet: the name, the sign-in setup and our Windows setup" that shows the steps. It stops with the reason at the first step that fails, and the next click goes on from there: what is done stays done. The same button runs the sign-in setup and the recipe again when they are out of date. There is no **Update Fleet join** and no **Apply our Windows setup** button any more. **Check again** stays: it only reads the PC. **Undo the setup** stays in the sign-in program box. A changed host key is still accepted first, with **Accept the new key** on the red line, because that is a person's decision. Anyone who may write both the Machines and the Settings page uses the button. It is always shown, in the Windows setup box, and can be pressed again at any time.
+
+Only one run at a time works on a PC. While Join Fleet runs on a PC, Fleet's own automatic rename leaves it alone, and the buttons of that PC (Restart, updates and so on) are refused with "Join Fleet is running on this computer: it may restart it. Try again when it has ended."
 
 Once a computer has joined, the panel says one of:
 
