@@ -1,7 +1,7 @@
 ---
 title: Week
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 A week of one piece of equipment. Your bookings are coloured; other people's show their name.
@@ -25,6 +25,9 @@ You cannot book a time that has passed, or move a booking there. Once your booki
 
 ## Other weeks {#dates}
 Use **Previous**, **Today**, **Next** or the date box.
+
+## Unavailable {#unavailable}
+When facility staff make equipment unavailable (maintenance, training, a fault and so on), the calendar shows a striped block called **Unavailable** with the reason. You cannot book that time. Bookings that were already there are not deleted: staff contact the people.
 
 <!-- staff -->
 ## For staff {#for-staff}
