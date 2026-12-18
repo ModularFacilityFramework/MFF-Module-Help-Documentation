@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026
+- CREMP is placed under CryoEM by core and does not depend on the CryoEM module.
 
 ## 08/12/2026 (version 0.1.41)
 - The Page Access sub-tab is gone. Who may use CREMP is now set only on MFF's Access page, like every other part of MFF.
@@ -17,7 +20,7 @@ updated: 08/12/2026
 - CREMP appears once, as a sub-tab of the cryoEM page and under cryoEM in the left menu. It is no longer also a tab on the Dashboard.
 
 ## 04/12/2026 (version 0.1.35)
-- CREMP now installs into the cryoEM page.
+- CREMP now appears under the cryoEM page.
 
 ## 03/12/2026 (version 0.1.34)
 - First version: an empty CREMP page with a Page Access sub-tab for staff. CREMP's own screens come later.

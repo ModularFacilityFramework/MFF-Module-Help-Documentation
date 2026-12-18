@@ -1,16 +1,15 @@
 ---
 title: CREMP
 audience: all
-updated: 08/12/2026
+updated: 18/12/2026
 ---
 
-CREMP is the facility's cryo-EM program for managing projects and running jobs on microscope data, for example importing an EPU session, copying it to storage and making a report. In MFF, CREMP will appear as part of the cryoEM page, so you can use it from your browser without installing anything.
+CREMP is the facility's cryo-EM program for managing projects and running jobs on microscope data, for example importing an EPU session, copying it to storage and making a report. In MFF, CREMP is placed under CryoEM in the menu, so you can use it from your browser without installing anything. It works on its own and does not need the CryoEM module.
 
 **Status (04/12/2026):** CREMP's screens are not in MFF yet. The page exists, but it does not yet show CREMP's projects, jobs or results. This help will grow as each part arrives.
 
 ## Where to find it {#where-to-find-it}
-- If you have the cryoEM page: open **cryoEM** from the left menu, then the **CREMP** sub-tab. CREMP is also listed under cryoEM in the left menu.
-- If you do not have the cryoEM page: **CREMP** is its own entry in the left menu.
+- Open **CREMP** from the left menu. It is listed under CryoEM, and also as a sub-tab of the CryoEM page, because core places it there.
 - The cryoEM page's own tabs (EPU import, Raw data, cryoSPARC) are part of cryoEM, not CREMP. See the cryoEM help for them.
 
 ## What you see today {#what-you-see-today}
