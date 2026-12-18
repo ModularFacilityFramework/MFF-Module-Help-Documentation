@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.141)
+- When a machine presents another SSH host key than the one Fleet pinned, its tab shows both keys and an **Accept the new key** button, so the key can be accepted from the machine's page instead of Settings. The Action log records who accepted it and when.
+
 ## 18/12/2026 (version 0.1.140)
 - New tick in the Windows setup recipe, on to start with: **Taskbar search box off (for everybody, by policy)**. It hides the search box on the taskbar for everyone who has an account on the PC, now or later, and a person cannot turn it back on. The search in the Start menu and Copilot are not changed. It is applied by **Apply our Windows setup**, and **Check again** shows whether a PC has it.
 

@@ -13,6 +13,11 @@ At the top: the name, the light with its reason, the address, how long the machi
 
 Click a section title to fold it away or open it again.
 
+## The host key has changed {#host-key}
+If a machine presents another SSH host key than the one Fleet pinned (for example after it was reinstalled or replaced), its page shows a red line: **The host key has changed**. It shows the pinned key (fingerprint, key type, who accepted it and when) and the new key as the machine presents it now (key type and fingerprint). Fleet reads the new key without trusting it and does not log in with it, so the machine's buttons stay off.
+
+If you know why the key changed, press **Accept the new key** on that line (anybody who may use the machine buttons can). The new key is pinned at once, Fleet logs in again, and the Action log gets a line "Accept the new SSH host key" with who pressed it and when. There is no question first: check the fingerprint against the machine itself (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on it) when you are not sure. Someone who can only look at the page sees the line without the button. A wrong hostname is still handled in Settings (see Verifying a machine there).
+
 ## The action buttons {#actions}
 Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.
 
