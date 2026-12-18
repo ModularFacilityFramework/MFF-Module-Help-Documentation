@@ -412,6 +412,37 @@ An optional second address (the "apps origin"), with its own backend port (the "
 
 **Pages on the apps origin:** a module must not rely on this address to keep its pages apart from other pages on it. It should send pages it does not trust (job output, reports, uploads) with `Content-Security-Policy: sandbox`, without `allow-same-origin`. The header does not cover HTML that a page puts into a frame it builds (an `iframe srcdoc` or a `blob:` URL takes the page's origin). Such a frame needs its own `sandbox` attribute without `allow-same-origin`, and untrusted HTML must never be inserted into the page itself (core v0.1.257, documentation only; behaviour unchanged). For the limits of this address's separation, see the internal notes.
 
+### A program shown inside MFF: `coreApi.createEmbeddedApp` (core v0.1.415, 0.1.416)
+The one shared way to show a program (a web application the module runs or proxies) full page inside MFF, signed in for the person automatically. It builds on "Module's own sign-in" and "A second address for proxied applications" above, so a module does not write its own ticket, cookie or proxy. Moorhen, CCP4i2 and Doppio keep their own proxies for now.
+
+```js
+const app = coreApi.createEmbeddedApp({
+    router, target,                 // the module's express router, and the program's address
+    path: '/app',                   // default; the mount is <mountPath><path>
+    rootPaths: [],                  // addresses the program uses at its own root, or '*'
+    cookies: 'hold',                // 'hold' (default) or 'pass'
+    root: false,                    // true: the program owns every address of the apps origin that no module owns
+    prepare, upstream, injectScript, page,
+    ticketGuards: [],
+    websocket: true,                // default
+    sessionMinutes: 480,            // maximum 1440
+    label
+});
+// app = { path, ticketPath: '<path>-ticket', base, end(userId) }
+```
+- **Manifest, path mode:** `"identifiedRoutes": [{ "path": "<path>", "origin": "apps" }]` and `"websocket": true` (unless `websocket: false`). **Root mode** (`root: true`) needs no manifest entry.
+- **Root mode:** the program is served as it is at every address of the apps origin that no module owns. Only ONE program per deployment. It needs `APPS_ORIGIN` and `APPS_BACKEND_PORT`, and the web server must forward every path and the WebSocket upgrades of the apps address to that port.
+- **Ticket route:** `POST <mount><path>-ticket`. Core's sign-in, module access; refused in "view as"; `409` with a plain message when there is no apps address. It answers `{ url, expiresIn: 60 }`. The first GET with the ticket sets the HttpOnly cookie and redirects to the same address without it. Cookie `Path`: `/api/<mount><path>` in path mode, `/` in root mode (the reserved address `/__mff/open`). Every later request and WebSocket is checked by core: the person, module access and the cross-site rule.
+- **Cookies:** with `cookies: 'hold'` the program's own cookies stay on the server and the browser's cookies are never sent to it.
+- **Hooks:**
+  - `prepare({ user, req }) -> { data?, cookies? }`: once per ticket; it may throw with `.status`.
+  - `upstream({ user, req, session: { data }, path }) -> { headers?, cookies? }`: on every request.
+  - `injectScript({ user, req, session })`: returns JS text, served at `<base>/__mff/inject.js`.
+- **Path mode:** addresses in `rootPaths` are moved under the proxy: HTML `src`, `href`, `action`, `poster` and `formaction`, `Location`, and a script that wraps `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `history` and the `src`/`href`/`action` setters. Limits: addresses built inside the program's own JS or CSS files are not moved, and `location.pathname` shows the proxy path.
+- Core drops the program's `X-Frame-Options`, CSP `frame-ancestors` and `Referrer-Policy`.
+- **A session ends** on its time limit, on sign-out, on `app.end(userId)`, and when the account can no longer sign in.
+- **Web side:** `<coreApi.ui.EmbeddedApp ticketPath="/<mount><path>-ticket" to? title? offset? />` shows it full page in a frame (see the UI guide).
+
 ### WebSocket: `registerUpgradeHandler`
 
 ```js
