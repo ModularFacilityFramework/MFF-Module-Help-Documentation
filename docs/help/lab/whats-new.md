@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.44)
+- An Equipment card shows "Computer: <name>" under the room when a Windows computer is linked to the item, and it can be searched. The Add and Edit equipment window has a **Computer** row to link or unlink it. The link is the one kept in Fleet. Needs Fleet 0.1.168.
+
 ## 18/12/2026 (version 0.1.43)
 - The IT tab is gone from Lab; IT is now the Fleet module.
 
