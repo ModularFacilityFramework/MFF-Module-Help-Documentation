@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.14)
+- If cryoSPARC's session ends, MFF signs you in again by itself instead of showing cryoSPARC's sign-in page.
+
 ## 18/12/2026 (version 0.1.13)
 - cryoSPARC opens right on the page again, signed in automatically, and remembers where you were. There is no button to press.
 
