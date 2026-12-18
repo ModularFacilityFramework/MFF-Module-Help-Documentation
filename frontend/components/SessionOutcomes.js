@@ -23,7 +23,7 @@ const isDraft = value => value === null || (typeof value === 'object' && typeof 
 
 function SessionOutcomes({ coreApi, canWrite }) {
   const { useSortedRows, dates } = coreApi;
-  const { SortHeader, DateInput, HelpTip } = coreApi.ui;
+  const { SortHeader, DateInput, HelpTip, Dialog } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/sessions', 'help.cryoem.sessionDraft', isDraft);
   const { rows, draft } = form;
 
@@ -47,29 +47,34 @@ function SessionOutcomes({ coreApi, canWrite }) {
   return (
     <div>
       {canWrite && <div className="mff-toolbar"><button type="button" className="mff-btn mff-btn-primary" onClick={startNew}>Add session</button></div>}
-      <ErrorText>{form.error}</ErrorText>
+      {!draft && <ErrorText>{form.error}</ErrorText>}
 
       {canWrite && draft && (
-        <form onSubmit={form.save} style={{ marginBottom: '16px' }}>
-          <div className="mff-toolbar">
-            <label>Date{' '}
-              <DateInput value={draft.session_date} required className="mff-input" aria-label="Date" onChange={v => form.set({ session_date: v })} />
-            </label>
-            <label>Microscope{' '}
-              <input className="mff-input" maxLength={100} required value={draft.microscope} onChange={e => form.set({ microscope: e.target.value })} />
-            </label>
-            {NUMBERS.map(([column, label, , step]) => (
-              <label key={column}>{label}{' '}
-                <input type="number" min="0" step={step} required className="mff-input" style={{ width: '9em' }} aria-label={label}
-                  value={draft[column]} onChange={e => form.set({ [column]: e.target.value })} />
+        <Dialog title={draft.id ? 'Edit session' : 'Add session'} width={720} onClose={form.cancel}
+          actions={(
+            <>
+              <button type="submit" form="help-session-form" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save session'}</button>
+              <button type="button" className="mff-btn" disabled={form.saving} onClick={form.cancel}>Cancel</button>
+            </>
+          )}>
+          <ErrorText>{form.error}</ErrorText>
+          <form id="help-session-form" onSubmit={form.save}>
+            <div className="mff-toolbar">
+              <label>Date{' '}
+                <DateInput value={draft.session_date} required className="mff-input" aria-label="Date" onChange={v => form.set({ session_date: v })} />
               </label>
-            ))}
-          </div>
-          <div className="mff-toolbar">
-            <button type="submit" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save session'}</button>
-            <button type="button" className="mff-btn mff-btn-small" disabled={form.saving} onClick={form.cancel}>Cancel</button>
-          </div>
-        </form>
+              <label>Microscope{' '}
+                <input className="mff-input" maxLength={100} required value={draft.microscope} onChange={e => form.set({ microscope: e.target.value })} />
+              </label>
+              {NUMBERS.map(([column, label, , step]) => (
+                <label key={column}>{label}{' '}
+                  <input type="number" min="0" step={step} required className="mff-input" style={{ width: '9em' }} aria-label={label}
+                    value={draft[column]} onChange={e => form.set({ [column]: e.target.value })} />
+                </label>
+              ))}
+            </div>
+          </form>
+        </Dialog>
       )}
 
       {rows.length === 0 ? <Empty>No session outcomes yet.</Empty> : (

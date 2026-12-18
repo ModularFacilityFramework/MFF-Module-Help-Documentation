@@ -10,19 +10,19 @@ Reference numbers for cryoEM data collection, typed in by staff. Nothing here is
 One block for each magnification, with one line for each hole size: shots and movies per hour at the centre and at the sides.
 
 To add or change one (people given **CryoEM reference: change** on MFF's Access page):
-1. Press **Add magnification**, or **Edit** on its block.
+1. Press **Add magnification**, or **Edit** on its block. The form opens in a window over the page.
 2. Fill in the magnification (in thousands), pixel size (Å), field of view (nm²) and total dose (e/Å²). A tag is optional.
 3. For each hole size, fill in all five boxes. **Add hole size** adds a row, **Remove** takes one out; an empty row is ignored. 0 is allowed.
-4. Press **Save magnification**.
+4. Press **Save magnification**. The window closes. **Cancel**, the × or Escape close it without saving.
 
 **Delete** removes the magnification with its hole sizes. This cannot be undone.
 
 ## Session outcomes {#sessions}
 What past sessions gave: date, microscope, pixel sizes, dose, movies, particles and resolution.
 
-To add or change one: press **Add session** or **Edit**, fill in every box, then **Save session**. The minimum of the particles range cannot be above the maximum.
+To add or change one: press **Add session** or **Edit**, fill in every box in the window that opens, then **Save session**. **Cancel**, the × or Escape close the window without saving. The minimum of the particles range cannot be above the maximum.
 
-An entry you have not saved is kept until you save or cancel it. If someone else changed the same entry meanwhile, saving is refused: cancel and open it again.
+An entry you have not saved is kept, also if you leave the page or reload, until you save or cancel it. If someone else changed the same entry meanwhile, saving is refused: cancel and open it again.
 
 ## Tags {#tags}
 You can put one tag on each magnification. The tags are the ones the whole facility shares: pick one in the **Tag** box of the magnification, or add a new one there.

@@ -1,10 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 <!-- staff -->
+## 18/12/2026 (version 0.1.1111)
+- Adding or changing a magnification or a session outcome opens in a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving.
+
 ## 17/12/2026 (version 0.1.1059)
 - The daily report has a line for Help & documentation: problems reported on help pages and those still waiting, wiki edits saved in MFF, and pages written to the wiki or that failed. Counts only, no names.
 <!-- /staff -->

@@ -7,7 +7,7 @@ updated: 17/12/2026
 Your bookings, in two tables: coming and past. This includes bookings staff made for you.
 
 ## Change or cancel {#change}
-In the coming table press **Change** to edit a booking, or **Cancel booking** to free the time. It happens at once. A booking that has already started has no **Cancel booking** button: press **Change** to end it early.
+In the coming table press **Change** to edit a booking (it opens a window over the page, closed with **Save** or **Cancel**), or **Cancel booking** to free the time. It happens at once. A booking that has already started has no **Cancel booking** button: press **Change** to end it early.
 
 ## Sorting {#sorting}
 Each column heading has two sort buttons, one for each direction. MFF remembers your choice.

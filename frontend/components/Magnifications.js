@@ -25,7 +25,7 @@ const smallest = (row, column) => (row.holeSizes.length ? Math.min(...row.holeSi
 
 function Magnifications({ coreApi, canWrite }) {
   const { useSortedRows } = coreApi;
-  const { SortHeader, TagPicker, HelpTip } = coreApi.ui;
+  const { SortHeader, TagPicker, HelpTip, Dialog } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/magnifications', 'help.cryoem.magnificationDraft', isDraft);
   const { rows, draft } = form;
 
@@ -55,35 +55,42 @@ function Magnifications({ coreApi, canWrite }) {
   return (
     <div>
       {canWrite && <div className="mff-toolbar"><button type="button" className="mff-btn mff-btn-primary" onClick={startNew}>Add magnification</button></div>}
-      <ErrorText>{form.error}</ErrorText>
+      {!draft && <ErrorText>{form.error}</ErrorText>}
 
       {canWrite && draft && (
-        <form onSubmit={form.save} style={{ marginBottom: '16px' }}>
-          <div className="mff-toolbar">
-            <label>Magnification (k){' '}
-              <input className="mff-input" style={smallInput} maxLength={50} required value={draft.magnification} onChange={e => form.set({ magnification: e.target.value })} />
-            </label>
-            {/* One tag per magnification: the last one picked wins. */}
-            <TagPicker label="Tag" value={draft.core_tag_id ? [draft.core_tag_id] : []}
-              onChange={ids => form.set({ core_tag_id: ids.length ? ids[ids.length - 1] : null })} />
-            {NUMBERS.map(([column, label, step]) => (
-              <label key={column}>{label}{' '}{number(draft[column], v => form.set({ [column]: v }), step, label, true)}</label>
-            ))}
-          </div>
-          {draft.holeSizes.map((hole, i) => (
-            <div key={i} className="mff-toolbar">
-              {HOLES.map(([column, label, step]) => (
-                <label key={column}>{label}{' '}{number(hole[column], v => setHole(i, { [column]: v }), step, `${label}, row ${i + 1}`, false)}</label>
+        <Dialog title={draft.id ? 'Edit magnification' : 'Add magnification'} width={960} onClose={form.cancel}
+          actions={(
+            <>
+              <button type="submit" form="help-magnification-form" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save magnification'}</button>
+              <button type="button" className="mff-btn" disabled={form.saving} onClick={form.cancel}>Cancel</button>
+            </>
+          )}>
+          <ErrorText>{form.error}</ErrorText>
+          <form id="help-magnification-form" onSubmit={form.save}>
+            <div className="mff-toolbar">
+              <label>Magnification (k){' '}
+                <input className="mff-input" style={smallInput} maxLength={50} required value={draft.magnification} onChange={e => form.set({ magnification: e.target.value })} />
+              </label>
+              {/* One tag per magnification: the last one picked wins. */}
+              <TagPicker label="Tag" value={draft.core_tag_id ? [draft.core_tag_id] : []}
+                onChange={ids => form.set({ core_tag_id: ids.length ? ids[ids.length - 1] : null })} />
+              {NUMBERS.map(([column, label, step]) => (
+                <label key={column}>{label}{' '}{number(draft[column], v => form.set({ [column]: v }), step, label, true)}</label>
               ))}
-              <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: draft.holeSizes.filter((h, n) => n !== i) })}>Remove</button>
             </div>
-          ))}
-          <div className="mff-toolbar">
-            <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: [...draft.holeSizes, emptyHole()] })}>Add hole size</button>
-            <button type="submit" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save magnification'}</button>
-            <button type="button" className="mff-btn mff-btn-small" disabled={form.saving} onClick={form.cancel}>Cancel</button>
-          </div>
-        </form>
+            {draft.holeSizes.map((hole, i) => (
+              <div key={i} className="mff-toolbar">
+                {HOLES.map(([column, label, step]) => (
+                  <label key={column}>{label}{' '}{number(hole[column], v => setHole(i, { [column]: v }), step, `${label}, row ${i + 1}`, false)}</label>
+                ))}
+                <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: draft.holeSizes.filter((h, n) => n !== i) })}>Remove</button>
+              </div>
+            ))}
+            <div className="mff-toolbar">
+              <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: [...draft.holeSizes, emptyHole()] })}>Add hole size</button>
+            </div>
+          </form>
+        </Dialog>
       )}
 
       {rows.length === 0 ? <Empty>No magnifications yet.</Empty> : (
