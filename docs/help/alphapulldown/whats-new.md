@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 16/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.152)
+- **Add a protein** (proteins from outside the genome), **Save list...**, **Plan a screen...** and **Model the shortlist...** each open a window over the page instead of a form on it.
+- Every long list has a search box above it that filters as you type and is remembered: the proteomes in the Library, the candidates, the saved lists, the proteins from outside the genome, the Shortlist, the modelling results, the runs on the Bait tab, the proteins of a feature run, and the folds to send to ABCFold.
 
 ## 16/12/2026 (version 0.1.143)
 - **Open in Moorhen**: open one or several models straight in Moorhen, from the Summary, the screen results and an opened job (for people who have the Moorhen module).

@@ -15,7 +15,7 @@ This tab screens your bait against a list of candidates. First prepare the **fea
 - The bait and the candidates should come from one proteome.
 
 ## What to fold {#screen}
-Below the features you choose how many copies of the bait and of the candidate are folded together. AlphaFold 3 folds each candidate with the bait, using the features already stored: nothing is searched. If some proteins have no features yet, the page says so, and you must run the features part first.
+Press **Plan a screen...** to open a window with the choices below (the count of folds is shown inside, and **Start the screen** is at the bottom; **Cancel** closes it without starting). Your choices are remembered per bait. In the window you choose how many copies of the bait and of the candidate are folded together. AlphaFold 3 folds each candidate with the bait, using the features already stored: nothing is searched. If some proteins have no features yet, the page says so, and you must run the features part first.
 
 **Choices:**
 1. The bait as defined in the Bait tab, with one copy of the candidate.

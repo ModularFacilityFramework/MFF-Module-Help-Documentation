@@ -21,6 +21,7 @@ The finished folds that pass the limits are ranked by how they stand among all f
 The table lists every finished fold with an **On the list** box, so you can add or remove folds by hand, and a **Why not** column saying which limit a fold fails. Controls (folds of the bait alone or of a candidate alone) are never listed. Every change is saved at once; you need write access to the project.
 
 ## Model the shortlist {#engines}
+Press **Model the shortlist...** to open a window with the engines, seeds, templates and the other choices below; **Model the shortlist** at the bottom starts it. The Shortlist, the modelling results and the other long lists on this page have a search box above them that filters as you type and is remembered for you.
 - Tick one or more engines: AlphaFold 3, Boltz, Chai-1, OpenFold 3, Protenix.
 - **Seeds**: 1 to 20.
 - **Templates**: used only when AlphaFold 3 is the only engine; otherwise the box is greyed.

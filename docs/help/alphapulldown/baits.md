@@ -11,7 +11,7 @@ Candidates are the proteins that will be screened against your bait. A whole gen
 - The bait's proteome downloaded in the **Library** tab.
 
 ## What you see {#what-you-see}
-The **starting proteome** (how many reviewed and unreviewed proteins), the bait's genes, the filters, the candidate list and the saved lists of this project. Each filter says how many proteins are left, reviewed and unreviewed.
+The **starting proteome** (how many reviewed and unreviewed proteins), the bait's genes, the filters, the candidate list and the saved lists of this project. Each filter says how many proteins are left, reviewed and unreviewed. Every long list here (the proteomes in the Library, the candidates, the saved lists and the proteins from outside the genome) has a search box above it that filters as you type and is remembered for you.
 
 ## Genome annotation {#annotation}
 The first time, the gene positions (NCBI) and the protein annotation (UniProt) are fetched. This takes a short while. Some proteomes have no annotation: then only gene neighbourhood, same operon, pasted ids and hand picks work.
@@ -52,8 +52,9 @@ Search for one protein and add it.
 
 ## Proteins from outside the genome {#outside}
 For a protein that is not in the bait's genome, for example a colicin, a toxin of another species or a designed binder:
-- Type its UniProt accession and press **Look up**, then **Add to the list**; or
-- give it a name, paste its sequence (plain or FASTA, 5 to 5,000 letters) and press **Add the pasted sequence**.
+Press **Add a protein**, above the list, to open a window. What you typed is kept if you close the window.
+- **From UniProt**: type its accession and press **Look up**, then **Add to the list**; or
+- **Your own sequence**: give it a name, paste its sequence (plain or FASTA, 5 to 5,000 letters) and press **Add the pasted sequence**.
 
 A list holds up to 200 such proteins. They show in a small table (name, UniProt, organism, residues; two sort buttons per column) with **Remove**.
 
@@ -68,6 +69,6 @@ The list is folded to one line with its count, for example "▸ 8 candidates …
 Sortable. It shows where each gene is and why the protein was included. **Remove** takes one out; **Put them back** undoes it. Export as CSV or FASTA.
 
 ## Saving and methods {#save}
-Name the list and press **Save list**. A saved list can be opened, updated, exported or deleted. A list can hold up to 3,000 proteins.
+Press **Save list...** to open a window with the name and the buttons **Update saved list** (when a saved list is open), **Save as a new list** or **Save list**, and **Cancel**. A saved list can be opened, updated, exported or deleted. A list can hold up to 3,000 proteins.
 
 **Saved lists of this project.** A list saved on any bait of the project can be used for every other bait of the project that has the same genome (organism), with no re-creating or copying. A list that came from another bait shows **Made on bait X**. Names are unique within the project. Changing a list changes it for every bait that uses it; screens already run keep the list as it was when they ran. Deleting a list removes it for the whole project and cannot be undone, so you are asked to confirm. The AlphaPulldown tab's candidate picker offers the same lists. Lists a bait had before were moved into the project, and identical ones were merged into one. Deleting a bait does not delete the project's lists. The **methods text** records every filter and its settings.
