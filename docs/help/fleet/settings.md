@@ -25,7 +25,7 @@ The place of the DHCP list is `DHCP_CONF` in the `.env` (the path of dhcpd.conf,
 <!-- /staff -->
 
 ## Lab equipment (Windows computers) {#equipment}
-A Windows computer can be attached to one piece of Lab equipment. Choose it in the **Lab equipment** box when you edit the computer, or leave it empty. When it is attached, the people who may sign in to the computer are the people in the groups of that equipment: core works them out, and Fleet puts the list on the computer. Who is an administrator of the computer is still set in Users & Groups, Resources, Windows computers.
+A Windows computer can be attached to one piece of Lab equipment, and a piece of equipment can have only one computer. If you choose equipment that already has another computer, **Save** says "That equipment already has a computer: <name>. Unlink it first." Clear the **Lab equipment** field on that other computer first. The link is also shown, and can be changed, in Lab's **Edit equipment** window; Fleet's Settings shows the same link. Choose it in the **Lab equipment** box when you edit the computer, or leave it empty. When it is attached, the people who may sign in to the computer are the people in the groups of that equipment: core works them out, and Fleet puts the list on the computer. Who is an administrator of the computer is still set in Users & Groups, Resources, Windows computers.
 
 When you change the equipment and save, the computer is updated at once; if it is off, it is brought into line when it answers again. The screen then says "Computer brought into line: N done, M failed", followed by the failed logins with their reason, then the ones waiting for the computer. If the equipment has no group, nobody gets in through it. Only Windows computers have this box.
 

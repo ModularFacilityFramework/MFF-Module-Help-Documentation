@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.168)
+- A Windows computer can be linked to one piece of Lab equipment, and a piece of equipment can have only one computer. Choosing equipment that already has another computer is refused: "That equipment already has a computer: <name>. Unlink it first." The link can now also be shown and changed in Lab's **Edit equipment** window.
+
 ## 18/12/2026 (version 0.1.167)
 - Every search box in Fleet is now MFF's shared search box: **Search machines** on Summary, the Settings machines table, the Action log, and the list of programs to remove in the Windows setup recipe. It shows "N of M" while you type, a × button clears it, every word must match in any order, and what you typed is remembered for you. In the list of programs to remove, programs you have ticked stay in the list while you search.
 
