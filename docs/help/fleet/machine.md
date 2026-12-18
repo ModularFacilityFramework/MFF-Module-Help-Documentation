@@ -69,6 +69,8 @@ A management controller (the small built-in computer that looks after a server) 
 ## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
 A computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
+On a joined computer the Desktop is local to that PC: the sign-in program no longer points it into the person's Linux home. Documents, Downloads, Pictures, Music and Videos still live in windows_home there. A computer whose sign-in setup is out of date must be updated (see below), otherwise the old program points the Desktop away again at the next sign-in. The recipe tick **Desktop on each PC, not on the file server** in Settings puts back people who already had it there.
+
 **Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password.
 
 Once a computer has joined, the panel says one of:

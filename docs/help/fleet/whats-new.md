@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.146)
+- Three new ticks in the Windows setup recipe, all on to start with: **Desktop on each PC, not on the file server** (the Desktop is local to each PC; the sign-in program no longer points it into the Linux home, and a PC needs the new sign-in programs), **Standard folder links shown** (This PC and Explorer show Desktop, Documents, Downloads, Music, Pictures and Videos), and **Desktop background: plain facility blue**. **Check again** shows whether a PC has them and **Apply our Windows setup** does them.
+
 ## 18/12/2026 (version 0.1.145)
 - Fleet never takes the name a machine reports: a machine's name is always the one in the DHCP list. There is no button to accept a new name. A Windows PC whose name does not match its record shows **Rename the PC to <name>**, and after a reinstall **Accept the new key** leads straight to the same rename in one click. A machine with a wrong name and no record in the list gets no button: give it the name Fleet expects, or add its record. In Settings, the key dialog only accepts a key.
 
