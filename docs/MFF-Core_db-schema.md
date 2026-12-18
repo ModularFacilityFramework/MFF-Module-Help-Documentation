@@ -249,9 +249,9 @@ Files attached to an announcement (core v0.1.306). Created from `schema.sql`, an
 - updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 
 ### Requests (core v0.1.410)
-- `core_requests`: one row per "Request a feature or change" (number `REQ-<id>`).
-- `core_request_notes`: the notes written on a request.
-- `core_request_marks`: which commit marked a request done, with the module, version and date.
+- `core_requests`: one row per "Request a feature or change" (number `REQ-<id>`): `id`, `user_id`, `text`, `page_path`, `page_title`, `project_label`, `status` (`open`, `in_progress`, `declined`, `done`), `assigned_to_id`, `done_module`, `done_version`, `done_commit`, `done_at`, `created_at`, `updated_at`.
+- `core_request_notes`: `id`, `request_id`, `user_id`, `note`, `created_at`.
+- `core_request_marks`: `module_id`, `commit_hash`, `updated_at`: the last commit of each module (and of core) that was read for REQ numbers.
 - View `core_requests_open`: `code`, `status`, `text`, `page_path`, `page_title`, `project_label`, `requested_by`, `created_at`, `updated_at`. It lists what is still open; it is read by `GET /api/requests/open` and by the production debug session.
 
 ### core_ticket_responses

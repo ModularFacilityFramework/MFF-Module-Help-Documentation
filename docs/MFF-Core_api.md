@@ -278,7 +278,14 @@ Ticket "staff" roles (`developer`, `administrator`, `facility_manager`, `facilit
 
 A request is a "Request a feature or change" sent from the button just left of the help **?** of a page. It has the number `REQ-<id>`, its text, the page and tab the person was on, the project if the page shows one, the person's name and the time. A user sees only their own requests and can add notes; administrators and developers see all, set the state (Open, In progress, Declined), assign it and write notes.
 
-- `GET /requests/open` — Protected (administrator or developer) — read-only: the requests that are still open, for the production debug session. The same list is the database view `core_requests_open`.
+All routes need a signed-in user.
+- `GET /requests` — your own requests; an administrator or developer gets all of them, and the answer then has `staff`.
+- `POST /requests` — Body `{ text, pagePath, pageTitle, projectLabel }` — answers `201 { request: { id, code } }`.
+- `GET /requests/:id` — `{ request, notes }`; `404` for a request that is not yours (staff may read any).
+- `POST /requests/:id/notes` — Body `{ note }` — the owner or staff.
+- `PUT /requests/:id/status` — Body `{ status }` with `open`, `in_progress` or `declined` — staff only. `done` is never set here: it is set only when a commit that names `REQ-<id>` has been installed.
+- `PUT /requests/:id/assign` — Body `{ userId }` or `{ userId: null }` — staff only.
+- `GET /requests/open` — staff (administrator or developer) — read-only: the requests that are open or in progress, for the production debug session. The same list is the database view `core_requests_open`.
 
 The tables are in `MFF-Core_db-schema.md`.
 

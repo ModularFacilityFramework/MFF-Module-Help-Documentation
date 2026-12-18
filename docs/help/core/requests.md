@@ -23,7 +23,7 @@ When the change has been made and installed on the live site, the request become
 
 <!-- staff -->
 ## For administrators and developers {#staff}
-You see every request. You set the state (**Open**, **In progress** or **Declined**), assign it to someone and write notes. Who may open the Requests page is set on the Access page (**Support: Requests**, everybody by default).
+You see every request. You set the state (**Open**, **In progress** or **Declined**), assign it to someone and write notes. Who may open the Requests page is set on the Access page (**Requests**, under **Support**, next to Tickets and Feedback; everybody by default).
 
 A request is marked done by itself: whoever codes it writes its number, for example REQ-12, in the commit message, and when that change is installed the request is marked.
 <!-- /staff -->
