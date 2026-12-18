@@ -4,9 +4,14 @@ audience: all
 updated: 18/12/2026
 ---
 
-The page has one button, **Open cryoSPARC**. It signs you in to cryoSPARC for you and opens cryoSPARC in the same browser tab. While it works, the button says "Opening cryoSPARC...". cryoSPARC is not shown inside MFF, so you leave MFF's page; use the browser's Back button to return. What you do in cryoSPARC is cryoSPARC's own; MFF does not change it.
+When you open the page, MFF signs you in to cryoSPARC automatically and cryoSPARC appears right on the page, filling it. A short "Opening cryoSPARC..." shows first. There is no button to press, no new tab, and you do not leave MFF. What you do in cryoSPARC is cryoSPARC's own; MFF does not change it.
+
+## Full screen {#focus-mode}
+Press **F** to use **Focus mode**, which gives cryoSPARC the whole window. Press **Esc** to leave it.
 
 ## Messages {#messages}
+If a message appears instead of cryoSPARC, it is shown in place of cryoSPARC on the page.
+
 | Message | What it means | What to do |
 |---|---|---|
 | You do not have a cryoSPARC account yet. Ask the facility to create one. | cryoSPARC has no account with your MFF user name. | Ask the facility to create it, then open the page again. |
@@ -17,4 +22,4 @@ The page has one button, **Open cryoSPARC**. It signs you in to cryoSPARC for yo
 | Messages that end "Tell an administrator": cryoSPARC is not on the same server as MFF; MFF could not find or run cryoSPARC's own password command; cryoSPARC did not accept the password MFF set; core cannot keep passwords safely; a core that is too old; an unexpected error | This is a set-up problem, not a temporary one. Waiting will not fix it. | Tell an administrator and pass on the message. |
 
 ## Coming back {#leaving}
-Open cryoSPARC again from this page whenever you need it. If cryoSPARC shows its own sign-in page, come back to MFF and press **Open cryoSPARC** again. Signing out of MFF ends your cryoSPARC session too (see `cryosparc/faq#sign-out`).
+When you leave the page and come back, or reload, cryoSPARC opens again, signed in, on the page you were last looking at inside cryoSPARC. If cryoSPARC ever shows its own sign-in page (for example after a long time), leave the page and open it again. Signing out of MFF ends your cryoSPARC session too (see `cryosparc/faq#sign-out`).

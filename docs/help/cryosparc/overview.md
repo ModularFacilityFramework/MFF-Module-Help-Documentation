@@ -4,7 +4,7 @@ audience: all
 updated: 18/12/2026
 ---
 
-cryoSPARC is the facility's program for processing cryo-EM data. MFF gives you a button that opens cryoSPARC for you, already signed in. cryoSPARC is its own page, opened in your browser; it is not shown inside MFF.
+cryoSPARC is the facility's program for processing cryo-EM data. It is shown inside MFF, on a full page, already signed in, so you do not need a separate address or a separate sign-in.
 
 ## How you sign in {#sign-in}
 You sign in only to MFF, with your password and your multi-factor code. MFF then signs you in to cryoSPARC for you, automatically. Nobody types a cryoSPARC password.
@@ -14,8 +14,6 @@ You see your own projects, and the projects that others have shared with you, ex
 
 ## How to start {#how-to-start}
 1. Open **cryoSPARC** in the left menu.
-2. Press **Open cryoSPARC**. cryoSPARC opens in the same browser tab, already signed in.
-
-You leave MFF's page when cryoSPARC opens. Use the browser's Back button to return.
+2. cryoSPARC opens on the page, already signed in. A short "Opening cryoSPARC..." shows first.
 
 See `cryosparc/app` for the page itself and `cryosparc/faq` for common questions.
