@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.149)
+- Fleet renames a Windows PC to its DHCP name by itself: there is no button. When the PC reports another name than its record in the DHCP list, Fleet gives it the right name when you press **Join Fleet** or any action on it, or at its next regular check, restarts it when nobody is signed in, and writes "Rename the PC to <name> (its name in dhcpd.conf)" in the Action log, with the reason when it could not. The red line on the machine's page says Fleet gives the PC that name by itself. The only button left on that line is **Accept the new key**, for a changed host key (after a reinstall); after it, the rename follows in the same click. A machine with another name and no record in the DHCP list has no button: give it the name Fleet expects.
+
 ## 18/12/2026 (version 0.1.148)
 - A Windows PC with a record in the DHCP list whose name does not match is no longer refused. When you press **Join Fleet** (or any action), or when Fleet's own check of the PC finds the other name, Fleet first gives the PC its DHCP name, restarts it only if nobody is signed in, and carries on with what you asked in the same click. If somebody is signed in, the PC keeps the old name until its next restart and the Action log says so. There is no button to find for this. Any other machine with a wrong name is blocked until it has the right name.
 
@@ -14,10 +17,10 @@ updated: 18/12/2026
 - Three new ticks in the Windows setup recipe, all on to start with: **Desktop on each PC, not on the file server** (the Desktop is local to each PC; the sign-in program no longer points it into the Linux home, and a PC needs the new sign-in programs), **Standard folder links shown** (This PC and Explorer show Desktop, Documents, Downloads, Music, Pictures and Videos), and **Desktop background: plain facility blue**. **Check again** shows whether a PC has them and **Apply our Windows setup** does them.
 
 ## 18/12/2026 (version 0.1.145)
-- Fleet never takes the name a machine reports: a machine's name is always the one in the DHCP list. There is no button to accept a new name. A Windows PC whose name does not match its record shows **Rename the PC to <name>**, and after a reinstall **Accept the new key** leads straight to the same rename in one click. A machine with a wrong name and no record in the list gets no button: give it the name Fleet expects, or add its record. In Settings, the key dialog only accepts a key.
+- Fleet never takes the name a machine reports: a machine's name is always the one in the DHCP list. A machine with a wrong name and no record in the list gets no button: give it the name Fleet expects, or add its record. In Settings, the key dialog only accepts a key.
 
 ## 18/12/2026 (version 0.1.144)
-- A Windows PC's name is now the name of its record in the DHCP list. When a reinstalled PC reports another name, its tab has a **Rename the PC to <name>** button: Fleet gives the PC its DHCP name, restarts it when nobody is signed in, and connects again. If somebody is signed in, the PC keeps its old name until its next restart.
+- A Windows PC's name is now the name of its record in the DHCP list.
 
 ## 18/12/2026 (version 0.1.141)
 - When a machine presents another SSH host key than the one Fleet pinned, its tab shows both keys and an **Accept the new key** button, so the key can be accepted from the machine's page instead of Settings. The Action log records who accepted it and when.
