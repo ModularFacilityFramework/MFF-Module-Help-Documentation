@@ -52,7 +52,7 @@ For a Windows PC Fleet checks the PC's computer name and remembers its SSH ident
 4. Accept it only if they are the same.
 
 ## Windows setup recipe {#recipe}
-The Windows setup recipe is the list of things we want on every Windows PC in the facility. Nothing in it runs by itself. It runs on a PC only when someone with access to Settings presses the setup button in the Actions row at the top of that PC's own tab (**Update Fleet setup**, or **Update Fleet setup** once the PC has joined).
+The Windows setup recipe is the list of things we want on every Windows PC in the facility. Nothing in it runs by itself. It runs on a PC only when someone with access to Settings presses the setup button in the Actions row at the top of that PC's own tab (**Join Fleet**, or **Update Fleet setup** once the PC has joined).
 
 **Settings:** each line has a tick. Smart App Control off, no automatic sleep on mains power, Start button and taskbar on the left, the old right-click menu, Copilot off, the taskbar search box off, the Desktop on each PC, the six standard folder links shown, and a plain blue desktop background. They are set for everyone who already has an account on the PC and for people who sign in for the first time later. People see the change the next time they sign in. Smart App Control is not ticked at first, because once it is off Windows cannot turn it on again without resetting the PC.
 
