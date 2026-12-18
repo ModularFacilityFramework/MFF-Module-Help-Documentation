@@ -7,7 +7,7 @@ updated: 18/12/2026
 Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, with a **Search** box above it, and an add button. Only the name is required, and a barcode can belong to one item only.
 
 ## Search {#search}
-Type any words in the **Search** box above a list to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). Every word you type must be in the row. Your search is kept for next time. **Clear** removes it.
+Type any words in the **Search** box above a list to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). With text typed, the box shows "3 of 40" (rows shown of all) and has a × button that clears it. Every word you type must be in the row, in any order; capitals and accents are ignored, and dates are searched as dd/MM/yyyy. Your search is kept for next time.
 
 ## Add and edit {#add}
 **Add** and **Edit** open a popup over the page. **Save** closes it. **Cancel**, the × and Escape close it without saving. What you typed is kept if you reload before closing.

@@ -19,7 +19,7 @@
 - unavailable_reason: Reason: Maintenance, Training, Malfunctioning, Calibration, Repair or Other. Everyone who can see the item sees it on the card.
 - unavailable_note: Note: optional, up to 500 characters. Required when the reason is Other.
 - cloud_browse: Attach a copy of a file from the shared folder on the server.
-- search: Type any words to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card. Your search is kept for next time. Clear removes it.
+- search: Type any words to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card, in any order. The box shows how many of all, and × clears it. Your search is kept for next time.
 
 ## tools
 - name: What people call the item. Required.
@@ -38,7 +38,7 @@
 - retirement_date: When it is due to be, or was, taken out of use.
 - notes: Anything else worth knowing. Shown in this form, not in the list.
 
-- search: Type any words to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). Every word you type must be in the row. Your search is kept for next time. Clear removes it.
+- search: Type any words to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). Every word you type must be in the row, in any order. The box shows how many of all, and × clears it. Your search is kept for next time.
 
 ## chemicals
 - list_search: Shows lines whose name, CAS number or supplier contains what you type.

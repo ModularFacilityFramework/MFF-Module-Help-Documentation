@@ -10,7 +10,7 @@ The instrument register. Each item is one card.
 A card is small. The picture is a small thumbnail on the left, a quarter of the card (an empty grey space if the item has none), with the text beside it: the name, then the serial number and maker under it, the status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
 
 ## Search {#search}
-Type any words in the search box above the cards to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card. Your search is kept for next time. **Clear** removes it.
+Type any words in the search box above the cards to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. With text typed, the box shows "3 of 40" (cards shown of all) and has a × button that clears it. Every word you type must be on the card, in any order; capitals and accents are ignored, and dates are searched as dd/MM/yyyy. Your search is kept for next time.
 
 ## Which equipment you see {#yours}
 Facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.

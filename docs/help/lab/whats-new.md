@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.39)
+- The search boxes on Equipment, Tools and Chemicals are now core's search box. It shows how many rows match ("3 of 40") and has a × button that clears it. Every word must be in the row, in any order, ignoring capitals and accents; dates are searched as dd/MM/yyyy. Chemicals also search formula, catalogue number, lot, location and notes.
+
 ## 18/12/2026 (version 0.1.38)
 - Chemicals: **+ Add chemical**, **Edit chemical**, **+ Add bottle** and **Edit bottle** now open in a popup over the page. The steps and their buttons are at the bottom of the popup. **Cancel**, the × and Escape close it without saving; what you typed is kept if you reload before closing.
 - Tools: each list (X-ray PUCKs, CryoEM PUCKs, PUCK shelves, Dry shippers) has a **Search** box above it. Your search is kept for next time.
