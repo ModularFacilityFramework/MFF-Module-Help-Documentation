@@ -12,11 +12,10 @@ Choose **Bookings** in the MFF menu (icon "Bk").
 ## Getting help {#help}
 Open the **Help** tab, or press a **?** on a Bookings screen.
 
-## The tabs {#overview-tab}
+## The three tabs {#overview-tab}
 - **Week**: one piece of equipment, Monday to Sunday.
 - **Day**: all your equipment side by side.
 - **My bookings**: your coming and past bookings.
-- **Affected bookings** (staff only): bookings that fall inside an unavailable period.
 
 ## Which equipment you see {#tabs}
 You see the equipment of the equipment groups you are in. If you see none, or one is missing, ask facility staff to add you to the group. Administrators and developers see all equipment.
