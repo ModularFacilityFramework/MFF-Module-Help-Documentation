@@ -15,4 +15,4 @@ Who can open the tab: developers and administrators, and people granted ABCFold'
 A card above the list shows each update or check that has not finished successfully: what it is doing, a progress bar, amount done, speed, time so far and when the current step should end. **Log** shows its latest messages. Staff can also **Stop** it, or **Resume** a stopped or failed one. Updates keep running when you leave the page. A large database can take hours.
 
 ## History {#history}
-**History** lists past updates and checks: when they started and ended, who started them and how they ended.
+**History** lists past updates and checks: when they started and ended, who started them and how they ended. Type in the **Search the history** box above the table to filter the rows as you type: part of a database name, Check or Update, who started it, the state or the result. Your text is remembered for you.

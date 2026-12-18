@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.73)
+- The list of inspections has a search box above it. It looks at who saved it, the date and the file name, and your search is remembered.
 
 <!-- staff -->
 ## 17/12/2026 (version 0.1.70)

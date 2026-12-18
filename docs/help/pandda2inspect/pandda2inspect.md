@@ -27,6 +27,8 @@ This page can fill the whole window, and may open that way. The menu, the tab ro
 Every time you submit, a new inspection is saved. Earlier ones are never overwritten.
 
 ## The list of inspections {#list}
+Type in the search box above the list to show only the inspections that match. It looks at who saved it, the date and the file name, and filters as you type. Your search is remembered the next time you open the page; clear the box to see everything.
+
 | Column | What it shows |
 |---|---|
 | Saved by | The person who submitted the decision. **Unknown** means MFF cannot tell who it was. |

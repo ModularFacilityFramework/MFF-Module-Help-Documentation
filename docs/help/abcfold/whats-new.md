@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026
+- Two new search boxes: **Search jobs** above the job cards on Results, and **Search the history** above the history table on Databases. Your text is remembered.
 
 ## 17/12/2026 (version 0.1.166)
 - ABCFold adds its part to the daily report: predictions finished, failed and waiting, with a link to each failed one. See [Daily report](abcfold/results#daily-report).

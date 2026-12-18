@@ -10,7 +10,7 @@ Use this tab when the desktop is slow or will not open.
 Shows whether each part needed for a remote desktop is working: **OK** or **problem**. **Test Guacamole sign-in** checks that MFF can sign in to the remote desktop service and counts the connections available. A test result is reused for a minute.
 
 ## Connections {#connections}
-Lists your own recent connections with the time taken by each step. The slowest step is highlighted. Choose to show 10, 25, 50 or 100, and sort any column with its two sort buttons. The list updates by itself.
+Lists your own recent connections with the time taken by each step. The slowest step is highlighted. Choose to show 10, 25, 50 or 100, and sort any column with its two sort buttons. The list updates by itself. Type in the search box above the table to show only the connections that match: it looks in the start time (day/month/year), the type, the result and the slowest step. It narrows as you type, and what you typed is remembered the next time you come back.
 
 The steps, in order:
 

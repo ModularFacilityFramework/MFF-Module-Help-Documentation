@@ -7,7 +7,7 @@ updated: 17/12/2026
 Follow your jobs, read the report and get the files.
 
 ## Jobs {#results}
-Each card is one job, with its number (J1, J2 and so on), name, status, project, programs and date. Click a card to open it, and use **Back to list** to return. If the chosen project has none of your jobs, the page says "No jobs of yours in this project."
+Each card is one job, with its number (J1, J2 and so on), name, status, project, programs and date. Type in the **Search jobs** box above the cards to filter them as you type: any part of a job number (for example J12), name, owner, status, project or model. Clear the box to see all jobs again. Your text is remembered for you when you leave and come back. Click a card to open it, and use **Back to list** to return. If the chosen project has none of your jobs, the page says "No jobs of yours in this project."
 
 Everyone who can read a project sees all its jobs and results in ABCFold: cards, status, scores, files, logs and report, with the maker's name. Only the person who made a job, and administrators and developers, can resubmit, rerun, edit, cancel or delete it. Others can Clone it to make a job of their own. Old jobs that belong to no project are seen only by their maker (and staff). The sbatch script in a job's files carries its maker's e-mail address.
 
