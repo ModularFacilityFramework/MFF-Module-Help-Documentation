@@ -59,9 +59,9 @@ Its action buttons (you need write access to the machine tabs):
 ## Windows setup (Windows PCs) {#windows-setup}
 This panel appears on the tab of a Windows PC for people who can change Settings. The table lists every item of the Windows setup recipe, with what the PC really has now: Done, To do, Failed (with the reason) or Not read yet.
 
-"Check again" reads the PC and changes nothing. "Apply our Windows setup" does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out and never restarts the PC. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log. The **Printer** line says whether the facility printer is there, or that the PC cannot reach it.
+"Check again" reads the PC and changes nothing. The recipe is applied by **Join Fleet** (see Signing in on a Windows computer below), which does what is still to do, and only that: pressing it twice changes nothing the second time. It never signs anyone out, and it restarts the PC only after a rename, when nobody is signed in. If an item needs the next sign-in or a restart, its line says so. The run is shown live below and kept in the Action log. The **Printer** line says whether the facility printer is there, or that the PC cannot reach it.
 
-**Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when someone presses "Apply our Windows setup".
+**Sign-out rule of this PC:** "Not set" leaves the PC as it is. "None" means nobody is signed out automatically. "After some minutes unused" signs a person out when the keyboard and mouse have not been used for that long (5 to 1440 minutes); it starts at each person's next sign-in. "Every day at a time" signs everybody out at that time, using 24-hour time such as 08:00. The rule is applied when **Join Fleet** runs.
 
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
@@ -69,26 +69,33 @@ A management controller (the small built-in computer that looks after a server) 
 ## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
 A computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 
-On a joined computer the Desktop is local to that PC: the sign-in program no longer points it into the person's Linux home. Documents, Downloads, Pictures, Music and Videos still live in windows_home there. A computer whose sign-in setup is out of date must be updated (see below), otherwise the old program points the Desktop away again at the next sign-in. The recipe tick **Desktop on each PC, not on the file server** in Settings puts back people who already had it there.
+On a joined computer the Desktop is local to that PC: the sign-in program no longer points it into the person's Linux home. Documents, Downloads, Pictures, Music and Videos still live in windows_home there. A computer whose sign-in setup is out of date must be brought up to date with **Join Fleet** (see below), otherwise the old program points the Desktop away again at the next sign-in. The recipe tick **Desktop on each PC, not on the file server** in Settings puts back people who already had it there.
 
-**Join Fleet**, on a computer that has never joined, prepares it in one go for signing in with a university user name and password.
+On a Windows PC's page there is one button, **Join Fleet**. One click does everything, in order:
+
+1. The PC's name becomes its name in the DHCP list (see The name of a Windows PC above; a PC with no record keeps its name).
+2. The sign-in setup, so that people can sign in with a university user name and password (left out when it is up to date).
+3. Our Windows setup: the whole recipe from Settings, doing what is not done yet.
+4. If the PC was renamed and nobody is signed in, it restarts so that it takes the new name (otherwise it takes the name at its next restart).
+
+Each step has its own line in the Action log, and the run has a line "Join Fleet: the name, the sign-in setup and our Windows setup" that shows the steps. It stops with the reason at the first step that fails, and the next click goes on from there: what is done stays done. The same button runs the sign-in setup and the recipe again when they are out of date. There is no **Update Fleet join** and no **Apply our Windows setup** button any more. **Check again** stays: it only reads the PC. **Undo the setup** stays in the sign-in program box. A changed host key is still accepted first, with **Accept the new key** on the red line, because that is a person's decision. Anyone who may write both the Machines and the Settings page uses the button.
 
 Once a computer has joined, the panel says one of:
 
-- **Joined, up to date**, with the version and date. There is no button to press.
-- **Update required**, with why, and the button **Update Fleet join**.
+- **Joined, up to date**, with the version and date.
+- **Update required**, with why. Press **Join Fleet**.
 
-When Fleet itself is updated, it updates every joined computer by itself. A computer that is switched off or cannot be reached is updated when it can be reached again. Until then its page shows **Update required** and, if the last try failed, why. Computers are updated one at a time, and each is checked afterwards: the sign-in service runs, the new files are there and the sign-in screen is working. If nothing could be done on a computer because it was not reached, Fleet tries again after half an hour. If an update ran on a computer and did not work, Fleet puts the previous sign-in back and updates no computer by itself until somebody has pressed **Update Fleet join** on that computer and it has worked (or a newer Fleet version arrives). The reason is shown on its page and on the pages of the computers that are waiting.
+When Fleet itself is updated, it updates every joined computer by itself. A computer that is switched off or cannot be reached is updated when it can be reached again. Until then its page shows **Update required** and, if the last try failed, why. Computers are updated one at a time, and each is checked afterwards: the sign-in service runs, the new files are there and the sign-in screen is working. If nothing could be done on a computer because it was not reached, Fleet tries again after half an hour. If an update ran on a computer and did not work, Fleet puts the previous sign-in back and updates no computer by itself until somebody has pressed **Join Fleet** on that computer and it has worked (or a newer Fleet version arrives). The reason is shown on its page and on the pages of the computers that are waiting.
 
 When a computer needs an update and is waiting, the panel says why: Fleet is updating another computer (one at a time), another computer's update did not work, Fleet tried a short while ago, or the computer could not be read. If a run was recorded as failed but a later reading finds the computer set up and up to date, Fleet marks it as done by itself; nothing is run again.
 
 An update never restarts a computer and signs nobody out: the page says when a restart is needed for something to take effect, and some changes are used from each person's next sign-in. If an update fails part-way, Fleet puts back what worked before.
 
-Fleet does not put things back by itself when somebody has taken them off the computer by hand: the page then shows **Update Fleet join**. A newer version of Fleet does put them back, so to keep a computer out, press **Undo the setup**.
+Fleet does not put things back by itself when somebody has taken them off the computer by hand: the page then shows **Update required**, and **Join Fleet** puts them back. A newer version of Fleet does put them back, so to keep a computer out, press **Undo the setup**.
 
 **Undo the setup** takes the sign-in program off and puts the sign-in screen back as it was. Accounts already made and people's files stay, and the computer is no longer joined.
 
-Neither button asks you to confirm, and both can be pressed again safely. The progress shows live on the page.
+Neither **Join Fleet** nor **Undo the setup** asks you to confirm, and both can be pressed again safely. The progress shows live on the page.
 
 The panel says what the computer has: **Set up**, **Partly set up**, **Not set up** or **Not known** (the computer could not be read). Under it, a table **Part / On this PC / Note** shows **Yes**, **No** or **Not read** for: Programs on the computer, Sign-in service running, Sign-in screen registered, Home drive registered, Reaches the server, and One entry per account on the sign-in screen (its note says why Windows' own password box stays, when it does; on a new computer it stays until the first university account is made). It is read again when you open the page and the last reading is older than two minutes.
 

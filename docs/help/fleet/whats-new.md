@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.150)
+- A Windows PC's page now has one button, **Join Fleet**. One click does everything in order: the PC's name becomes its name in the DHCP list; the sign-in setup (left out when it is up to date); our Windows setup, the whole recipe from Settings, doing what is not done yet; and, if the PC was renamed and nobody is signed in, a restart so that it takes the new name. Each step has its own line in the Action log, and the run stops with the reason at the first step that fails; the next click goes on from there. There is no **Update Fleet join** and no **Apply our Windows setup** button any more. **Check again** and **Undo the setup** stay. A changed host key is still accepted first, with **Accept the new key** on the red line.
+
 ## 18/12/2026 (version 0.1.149)
 - Fleet renames a Windows PC to its DHCP name by itself: there is no button. When the PC reports another name than its record in the DHCP list, Fleet gives it the right name when you press **Join Fleet** or any action on it, or at its next regular check, restarts it when nobody is signed in, and writes "Rename the PC to <name> (its name in dhcpd.conf)" in the Action log, with the reason when it could not. The red line on the machine's page says Fleet gives the PC that name by itself. The only button left on that line is **Accept the new key**, for a changed host key (after a reinstall); after it, the rename follows in the same click. A machine with another name and no record in the DHCP list has no button: give it the name Fleet expects.
 

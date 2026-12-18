@@ -24,7 +24,7 @@
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
 - accept_key: Pins the new key shown on this line, writes it in the Action log, and lets Fleet log in again at once.
-- signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Apply our Windows setup.
+- signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Join Fleet.
 
 ## log
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
