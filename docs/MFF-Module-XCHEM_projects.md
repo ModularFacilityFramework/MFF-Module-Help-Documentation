@@ -12,7 +12,7 @@ State at XCHEM v0.1.24. Needs MFF-core 0.1.227 or later and the Science module (
 - Core's `coreApi.ui.ProjectTabs` (`rememberAs="xchem.dashboard"`, `moduleId="xchem"`) is at the top of the XCHEM page. XCHEM's own tab (Overview) is shown inside it. See `docs/MFF-Core_module-core-api.md`, "Projects".
 - Overview lists the campaigns of the selected project (columns Campaign, Status, Created; sortable). Nothing project-specific is shown until the project selection has loaded.
 - Kept per user: the selected project, the XCHEM tab (`xchem.dashboard.tab`) and the sort of the campaign table (`xchem.campaigns.table`).
-- Where XCHEM sits: core's one list of where modules sit (`moduleParent.js`) puts XCHEM under MX, in the left menu and as a sub-tab of MX's page. The module sets nothing for it, and `underModule: 'mx'` is gone. Its address is `/xchem`. A user who has XCHEM but not MX sees an ordinary tab and menu entry. Its page access stays its own.
+- Where XCHEM sits in the menu is core's decision; the module sets nothing for it, and XCHEM depends on no module except Science, which owns projects. Its address is `/xchem`. Its page access stays its own.
 
 ## Backend
 - `GET /api/xchem/campaigns?project_id=N`: needs a logged-in user with the `overview` page. 200 with the project's campaigns (`id, project_id, title, status, created_at`, newest first) when `coreApi.projects.access` gives `can_read`; 403 without the page; 404 `Project not found` when the project cannot be read; 400 without a valid `project_id`; 503 when projects are not available; 500 on an error (a short message; the detail goes to the server log).
