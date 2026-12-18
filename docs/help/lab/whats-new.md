@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.45)
+- An Equipment card shows "Administrators: ..." under the computer, and the Add and Edit equipment window has an **Administrators** section. Choosing another computer for an item that already has one now just replaces it. Needs core 0.1.412.
+
 ## 18/12/2026 (version 0.1.44)
 - An Equipment card shows "Computer: <name>" under the room when a Windows computer is linked to the item, and it can be searched. The Add and Edit equipment window has a **Computer** row to link or unlink it. The link is the one kept in Fleet. Needs Fleet 0.1.168.
 

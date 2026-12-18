@@ -49,6 +49,8 @@ Linux machines have buttons labelled with exactly what they run. The update, res
 If a button is greyed out, point at it to see why.
 
 ## Windows PCs {#windows}
+Under the PC's name its tab shows the **Lab equipment** it is linked to. Every Windows PC shows the Lab equipment it is linked to, with the room, and the groups that use that equipment, for example "Lab equipment: Microscope (Room 4.12) · Groups: Cryo users, Staff". It is read live from Lab and from Users & Groups, so changing the groups or the item there shows here within seconds. With no link it says "No equipment linked" (set the link in Settings, Edit, Lab equipment, or in Lab's Edit equipment window). If Lab no longer has the item it says "not found in Lab". The room appears once core provides it.
+
 A Windows PC is read once its **Login name on the PC** is filled in under [Settings](fleet/settings#machines). Its tab shows the same top line and the same sections.
 
 - **Identity card**: the system, hardware, memory, discs, network and the last installed update.

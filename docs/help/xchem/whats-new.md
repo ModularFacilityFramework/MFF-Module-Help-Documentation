@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.29)
+- XCHEM is now a tab inside MX, next to CrystalEye.
 
 ## 17/12/2026 (version 0.1.22)
 - XCHEM is now listed under MX in the left menu. If you do not have MX, it stays where it was.

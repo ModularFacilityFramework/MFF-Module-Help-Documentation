@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.169)
+- Every Windows PC (its Summary card and row, its Settings row and its own tab) now shows the Lab equipment it is linked to, with the room and the groups that use that equipment. It is read live, so a change in Lab or in Users & Groups shows within seconds. With no link it says "No equipment linked". The search boxes on Summary and Settings also find a PC by its equipment or group name.
+
 ## 18/12/2026 (version 0.1.168)
 - A Windows computer can be linked to one piece of Lab equipment, and a piece of equipment can have only one computer. Choosing equipment that already has another computer is refused: "That equipment already has a computer: <name>. Unlink it first." The link can now also be shown and changed in Lab's **Edit equipment** window.
 
