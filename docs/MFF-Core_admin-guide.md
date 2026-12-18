@@ -130,6 +130,9 @@ From core v0.1.266, open MFF pages reload themselves after an update; a page tha
 - Periodically back up the uploads directory
 - Test restore procedures regularly
 
+## Requests for features and changes (core v0.1.410)
+Every page has a **Request a feature or change** button in the header. Support → Requests lists the requests; administrators and developers see all of them, set the state, assign them and write notes. Who may open the page is set on the Access page (key `support_requests`, everybody by default). When a change that names `REQ-<id>` in its commit message has been installed, core marks the request done and e-mails the person who asked. `GET /api/requests/open` (administrator or developer, read-only) and the database view `core_requests_open` list what is still open.
+
 ## Common Admin Tasks
 - Reset a user’s status to active after verification
 - Revoke refresh tokens for a compromised account

@@ -248,6 +248,12 @@ Files attached to an announcement (core v0.1.306). Created from `schema.sql`, an
 - created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 
+### Requests (core v0.1.410)
+- `core_requests`: one row per "Request a feature or change" (number `REQ-<id>`).
+- `core_request_notes`: the notes written on a request.
+- `core_request_marks`: which commit marked a request done, with the module, version and date.
+- View `core_requests_open`: `code`, `status`, `text`, `page_path`, `page_title`, `project_label`, `requested_by`, `created_at`, `updated_at`. It lists what is still open; it is read by `GET /api/requests/open` and by the production debug session.
+
 ### core_ticket_responses
 - id BIGINT PK
 - ticket_id BIGINT NOT NULL REFERENCES core_tickets(id) ON DELETE CASCADE

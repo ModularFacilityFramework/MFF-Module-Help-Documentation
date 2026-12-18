@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.410)
+- **Request a feature or change**: a button in the bar at the top of every page, just left of the search icon. Write what you would like added or changed and press **Send**; you get a number such as REQ-12. **Support → Requests** lists your requests and their state. When the change is installed on the live site you get an e-mail. See [Request a feature or change](core/requests).
+
 ## 18/12/2026 (version 0.1.409)
 - A 3D **structure viewer** for PDB and mmCIF structures. Drag to turn the structure, scroll to zoom, and drag with the right button to move it. **Colour by** changes the colours (chain, pLDDT confidence, or B-factor), **Surface** shows or hides the see-through skin, and **Reset view** fits the structure again. Your choices are remembered.
 

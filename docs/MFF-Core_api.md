@@ -274,6 +274,14 @@ Ticket "staff" roles (`developer`, `administrator`, `facility_manager`, `facilit
 - `DELETE /suppliers/:id`, `DELETE /suppliers/tags/:id` — `developer`, `administrator`, `facility_manager`
 - Supplier body: `{ name, short_name, website, account_number, country, notes, is_active, tag_ids, contacts: [{ id?, contact_name, role, email, phone, is_primary, notes }] }`, `name` required. At most 50 contacts; a row with no name, e-mail or phone is dropped; at most one primary.
 
+## Requests (`/requests`, core v0.1.410)
+
+A request is a "Request a feature or change" sent from the header button of any page. It has the number `REQ-<id>`, its text, the page and tab the person was on, the project if the page shows one, the person's name and the time. A user sees only their own requests and can add notes; administrators and developers see all, set the state (Open, In progress, Declined), assign it and write notes.
+
+- `GET /requests/open` — Protected (administrator or developer) — read-only: the requests that are still open, for the production debug session. The same list is the database view `core_requests_open`.
+
+The tables are in `MFF-Core_db-schema.md`.
+
 ## Feedback (`/feedback`, core v0.1.307)
 
 - `GET /feedback` — signed in — `{ staff, items: [..., author_name, responded_by_name] }`. Support staff (`developer`, `administrator`, `facility_manager`, `facility_staff`, `facility_superuser`) get all, others their own named ones.

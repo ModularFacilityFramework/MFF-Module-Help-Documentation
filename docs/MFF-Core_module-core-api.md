@@ -1243,6 +1243,12 @@ coreApi.chartResponse(rows, {
 
 or use `coreApi.toChartSlices(rows, map)` for the bare array. Numbers and BigInt are normalised, missing names become `unknownName`, zero values are dropped, and the biggest slice comes first.
 
+## Requests: write `REQ-<id>` in your commit message (core v0.1.410)
+
+Every page has a button "Request a feature or change". A request gets a number `REQ-<id>`. When a session codes a request, it writes `REQ-<id>` in the commit message (for example `Lab 0.1.43: room filter, REQ-12`). Core reads the commit messages of what an update pulled: core itself at start-up, and each module at Update or Update all. When the change is installed in production, core marks the request "Done - installed in production" with the module, the version and the date, and e-mails the person who asked. A request that is not named in a commit message is never marked done.
+
+Write the number exactly as `REQ-12`. One commit may name several requests. Do not write a request's text, the person's name or the page in the commit message: the repository is public.
+
 ## Why nothing here is duplicated
 
 `listRoles`/`getAllRoles` are two different functions (backend vs. frontend) but both ultimately resolve to the exact same query (`SELECT role FROM setup_roles`) via `App_backend/src/core/services/rolesService.js` — the backend one calls it directly, the frontend one calls the one HTTP endpoint that also calls it. There is exactly one place this query is written, `GET /files/available-roles` and `coreApi.listRoles()` both use it — this was true before this feature existed for `/files/available-roles`, and stays true now.
