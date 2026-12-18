@@ -12,7 +12,7 @@
 - notes: Anything else worth knowing. Shown in this form, not in the list.
 - manual_file: One manual: PDF, Word, text, JPG or PNG, up to 50 MB.
 - sop_file: One SOP: PDF, Word, text, JPG or PNG, up to 50 MB.
-- picture_file: Picture file: a JPG, PNG or WebP photo of the item. It is shown at the top of its card to everyone who can see the item. Choose a file, or pick one from the cloud files. Save the item first to pick a cloud file. Remove takes it off the card.
+- picture_file: Picture file: a JPG, PNG or WebP photo of the item. It is shown at the top of its card to everyone who can see the item. Choose a file, then drag the crop frame to move it, drag a corner to resize it, and press Crop (the picture is kept as a JPG, at most 800 pixels wide). Or pick one from the cloud files, which is used as it is, without cropping. Save the item first to pick a cloud file. Remove takes it off the card.
 - booking_needed: Booking required: tick it and every equipment group that uses this item asks for a booking. Only people who can change equipment see the tick box. It is not shown for an item that no equipment group uses.
 - unavailable_start: Start: the day and time from which nobody can book the item (dd/MM/yyyy HH:mm).
 - unavailable_end: End: the day and time from which the item can be booked again (dd/MM/yyyy HH:mm).

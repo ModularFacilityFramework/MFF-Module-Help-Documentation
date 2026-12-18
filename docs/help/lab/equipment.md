@@ -59,9 +59,10 @@ Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50
 - A new file replaces the old one.
 
 ## Picture {#picture}
-Each item can have one picture: a JPG, PNG or WebP photo. It is shown at the top of the card to everyone who can see the item.
+Each item can have one picture: a JPG, PNG or WebP photo. It is shown on the card, as a small thumbnail on the left, to everyone who can see the item.
 
-- **Choose file**: the picture is sent when you press **Save**. You can also pick one from the cloud files (see below), after you have saved the item.
+- **Choose file**: after you choose a JPG, PNG or WebP file, a window shows the picture with a crop frame at the shape of the card picture (4 to 3). Drag the frame to move it, drag a corner to make it bigger or smaller (the shape stays the same), then press **Crop**. With the keyboard: arrows move, Shift makes bigger steps, + and - resize, Enter crops. Touch works too. **Crop** keeps only the part inside the frame, scaled down to at most 800 pixels wide, and the picture is saved as a JPG when you press **Save** on the equipment. **Cancel** (or Escape) in the crop window drops the chosen picture.
+- You can also pick one from the cloud files (see below), after you have saved the item. A picture taken from the cloud files is used as it is, without cropping.
 - **Remove**: takes the picture off the card when you press **Save**. **Keep** takes that back.
 
 ## Cloud browse {#cloud}

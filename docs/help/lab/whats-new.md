@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.37)
+- Choosing a picture for equipment now opens a crop window: drag the frame to move it, drag a corner to make it bigger or smaller, then press **Crop**. The picture is kept as a JPG, at most 800 pixels wide. **Cancel** or Escape drops the chosen picture. A picture taken from the cloud files is used as it is.
+
 ## 18/12/2026 (version 0.1.36)
 - Equipment: a search box above the cards shows only the cards that have all the words you type (name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods, file names). Your search is kept for next time.
 - **Add equipment** and **Edit** now open in a popup over the page. **Save** closes it; **Cancel** or Escape closes it without saving. The cloud file window also opens as a popup, in place of the edit popup, and **Close** returns to it.
