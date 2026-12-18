@@ -23,6 +23,8 @@ One Dashboard tab, "Doppio", with its own tabs "Doppio" and "Doppio setup" (the 
 
 While Doppio is shown in the frame, the module holds off core's automatic page reload after an update (`coreApi.useHoldReload`, core 0.1.266), because MFF cannot see whether Doppio holds unsaved work. From core 0.1.342 that reload is silent and nothing overrides the hold: the page reloads once the hold ends. The hold ends when the frame is no longer shown, for example on the Doppio setup tab or once Doppio has stopped. On an older core nothing changes.
 
+Not tried with the embedded program (core's frame): whether an HTML report in a job's results shows all its files, and whether Moorhen works.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | Stop an unused Doppio | after 12 hours | Never, or after 1, 4, 12, 24 or 72 hours without use. It is not stopped while a process Doppio started on this server is still running |
