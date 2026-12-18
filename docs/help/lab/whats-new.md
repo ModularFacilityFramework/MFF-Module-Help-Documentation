@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.43)
+- The IT tab is gone from Lab; IT is now the Fleet module.
+
 ## 18/12/2026 (version 0.1.42)
 - On the Equipment cards the name is now the card's title, with the room under it. The room is searchable.
 - The Add and Edit equipment window has **Room**, **Equipment groups that use this item** and **Booking required**. **Save** saves the details, the groups and Booking required together. Needs core 0.1.408.

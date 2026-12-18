@@ -4,7 +4,7 @@ audience: all
 updated: 04/12/2026
 ---
 
-Lab's tabs are Equipment, Tools, Chemicals, Consumables, IT and Resources. You see only the tabs you have been given access to.
+Lab's tabs are Equipment, Tools, Chemicals, Consumables and Resources. You see only the tabs you have been given access to.
 
 Lab remembers the tab you had open, also after a reload. The **?** beside the tabs opens help for the tab you are on.
 

@@ -17,7 +17,7 @@ Probably not. Some supplier websites do not let a server read their pages. Paste
 A chosen file is sent only when you press Save. If you left the page first, choose it again.
 
 ## A tab says "Not available yet." Is something wrong? {#empty}
-No. Consumables, IT and Resources are not built yet.
+No. Consumables and Resources are not built yet. (IT is no longer in Lab: it is the Fleet module.)
 
 ## Why do I see no equipment, or only some of it? {#yours}
 You can only look at this page, so you see the equipment of the equipment groups you are in. Ask facility staff to add you to the right group.

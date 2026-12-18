@@ -9,7 +9,9 @@ Lab is the register of the facility's physical things.
 - **Equipment**: instruments, with their manual and SOP files.
 - **Tools**: X-ray PUCKs, CryoEM PUCKs, PUCK shelves and dry shippers.
 - **Chemicals**: substances and each bottle of them.
-- **Consumables**, **IT** and **Resources**: not available yet.
+- **Consumables** and **Resources**: not available yet.
+
+IT is no longer a Lab tab: it is the Fleet module.
 
 ## How to open Lab {#open}
 - Choose **Lab** (🧪) in the left menu, or the **Lab** tab on the Dashboard.
