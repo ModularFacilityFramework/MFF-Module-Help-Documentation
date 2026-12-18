@@ -422,13 +422,13 @@ const app = coreApi.createEmbeddedApp({
     rootPaths: [],                  // addresses the program uses at its own root, or '*'
     cookies: 'hold',                // 'hold' (default) or 'pass'
     root: false,                    // true: the program owns every address of the apps origin that no module owns
-    prepare, upstream, injectScript, page,
+    prepare, upstream, upstreamResponse, injectScript, page,
     ticketGuards: [],
     websocket: true,                // default
     sessionMinutes: 480,            // maximum 1440
     label
 });
-// app = { path, ticketPath: '<path>-ticket', base, end(userId) }
+// app = { path, ticketPath: '<path>-ticket', base, end(userId), setCookies(userId, cookies) }
 ```
 - **Manifest, path mode:** `"identifiedRoutes": [{ "path": "<path>", "origin": "apps" }]` and `"websocket": true` (unless `websocket: false`). **Root mode** (`root: true`) needs no manifest entry.
 - **Root mode:** the program is served as it is at every address of the apps origin that no module owns. Only ONE program per deployment. It needs `APPS_ORIGIN` and `APPS_BACKEND_PORT`, and the web server must forward every path and the WebSocket upgrades of the apps address to that port.
@@ -437,9 +437,11 @@ const app = coreApi.createEmbeddedApp({
 - **Hooks:**
   - `prepare({ user, req }) -> { data?, cookies? }`: once per ticket; it may throw with `.status`.
   - `upstream({ user, req, session: { data }, path }) -> { headers?, cookies? }`: on every request.
+  - `upstreamResponse({ user, req, session: { data }, path, status, location, headers }) -> { retryWith: { cookies: { name: value } } } | null` (core v0.1.417): called after the program answers `401`, `403` or a redirect with a `Location`. With `retryWith`, core stores the cookies in the held jar and asks the program again ONCE, for a request with no body (GET or HEAD). Any other request is answered as it was, and the next one carries the new cookies.
   - `injectScript({ user, req, session })`: returns JS text, served at `<base>/__mff/inject.js`.
 - **Path mode:** addresses in `rootPaths` are moved under the proxy: HTML `src`, `href`, `action`, `poster` and `formaction`, `Location`, and a script that wraps `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `history` and the `src`/`href`/`action` setters. Limits: addresses built inside the program's own JS or CSS files are not moved, and `location.pathname` shows the proxy path.
 - Core drops the program's `X-Frame-Options`, CSP `frame-ancestors` and `Referrer-Policy`.
+- **Changing held cookies:** `app.setCookies(userId, { name: value | null })` (core v0.1.417) replaces or removes (`null`) held cookies in every open session of that person.
 - **A session ends** on its time limit, on sign-out, on `app.end(userId)`, and when the account can no longer sign in.
 - **Web side:** `<coreApi.ui.EmbeddedApp ticketPath="/<mount><path>-ticket" to? title? offset? />` shows it full page in a frame (see the UI guide).
 
