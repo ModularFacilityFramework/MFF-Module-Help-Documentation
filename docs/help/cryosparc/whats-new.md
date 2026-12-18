@@ -4,5 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.9)
+- cryoSPARC messages now say exactly what is wrong. "Try again" only appears when cryoSPARC is really down or busy; a set-up problem says what is missing and to tell an administrator.
+- MFF no longer needs a cryoSPARC administrator password.
+
 ## 18/12/2026
 - First version: cryoSPARC opens inside MFF on a full page. You sign in only to MFF; you are signed in to cryoSPARC automatically.
