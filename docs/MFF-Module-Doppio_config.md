@@ -1,6 +1,6 @@
 # doppio module configuration
 
-For module version 0.1.83. Serves CCP-EM Doppio's own web interface inside MFF. Doppio does not run through SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
+For module version 0.1.92. Serves CCP-EM Doppio's own web interface inside MFF. Doppio's interface runs on the MFF server; its jobs go to SLURM. Moorhen (Doppio's 3D viewer) is left out of this work.
 
 **Not yet run on a real MFF core.** Tested on 01/12/2026 with Doppio 1.6.0b1, the module's real backend and database tables, and a stand-in for core with two web addresses on one machine.
 
@@ -8,24 +8,20 @@ For module version 0.1.83. Serves CCP-EM Doppio's own web interface inside MFF. 
 
 One `coreApi.getModuleConfig()` call in `register(coreApi)` gives the database credentials (`backend/config/database.js`), which core's provisioner writes on Install. The one other setting is `MODULE_DOPPIO_PATH` in core's `.env`: the full path of the Doppio installation (the folder holding `app/doppio-web`), for example `MODULE_DOPPIO_PATH=/path/to/doppio_1.6.0b1` (for the real path, see the internal notes). The manifest's `config` list names it as `PATH`. Restart the backend after changing it. Without it Doppio cannot be started. `MODULE_DOPPIO_LOAD_CMD` and `MODULE_DOPPIO_BIN` are no longer read. The server also needs a one-time set-up by an administrator: see the internal notes. The module never reads a config file of its own.
 
-The manifest has `"requires": ["science"]`, `"actsAsUsers": true`, `"identifiedRoutes": [{ "path": "/sessions/:id/proxy", "origin": "apps" }]`, `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is no longer required.
+The manifest has `"requires": ["science"]`, `"actsAsUsers": true`, `"identifiedRoutes": [{ "path": "/app", "origin": "apps" }]`, `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is not required. Doppio’s interface is shown through core’s shared embedded program (`coreApi.createEmbeddedApp`, path `/app`, core 0.1.419 or later; see MFF-Core_module-core-api.md, "A program shown inside MFF"); the module has no proxy, ticket or frame code of its own.
 
 ## What core must provide
 
-A separate web address for Doppio's pages: `coreApi.appsOrigin` and manifest `"origin": "apps"`, core 0.1.255 or later (see MFF-Core_module-core-api.md, "A second address for proxied applications"). Without it nothing can be started or opened, and the Doppio tab says so.
+A separate web address for Doppio's pages: `coreApi.appsOrigin` and manifest `"origin": "apps"`, core 0.1.255 or later (see MFF-Core_module-core-api.md, "A second address for proxied applications"). Core 0.1.419 or later is also needed for the embedded program. Without it nothing can be started or opened, and the Doppio tab says so.
 
 ## The Doppio window
 
 One Dashboard tab, "Doppio", with its own tabs "Doppio" and "Doppio setup" (the chosen one is saved per user, `doppio.view`). The "Doppio setup" tab is shown only to users who have the module's `setup` page (core's Access page; developers and administrators always); others see no tab bar. Doppio setup is not an entry in core's menu.
 
-- **Doppio:** the state of your own Doppio, **Start Doppio** or **Stop Doppio**, and, once running, Doppio's interface in a frame, with **Reload Doppio**.
+- **Doppio:** the state of your own Doppio, **Start Doppio** or **Stop Doppio**, and, once running, Doppio's interface in core's `coreApi.ui.EmbeddedApp` frame (ticket route `POST /doppio/app-ticket`, core's), with **Reload Doppio**.
 - **Doppio setup:** how Doppio is run and the one setting (when an unused one stops). If the server is not set up for Doppio, the Doppio tab says why. Unsaved edits are kept per user (`doppio.settings.draft`). Who can use Doppio is core's module access.
 
 While Doppio is shown in the frame, the module holds off core's automatic page reload after an update (`coreApi.useHoldReload`, core 0.1.266), because MFF cannot see whether Doppio holds unsaved work. From core 0.1.342 that reload is silent and nothing overrides the hold: the page reloads once the hold ends. The hold ends when the frame is no longer shown, for example on the Doppio setup tab or once Doppio has stopped. On an older core nothing changes.
-
-A tab opened from Doppio (a job's file, a report, a documentation link) does not inherit the frame's sandbox (`allow-popups-to-escape-sandbox`). With the sandbox inherited, the browser refused every page that sends a strict opener policy, which includes everything on core's apps address. A job's file stays sandboxed by the header on its own reply. Tested in headless Chrome with stand-in pages, not with a real mff-core.
-
-In Doppio's job results, an HTML report that loads further files from the project may show without them. Reports made by real job programs have not been tried.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -37,14 +33,19 @@ The settings are kept in table `doppio_settings`. Job settings saved by earlier 
 
 `doppio-web` runs on the MFF server, under the user's own account on that server (how it is chosen: see the internal notes). Everyone who has been given the Doppio module can start their own; no developer role is needed. It is never started by a backend running as root. Linux only.
 
-Before the first start, each user links their account on the server to their MFF user, once: the Doppio tab shows a command to run in a terminal on the server, then **Check again**. Nothing starts without it. A server set up for an earlier version needs the new server set-up from the internal notes.
+Nothing starts for an account below uid 1000, or for any account that is not the person's own user name (as before: no root).
 
 - It is started with `--no-browser --host 127.0.0.1 --port 0` from a login shell, so Doppio and its jobs get the programs the account's login profile provides.
+- Doppio is started with no base address of its own: core removes the proxy path before forwarding.
 - It uses the user's own Doppio settings and projects in their home folder there; on someone's first use Doppio makes its usual new project. The module's files for each run, including the log `doppio-web.log`, are under `.mff-doppio/` in that home folder. No MFF workspace is needed.
 - Updating or restarting MFF can end Doppio and the jobs it is running on the MFF server itself (under systemd's default KillMode it does). Jobs sent to a cluster queue are not affected. Keeping Doppio and such jobs running through a restart is not built.
 - **Stop Doppio**, the unused-time limit, or losing access to the module end the server. Jobs Doppio has already started run apart from it and carry on. Stopping while a real Doppio job runs has not been tried.
 
 Doppio is not tied to MFF (Science) projects: there is one Doppio per user, with Doppio's own projects. Whether MFF projects should be used is not decided.
+
+## Jobs
+
+Doppio's jobs go to the cluster queue and run as the person. They are submitted with `sbatch` from a template in the Doppio folder (`etc/mff-slurm-submit-template.sh`), with settings in Doppio's `ccpem-pipeliner-settings.json` (queue on, extras Partition and GPUs). Partition is `cpu` (default), `gpu` or `bulk`; GPUs is a number (default 0; use the `gpu` partition when it is more than 0). `launcher/install-doppio.sh` installs the template and the settings.
 
 ## Earlier SLURM sessions
 
@@ -52,37 +53,33 @@ Launching through SLURM, the job settings and the per-project session list are r
 
 ## Database
 
-Table `doppio_servers` (one row for each start); 0.1.69 adds three columns to it. Both are made by Update's schema step. 0.1.75 adds table `doppio_account_links` (one code for each MFF user).
+Table `doppio_servers` (one row for each start); 0.1.69 adds three columns to it. Both are made by Update's schema step. Table `doppio_account_links` and the proxy ticket columns of `doppio_servers` are no longer used or created; a database made by an earlier version still has them, and they can be dropped.
 
 ## Routes
 
 | Route | What it does |
 |---|---|
-| `GET /server` | `{ server, liveView: { available, reason }, startBlockedReason }`. `server` is the caller's newest (`id`, `state` `starting`/`running`/`stopped`/`failed`, `message`, `startedAt`, `endedAt`) or `null`. `link` is `{ username, command }` while the caller's account is not linked yet, else `null` |
+| `GET /server` | `{ server, liveView: { available, reason }, startBlockedReason }`. `server` is the caller's newest (`id`, `state` `starting`/`running`/`stopped`/`failed`, `message`, `startedAt`, `endedAt`) or `null`. |
 | `POST /server/start` | Starts the caller's Doppio, or returns the one already up. `201 { server }` (a launch that fails gives `server.state` `failed` with a message); `403` with the reason when it cannot be started |
 | `POST /server/stop` | Stops the caller's Doppio |
-| `POST /sessions/:id/proxy-ticket` | `:id` is the server's number. Owner only, server running. `{ ticket, expiresAt, url }`; `url` is on the separate address |
-| `ALL /sessions/:id/proxy/*` | Doppio's interface and API, on the separate address only. Signed in by the module's ticket through core's identified route; `409` if Doppio is not running. Further rules: see the internal notes |
+| Doppio's interface and API | Core's embedded program at `<apiBase>/doppio/app` on the separate address. The module only says which person's Doppio port to use and supplies Doppio's own token (held on the server) |
 | `GET`/`PUT /settings` | `GET`: `{ settings }`. `PUT { settings: { idleStopHours } }` returns `{ settings }`; `400` for a value that is not offered. `GET` needs read on the `setup` page, `PUT` needs write (`403` without it). With read only, the tab shows the setting disabled with no Save button. Using Doppio itself is not affected by the levels. Needs core 0.1.329 or later for the levels (0.1.328 would have stopped ordinary users' changes) |
 
-`POST /server/start`, `POST /server/stop` and `POST /sessions/:id/proxy-ticket` work only for the user themselves: not while viewing as another user. Routes removed: `GET /live-view`, `POST /sessions`, `GET /sessions`, `GET /sessions/:id`.
+`POST /server/start` and `POST /server/stop` work only for the user themselves: not while viewing as another user. Routes removed: `GET /live-view`, `POST /sessions`, `GET /sessions`, `GET /sessions/:id`.
 
-How the proxy and the sign-in to Doppio protect users: see the internal notes.
+How the sign-in to Doppio protects users: see core's "A program shown inside MFF" and the internal notes.
 
 A database set up by an earlier version still has a `doppio_page_access` table. Nothing reads it; it can be dropped.
 
 ## Dates
 
-Every date shown is day month year. Doppio's own interface is changed only in what the proxy sends to the browser (`backend/services/doppioDates.js`); the installed Doppio and project files are not edited. Checked against Doppio 1.6.0b1:
-- the UI page gets a script, ahead of Doppio's own, that makes `Date`'s `toLocaleDateString`, `toLocaleString` and `toLocaleTimeString` answer day month year;
-- `project-info` replies have `created` and `modified` reformatted from Pipeliner's year-first text (the file on disk keeps its format);
-- Moorhen's backup names have their time reformatted by one replacement in Doppio's main script. In a Doppio version where that code differs, nothing is replaced and only the date part is day month year.
-
-The proxy also rewrites dates in log text (`logs`, `get-package-logs`, `project-cleanup`) and in printed result text and table cells (`get-job-results`, `get-node-display`, `get-node-summary`): `2026-11-30` becomes `30/11/2026` (times unchanged) and `Mon Nov 30 16:29:26 2026` becomes `Mon 30 Nov 2026 16:29:26` (the first form of each pair is the original text, before the rewrite). Each replacement keeps the text's length, because the interface fetches new log lines by length. Dates inside paths and file names are left alone. Not changed: downloaded files (as on disk), generated file names with compact timestamps, and HTML reports made by job programs. The module's own dates use `frontend/formatDate.js`. Check these points again when Doppio is upgraded.
+Every date the module shows is day month year; its own dates use `coreApi.dates`. In Doppio's own interface, the installed Doppio and project files are not edited. Only the page script is kept: the UI page gets a script, ahead of Doppio's own, that makes `Date`'s `toLocaleDateString`, `toLocaleString` and `toLocaleTimeString` answer day month year. The rewrites of `project-info` dates, Moorhen backup names, and log and result text are gone: text Doppio itself writes (logs, results) shows dates as Doppio writes them. Check this again when Doppio is upgraded.
 
 ## What was tested, and what was not
 
-Tested (01/12/2026): start of the real `doppio-web` through the module's launcher (ready in about 3 s), including on an empty home folder, its interface and API on the second address, stop, the unused-time limit, and the refusals above; with a stand-in for core and for the server's account switching, on one account only.
+Tested (18/12/2026): the launcher was run on a real doppio-web 1.6.0b1 as one account (start, ready, stop; no base address). Not tried: a real core, sudo, a real SLURM job.
+
+Tested (01/12/2026, before the embedded program): start of the real `doppio-web` through the module's launcher (ready in about 3 s), including on an empty home folder, its interface and API on the second address, stop, the unused-time limit, and the refusals above; with a stand-in for core and for the server's account switching, on one account only.
 
 The reload hold was tested in a headless browser with a stand-in for core's hook: held only while the frame is shown, released on the setup tab and after Stop, and the tab works without the hook. Core's real hook has not been tried.
 
