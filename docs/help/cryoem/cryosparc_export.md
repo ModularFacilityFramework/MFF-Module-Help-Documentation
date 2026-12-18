@@ -1,7 +1,7 @@
 ---
 title: Export to cryoSPARC
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 One click makes a cryoSPARC project or workspace for a dataset, imports the movies and queues the processing.
@@ -18,7 +18,7 @@ One click makes a cryoSPARC project or workspace for a dataset, imports the movi
 4. **Where**: a new project (choose its folder) or a new workspace in an existing project. Check the titles.
 5. **Import Movies**: check pixel size, total dose, voltage and Cs. Fill in any that are empty.
 6. **Processing**: leave the jobs ticked, or untick those you do not want. To pick particles, tick **Blob Picker** and check the particle diameters (see [picking](cryoem/cryosparc_export#export-picking)).
-7. **Destination and sharing**: see which project the export goes to (an existing project, or the new one with its folder), who it is shared with, and choose people in the boxes of names (the same boxes used elsewhere in MFF): one box for each kind of access, and a box for people it is not shared with (coming with core 0.1.390). Only people who have a cryoSPARC user can be added. Choose **Full** or **Read-only** (read-only only where cryoSPARC can do it).
+7. **Destination and sharing**: see which project the export goes to (an existing project, or the new one with its folder), who it is shared with, and choose people in the boxes of names (the same boxes used elsewhere in MFF): one box for each kind of access, and a box for people it is not shared with. Only people who have a cryoSPARC user can be added. Choose **Full** or **Read-only** (read-only only where cryoSPARC can do it).
 8. **E-mail when it ends**: add people (and, if you like, any e-mail address) who are to get an e-mail when the export is finished or has failed. You always get it yourself.
 9. Press **Export to cryoSPARC** at the bottom. The button is always shown in the export window. When it is off, the reasons are listed beside it under **Export is off**.
 
@@ -60,7 +60,7 @@ Import Movies, Patch Motion Correction, Patch CTF Estimation, Curate Exposures, 
 - **Send the finished e-mail again** is in the history of a finished export, for the person who made it, administrators and developers.
 
 ## E-mail when it ends {#export-notify}
-- Add MFF people and/or e-mail addresses (up to 10 addresses). Type an address and press Enter, comma, semicolon or space. Choose MFF people in the boxes of names: everyone with an active MFF account and an e-mail address is offered, including people who cannot sign in to MFF (coming with core 0.1.390).
+- Add MFF people and/or e-mail addresses (up to 10 addresses). Type an address and press Enter, comma, semicolon or space. Choose MFF people in the boxes of names: everyone with an active MFF account and an e-mail address is offered, including people who cannot sign in to MFF.
 - When the export is finished, or has failed, ONE e-mail goes to everyone who is ticked, all in To. That means you, the facility's copy address, everyone the project is shared with and everyone you named. It gives the project, its folder, where the export went and the result.
 - Below the box, **Who gets the e-mail when the export ends** lists each person with their address and why they get it. Every row has an **E-mail** tick. Untick it and that person gets no e-mail from this export, whether it is you, the facility's copy address, someone the project is shared with or someone you named. Who has access to the project does not change. With every row unticked, no e-mail is sent. Choose before you press **Export to cryoSPARC**: the ticks cannot be changed for an export that has started.
 - In the export's history, each e-mail is listed with when it went and who it was sent to.

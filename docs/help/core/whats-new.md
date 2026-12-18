@@ -8,10 +8,10 @@ updated: 18/12/2026
 - A Windows computer attached to a piece of Lab equipment in Fleet takes its users from that equipment's [groups](core/resources#windows-equipment). Access follows by itself when people join or leave the groups.
 
 ## 17/12/2026 (version 0.1.390)
-- Coming with 0.1.390: people are chosen with boxes of names everywhere: click a name to add it or take it out, or drag it between boxes. This covers sharing, daily report recipients, notification lists, a group's PIs and collaboration.
+- People are chosen with boxes of names everywhere: click a name to add it or take it out, or drag it between boxes. This covers sharing, daily report recipients, notification lists, a group's PIs and collaboration.
 
 ## 17/12/2026 (version 0.1.389)
-- Coming with 0.1.389: the people of an [equipment group](core/equipment-groups#people) are chosen in two boxes of names.
+- The people of an [equipment group](core/equipment-groups#people) are chosen in two boxes of names.
 
 ## 17/12/2026 (version 0.1.386)
 - A new [equipment group](core/equipment-groups#add) is no longer opened after **Create**, and an open group is changed only after **Edit**.

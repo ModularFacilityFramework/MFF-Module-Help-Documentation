@@ -1,7 +1,7 @@
 ---
 title: Equipment groups
 audience: staff
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 Open **Users & Groups**, then **Equipment groups**. An equipment group is for the people who use one piece of equipment. It is separate from a research group: everyone keeps one research group and can be in any number of equipment groups. PIs, storage and computing allowances are not affected.
@@ -21,7 +21,7 @@ Choose **Add an equipment group**: an empty form opens. Fill it in and press **C
 Open a group by clicking its name. It shows the equipment and whether booking is needed. Press **Edit** to change the name, equipment or booking, then **Save**, or **Cancel** to leave it as it was.
 
 ## People {#people}
-*Coming with 0.1.389:* two boxes, **In this group** and **Not in this group**. Click a name in the "not in" box (**Not in this group**) to add it; click a name in a box to take it out, or drag it between boxes. A move is saved at once and no question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".
+Two boxes, **In this group** and **Not in this group**. Click a name in the "not in" box (**Not in this group**) to add it; click a name in a box to take it out, or drag it between boxes. A move is saved at once and no question is asked. Someone with no login is marked "no login". An account that is not active stays listed, marked "does not count".
 
 ## Archive {#archive}
 Nobody gets access through an archived group. **Restore** brings it back. **Show archived** lists the archived groups.
