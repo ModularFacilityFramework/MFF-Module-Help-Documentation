@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.153)
+- The Library tab has a **Precompute progress** block at the top, for people who may precompute: every run that is going or ended in the last 7 days, with the proteins done, failed ones, Slurm batches, the rate, the estimated finish and the start. It refreshes by itself.
+
 ## 18/12/2026 (version 0.1.152)
 - **Add a protein** (proteins from outside the genome), **Save list...**, **Plan a screen...** and **Model the shortlist...** each open a window over the page instead of a form on it.
 - Every long list has a search box above it that filters as you type and is remembered: the proteomes in the Library, the candidates, the saved lists, the proteins from outside the genome, the Shortlist, the modelling results, the runs on the Bait tab, the proteins of a feature run, and the folds to send to ABCFold.

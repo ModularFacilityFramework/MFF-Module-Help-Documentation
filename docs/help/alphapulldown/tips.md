@@ -9,6 +9,7 @@ updated: 14/12/2026
 - reviewed: Reviewed (Swiss-Prot) entries were checked by a curator. Unreviewed (TrEMBL) ones are real sequences with automatic annotation.
 
 ## library
+- precompute_progress: Every precompute run that is going or ended in the last 7 days: how far it is, how fast, and when it should finish. The first estimate is a guess until enough proteins are done. It refreshes by itself.
 - search: An organism name, a taxon id, or a proteome id starting with UP. All words must match. After Search UniProt, more words narrow the loaded list at once.
 - reviewed_unreviewed: Curator-checked entries, then automatically annotated ones.
 - size: On disk for a downloaded proteome; otherwise an estimate of the download.

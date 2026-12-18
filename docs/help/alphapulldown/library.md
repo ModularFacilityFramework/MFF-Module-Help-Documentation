@@ -1,10 +1,25 @@
 ---
 title: Library
 audience: all
-updated: 14/12/2026
+updated: 18/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
+
+## Precompute progress {#precompute-progress}
+At the top of the page, people who may precompute features see a block with every precompute run that is going now or ended in the last 7 days. A run is a set of searches that builds the features of a proteome, or the redo of its templates. When none is going it says "No precompute is running."
+
+One line for each run:
+- **Proteome**: click the name or the row to open the proteome's card.
+- **State**: where the run stands.
+- **Proteins done**: a bar and "n of N (x%)".
+- **Failed**: how many proteins failed.
+- **Slurm batches**: how many are running, pending and done.
+- **Rate**: proteins per hour. For a run that is going it counts what ended in the last hour; for a run that has ended it is the average over the whole run. It stays blank until two proteins are done and two minutes have passed.
+- **Estimated finish**: the date and time, and how long is left. It is shown only for a run that is going. The first figure is a guess until enough proteins are done.
+- **Started**: when the run started, and when it ended for a run that has ended.
+
+Every column has the two sort buttons, and your choice is kept. The block refreshes by itself every 15 seconds while a run is going, and every minute otherwise.
 
 ## Before you start {#before-you-start}
 - Everyone who can see the tab can search and read.
