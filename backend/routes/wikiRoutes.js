@@ -4,7 +4,6 @@
 // the writer's report is set on core's Access page only: the pages "editwiki"
 // and "wiki". Nothing is saved while viewing as someone else.
 const express = require('express');
-const { isStaff } = require('../lib/staff');
 const { describe } = require('../lib/wiki/writer');
 const { EditError } = require('../lib/wiki/editor');
 
@@ -24,7 +23,7 @@ module.exports = function buildRouter(coreApi, { wiki, reader, writer, editor })
     }
   };
   const viewingAs = req => !!req.user.viewAs;
-  const staffOf = req => isStaff(req.user);
+  const staffOf = req => coreApi.isStaff(req.user);
   const mayEdit = async req => !viewingAs(req) && wiki.enabled() && await coreApi.hasPage(req.user, 'editwiki');
   const mayWiki = req => coreApi.hasPage(req.user, 'wiki');
   const needWiki = (req, res, next) => (wiki.enabled() ? next() : res.status(404).json({ error: 'No wiki is set up.' }));
