@@ -25,7 +25,15 @@ Fleet never takes the name a machine reports: a machine's name is always the one
 ## The name of a Windows PC {#windows-name}
 A Windows PC's name is the name of its record in the DHCP server's list (dhcpd.conf on the MFF server, matched by the PC's address, or by its network card's MAC address). Fleet only reads that list. When you add a Windows PC in Settings, the name Fleet expects is that name.
 
-When a PC has been reinstalled and reports another name (Windows picks a random one), and it has a record in the list, Fleet does not refuse it and there is no button to press. When you press **Join Fleet** (or any other action), or when Fleet's own regular check of the PC finds the other name, Fleet first gives the PC its DHCP name. It restarts the PC only if nobody is signed in (the PC takes the new name at the restart). If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. Fleet counts the PC as verified on the name it will have and carries on with what you asked, in the same click. The red line on the machine's page says that Fleet gives the PC that name by itself. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)", with the reason when it could not.
+A PC that reports another name than Fleet expects (Windows picks a random one after a reinstall) is given the name of its record in the DHCP list by Fleet itself, without waiting for the next check: when you open its page, when Fleet starts, and at every regular pass of Fleet (the page tries again at most every two minutes). Fleet restarts the PC only if nobody is signed in (the PC takes the new name at the restart). If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)", with the reason when it could not.
+
+The red line on the machine's page says what Fleet is doing or why it could not:
+- "Fleet is giving this PC the name <name> now".
+- "Fleet tried to give this PC the name <name> and could not: <reason>".
+- "dhcpd.conf could not be read on the MFF server (<reason>)".
+- "dhcpd.conf has no record for its address or its network cards: give the PC the name Fleet expects, or add its record".
+
+The line has no button for the name. **Join Fleet** is never refused for a name: it gives the PC its name as its first step, and when it cannot it stops at that step and says why in the Action log.
 
 A machine that reports another name and has no record in the list is blocked: it reports another name than the one Fleet expects. A Windows PC with a record in dhcpd.conf is given that name by Fleet itself; any other machine needs the right name on the machine. Windows allows only letters, digits and dashes, 15 characters at most: a DHCP name that is not like that is not applied, and the Action log says why.
 

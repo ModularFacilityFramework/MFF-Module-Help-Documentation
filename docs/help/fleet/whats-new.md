@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.151)
+- A PC that reports another name than Fleet expects is given the name of its record in the DHCP list by Fleet itself, without waiting for the next check: when you open its page, when Fleet starts, and at every regular pass of Fleet. The red line says what Fleet is doing or why it could not, and has no button for the name. **Join Fleet** is never refused for a name: it gives the PC its name as its first step, and when it cannot it stops there and says why in the Action log.
+
 ## 18/12/2026 (version 0.1.150)
 - A Windows PC's page now has one button, **Join Fleet**. One click does everything in order: the PC's name becomes its name in the DHCP list; the sign-in setup (left out when it is up to date); our Windows setup, the whole recipe from Settings, doing what is not done yet; and, if the PC was renamed and nobody is signed in, a restart so that it takes the new name. Each step has its own line in the Action log, and the run stops with the reason at the first step that fails; the next click goes on from there. There is no **Update Fleet join** and no **Apply our Windows setup** button any more. **Check again** and **Undo the setup** stay. A changed host key is still accepted first, with **Accept the new key** on the red line.
 
