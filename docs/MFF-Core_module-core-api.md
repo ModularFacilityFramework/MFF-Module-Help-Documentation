@@ -260,7 +260,7 @@ Guard every use with `coreApi.equipment &&`. All calls are async.
 - `groups()`: `[{ id, name, key, equipmentId, equipmentName, bookingNeeded, archived, memberIds }]`.
 - `members(groupId)`: the active members, no-login accounts included.
 - `groupsOf(userOrId)`: the person's groups.
-- `item(id, user?)` (core v0.1.402): `{ id, name }`, or `null`. It asks Lab as `user`, or as an active administrator when none is given.
+- `item(id, user?)` (core v0.1.402; from core v0.1.413 it also gives the room): `{ id, name, roomId, roomName }`, or `null`. `roomId` is the number of the room in core's rooms list, or `null`; `roomName` is core's name for it. Lab must send `roomId` for the room to be known. It asks Lab as `user`, or as an active administrator when none is given.
 - `groupsUsing(equipmentId)`: `[{ id, name, archived, bookingNeeded }]` (`bookingNeeded` from core v0.1.394).
 - `setGroupsUsing(equipmentId, groupIds, by, equipmentName?)` (core v0.1.408): afterwards exactly these groups name the Lab item. Groups that named it and are not listed stop naming it. A group that already names ANOTHER item is refused (409, plain message, nothing changes). A group in a Windows computer's Administrators box can be changed only by an administrator or developer (403). The change is recorded in the history. It returns the groups now using the item, as `groupsUsing` does.
 - `adminsOf(equipmentId)` (core v0.1.412): who administers a piece of equipment. Core keeps ONE list per Lab item (table `core_equipment_admins`). It returns `{ users: [{ id, name }], groups: [{ id, name }], computers: [{ id, name }] }`: the item's list together with the people and groups in the Administrators box of every Windows computer attached to the item (people first name first).
