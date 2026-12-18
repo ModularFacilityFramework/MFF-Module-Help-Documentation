@@ -2,8 +2,7 @@
 
 Core v0.1.283 or later. A module that core lists as a part of another module is a **part** of that module: for
 example `crystaleye` in `mx`. It stays a module of its own, with its own repository, version, database, Update, Remove
-and access grants. Where a module sits is set in core, in one list (from core v0.1.421; to move a module, a module session asks `mff-core`). Today: under `mx`: scouteum, guidamx, crystaleye, ccp4i2, xchem and ccp4cloud; under `cryoem`: cremp, temcontrol and cryosparc. A manifest's `parent` line is ignored: core logs one line at start and nothing else. The parent only decides where the module is shown, and that it cannot be installed without its parent. It is
-not `requires`, and gives no right to call the parent.
+and access grants. Where a module sits is set in core, in one list (from core v0.1.421; to move a module, a module session asks `mff-core`). Today: under `mx`: scouteum, guidamx, crystaleye, ccp4i2, xchem and ccp4cloud; under `cryoem`: cremp, temcontrol and cryosparc. A manifest's `parent` line is ignored: core logs one line at start and nothing else. The parent only decides where the module's entry sits in the menu and which page shows its tabs. It is never a dependency (core v0.1.424): it does not gate Install, Update or Remove, and it is not `requires`. It gives no right to call the parent. `requires` is the real dependency and still gates install, update order and removal.
 
 ### What the user sees
 
@@ -38,13 +37,10 @@ used. A parent with a single page needs nothing.
 
 ### Install, Update, Remove
 
+From core v0.1.424 a module's place under another module is only a place, never a dependency.
 - One level only: a part cannot have parts.
-- Install is refused with one of these messages:
-  - `'<id>' installs into the module '<parent>', which is not installed. Install '<parent>' first, then retry.`
-  - `'<id>' cannot install into '<parent>': '<parent>' is itself a part of '<other>', and a part cannot have parts of its own.`
-  - `'<id>' cannot become a part of '<parent>': other modules (<ids>) are parts of it.`
-- Update makes the same check on the new manifest; a single Update answers `Pulled '<id>', but <message>`, and Update
-  all marks that module as failed with the message.
-- Update all updates parents before their parts.
-- A parent cannot be removed while a part is installed. Remove the parts first:
-  `'<id>' cannot be removed - the following installed module(s) depend on it: '<part>' (<label>). Remove those first, one at a time, then retry removing '<id>'.`
+- A listed module whose parent is not installed installs and works on its own, as an ordinary module with its own menu entry and tab.
+- Update and Update all do not order or check by the parent.
+- The parent can be removed, and its parts stay.
+- What stays: the parent's sub-tab row and the indented menu entry, when the parent is installed and the person has access to it; and access per module.
+- `requires` is unchanged: it still gates install, update order and removal.

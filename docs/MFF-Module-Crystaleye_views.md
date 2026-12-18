@@ -11,7 +11,7 @@ As it was at v0.1.26. From 0.1.55 the module's quick requests are only `formats.
 
 - Core 0.1.247 or later.
 - Nucleo 0.15.0 or later, with these quick requests allowed for MFF and listed in the module's manifest: `user.current`, `setup.saved`, `setup.save`, `usermap.list`, `usermap.set`, `plates.list`, `plate.inspections`, `plate.wells`, `plate.scores`, `plate.conditions`, `plate.location`, `links.plates`, `formats.list`, `screens.list` and `barcode.check` (`setup.get` is no longer used).
-- From v0.1.32 the module installs into the MX module (core 0.1.283 or later, `mx` installed).
+- From v0.1.32 core lists the module as a part of the MX module (core 0.1.283 or later): it sits in MX's page and menu when MX is installed. It does not depend on MX; from core 0.1.424 it installs and works on its own without it.
 - Server access setup is for administrators.
 
 ## The Plates tab
