@@ -17,7 +17,7 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
 
 <!-- staff -->
-The place of the DHCP list is `DHCP_CONF` in the `.env` (the path of dhcpd.conf, `/etc/dhcp/dhcpd.conf` if it is not set).
+The place of the DHCP list is `DHCP_CONF` in the `.env` (the path of dhcpd.conf, `/etc/dhcp/dhcpd.conf` if it is not set). `SERVER_PC_HELPER` in the `.env` is the helper that Join Fleet uses for the server step; it is normally not changed.
 <!-- /staff -->
 
 ## Lab equipment (Windows computers) {#equipment}
@@ -37,6 +37,8 @@ When you change the equipment and save, the computer is updated at once; if it i
 
 ## Removing a machine {#remove}
 **Remove** takes a machine off Fleet's list and keeps its action log. A machine where MFF made and took over no Linux accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.
+
+When a Windows PC is removed from Fleet, or its address is changed, what Join Fleet set up on the MFF server for the old address (the firewall rule, the sign-in entry and the home-folder access) is taken away.
 
 ## Accounts left on removed computers {#left-accounts}
 Lists the accounts still on computers that are no longer in Fleet. **Forget computer** deletes only this record, for example after the computer was wiped; it does not touch the computer.

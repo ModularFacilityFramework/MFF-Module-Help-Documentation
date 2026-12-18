@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.159)
+- **Join Fleet** on a Windows PC has a new first step, "what this PC needs on the MFF server". Before it renames or sets up the PC, Fleet makes sure the MFF server accepts that PC: it opens the server's firewall for the PC's sign-in checks, adds the PC to the sign-in service's list of computers, and allows the PC to use the shared home folders. Each of the three is only changed if it was not right already, and the Action log line says which. If this step stops, the PC cannot sign in yet and Join Fleet stops there with the reason. The steps are now numbered 1 server, 2 name, 3 sign-in setup, 4 our Windows setup. When a PC is removed from Fleet, or its address is changed, the old address's firewall rule, sign-in entry and home-folder access are taken away.
+
 ## 18/12/2026 (version 0.1.157)
 - The **Updates** check of a Windows PC now asks Microsoft (a real search of Windows Update, which takes a minute or more and runs in the background) and counts only the updates that the **Windows Update** button would install. Feature upgrades, optional updates and updates that ask a question are not counted; the line says how many of those are left to a person, and when it was searched. Fleet searches again about every four hours (half an hour after a search that failed) and right after every Windows Update run, so after a run that installed everything it shows "No updates to install". Before the first search has ended the line says "Not searched yet: Fleet is searching Windows Update now"; if the search fails it says why.
 - The setup button reads the PC again right after renaming it and at the end of every run (also when it stops), so the page no longer keeps saying the name is wrong after a rename that waits for a restart.
