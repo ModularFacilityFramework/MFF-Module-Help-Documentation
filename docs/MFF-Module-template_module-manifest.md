@@ -10,8 +10,8 @@ The manifest schema itself (what each field means, how it's enforced) is core's 
    - Optional tidy-up: the file and identifier names `exampleRoutes.js` / `buildExampleRouter` (required in `backend/index.js`).
 4. `package.json`'s `name` field, for tidiness (not load-bearing anywhere).
 
-## Optional: `parent`
-`"parent": "<module id>"` in `module.manifest.json` makes a module install into that module (core v0.1.283+). The template does not set it. Behaviour is core's contract (see `docs/MFF-Core_module-manifest.md`); the template's README summarises it.
+## Not in the manifest: `parent`
+Where a module sits (as a part of another module) is set in core, in one list, from core v0.1.421; a `"parent"` line in `module.manifest.json` is ignored. The template does not set it. To move a module, ask `mff-core`. See `docs/MFF-Core_module-parts.md`.
 
 ## Optional: `optionalCalls`
 From core v0.1.316, `optionalCalls` in `module.manifest.json` lets a module make delegated calls to another module without requiring it; `callModule` to a module that is not installed also returns `notInstalled: true`. The template does not set it. Format and behaviour are core's contract (see `docs/MFF-Core_module-manifest.md`).

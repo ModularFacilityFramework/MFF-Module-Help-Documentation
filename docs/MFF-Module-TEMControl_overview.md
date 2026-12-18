@@ -1,6 +1,6 @@
 # TemControl module (`temcontrol`)
 
-Module `temcontrol` v0.1.36 and later (this page describes v0.1.38). It is a child of the cryoEM module: it installs into cryoEM (manifest `"parent": "cryoem"`, core v0.1.283 or later): its page is a sub-tab inside cryoEM's page, and it does not install while cryoEM is missing. Its repo, version, Update/Remove and page access stay its own. (Before 03/12/2026 the page was part of cryoEM, v0.1.42 to v0.1.92.) TemControl is the Windows microscope-control program. This is step 1: the
+Module `temcontrol` v0.1.36 and later (this page describes v0.1.38). It is a child of the cryoEM module: it installs into cryoEM (core lists it as a part of cryoEM; core v0.1.283 or later, the place is set in core, not in the manifest): its page is a sub-tab inside cryoEM's page, and it does not install while cryoEM is missing. Its repo, version, Update/Remove and page access stay its own. (Before 03/12/2026 the page was part of cryoEM, v0.1.42 to v0.1.92.) TemControl is the Windows microscope-control program. This is step 1: the
 connection from the TemControl page to **Nucleo** (the C++ service that relays to instruments). TemControl
 itself is not connected yet, and its own look and controls come later.
 

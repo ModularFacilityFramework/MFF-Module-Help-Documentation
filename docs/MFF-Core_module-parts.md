@@ -1,8 +1,8 @@
 # A module inside another module (`parent`, `hostsParts`)
 
-Core v0.1.283 or later. A module whose manifest says `"parent": "<module id>"` is a **part** of that module: for
+Core v0.1.283 or later. A module that core lists as a part of another module is a **part** of that module: for
 example `crystaleye` in `mx`. It stays a module of its own, with its own repository, version, database, Update, Remove
-and access grants. `parent` only decides where it is shown, and that it cannot be installed without its parent. It is
+and access grants. Where a module sits is set in core, in one list (from core v0.1.421; to move a module, a module session asks `mff-core`). Today: under `mx`: scouteum, guidamx, crystaleye, ccp4i2, xchem and ccp4cloud; under `cryoem`: cremp, temcontrol and cryosparc. A manifest's `parent` line is ignored: core logs one line at start and nothing else. The parent only decides where the module is shown, and that it cannot be installed without its parent. It is
 not `requires`, and gives no right to call the parent.
 
 ### What the user sees
