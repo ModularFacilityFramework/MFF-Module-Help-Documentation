@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.147)
+- The tick **Standard folder links shown** now also puts four icons on every person's desktop, new people included: This PC, the person's own files folder, Network and the Recycle Bin. People see them at their next sign-in. If a person hides an icon, **Check again** shows the PC as not in line and **Apply our Windows setup** shows them again.
+
 ## 18/12/2026 (version 0.1.146)
 - Three new ticks in the Windows setup recipe, all on to start with: **Desktop on each PC, not on the file server** (the Desktop is local to each PC; the sign-in program no longer points it into the Linux home, and a PC needs the new sign-in programs), **Standard folder links shown** (This PC and Explorer show Desktop, Documents, Downloads, Music, Pictures and Videos), and **Desktop background: plain facility blue**. **Check again** shows whether a PC has them and **Apply our Windows setup** does them.
 
