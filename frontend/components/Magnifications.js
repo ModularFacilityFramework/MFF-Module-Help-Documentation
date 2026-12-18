@@ -24,8 +24,8 @@ const smallInput = { width: '9em' };
 const smallest = (row, column) => (row.holeSizes.length ? Math.min(...row.holeSizes.map(h => Number(h[column]))) : null);
 
 function Magnifications({ coreApi, canWrite }) {
-  const { useSortedRows } = coreApi;
-  const { SortHeader, TagPicker, HelpTip, Dialog } = coreApi.ui;
+  const { useSortedRows, useSearchedRows } = coreApi;
+  const { SortHeader, TagPicker, HelpTip, Dialog, SearchBox } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/magnifications', 'help.cryoem.magnificationDraft', isDraft);
   const { rows, draft } = form;
 
@@ -35,7 +35,13 @@ function Magnifications({ coreApi, canWrite }) {
   };
   for (const [column] of NUMBERS) columns[column] = { value: r => r[column], type: 'number' };
   for (const [column] of HOLES) columns[column] = { value: r => smallest(r, column), type: 'number' };
-  const table = useSortedRows(rows || [], columns, { rememberAs: 'help.cryoem.magnifications', defaultSort: { column: 'magnification', direction: 'asc' } });
+  // The hole sizes sit one level deeper, so say what to search.
+  const search = useSearchedRows(rows || [], {
+    rememberAs: 'help.cryoem.magnifications',
+    text: r => [r.magnification, r.tag, ...NUMBERS.map(([column]) => r[column]),
+      ...r.holeSizes.flatMap(h => HOLES.map(([column]) => h[column]))].join(' ')
+  });
+  const table = useSortedRows(search.rows, columns, { rememberAs: 'help.cryoem.magnifications', defaultSort: { column: 'magnification', direction: 'asc' } });
 
   if (rows === null) return <Loading />;
 
@@ -94,6 +100,8 @@ function Magnifications({ coreApi, canWrite }) {
       )}
 
       {rows.length === 0 ? <Empty>No magnifications yet.</Empty> : (
+        <>
+        <SearchBox search={search} placeholder="Search magnifications" />
         <div className="mff-table-wrap">
           <table className="mff-table">
             <thead><tr>
@@ -128,6 +136,7 @@ function Magnifications({ coreApi, canWrite }) {
             })}
           </table>
         </div>
+        </>
       )}
     </div>
   );

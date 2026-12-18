@@ -7,8 +7,8 @@ const KIND_LABELS = { problem: 'Problem', useful: 'Useful', not_useful: 'Not use
 const FILTERS = { open: 'Problems to deal with', problems: 'All problems', all: 'Everything' };
 
 function FeedbackTab({ coreApi }) {
-  const { api, usePageState, useSortedRows, dates } = coreApi;
-  const { SortHeader } = coreApi.ui;
+  const { api, usePageState, useSortedRows, useSearchedRows, dates } = coreApi;
+  const { SortHeader, SearchBox } = coreApi.ui;
   const { HelpIcon, HelpTip } = coreApi.ui;
   const [rows, setRows] = useState(null);
   const [filter, setFilter] = usePageState('help.feedback.filter', 'open', Object.keys(FILTERS));
@@ -21,7 +21,8 @@ function FeedbackTab({ coreApi }) {
 
   const shown = (rows || []).filter(r => filter === 'all'
     || (r.kind === 'problem' && (filter === 'problems' || !r.handled_at)));
-  const table = useSortedRows(shown, {
+  const search = useSearchedRows(shown, { rememberAs: 'help.feedback.table' });
+  const table = useSortedRows(search.rows, {
     date: { value: r => r.created_at, type: 'date' },
     where: r => `${r.module_id}/${r.page}`,
     kind: r => KIND_LABELS[r.kind],
@@ -51,6 +52,8 @@ function FeedbackTab({ coreApi }) {
       </div>
       <ErrorText>{error}</ErrorText>
       {shown.length === 0 ? <Empty>Nothing to show.</Empty> : (
+        <>
+        <SearchBox search={search} placeholder="Search the feedback" />
         <div className="mff-table-wrap">
           <table className="mff-table">
             <thead><tr>
@@ -75,6 +78,7 @@ function FeedbackTab({ coreApi }) {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

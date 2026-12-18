@@ -22,8 +22,8 @@ const SHOWN = NUMBERS.filter(n => n[2]).flatMap(n => (n[0] === 'particles_total'
 const isDraft = value => value === null || (typeof value === 'object' && typeof value.microscope === 'string');
 
 function SessionOutcomes({ coreApi, canWrite }) {
-  const { useSortedRows, dates } = coreApi;
-  const { SortHeader, DateInput, HelpTip, Dialog } = coreApi.ui;
+  const { useSortedRows, useSearchedRows, dates } = coreApi;
+  const { SortHeader, DateInput, HelpTip, Dialog, SearchBox } = coreApi.ui;
   const form = useEntries(coreApi, '/help/cryoem/sessions', 'help.cryoem.sessionDraft', isDraft);
   const { rows, draft } = form;
 
@@ -33,7 +33,8 @@ function SessionOutcomes({ coreApi, canWrite }) {
     range: { value: r => r.particles_range_min, type: 'number' }
   };
   for (const [column] of NUMBERS) columns[column] = { value: r => r[column], type: 'number' };
-  const table = useSortedRows(rows || [], columns, { rememberAs: 'help.cryoem.sessions', defaultSort: { column: 'session_date', direction: 'desc' } });
+  const search = useSearchedRows(rows || [], { rememberAs: 'help.cryoem.sessions' });
+  const table = useSortedRows(search.rows, columns, { rememberAs: 'help.cryoem.sessions', defaultSort: { column: 'session_date', direction: 'desc' } });
 
   if (rows === null) return <Loading />;
 
@@ -78,6 +79,8 @@ function SessionOutcomes({ coreApi, canWrite }) {
       )}
 
       {rows.length === 0 ? <Empty>No session outcomes yet.</Empty> : (
+        <>
+        <SearchBox search={search} placeholder="Search sessions" />
         <div className="mff-table-wrap">
           <table className="mff-table">
             <thead><tr>
@@ -105,6 +108,7 @@ function SessionOutcomes({ coreApi, canWrite }) {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

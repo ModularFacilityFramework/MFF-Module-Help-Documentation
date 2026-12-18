@@ -5,6 +5,9 @@ updated: 18/12/2026
 ---
 
 <!-- staff -->
+## 18/12/2026 (version 0.1.1113)
+- Magnifications, session outcomes, the feedback list and the wiki edits table each have core's search box above them. Your search is kept.
+
 ## 18/12/2026 (version 0.1.1111)
 - Adding or changing a magnification or a session outcome opens in a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving.
 

@@ -25,9 +25,10 @@ function Failed({ coreApi, rows }) {
 }
 
 function Edits({ coreApi, rows }) {
-  const { useSortedRows, dates } = coreApi;
-  const { SortHeader } = coreApi.ui;
-  const table = useSortedRows(rows, {
+  const { useSortedRows, useSearchedRows, dates } = coreApi;
+  const { SortHeader, SearchBox } = coreApi.ui;
+  const search = useSearchedRows(rows, { rememberAs: 'help.wiki.edits' });
+  const table = useSortedRows(search.rows, {
     saved: { value: r => r.saved_at, type: 'date' },
     title: r => r.title,
     by: r => r.by,
@@ -36,6 +37,8 @@ function Edits({ coreApi, rows }) {
   }, { rememberAs: 'help.wiki.edits', defaultSort: { column: 'saved', direction: 'desc' } });
   const header = (column, label) => <SortHeader table={table} column={column} label={label}>{label}</SortHeader>;
   return (
+    <>
+    <SearchBox search={search} placeholder="Search the edits" />
     <div className="mff-table-wrap">
       <table className="mff-table">
         <thead><tr>
@@ -52,6 +55,7 @@ function Edits({ coreApi, rows }) {
         ))}</tbody>
       </table>
     </div>
+    </>
   );
 }
 

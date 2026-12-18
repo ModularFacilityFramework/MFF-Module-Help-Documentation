@@ -7,7 +7,7 @@ updated: 08/12/2026
 Reference numbers for cryoEM data collection, typed in by staff. Nothing here is calculated. Press a section title to fold or unfold it.
 
 ## Magnification reference {#magnifications}
-One block for each magnification, with one line for each hole size: shots and movies per hour at the centre and at the sides.
+One block for each magnification, with one line for each hole size: shots and movies per hour at the centre and at the sides. Type in the search box above the table to see only the rows with your words; the words stay when you come back.
 
 To add or change one (people given **CryoEM reference: change** on MFF's Access page):
 1. Press **Add magnification**, or **Edit** on its block. The form opens in a window over the page.
@@ -18,7 +18,7 @@ To add or change one (people given **CryoEM reference: change** on MFF's Access 
 **Delete** removes the magnification with its hole sizes. This cannot be undone.
 
 ## Session outcomes {#sessions}
-What past sessions gave: date, microscope, pixel sizes, dose, movies, particles and resolution.
+What past sessions gave: date, microscope, pixel sizes, dose, movies, particles and resolution. Type in the search box above the table to see only the rows with your words; the words stay when you come back.
 
 To add or change one: press **Add session** or **Edit**, fill in every box in the window that opens, then **Save session**. **Cancel**, the × or Escape close the window without saving. The minimum of the particles range cannot be above the maximum.
 

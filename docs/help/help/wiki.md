@@ -29,4 +29,4 @@ The button is greyed out while a run is going, or when writing to the wiki is tu
 MFF keeps a copy of the wiki, read again every 15 minutes and right after a page is saved in MFF. If the wiki cannot be reached, everyone reads that copy and a note says so. Pages cannot be saved while the wiki is down.
 
 ## Edits saved in MFF {#edits}
-Every page saved through MFF: when, which page, a new page or a change, who saved it and what they said they changed. Use the arrows in a column heading to sort.
+Every page saved through MFF: when, which page, a new page or a change, who saved it and what they said they changed. Use the arrows in a column heading to sort. Type in the search box above the table to see only the rows with your words; the words stay when you come back.
