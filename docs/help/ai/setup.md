@@ -1,10 +1,12 @@
 ---
 title: Setup
 audience: all
-updated: 13/12/2026
+updated: 18/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
+
+**Search and windows.** Every table longer than 8 rows (Training records, examples and dataset versions, Usage, Model catalogue, Safety events, Switch log, and the history tables of Tools and Skills) has a **Search this table** box above it. It filters as you type, over every column, and shows "n of m". What you typed is kept when you leave the page and when you reload. The Benchmark question list has **Search the questions** the same way, from 9 questions. Adding and editing open in a window over the page. **Save** closes it. **Cancel**, the × and Escape close it without saving. Text you have half typed is kept if you leave the page or reload.
 
 ## Model {#model}
 Which AI model is loaded and how it is doing: what it can do, how long a conversation it accepts, memory and load.
@@ -20,7 +22,7 @@ Which AI model is loaded and how it is doing: what it can do, how long a convers
 - **Refresh** checks the model again.
 
 ## Benchmark {#benchmark}
-A set of test questions to compare models. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. While a benchmark runs, questions from people wait.
+A set of test questions to compare models. **Add a question** (above the list) and **Edit** on each row open a window. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. While a benchmark runs, questions from people wait.
 
 **Live skills (camera).** Tests the skills the AI uses with an instrument's live camera, for example centring the
 beam spot on the microscope screen.
@@ -92,7 +94,7 @@ For CryoEM's **Write with AI**: install and switch on the tools "Cryo-EM experim
 <!-- /staff -->
 
 ## Tool servers {#toolservers}
-Outside tool servers and the tools each one offers. Add a server, switch it on or off, choose which of its tools are used, or remove it.
+Outside tool servers and the tools each one offers. **Add a server** opens a window with the name, the address and the tool family. Switch a server on or off, choose which of its tools are used, or remove it.
 
 ## Identity {#identity}
 The text that tells the AI who it is, what its field is, what to decline and the order of work. It goes into every chat, for every model.
@@ -102,7 +104,7 @@ The text that tells the AI who it is, what its field is, what to decline and the
 
 ## Skills {#skills}
 Skills are short written instructions the AI follows for one kind of task.
-- Write a new skill, or edit, test, switch on or off an existing one. A skill can have a shortcut command and say when to use it, with example requests; the AI reads these to choose skills.
+- **New skill** and **Edit** open the skill editor in a wide window (it was a box above the list): tag, level, command, when to use, example requests, SKILL.md and reference files, and the history of versions. Write a new skill, or edit, test, switch on or off an existing one. A skill can have a shortcut command and say when to use it, with example requests; the AI reads these to choose skills.
 - **Add** brings in a ready-made skill that comes with the module. **Update** appears when the module has a newer text of a skill you already have.
 - A yellow note above the list, and "n tools missing" under a skill's state, show when a skill that is on needs tools that are not installed or are switched off. Install and switch them on in **Setup → Tools**: a skill never switches tools on by itself.
 - **History** keeps every saved version of a skill, and can restore one.

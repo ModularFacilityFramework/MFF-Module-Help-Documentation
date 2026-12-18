@@ -28,12 +28,12 @@ Tick **Think first** for hard questions. The AI is slower but more careful. Its 
 
 ### Answer again and Edit {#answer-again}
 - **Answer again** replaces the last answer with a new one.
-- **Edit** changes your last question and asks again.
+- **Edit** changes your last question in a window; **Ask again** in the window sends it.
 
 ### Your chats {#chat-list}
 - Chats are grouped by date: Today, Yesterday, Last 7 days, Older.
 - **Search chats** looks in titles and text.
-- **…** next to a chat lets you rename or delete it.
+- **…** next to a chat lets you rename or delete it. **Rename** opens a small window with the name: press Enter to save.
 - Deleted chats go to **Deleted**, where you can restore them. They are removed for good after a time set by the facility (30 days unless changed).
 - **New chat** starts an empty chat. **‹** hides the list; **›** shows it again.
 

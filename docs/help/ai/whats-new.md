@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.222)
+- Every table longer than 8 rows has a **Search this table** box above it, which filters as you type over every column and is kept for you. The Benchmark question list has **Search the questions** from 9 questions.
+- Adding and editing now open in a window over the page: Benchmark questions, Tool servers, the skill editor, **Make a new version** of a dataset, renaming a chat and editing your last question. **Save** closes it; **Cancel**, the × and Escape close it without saving, and half-typed text is kept.
+
 ## 17/12/2026 (version 0.1.215)
 - Tables inside the AI's answers have two sort buttons on each column, and the choice is remembered for that table.
 - The training record's events table also sorts by its **Data** column.

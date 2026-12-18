@@ -4,6 +4,8 @@ audience: all
 updated: 18/12/2026
 ---
 
+Every table longer than 8 rows has a **Search this table** box above it. It filters as you type, over every column, shows "n of m", and what you typed is kept when you leave the page and when you reload.
+
 The Training data sub-tab of the AI tab has four sub-tabs:
 - **Overview**
 - **Review**
@@ -48,7 +50,7 @@ The filters choose the task, the status, the source program and who gave the ans
 ## Dataset versions {#bank-datasets}
 A dataset version is a frozen copy of the accepted examples of one task, numbered v1, v2, and so on. It is what a model is trained and tested on.
 
-- Choose a task and click **Make a new version**.
+- Choose a task and click **Make a new version**. A window opens with the task, the label kind, a note and **Include unreviewed automatic labels**. **Save** closes it; **Cancel**, the × and Escape close it without saving.
 - **Include unreviewed automatic labels**: tick it to add the examples a program labelled and nobody has reviewed yet. This gives far more examples, but some answers may be wrong. Each example keeps who gave its answer and whether it was reviewed, so training can trust it less or leave it out. Accepted examples always go in; rejected ones never do. The table shows how many unreviewed automatic labels each version holds.
 - **Splits**: the examples are split into training, validation and test sets (about 80, 10 and 10 %). All examples of one session go to the same set, so a model is never tested on images from a session it was trained on.
 - **Formats**: positions and boxes are written in COCO format; classes as one folder per class; numbers as JSON lines.
