@@ -1,10 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 ## 18/12/2026
+- On the cryoSPARC tab the number of projects now counts only attached projects (not detached, archived or others): **Active projects (attached)** on the Dashboard and the Projects tab, and "N active (attached) of M folder(s)" on each group's bar.
 - Adding or changing something now opens in a window over the page, closed by **Save** or by **Cancel**, the × and Escape (nothing saved): a new experiment, a facility, a parcel or dewar, the samples to add and a sample's grid preparation, a dataset's details and its final job, the experiment summary (shown with an **Edit** button), the Sample tab, the Forms page, the EPU copy window, and correcting a Raw data dataset. The buttons that said Details and Close in the experiment tabs now say **Edit** (Details if you can only look).
 - Search boxes above long lists, kept for you: experiment samples, datasets, results, proposals per sample, which sample is where, the Sample tab, the export history, the AI runs and past EPU events.
 

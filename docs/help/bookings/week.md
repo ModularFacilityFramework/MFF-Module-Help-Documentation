@@ -14,6 +14,10 @@ A week of one piece of equipment. Your bookings are coloured; other people's sho
 
 Every booking belongs to a project. In the booking window, **Project** shows the project to book for. If you can write to only one project, it is shown and you cannot change it. If you can write to more than one, choose from the list (the one you used last is chosen for you). You can only choose projects you have write access to; administrators can choose any project. A booking cannot be saved without a project.
 
+The project you choose at the top of the page (the project picker at the right end of the tab row) is the project of a new booking. It is shown in the booking window, where you can change it to another project you can write to. If no project is chosen at the top, the window uses your only project, or the one you used last.
+
+The calendar always shows every booking of the equipment, so you can see when it is taken. Your own bookings show their project.
+
 If you have no project you can write to, the window says so and you cannot book: ask for a project first.
 
 Times move in steps of 15 minutes. Two bookings cannot overlap: if the time is taken you are told so.

@@ -8,18 +8,18 @@ Shows cryoSPARC's project folders, grouped by research group.
 
 ## What you see {#what-you-see}
 
-- **Dashboard**: discs, size per group, projects by state, and how up to date the figures are.
+- **Dashboard**: discs, size per group, projects by state (the totals line reads **Active projects (attached): N**), and how up to date the figures are.
 - **Projects**: one row per project folder with files, links, size, state and who it is shared with. Search by title, folder, number or owner. Open a row for details.
 - **Shared with** points out people who are not in the project's group.
 - **Recount** in an opened row counts that folder again.
 
 **Projects** in more detail:
 - Three figures at the top:
-  - **Projects**, with how many are not in a group;
+  - **Active projects (attached)**: only attached projects are counted; detached, archived and other projects are not. It also says how many are not in a group;
   - **On disc**, the total size of what was counted;
   - **Shared outside their group**. Click it to show only those projects; click it or **Projects** again to show them all.
 - Filters are buttons, each with its count: **State** (All, Attached, Detached, …) and **Disc** (shown when there is more than one disc).
-- One table per research group, "Not assigned" first. Click a group's bar to fold or unfold it.
+- One table per research group, "Not assigned" first. Each group's bar says "N active (attached) of M folder(s)". Click a group's bar to fold or unfold it.
 - The tables are as wide as the page and nothing is hidden: long paths wrap, a project's notes are written under its state, and the column names stay at the top while you scroll.
 
 "No record" means MFF has seen no cryoSPARC record for a folder. It does **not** mean the folder is safe to remove.

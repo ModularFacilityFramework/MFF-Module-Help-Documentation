@@ -12,6 +12,8 @@ Type in the search box above a list ("Search bookings") to show only the booking
 ## Project {#project}
 Every booking belongs to a project. The project is shown on your booking in the calendar, in My bookings and in the booking window. Other people do not see it; staff do. Bookings made before projects were required show **No project**; you can leave them as they are, but if you change one you must choose a project.
 
+Tick **All my projects** to see your bookings for every project, or untick it to see only the bookings of the project chosen at the top.
+
 ## Change or cancel {#change}
 In the coming table press **Change** to edit a booking (it opens a window over the page, closed with **Save** or **Cancel**), or **Cancel booking** to free the time. It happens at once. A booking that has already started has no **Cancel booking** button: press **Change** to end it early.
 
