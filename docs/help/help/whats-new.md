@@ -5,7 +5,7 @@ updated: 18/12/2026
 ---
 
 <!-- staff -->
-## 18/12/2026 (version 0.1.1113)
+## 18/12/2026 (version 0.1.1121)
 - Magnifications, session outcomes, the feedback list and the wiki edits table each have core's search box above them. Your search is kept.
 
 ## 18/12/2026 (version 0.1.1111)
