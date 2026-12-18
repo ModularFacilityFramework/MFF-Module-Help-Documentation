@@ -21,7 +21,6 @@
 ## machine
 - light: The traffic light of this check.
 - collect_now: Reads the machine's hardware details again. Nothing on it is changed.
-- reboot_name: Type the machine's name exactly, so that the wrong machine is not restarted.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
 - accept_key: Pins the new key shown on this line, writes it in the Action log, and lets Fleet log in again at once.

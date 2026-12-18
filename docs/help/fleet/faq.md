@@ -32,7 +32,7 @@ It appears only where the machine reports an NVIDIA graphics card. If it has one
 The graphs come from the facility's monitoring system. A new machine needs a little while before it has data. If Fleet says the history stopped on a date, tell the person who looks after the machines.
 
 ## Does opening Fleet change anything on a machine? {#safe}
-No. Looking and pressing Refresh only read. Only the action buttons change a machine, and Fleet keeping its own software there up to date. Update, restart and driver installation ask you to confirm first.
+No. Looking and pressing Refresh only read. Only the action buttons change a machine, and Fleet keeping its own software there up to date. Update, restart and driver installation start at once when you press them, so check first that nobody is using the machine.
 
 ## Can Fleet manage Windows computers? {#windows}
 Not yet.
