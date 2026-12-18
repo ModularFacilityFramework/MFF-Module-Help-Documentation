@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 09/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.59)
+- RockMaker users: **Edit** on a row opens a window with one box, **RockMaker user**. **Save** closes it; **Cancel**, the × and Escape close it without saving. The table is no longer edited in place.
+- Sent e-mails: the test address is a line with an **Edit** button that opens a window. A search box above the table filters by plate, barcode, owner, to and state as you type.
 
 ## 09/12/2026 (version 0.1.53)
 - Imaging e-mails now start from Nucleo's signal; the Setup tab is gone.

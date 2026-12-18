@@ -1,7 +1,7 @@
 ---
 title: Sent e-mails
 audience: all
-updated: 09/12/2026
+updated: 18/12/2026
 ---
 
 Administrators and developers always have this tab. An administrator chooses on MFF's Access page who else gets it.
@@ -17,13 +17,13 @@ Nucleo watches the Formulatrix database and sends MFF a signal for each newly co
 - A failed e-mail is not tried again.
 
 ## Test address {#test}
-The field **Send all imaging e-mails to (test)** sends every imaging e-mail to one address instead of the plate owners.
+The line **Send all imaging e-mails to (test): <address or none>** sends every imaging e-mail to one address instead of the plate owners. Press **Edit** to change it: a window opens with the address box. **Save** closes it. **Cancel**, the × and Escape close it without saving, and a half-typed address is kept if you leave the page.
 - With an address, every e-mail goes only there. Its subject starts with "[TEST for <owner's address>]" and the text says who it would have gone to.
-- Empty, the e-mails go to the plate owners.
+- Empty (none), the e-mails go to the plate owners.
 
-At first the field holds the e-mail of the first active developer account, so the first e-mails are test e-mails. When the test is good, clear the field and press **Save**.
+At first the field holds the e-mail of the first active developer account, so the first e-mails are test e-mails. When the test is good, empty the address box and press **Save**.
 
 ## The list {#list}
 The page lists every e-mail: when it was sent, when the plate was imaged, plate, barcode, images, **Owner** (the owner's address in RockMaker), **To** (who it was really sent to), and the state (**Sent**, or **Failed** with the reason). Dates are day month year.
 
-Click a column's arrows to sort. Your sorting is kept for you, also after you reload the page or sign out.
+A search box above the table filters by plate, barcode, owner, to and state as you type. Your search is kept for you. Click a column's arrows to sort. Your sorting is kept for you, also after you reload the page or sign out.
