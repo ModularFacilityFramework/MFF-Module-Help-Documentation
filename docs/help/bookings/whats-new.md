@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026
+- Every booking now needs a **Project**. It is chosen in the booking window (chosen for you if you can write to only one) and shown on your booking in the calendar and in My bookings. Bookings made before show **No project**.
+
 ## 18/12/2026 (version 0.1.20)
 - Staff can make equipment unavailable for a period. It shows on the calendar, nobody can book over it, and a booking already inside it shows 'Equipment unavailable' with the reason.
 
