@@ -49,7 +49,7 @@ Where this section differs from what follows, this section wins. Modules take co
 
 ## Colours (core v0.1.275)
 
-Core ships **no** shared button, chip or table classes, only CSS variables (`App_frontend/src/core/styles/theme.css`). **No hex colours in modules.** The same variable names are redefined for dark mode (`:root[data-theme="dark"]`), so a module that uses the variables gets dark mode for free; hex colours do not. In JavaScript (canvas, inline styles), `coreApi.theme.color` gives the same values (`MFF-Core_module-core-api.md`, "Theme and layout").
+Core's colours are CSS variables (`App_frontend/src/core/styles/theme.css`), and core ships shared button, table, tab, field, box, chip and message classes that use them (see "Shared styles" below). **No hex colours in modules.** The same variable names are redefined for dark mode (`:root[data-theme="dark"]`), so a module that uses the variables gets dark mode for free; hex colours do not. In JavaScript (canvas, inline styles), `coreApi.theme.color` gives the same values (`MFF-Core_module-core-api.md`, "Theme and layout").
 
 | Purpose | Variable | Used for |
 |---|---|---|
@@ -65,6 +65,42 @@ Core ships **no** shared button, chip or table classes, only CSS variables (`App
 | Text | `var(--ink)`; secondary text `var(--ink-muted)` | |
 | Lines | `var(--line)` | Borders and separators |
 | Chrome (header, left menu) | background `var(--chrome)`, text `var(--on-chrome)`, muted text `var(--on-chrome-muted)`, hover `var(--chrome-hover)`, lines `var(--chrome-line)` | Core's own bars |
+
+## Shared styles (core v0.1.392)
+
+Core's `styles/shared.css` is global: put the class on the element. No module stylesheet copies these. Colours stay only through core's variables, never a written colour.
+
+- **Buttons:** `mff-btn` (plain/secondary), `mff-btn-primary` (main action), `mff-btn-danger` (delete), `mff-btn-accent`, `mff-btn-small` (row buttons), `mff-btn-link` (looks like a link). `aria-pressed="true"` is the toggled look.
+- **Tables:** `mff-table-wrap` (border and scroll) around `mff-table`; modifiers `mff-table-compact`, `mff-table-sticky`; row classes `mff-row-click`, `mff-row-selected`, `mff-row-off`, `mff-row-total`; cell class `mff-num` (right-aligned numbers). The header look comes from `thead th`.
+- **Tabs:** `mff-tabs` (the bar, `role="tablist"`) with `mff-tab` buttons (`role="tab"`; the active one is `aria-selected="true"`, not a class); sub-tabs are `mff-tabs mff-subtabs`.
+- **Fields:** `mff-field` (one row), `mff-label`, `mff-input` (input, select, textarea; `mff-input-block` for full width; `aria-invalid="true"` gives a red border), `mff-check`, `mff-field-error`, `mff-form-grid`, `mff-toolbar` (a row of controls), `mff-spacer`, `mff-actions` (right-aligned buttons).
+- **Boxes:** `mff-box` (with `mff-box-head`, `mff-box-title`, `mff-box-danger`), `mff-grid`, `mff-facts` (a `dl` of label and value), `mff-section` (a `details`), `mff-tiles` and `mff-tile`.
+- **Chips and lights:** `mff-chip` with `-brand`, `-ok`, `-warn`, `-danger`, `-info` or `-muted`; `mff-chip-outline`; `mff-dot` with `-ok`, `-warn` or `-danger`.
+- **Messages:** `mff-note`, `mff-ok`, `mff-warning`, `mff-error` (boxes), `mff-empty`, `mff-loading`, `mff-hint`, `mff-meta`, `mff-muted`, `mff-danger-text`, `mff-warn-text`; `mff-progress` (with `-ok`, `-warn` or `-danger` on the inner bar); `mff-pre` (plain output) and `mff-mono`.
+- **New theme variables:** `--neutral`, `--brand-soft`, `--info-soft`, `--ok-soft`, `--warn-soft`, `--danger-soft`, `--shade`, `--shadow`.
+
+A module's own stylesheet holds only what core cannot have, such as a calendar grid.
+
+## Components (`coreApi.ui.*`, web app)
+
+- `Dialog({ title, onClose, actions, width, children })`: the one dialog. Escape and × call `onClose`; a click beside it does nothing; focus is taken and given back. `actions` are the buttons at the bottom (class `mff-btn`). `width` is in px (default 560, never wider than the window).
+- `LogViewer({ text, cut, note, maxLines, year, empty, label })`: the one log viewer. A bordered box with its own scroll (maximum height 480 px) that follows the newest line while the text grows, stops when the user scrolls up, and then shows "↓ Latest". `cut` (boolean): the server sent only the end of the file, which is said above the box; `note` is added to that sentence. `maxLines` (default 5000): only the last lines are put in the page, and the box says how many are left out. `year`: for syslog lines without a year. `empty`: the words shown when there is no text. Dates in the text are shown day first (ISO, 2026/11/28, 20261128-14:20:01, 28-Nov-2026, syslog); times are left as written; dates in file names and paths are left alone.
+- `DateInput` and `DateTimeInput`: as already documented under Dates (dd/mm/yyyy and dd/mm/yyyy hh:mm, 24 h; `value` is ISO).
+
+## Graphs
+
+Core's only graphs: no chart library, no drawing of one's own. They take the theme's chart colours.
+
+- `coreApi.Plot`: line, scatter, bar and step. `series` `[{ name, kind, x, y, err, colour, marker, dash, labels }]`; `x` and `y` axis objects `{ label, type: 'number' | 'date' | 'time' | 'category', min, max, scale: 'log', unit, zero, whole }`; `lines` (dashed reference lines); `title`; `legend`; `label`; `empty`; `height` (px; without it the graph fills its box); `zoom` (`false`: none; otherwise the wheel zooms, a drag moves, a double click resets); `onPointClick`. Hover shows the value.
+- `coreApi.Sparkline`: the small trend line. `points` `[[time, value]]`, `min`, `max`, `unit`, `width`, `height`, `colour`, `label`.
+- `coreApi.Gauge`: a half-circle for a percentage. `label`, `value` (0-100), `status` (`'ok'`, `'warning'`, `'critical'`, `'unknown'` or `'neutral'`; the word is written too), `limit`, `note`, `tag`. Put several side by side in a `mff-gauges` div.
+- `coreApi.UsageBar`: one bar with a name and a figure. `label`, `value`, `max`, `limit`, `warn`, `crit`, `text`, `colour`.
+- `coreApi.BarStrips`: strips of bars over the same items, one strip per measure. `items` `[{ key, name, colour, faded, mark }]`, `strips` `[{ key, label, values, max, digits, line }]`, `selected`, `onOpen(key)`, `stripHeight`, `label`, `empty`.
+- The pie stays `DrillDownPie` (now with `rememberAs`).
+
+## Who is staff
+
+The one check is core's. Server: `coreApi.isStaff(req.user)` (developer, administrator, facility_manager, facility_staff), `coreApi.isAdministrator(req.user)` (developer, administrator, and `SUPERUSER_ROLE`) and `coreApi.staffRoles` (the staff list, for `checkRole`). Web app: `coreApi.useRoles(userData).isStaff` and `.isAdministrator`. A module has no staff or administrator list of its own.
 
 ## Typography
 
@@ -90,13 +126,9 @@ The page has **no title**: the tab already names it, so no big `h1` or `h2` page
 
 **Tab** (in the 30 px row, 13 px text): text `var(--ink)`, hover background `var(--surface-hover)`. The **active** tab has a 2 px bottom border `var(--brand)`, background `var(--surface)`, text `var(--brand)` and weight 600. The row has background `var(--surface-alt)` and a 1 px `var(--line)` bottom border.
 
-**Sub-tabs** inside a module: core has not set separate values for them; use the same rules as the tab above.
+**Sub-tabs** inside a module: `mff-tabs mff-subtabs` (see "Shared styles").
 
-**Table** (core has no table class): header background `var(--surface-alt)`, row separators 1 px `var(--line)`, row hover `var(--surface-hover)`, text `var(--ink)`, secondary text `var(--ink-muted)`. Every column header with data must offer ascending and descending sort buttons, with natural sorting and the choice saved per user: use `coreApi.useSortedRows` and `coreApi.ui.SortHeader` (see "Sortable tables" in `docs/MFF-Core_module-core-api.md`).
-
-**Status chips**: a small coloured pill (`border-radius: 3px`, 11 px) with the background `var(--status-ok)`, `var(--status-warn)` or `var(--status-danger)`; an info chip uses `var(--info)`.
-
-**Buttons**, by what the action does: primary and danger as in the table under "Colours". Compact row buttons use `padding: 4px 10px`, 12 px text, `border-radius: 4px`.
+**Table, status chips and buttons:** use the shared classes in "Shared styles" below (`mff-table`, `mff-chip`, `mff-btn` and the rest), not styles of your own. Every column header with data must offer ascending and descending sort buttons, with natural sorting and the choice saved per user: use `coreApi.useSortedRows` and `coreApi.ui.SortHeader` (see "Sortable tables" in `docs/MFF-Core_module-core-api.md`). `ui.SortHeader` needs no class.
 
 **Loading and empty states**: a centred "Loading..." with `padding: 20px`; an empty state with `padding: 20px`, text `var(--ink-muted)`, italic, border 1 px `var(--line)`, `border-radius: 4px`.
 
@@ -108,6 +140,6 @@ The page has **no title**: the tab already names it, so no big `h1` or `h2` page
 
 ## What not to bring in
 
-- No CSS-in-JS libraries, no UI component kits — plain inline styles or your own CSS Module, matching the values above.
+- No CSS-in-JS libraries, no UI component kits. Use core's shared classes first; a module's own stylesheet holds only what core cannot have, matching the values above.
 - No custom fonts/font-loading — the app doesn't set one, don't introduce one.
 - No full-page background/padding inside a `registerDashboardTab` component — Dashboard's own wrapper already provides that (8 px since core v0.1.275); adding your own doubles it up visually.
