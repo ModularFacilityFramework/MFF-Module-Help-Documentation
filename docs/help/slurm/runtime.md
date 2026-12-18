@@ -7,6 +7,8 @@ updated: 17/12/2026
 Immediate changes to partitions and nodes. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## What to do {#runtime-change}
+The **Nodes** table has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
+
 - **Edit** a partition: its state, longest job time or nodes.
 - **Drain** a node: running jobs finish and no new jobs start. Give a short reason.
 - **Resume** a node: return it to service.

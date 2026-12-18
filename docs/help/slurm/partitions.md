@@ -7,6 +7,7 @@ updated: 04/12/2026
 One panel for each partition, to help you choose where a job can run.
 
 ## What each panel shows {#partitions-panel}
+- A node table with more than 8 nodes has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
 - The partition's name and state. **UP** means it accepts jobs.
 - A small line showing how much of its CPUs was in use over the last 24 hours.
 - Nodes: idle, in use, down and other.

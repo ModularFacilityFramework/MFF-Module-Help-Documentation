@@ -7,6 +7,8 @@ updated: 17/12/2026
 This tab has four tables. The first two list the Linux home folders, one row for each, with its owner, its size and its number of files: people's folders first, house-keeping folders second. Below them come [what is on the file share](backup/homes#file-share) and [the copy of the Linux homes on the second storage server](backup/homes#mirror). The headings of these two tables show the names of the folders chosen in [Setup](backup/setup#shares).
 
 ## Reading the table {#reading}
+Each of the four tables (people's home folders, house-keeping folders, the file share, and the copy on the second server) has a search box above it. It filters the rows as you type, looks at every column (dates as day/month/year), and the text is remembered for you when you leave the page or reload.
+
 - **Size** is the disc space used. It can differ from the length of the files added together.
 - **Files** counts everything that is not a folder. A file with several names (hard links) is counted once.
 - **Last measured** is the date and time (dd/MM/yyyy HH:mm) that folder was last measured. Opening the page does not count anything: it shows the last saved figures.

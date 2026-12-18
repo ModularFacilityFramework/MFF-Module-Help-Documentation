@@ -6,6 +6,9 @@ updated: 18/12/2026
 
 Who can use the cluster, in which account, and with what limits. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
+## Find a person {#users-find}
+Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time. The list of Slurm users is searched by name, accounts and e-mail; the list **MFF users with no Slurm user** has its own search box.
+
 ## Add a person {#users-add}
 1. Under **MFF users with no Slurm user**, press **Add to Slurm**. Or press **Add user...** and pick the person under **User name**. For a Linux account with no MFF login (for example a service account), type its name and choose **Use "..." (not in the app)**.
 2. Choose the account and the number of GPUs.

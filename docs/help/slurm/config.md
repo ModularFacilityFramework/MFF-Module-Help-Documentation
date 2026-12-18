@@ -15,6 +15,8 @@ Edit the cluster's configuration files. You see this tab if it has been given to
 The previous file is saved first. If the cluster is not healthy afterwards, it is put back automatically.
 
 ## History {#config-history}
+The history has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
+
 **Details** shows who changed what and each step. **Restore the version before this change** puts that version back at once. Some settings cannot be changed here.
 
 ## If something goes wrong {#config-problems}

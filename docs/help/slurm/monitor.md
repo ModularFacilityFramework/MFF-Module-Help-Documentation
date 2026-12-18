@@ -20,6 +20,7 @@ A "Cluster is degraded" warning means at least one node cannot take jobs, or a p
 - **Nodes** shows each node's state, partitions, CPUs, GPUs and memory (in use / total), and a reason if there is a problem.
 - State colours: green is free, blue is in use, red has a problem, grey is anything else.
 - Use the two arrow buttons on a column to sort it.
+- A table with more than 8 nodes has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
 
 ## Job queue, last 24 hours {#monitor-queue}
 The chart shows running and waiting jobs over the last day. A new point is recorded every few minutes.

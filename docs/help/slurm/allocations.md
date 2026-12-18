@@ -10,6 +10,8 @@ Sets each group's GPU quota from the allocations recorded in Finance. You see th
 A group's account gets as many GPUs as the total of its allocation lines active today. The first and last day of a line both count.
 
 ## What to do {#allocations-sync}
+The list of groups has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
+
 1. Check that each group has the right account. Choose another one, or **Ignore this group**, in its list.
 2. Press **Preview** to see what would change. Nothing is changed.
 3. Press **Sync now** to make the changes. They are made at once.

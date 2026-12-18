@@ -8,7 +8,7 @@ updated: 14/12/2026
 The state, the Slurm job, the progress, the note and the run folder. Two counts say why attempts were dropped: **where trajectories stopped** and **failed a filter**.
 
 ## Ranked designs {#designs}
-The accepted designs, best first.
+The accepted designs, best first. Type in the search box above the table to show only the rows that contain your words. It filters as you type, and your search is remembered for you. **Download all sequences (FASTA)** saves only the designs the search shows.
 - Click a design's name for all its numbers, the binder sequence (**Copy sequence**; one line per chain when the binder has several chains), **Download FASTA** and the structure file (.cif).
 - **Download all sequences** gives one FASTA file.
 - **Columns shown** chooses the columns; your choice is kept.
