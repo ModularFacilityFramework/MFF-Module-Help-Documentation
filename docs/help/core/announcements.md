@@ -1,7 +1,7 @@
 ---
 title: Announcements
 audience: all
-updated: 04/12/2026
+updated: 18/12/2026
 ---
 
 Announcements are the short messages that scroll in the bar at the top of every page. Point at the bar to stop it while you read.
@@ -11,7 +11,7 @@ A **📎** and a number on the bar means files come with that announcement. Pres
 
 <!-- staff -->
 ## Writing one {#write}
-Open **Support**, then **Announcements**, and press **+ New Announcement**. An announcement can be suspended (hidden without deleting it), edited or deleted.
+Open **Support**, then **Announcements**, and press **New Announcement**, or **Edit** on one. It opens in a window over the page. Choose a picture and drag the frame to pick the part to show; it is shown small beside the text. **Save** closes the window; **Cancel**, the × and Escape close it without saving. An announcement can be suspended (hidden without deleting it), edited or deleted.
 
 ## Attaching files {#attach}
 Under **Attachments**, choose one or more files: PDF, pictures or plain text, up to 50 MB each and at most 10 per announcement. **Remove** takes a file off the announcement. The change is kept when you press **Create** or **Update**.

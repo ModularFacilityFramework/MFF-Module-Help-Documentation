@@ -262,9 +262,20 @@ Guard every use with `coreApi.equipment &&`. All calls are async.
 - `groupsOf(userOrId)`: the person's groups.
 - `item(id, user?)` (core v0.1.402): `{ id, name }`, or `null`. It asks Lab as `user`, or as an active administrator when none is given.
 - `groupsUsing(equipmentId)`: `[{ id, name, archived, bookingNeeded }]` (`bookingNeeded` from core v0.1.394).
+- `setGroupsUsing(equipmentId, groupIds, by, equipmentName?)` (core v0.1.408): afterwards exactly these groups name the Lab item. Groups that named it and are not listed stop naming it. A group that already names ANOTHER item is refused (409, plain message, nothing changes). A group in a Windows computer's Administrators box can be changed only by an administrator or developer (403). The change is recorded in the history. It returns the groups now using the item, as `groupsUsing` does.
 - `setBookingNeeded(equipmentId, on, by)` (core v0.1.394): sets `booking_needed` on every group that names that Lab item, archived groups too, and records `by` in the history of each group it changed. It does no role check: the caller's route decides, by write access to Lab's Equipment page. It throws an error with `status` `404` if no group uses the item, and returns the number of groups.
 
 Only active accounts in a group that is not archived count.
+
+### Rooms: `coreApi.rooms` (core v0.1.408)
+
+Guard every use with `coreApi.rooms &&`. All calls are async. Rooms are the facility's one list of rooms, kept on Users & Groups, Rooms. A room is never deleted.
+
+- `list()`: `[{ id, name }]`.
+- `item(id)`: `{ id, name }`, or `null`.
+- `ensure(names)`: adds each name that is not there yet (the same name with other capitals counts as there) and returns those rooms.
+
+Keep the room's `id` in your own table and ask core for the name. Web routes: `GET /api/rooms` (everybody signed in); add and rename (developer, administrator, facility manager). Picker for the screen: `ui.RoomPicker` (see the UI guide).
 
 ### Windows computers: `coreApi.windowsComputers` (core v0.1.403)
 

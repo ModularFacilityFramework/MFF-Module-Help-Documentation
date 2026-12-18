@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.408)
+- **Rooms**: Users & Groups has a new **Rooms** page, the facility's one list of rooms. Press **Add a room** to add one, and **Edit** on a room's row to rename it. A room is never deleted. A search box is above the list.
+- Adding and changing now open in a window over the page, **Save** closes it, **Cancel**, the × and Escape close it without saving, and what you typed is kept if you leave the page. This is now so on Users, Groups, Equipment groups, Rooms, Tags, Suppliers, Tickets, Feedback, Announcements, Files, Collaboration, Access, Testers, Security and Resources. **Edit** is a button on the row, and long lists have a search box that remembers what you typed.
+
 ## 18/12/2026 (version 0.1.406)
 - The search box has a × button that clears it. Equipment groups open **Add**, **Edit** and the group's card in a window, with a search box above the list. **Save** closes the window; **Cancel**, the × and Escape close it without saving, and what you typed is kept if you leave the page or reload.
 

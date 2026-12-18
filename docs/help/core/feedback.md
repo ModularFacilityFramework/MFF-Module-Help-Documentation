@@ -1,7 +1,7 @@
 ---
 title: Feedback
 audience: all
-updated: 04/12/2026
+updated: 18/12/2026
 ---
 
 Open **Support**, then **Feedback**. Your feedback is kept and sent to the facility team.
@@ -14,7 +14,7 @@ Open **Support**, then **Feedback**. Your feedback is kept and sent to the facil
 5. Press **Send feedback**.
 
 ## Follow what you sent {#mine}
-**My feedback** lists what you sent under your name, with its **Status**. Press a title to read it and any response from the team. You also get an e-mail when the team changes the status or writes a response.
+**My feedback** lists what you sent under your name, with its **Status**. Click a message to open it in a window and read it and any response from the team. You also get an e-mail when the team changes the status or writes a response.
 
 ## Anonymous feedback {#anonymous}
 No name is kept with it and none is sent. For the same reason it does not appear in your list and you cannot get a response. Do not write anything in it that says who you are, unless you want the team to know.
@@ -23,7 +23,7 @@ For something that needs fixing, open a [ticket](core/tickets) instead.
 
 <!-- staff -->
 ## Answer feedback {#answer}
-The tab is called **All feedback** for you. Search it, filter by status or type, and press a title. Choose a **Status**, write a **Response** and press **Save answer**. The sender sees the response, unless the feedback is anonymous. Administrators can also **Delete** an entry.
+The tab is called **All feedback** for you. Search it, filter by status or type, and press a title. Click a message to open it in a window, choose a **Status**, write a **Response** and press **Save answer**. The sender sees the response, unless the feedback is anonymous. Administrators can also **Delete** an entry.
 
 New feedback is e-mailed to the people chosen for ticket e-mails under [Preferences](core/preferences). If nobody is chosen, it goes to the administrators and facility managers.
 <!-- /staff -->

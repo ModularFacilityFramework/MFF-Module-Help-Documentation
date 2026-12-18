@@ -1,7 +1,7 @@
 ---
 title: Access: who sees what
 audience: staff
-updated: 08/12/2026
+updated: 18/12/2026
 ---
 
 Open **Setup**, **Preferences**, then **Access**. This is the one place where access to every page of MFF and of every module is set. Modules have no access settings of their own.
@@ -13,7 +13,7 @@ Developers and administrators always have access to every page, of the app and o
 Desk is private. Only the accounts named for it can see it; developers and administrators do not have it by themselves. Its line shows **Private** and cannot be changed here.
 
 ## Core pages {#core}
-The **Core** tab has one line for each page of the app. Press **Edit access**.
+The **Core** tab has one line for each page of the app. Press **Edit access**, which opens **Edit access of** that page in a window; **Cancel**, the × and Escape close it without saving. **Search pages** filters the list as you type.
 - With no role listed, everyone can open the page.
 - List roles to limit it to them. Move roles between **Has access** and **No access**: click one, or drag it across.
 - Untick **Page enabled** to close the page to everyone except developers and administrators.
@@ -23,7 +23,7 @@ The **Core** tab has one line for each page of the app. Press **Edit access**.
 There is one tab for each installed module. A module that is removed disappears from this page. **Module access** says who sees the module at all: roles, groups or single people. With nothing chosen, only developers and administrators see the module.
 
 ## Pages of a module {#module-pages}
-Under **Pages**, each page of the module is listed. **Pages** says who may open each one. Press **Edit access** on a page to choose. Each role, group or person named gets a level: **None**, **Look only** or **Change**. **Everyone else with the module** sets what all others get; **Not set** means the page's normal starting value. The same grants can be set per person, group or role on [Users & Groups, Resources](core/resources).
+Under **Pages**, each page of the module is listed. **Pages** says who may open each one. Press **Edit access** on a page to choose, in a window. Each role, group or person named gets a level: **None**, **Look only** or **Change**. **Everyone else with the module** sets what all others get; **Not set** means the page's normal starting value. The same grants can be set per person, group or role on [Users & Groups, Resources](core/resources).
 
 ## "The module itself also limits who may use this" {#module-limits}
 This warning means someone you grant here may still be refused by the module. It never applies to developers or administrators.

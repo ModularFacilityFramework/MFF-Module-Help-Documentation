@@ -9,6 +9,8 @@ Open **Users & Groups**, then **Resources**. For developers and administrators. 
 ## The three lists {#lists}
 **Users**, **Groups** and **Roles**, each with a search box and sortable columns. One tick is one change, saved at once. Removing a tick deletes nothing: no data and no files.
 
+The buttons for a person's Linux account, the workstations, the job system and the app's own pages open a window over the page; **Edit settings** changes the Linux settings, and **Add a service account** adds a service account. **Cancel**, the × and Escape close a window without saving. The machines list has a search box too, and what you typed is kept.
+
 ## Modules {#modules}
 A tick in a module's column gives that module to the person, group or role.
 - A greyed tick with **from group X** or **from role Y** comes from that group or role: change it on that group's or role's row.

@@ -1,7 +1,7 @@
 ---
 title: File Upload
 audience: all
-updated: 08/12/2026
+updated: 18/12/2026
 ---
 
 Open **Setup**, then **File Upload**.
@@ -9,7 +9,9 @@ Open **Setup**, then **File Upload**.
 ## Upload a file {#upload}
 1. Choose a **category**.
 2. Add a short **description**, so the file can be found later.
-3. Drag the file onto the box, or click it to choose one. One file at a time.
+3. Press **Upload a file**. A window opens: drag the file onto the box, or click it to choose one. One file at a time.
+
+Press **Edit** on a row to change a file's description or who can open it. Who can open it is chosen with the boxes of roles.
 4. The file appears under **Uploaded Files**.
 
 The largest size and the accepted file types are listed on the page.

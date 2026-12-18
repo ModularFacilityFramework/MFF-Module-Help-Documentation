@@ -1,7 +1,7 @@
 ---
 title: Modules, database and testers
 audience: staff
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 Under **Setup**, **Preferences**. These actions are for developers and administrators.
@@ -20,4 +20,4 @@ Shows the state of each database, applies additions to it and takes backups. App
 Not up to date means the database lacks something the module's schema file names; report it to whoever maintains the module.
 
 ## Testers {#testers}
-Only on training sites: one switch opens or closes sign-in for all the ready-made tester accounts. Other accounts are not affected.
+Only on training sites (**Add testers** opens a window): one switch opens or closes sign-in for all the ready-made tester accounts. Other accounts are not affected.
