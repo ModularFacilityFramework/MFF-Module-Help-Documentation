@@ -12,7 +12,10 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - Among the types, **Ping only (switch)** is for a network switch and **Management controller** for a server's built-in controller (see [Management controllers](fleet/machine#management-controllers)).
 - To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. A section only groups the list: it changes nothing on the machine.
 - **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
-- **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until you accept the new name (see Verifying a machine).
+- **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until you accept the new name (see Verifying a machine). For a Windows PC the name Fleet expects is the name of its record in the DHCP list, and a reinstalled PC can be given that name again from its own tab (see [The name of a Windows PC](fleet/machine#windows-name)).
+<!-- staff -->
+  The place of the DHCP list is `DHCP_CONF` in the `.env` (the path of dhcpd.conf, `/etc/dhcp/dhcpd.conf` if it is not set).
+<!-- /staff -->
 - A machine is listed once: a second entry under the same host name is refused.
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
 

@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.144)
+- A Windows PC's name is now the name of its record in the DHCP list. When a reinstalled PC reports another name, its tab has a **Rename the PC to <name>** button: Fleet gives the PC its DHCP name, restarts it when nobody is signed in, and connects again. If somebody is signed in, the PC keeps its old name until its next restart. A PC with no record in the list keeps the old way: accept the name it reports.
+
 ## 18/12/2026 (version 0.1.143)
 - A reinstalled PC usually has a new name as well as a new key. If the machine reports another name than the one Fleet expects, its tab shows the expected and the new name with an **Accept the new name** button. If both changed, **Accept the new key** covers both in one click. The Action log records who accepted what and when.
 

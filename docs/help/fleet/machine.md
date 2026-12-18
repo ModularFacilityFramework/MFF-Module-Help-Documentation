@@ -22,6 +22,15 @@ If the machine reports another name than the one Fleet expects (for example the 
 
 If both the key and the name changed, one click on **Accept the new key** covers both: Fleet pins the key, logs in, and when the machine then reports another name, accepts that name in the same click. The Action log line says "Accept the new SSH host key and hostname" and lists what was replaced. Accept only when you know why the machine changed.
 
+For a Windows PC with a record in the DHCP list, the button is **Rename the PC to <name>** instead of **Accept the new name** (for a changed key, **Accept the new key** does the same after pinning the key). See The name of a Windows PC below.
+
+## The name of a Windows PC {#windows-name}
+A Windows PC's name is the name of its record in the DHCP server's list (dhcpd.conf on the MFF server, matched by the PC's address, or by its network card's MAC address). Fleet only reads that list. When you add a Windows PC in Settings, the name Fleet expects is that name.
+
+When a PC has been reinstalled and reports another name (Windows picks a random one), its page shows the red line with the button **Rename the PC to <name>**. Press it: Fleet gives the PC its DHCP name, restarts it when nobody is signed in (the PC takes the new name at the restart), and connects again at once. If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)" with who pressed the button and when.
+
+A PC with no record in the list keeps the old behaviour: accept the name it reports. Windows allows only letters, digits and dashes, 15 characters at most: a DHCP name that is not like that is not applied, and the Action log says why.
+
 ## The action buttons {#actions}
 Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.
 
