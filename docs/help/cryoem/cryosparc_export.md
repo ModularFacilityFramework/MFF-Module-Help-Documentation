@@ -22,7 +22,7 @@ One click makes a cryoSPARC project or workspace for a dataset, imports the movi
 8. **E-mail when it ends**: add people (and, if you like, any e-mail address) who are to get an e-mail when the export is finished or has failed. You always get it yourself.
 9. Press **Export to cryoSPARC** at the bottom. The button is always shown in the export window. When it is off, the reasons are listed beside it under **Export is off**.
 
-The window closes when the export is accepted. Open it again to follow progress under **Exports of this dataset**.
+The window closes when the export is accepted. Open it again to follow progress under **Exports of this dataset**. The export history and the list of AI runs have a search box above them; what you typed is kept for you.
 
 **Reset** drops your changes and goes back to the filled-in values. **Read cryoSPARC again** reads projects and people afresh.
 

@@ -4,6 +4,10 @@ audience: all
 updated: 17/12/2026
 ---
 
+## 18/12/2026
+- Adding or changing something now opens in a window over the page, closed by **Save** or by **Cancel**, the × and Escape (nothing saved): a new experiment, a facility, a parcel or dewar, the samples to add and a sample's grid preparation, a dataset's details and its final job, the experiment summary (shown with an **Edit** button), the Sample tab, the Forms page, the EPU copy window, and correcting a Raw data dataset. The buttons that said Details and Close in the experiment tabs now say **Edit** (Details if you can only look).
+- Search boxes above long lists, kept for you: experiment samples, datasets, results, proposals per sample, which sample is where, the Sample tab, the export history, the AI runs and past EPU events.
+
 ## 17/12/2026 (version 0.1.175)
 - CryoEM now writes its part of MFF's daily report: one line with the sessions and movies collected in the day that ended and any new processing errors, and a graph of movies per day. It appears once MFF's daily report is installed.
 

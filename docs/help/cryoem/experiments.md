@@ -10,12 +10,16 @@ updated: 08/12/2026
 An experiment is one visit (one microscope session) at a facility: eBIC, another facility or our own. The list shows facility, visit number, title, dates, microscope, who leads, status, number of samples and number of datasets. Search, filter by facility or status, and sort by any column. Press **Open** to see one. People who manage experiments add one with **+ New experiment**.
 
 ## Summary {#summary}
+The summary shows the values, with an **Edit** button that opens a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving. A new experiment, and a facility (**Experiments > Facilities**), open in a window the same way.
+
 Facility, visit or proposal number, title, start and end (dd/mm/yyyy hh:mm), microscope, who leads, status (Planning, Shipped, Collected, Processing, Closed) and notes. **Still missing** lists what is not filled in yet, and also names missing sample proposals and the session report, samples taken forward that have no parcel (once there is a parcel), the sending date when the status is Shipped, and the datasets when the status is Collected or Processing. What you type is kept until you press **Save**. **Delete experiment** removes only the experiment: samples, forms and data stay.
 
 ## Samples {#samples}
-One line per sample, from any project; samples are entered on the Sample tab first. **+ Add samples** offers the ones you may see. Set the decision on the line (Not decided, Taken forward, Reserve, Not taken). **Details** opens the reason and the grid preparation (grid type, glow discharge, vitrification device, blot time, blot force, humidity, temperature): press **Save**. **Also put on…** copies the sample to another experiment. Everyone who can see experiments sees each sample's name, owner and decision; its own details only if they can see its project.
+One line per sample, from any project; samples are entered on the Sample tab first. **+ Add samples** offers the ones you may see, in a window. Type in the search box above the list to see only the rows with your words; the words stay when you come back. Set the decision on the line (Not decided, Taken forward, Reserve, Not taken). **Edit** (**Details** if you can only look) opens the reason and the grid preparation in a window (grid type, glow discharge, vitrification device, blot time, blot force, humidity, temperature): press **Save**. **Also put on…** copies the sample to another experiment. Everyone who can see experiments sees each sample's name, owner and decision; its own details only if they can see its project.
 
 ## Forms {#forms}
+A new form and a form's editor open in a window over the page too.
+
 Shown for facilities that use the eBIC forms. These are the same forms as on the Forms tab, saved in their projects; opening them needs the Forms right and access to the project.
 
 - **eBIC session report**: choose the project at the top and press **New report from this experiment** (visit, dates, microscope, who leads and one column per dataset are filled in; one per sample taken forward while there is no dataset), or attach a report you already have.
@@ -24,10 +28,12 @@ Shown for facilities that use the eBIC forms. These are the same forms as on the
 **Open** edits a form here, **← Back to the forms** returns, **Export .docx** downloads it. **Detach** only removes the link: the form itself is kept. Without the Forms right you see that a form exists and its status, nothing more.
 
 ## Shipping {#shipping}
-Leave it empty if nothing travels. **+ Add parcel or dewar**: a label, the days it was sent, arrived and returned (dd/mm/yyyy), carrier, tracking number and notes. **Edit** changes one; **Remove parcel** takes it away and leaves its samples without a place. Under **Which sample is where**, choose each sample's parcel and type its puck and slot, then press **Save places**. You are told if two samples are in the same puck and slot. Samples marked Not taken are listed only if they already have a place.
+Leave it empty if nothing travels. **+ Add parcel or dewar** opens a window: a label, the days it was sent, arrived and returned (dd/mm/yyyy), carrier, tracking number and notes. **Edit** changes one; **Remove parcel** takes it away and leaves its samples without a place. Under **Which sample is where**, choose each sample's parcel and type its puck and slot, then press **Save places**. You are told if two samples are in the same puck and slot. Samples marked Not taken are listed only if they already have a place.
 
 ## Data {#data}
-One line per dataset collected on the visit. People who manage experiments press **+ Add dataset**, choose the incoming session folder (needs the EPU import right) or the Raw data dataset (needs the Raw data right), the sample, the kind (single particle, tomography or screening) and a name. Folders dated from the visit's start on are listed first. Without those rights a dataset can still be added by name and filled by hand.
+The datasets list has a search box, and so do the results and the proposals per sample; what you typed is kept for you.
+
+One line per dataset collected on the visit. People who manage experiments press **+ Add dataset** (a window opens), choose the incoming session folder (needs the EPU import right) or the Raw data dataset (needs the Raw data right), the sample, the kind (single particle, tomography or screening) and a name. Folders dated from the visit's start on are listed first. Without those rights a dataset can still be added by name and filled by hand.
 
 The columns **Downloaded**, **Copied** and **In cryoSPARC** are filled from what MFF recorded. **Details** shows the records themselves (first seen, newest file, copy, Raw data folder, cryoSPARC exports). A date MFF did not record, or recorded wrongly, can be typed: it is marked **typed**.
 
@@ -36,7 +42,7 @@ Under **Data collection**, **Read values from the files** fills in what the data
 A dataset's folder, values and records are shown only to people who may see the sample's project, or who have the EPU import or Raw data right. Others see its sample, kind and dates.
 
 ## Results {#results}
-One line per dataset (add the datasets on Data first). People who manage experiments press **Details**, choose the cryoSPARC project and the **final job**, and press **Use this job**. The projects the dataset was sent to from MFF are offered; with the cryoSPARC right every project is, for data sent to cryoSPARC another way.
+One line per dataset (add the datasets on Data first). People who manage experiments press **Edit** (**Details** for viewers), which opens a window, choose the cryoSPARC project and the **final job**, and press **Use this job**. The projects the dataset was sent to from MFF are offered; with the cryoSPARC right every project is, for data sent to cryoSPARC another way.
 
 MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, particles, micrographs, box and pixel size, symmetry, defocus range and cryoSPARC version. If the chosen job does not hold a resolution itself (for example local resolution), the one of the refinement before it is shown, and the page says so. A figure cryoSPARC does not record shows **not recorded**.
 

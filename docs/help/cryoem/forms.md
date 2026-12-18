@@ -12,7 +12,7 @@ The tab is only there if you were given **Forms** on MFF's Access page (Setup, P
 
 1. Pick a project. The tab lists every form of that project: Type, Title, BAG / session, Dates, Owner, Last edit and Status (Draft, Ready or Submitted).
 2. Use the sort buttons, the type filter and the search box to find a form.
-3. Press **+ New form** and choose **eBIC sample proposal** or **eBIC session report**.
+3. Press **+ New form**. A window opens where you choose **eBIC sample proposal** or **eBIC session report**. The form editors also open in a window over the page; **Cancel**, the × and Escape close them without saving.
 
 In the list, **Edit** (**View** if you can only read it) opens a form, **Export .docx** downloads it and **Delete** removes it, after asking you.
 

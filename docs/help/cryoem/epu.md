@@ -4,7 +4,7 @@ audience: all
 updated: 04/12/2026
 ---
 
-This tab lists the sessions that arrived from the microscope (EPU) and what has happened to each. You can search and filter by state and folder.
+This tab lists the sessions that arrived from the microscope (EPU) and what has happened to each. You can search and filter by state and folder. The list of past events has a search box too, and what you typed is kept for you.
 
 ## States {#states}
 
@@ -20,7 +20,7 @@ This tab lists the sessions that arrived from the microscope (EPU) and what has 
 If you may run these steps:
 
 1. Press **Import from EPU** on the session and wait until it is **Imported**.
-2. Press **Copy from EPU…**. Tick the atlases and collections you want, choose the data folder to copy into and give the new folder a name.
+2. Press **Copy from EPU…**, which opens a window (**Cancel**, the × and Escape close it without starting). Tick the atlases and collections you want, choose the data folder to copy into and give the new folder a name.
 3. Leave **CREMP settings** as they are unless facility staff say otherwise. **Dry run** is meant to copy nothing.
 4. Press **Copy**. **Cancel** on the session stops a job that is waiting or running.
 

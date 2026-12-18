@@ -42,6 +42,6 @@ The section appears once you have a run.
 - **Add folder** adds a data folder and asks for a scan. The expected layout is data folder, then year, then dataset.
 - **Rescan** makes all datasets of that folder wait until they are really scanned again. It does not list again folders whose date has not changed.
 - **Remove folder** takes it off the list; what was recorded and typed is kept.
-- **Edit** on a dataset corrects year, place, sample or date. **Back to the guess** removes your corrections.
+- **Edit** on a dataset corrects year, place, sample or date, in a window over the page (**Save** closes it; **Cancel**, the × and Escape close it without saving). **Back to the guess** removes your corrections.
 - These need the permission "Raw data: manage".
 <!-- /staff -->
