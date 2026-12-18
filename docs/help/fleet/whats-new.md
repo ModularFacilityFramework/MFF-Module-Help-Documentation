@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.154)
+- A Windows PC's one setup button is now in the Actions row at the top of the machine page, next to Windows Update and Restart, and nowhere else (the Windows setup box has only **Check again**, and the sign-in program box only **Undo the setup**). On a PC that has not joined it reads **Join Fleet**; once the PC has joined it reads **Update Fleet setup**. It is the same button and the same run: the name from the DHCP list (with the restart and the wait for a new name), the sign-in setup, then our Windows setup; steps that are already current are skipped. It works also on a PC that is blocked only because its name is wrong.
+
 ## 18/12/2026 (version 0.1.153)
 - In **Join Fleet**, when step 1 changes the PC's name, Fleet restarts the PC at once, whether or not someone is signed in (anyone signed in is signed out by the restart), waits until it answers again with its new name (up to 15 minutes), and then carries on with the sign-in setup and our Windows setup in the same run. If the PC does not come back, Join Fleet stops with "Not back: ...". The automatic rename that Fleet does by itself when a page opens, at start and at its regular pass still restarts the PC only when nobody is signed in.
 
