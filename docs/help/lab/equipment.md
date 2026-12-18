@@ -7,7 +7,7 @@ updated: 18/12/2026
 The instrument register. Each item is one card.
 
 ## The cards {#cards}
-A card is small. The picture is a small thumbnail on the left, a quarter of the card (an empty grey space if the item has none), with the text beside it: the name, then the serial number and maker under it, the status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
+A card is small. The picture is on the left, about 40 % of the card's width, as tall as the text beside it and shown whole, not cut (an empty grey space if the item has none). The text is beside it: the name, then the serial number and maker under it, the status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
 
 ## Search {#search}
 Type any words in the search box above the cards to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. With text typed, the box shows "3 of 40" (cards shown of all) and has a × button that clears it. Every word you type must be on the card, in any order; capitals and accents are ignored, and dates are searched as dd/MM/yyyy. Your search is kept for next time.
@@ -59,7 +59,7 @@ Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50
 - A new file replaces the old one.
 
 ## Picture {#picture}
-Each item can have one picture: a JPG, PNG or WebP photo. It is shown on the card, as a small thumbnail on the left, to everyone who can see the item.
+Each item can have one picture: a JPG, PNG or WebP photo. It is shown on the card, on the left, to everyone who can see the item.
 
 - **Choose file**: after you choose a JPG, PNG or WebP file, a window shows the picture with a crop frame at the shape of the card picture (4 to 3). Drag the frame to move it, drag a corner to make it bigger or smaller (the shape stays the same), then press **Crop**. With the keyboard: arrows move, Shift makes bigger steps, + and - resize, Enter crops. Touch works too. **Crop** keeps only the part inside the frame, scaled down to at most 800 pixels wide, and the picture is saved as a JPG when you press **Save** on the equipment. **Cancel** (or Escape) in the crop window drops the chosen picture.
 - You can also pick one from the cloud files (see below), after you have saved the item. A picture taken from the cloud files is used as it is, without cropping.

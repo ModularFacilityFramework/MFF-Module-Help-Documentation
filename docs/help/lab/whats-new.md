@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.40)
+- On the Equipment cards the picture is bigger: about 40 % of the card's width on the left, as tall as the text beside it, and shown whole (not cut).
+
 ## 18/12/2026 (version 0.1.39)
 - The search boxes on Equipment, Tools and Chemicals are now core's search box. It shows how many rows match ("3 of 40") and has a × button that clears it. Every word must be in the row, in any order, ignoring capitals and accents; dates are searched as dd/MM/yyyy. Chemicals also search formula, catalogue number, lot, location and notes.
 

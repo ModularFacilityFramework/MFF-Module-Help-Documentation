@@ -16,9 +16,9 @@ Ask the facility for crystallisation plates in one of your projects. Staff set t
 3. Choose the **Screen**. If yours is not in the list, choose **Other / optimisation (type it)** and describe it.
 4. Set the number of **Plates** (1 to 24).
 5. In **Notes**, add the protein, its concentration, the drop ratio and any wishes.
-6. Click **Send request**. The request opens, with the state **Requested**.
+6. Click **Send request**. The window closes and the request opens, with the state **Requested**. **Cancel**, the × and Escape close the window without sending.
 
-What you type is kept until you send it, even if you leave the page.
+What you type is kept until you send it, even if you leave the page or reload, and is there when you open the window again.
 
 ## Your requests {#plate-requests}
 The table lists every plate request in the project. A search box above it (person, barcode, screen, format) It filters as you type and is remembered for you. Click a number (#) to open a request.

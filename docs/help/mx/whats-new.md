@@ -1,8 +1,11 @@
 ---
 title: What's new in MX
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.39)
+- Forms open in a window over the page, and long lists have a search box.
 
 <!-- staff -->
 ## 17/12/2026
