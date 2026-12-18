@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.157)
+- The result of a fold sent to ABCFold now shows on the Screen tab too: a new **ABCFold** column in the results table (the state, and the ipTM and pTM of the best model when it is done), and **Result from ABCFold** in the fold's details, with the ranked models, the 3D view, the report button and the logs. It is still in the Modelling tab as well.
+
 ## 18/12/2026 (version 0.1.155)
 - Everything that fails now says why: a feature run that ended badly (a red line on its card, and **Details**), a fold that failed (its last log line, and **Why it failed**), a batch of a screen that did not finish, a modelling job (the reason under its state, and **This job did not finish**), and the failed proteins and preempted jobs under a precompute run.
 

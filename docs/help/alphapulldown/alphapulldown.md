@@ -77,11 +77,14 @@ The table has one row per fold: the candidate (accession) and protein name, the 
 | Column | Meaning |
 |---|---|
 | Interface ipTM | The best ipTM over the pairs of a bait chain and a candidate chain (the two directions averaged). Use this number to compare folds of different sizes |
+| ABCFold | Empty for a fold that was not sent to ABCFold. Otherwise the state of its ABCFold job (waiting, running, done, failed and so on); when it is done, the ipTM and pTM of its best model; when it failed, a short reason. It follows the job by itself while it runs. It has two sort buttons like the other columns |
 | ipSAE and pDockQ2 | Two further interface scores: AlphaJudge's interface values |
 | Interface PAE min | The smallest predicted aligned error between a bait chain and a candidate chain, in Å. Lower is better |
 | ipTM and pTM of the whole complex | The whole-complex ipTM depends on the size of the complex: do not compare it between folds of different sizes |
 
 Every column has two sort buttons. You can filter by state, search by accession or name, hide the controls and **Download as CSV**.
+
+**The ABCFold result of a fold.** Click the ABCFold column, or the fold's name, to open the fold's details. Below the screen scores is **Result from ABCFold**: the models ranked with their scores (ipTM, pTM, ranking score, pLDDT and interface ipTM), the 3D view of the model you choose, the button that opens ABCFold's report in a new tab, a box with the reason if it failed, and the logs. **Close** hides it, and **Show the ABCFold result** brings it back. The same result is still in the Modelling tab.
 
 **Send results to ABCFold.** Every finished result has a tick box in the **Send** column. **Send to ABCFold (n ticked)**, next to **Download as CSV**, sends all the ticked results at once, with AlphaFold 3, 1 seed and templates on, as one modelling run named after the screen followed by "(chosen)". You can send any number, and no question is asked first. Your ticks are remembered. The run appears on the [Modelling](alphapulldown/modelling#results) tab.
 
