@@ -4,6 +4,12 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.48)
+- Every add or edit form now opens in a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving. This covers new projects, a project's Edit, Materials, Sample declarations and project requests (**+ Request a project** is now a button that opens the window).
+- New search boxes on a project's Items tab and on Requests to decide. Your search is kept for you.
+- On a project's Proteins, complexes & ligands tab, **Add an existing record** is now above the list.
+- **Hand the project over**: the new owner is chosen in the person picker (type to search) instead of a drop-down.
+
 ## 17/12/2026 (version 0.1.41)
 - On a project request you pick your PI by typing the name.
 

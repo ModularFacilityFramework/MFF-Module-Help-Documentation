@@ -14,7 +14,7 @@ Science is where your research projects live. A project groups the work you and 
 
 ## How to start {#how-to-start}
 1. Open **Science** in the menu. You land on the **Projects** tab.
-2. If you see **+ New project**, you can create a project yourself: give it a title, optionally a description and the people to share it with, then **Create**.
+2. If you see **+ New project**, you can create a project yourself, in a window that opens over the page: give it a title, optionally a description and the people to share it with, then **Create**.
 3. If you see a note that you have no project yet, ask for one on the **Project requests** tab. Someone who approves projects will create it for you, and you become its owner.
 4. Click a project's title to open it.
 
