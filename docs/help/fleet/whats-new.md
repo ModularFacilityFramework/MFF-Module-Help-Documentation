@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.139)
+- A Windows computer can be attached to one piece of Lab equipment in Settings. The people in that equipment's groups may then sign in, and the computer is updated at once when you change it; the answer shows how many accounts were done, which failed and why, and which are waiting for the computer.
 
 ## 17/12/2026 (version 0.1.126)
 - Fixed: a Windows computer that had been updated correctly was recorded as failed, which stopped the next computer from being updated.
