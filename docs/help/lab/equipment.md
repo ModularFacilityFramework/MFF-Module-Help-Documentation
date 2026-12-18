@@ -1,38 +1,52 @@
 ---
 title: Equipment
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
-The instrument register. Each line is one piece of equipment. Use the arrows in a column heading to sort.
+The instrument register. Each item is one card.
+
+## The cards {#cards}
+A card shows the item's picture (an empty grey space if it has none), its name and status, and the names of the equipment groups that use it. Groups that have been archived are not shown. **Order by** above the cards picks the detail to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
 
 ## Which equipment you see {#yours}
 Facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
 
 ## With read access {#read-only}
-Choose **View** on a line to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
+Choose **View** on a card to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
+
+What you may change depends on the access you were given on the Access page. Adding, editing, archiving and deleting items, and attaching or removing files, need write access. With read access you can only look and download.
 
 ## Add or edit {#add}
-Choose **+ Add equipment**, or **Edit** on a line. Only the name is required. A barcode can belong to one item only. **Save** keeps the changes. **Cancel** closes the form and throws away what you typed. If you open another form instead, what you typed is kept and comes back when you open this one again (a chosen file has to be chosen again).
+Choose **+ Add equipment**, or **Edit** on a card. Only the name is required. A barcode can belong to one item only. **Save** keeps the changes. **Cancel** closes the form and throws away what you typed. If you open another form instead, what you typed is kept and comes back when you open this one again (a chosen file has to be chosen again).
 
 A form you have not saved is still there if you leave the page or reload.
 
-## The buttons on a line {#actions}
+## The buttons on a card {#actions}
+With read access a card has **View** only. With write access it has the buttons below.
+
 - **Edit**: change the item.
 - **Copy**: a new item with the same details and "(Copy)" added to the name. The barcode and the files are not copied.
 - **Check out**: sets the status to In Use. Lab does not record who or when. To check it back in, edit the item and set the status.
 - **Archive**: sets the status to Retired. The item stays in the list.
+- **Manual** and **SOP**: download the attached file. They show when the item has one.
 - **Delete**: removes the item and its attached files. This cannot be undone. An item that an equipment group uses cannot be deleted: Lab says which group and offers **Mark it as retired** instead.
 
 ## Manual and SOP files {#files}
-Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50 MB. **Download** in the list or in the form saves a copy on your computer.
+Each item can have one manual and one SOP: PDF, Word, text, JPG or PNG, up to 50 MB. **Download** on the card or in the form saves a copy on your computer.
 
 - **Choose file**: the file is sent when you press **Save**. A chosen file is not kept if you leave the page before saving.
 - **Remove**: the file is removed when you press **Save**. **Keep** takes that back.
 - A new file replaces the old one.
 
+## Picture {#picture}
+Each item can have one picture: a JPG, PNG or WebP photo. It is shown at the top of the card to everyone who can see the item.
+
+- **Choose file**: the picture is sent when you press **Save**. You can also pick one from the cloud files (see below), after you have saved the item.
+- **Remove**: takes the picture off the card when you press **Save**. **Keep** takes that back.
+
 ## Cloud browse {#cloud}
-**Cloud browse** lists a shared folder on the server and attaches a copy of the file you **Select**, at once. The original stays where it is. Save a new item first. **← Back** goes up a folder, **Close** shuts the list.
+**Cloud browse** lists a shared folder on the server and attaches a copy of the file you **Select**, at once. It works for the manual, the SOP and the picture. The original stays where it is. Save a new item first. **← Back** goes up a folder, **Close** shuts the list.
 
 ## Messages {#messages}
 - **That barcode is already used by another item.**: each barcode is used once, across all equipment and tools.

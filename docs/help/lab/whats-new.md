@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.30)
+- Equipment is now a card for each item, not a table. A card shows the item's picture, its name and status, and the equipment groups that use it.
+- An item can have a picture (JPG, PNG or WebP).
+- **Order by** above the cards picks what to sort by, with **Ascending** and **Descending**. Lab remembers your choice.
 
 ## 17/12/2026 (version 0.1.28)
 - Lab has a line in the daily report: broken items, items in maintenance and bottles past their expiry date.
