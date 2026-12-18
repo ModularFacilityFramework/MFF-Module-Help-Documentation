@@ -712,7 +712,7 @@ You get core's raw connection pool because some things (like the two functions a
     useHoldReload, holdReload, onBeforeReload, // hold off, or act before, the automatic page reload after an update - see "Automatic reload after an update" (core v0.1.266)
     registerProjectsProvider,                  // (provider) => void - owner module only (Science); fallback when the server has no provider, see "Projects"
     useProjectStatus, notifyProjectsChanged,   // does this person have a project; tell core's project components something changed - see "Projects"
-    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, PeopleBoxes, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, EquipmentPicker, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
+    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, PeopleBoxes, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, EquipmentPicker, ImageCropper, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
     dates,                                     // day-month-year date formatting - see "Dates" (core v0.1.247)
     useSortedRows, sortRows, naturalCompare,   // natural table sorting - see "Sortable tables"
     getAllRoles,                               // () => Promise<string[]>

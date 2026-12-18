@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.404)
+- Pictures can be cropped before they are uploaded. Drag the frame to move it, drag a corner to make it bigger or smaller, then press Crop. Cancel, the cross and Escape leave the picture as it was.
+
 ## 18/12/2026 (version 0.1.401)
 - A Windows computer attached to a piece of Lab equipment in Fleet takes its users from that equipment's [groups](core/resources#windows-equipment). Access follows by itself when people join or leave the groups.
 
