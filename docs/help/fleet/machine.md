@@ -18,18 +18,16 @@ If a machine presents another SSH host key than the one Fleet pinned (for exampl
 
 If you know why the key changed, press **Accept the new key** on that line (anybody who may use the machine buttons can). The new key is pinned at once, Fleet logs in again, and the Action log gets a line "Accept the new SSH host key" with who pressed it and when. There is no question first: check the fingerprint against the machine itself (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on it) when you are not sure. Someone who can only look at the page sees the line without the button.
 
-If the machine reports another name than the one Fleet expects (for example the PC was reinstalled and renamed), its page shows the same red line with the expected name and the name the machine reports now, and a button **Accept the new name**. Anybody who may use the machine buttons can press it. The name is saved as the expected name, Fleet logs in again at once, and the Action log gets a line "Accept the new hostname" with who and when.
+After a reinstall, a Windows PC usually has another name as well as a new key. **Accept the new key** pins the key and then, in the same click, leads straight to the rename described in The name of a Windows PC below if the PC's name differs.
 
-If both the key and the name changed, one click on **Accept the new key** covers both: Fleet pins the key, logs in, and when the machine then reports another name, accepts that name in the same click. The Action log line says "Accept the new SSH host key and hostname" and lists what was replaced. Accept only when you know why the machine changed.
-
-For a Windows PC with a record in the DHCP list, the button is **Rename the PC to <name>** instead of **Accept the new name** (for a changed key, **Accept the new key** does the same after pinning the key). See The name of a Windows PC below.
+Fleet never takes the name a machine reports: a machine's name is always the one in the DHCP list.
 
 ## The name of a Windows PC {#windows-name}
 A Windows PC's name is the name of its record in the DHCP server's list (dhcpd.conf on the MFF server, matched by the PC's address, or by its network card's MAC address). Fleet only reads that list. When you add a Windows PC in Settings, the name Fleet expects is that name.
 
 When a PC has been reinstalled and reports another name (Windows picks a random one), its page shows the red line with the button **Rename the PC to <name>**. Press it: Fleet gives the PC its DHCP name, restarts it when nobody is signed in (the PC takes the new name at the restart), and connects again at once. If somebody is signed in, Fleet does not restart it: the PC keeps its old name until its next restart, and the Action log says so. The Action log has its own line "Rename the PC to <name> (its name in dhcpd.conf)" with who pressed the button and when.
 
-A PC with no record in the list keeps the old behaviour: accept the name it reports. Windows allows only letters, digits and dashes, 15 characters at most: a DHCP name that is not like that is not applied, and the Action log says why.
+A machine whose name does not match and that has no record in the DHCP list gets no button: the red line says Fleet has no name to give it. Give the machine the name Fleet expects, or add its record to the list. Windows allows only letters, digits and dashes, 15 characters at most: a DHCP name that is not like that is not applied, and the Action log says why.
 
 ## The action buttons {#actions}
 Linux machines have buttons labelled with exactly what they run. The update, restart, driver and Fleet software buttons appear only if you have write access to the machine tabs. Join fleet also needs write access to Settings.

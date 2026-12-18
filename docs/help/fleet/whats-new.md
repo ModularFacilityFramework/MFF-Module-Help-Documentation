@@ -4,11 +4,11 @@ audience: all
 updated: 18/12/2026
 ---
 
-## 18/12/2026 (version 0.1.144)
-- A Windows PC's name is now the name of its record in the DHCP list. When a reinstalled PC reports another name, its tab has a **Rename the PC to <name>** button: Fleet gives the PC its DHCP name, restarts it when nobody is signed in, and connects again. If somebody is signed in, the PC keeps its old name until its next restart. A PC with no record in the list keeps the old way: accept the name it reports.
+## 18/12/2026 (version 0.1.145)
+- Fleet never takes the name a machine reports: a machine's name is always the one in the DHCP list. There is no button to accept a new name. A Windows PC whose name does not match its record shows **Rename the PC to <name>**, and after a reinstall **Accept the new key** leads straight to the same rename in one click. A machine with a wrong name and no record in the list gets no button: give it the name Fleet expects, or add its record. In Settings, the key dialog only accepts a key.
 
-## 18/12/2026 (version 0.1.143)
-- A reinstalled PC usually has a new name as well as a new key. If the machine reports another name than the one Fleet expects, its tab shows the expected and the new name with an **Accept the new name** button. If both changed, **Accept the new key** covers both in one click. The Action log records who accepted what and when.
+## 18/12/2026 (version 0.1.144)
+- A Windows PC's name is now the name of its record in the DHCP list. When a reinstalled PC reports another name, its tab has a **Rename the PC to <name>** button: Fleet gives the PC its DHCP name, restarts it when nobody is signed in, and connects again. If somebody is signed in, the PC keeps its old name until its next restart.
 
 ## 18/12/2026 (version 0.1.141)
 - When a machine presents another SSH host key than the one Fleet pinned, its tab shows both keys and an **Accept the new key** button, so the key can be accepted from the machine's page instead of Settings. The Action log records who accepted it and when.
