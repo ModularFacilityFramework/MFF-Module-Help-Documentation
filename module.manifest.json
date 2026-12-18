@@ -1,7 +1,7 @@
 {
   "id": "help",
   "label": "Help & documentation",
-  "version": "0.1.1103",
+  "version": "0.1.1104",
   "tablePrefix": "help_",
   "mountPath": "/help",
   "backendEntry": "backend/index.js",

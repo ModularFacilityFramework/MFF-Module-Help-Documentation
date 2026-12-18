@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.160)
+- The **Updates** line of a Windows PC now searches Windows Update when you open the PC's page and when you press **Refresh**. It does not wait any more, and shows the answer as soon as Windows gives it. While it searches, the line says "Searching Windows Update…" and shows the last result with the date and time it was found. If the search fails, the line says why and the PC shows amber, with the last result next to it. The result is kept for each PC, so it is still there after MFF restarts. The page searches again by itself if it stays open and the result is over 4 hours old, and right after a Windows Update run.
+
 ## 18/12/2026 (version 0.1.159)
 - **Join Fleet** on a Windows PC has a new first step, "what this PC needs on the MFF server". Before it renames or sets up the PC, Fleet makes sure the MFF server accepts that PC: it opens the server's firewall for the PC's sign-in checks, adds the PC to the sign-in service's list of computers, and allows the PC to use the shared home folders. Each of the three is only changed if it was not right already, and the Action log line says which. If this step stops, the PC cannot sign in yet and Join Fleet stops there with the reason. The steps are now numbered 1 server, 2 name, 3 sign-in setup, 4 our Windows setup. When a PC is removed from Fleet, or its address is changed, the old address's firewall rule, sign-in entry and home-folder access are taken away.
 
