@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.10)
+- cryoSPARC now opens on its own page, in the same tab, signed in, when you press **Open cryoSPARC**. It is no longer shown inside MFF.
+
 ## 18/12/2026 (version 0.1.9)
 - cryoSPARC messages now say exactly what is wrong. "Try again" only appears when cryoSPARC is really down or busy; a set-up problem says what is missing and to tell an administrator.
 - MFF no longer needs a cryoSPARC administrator password.
