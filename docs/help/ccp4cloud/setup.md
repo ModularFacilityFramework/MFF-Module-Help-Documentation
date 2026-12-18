@@ -23,7 +23,7 @@ Shows which version of CCP4 Cloud itself is installed. **Update CCP4 Cloud** pul
 ## Settings {#settings}
 Every value of the setup: folders, front end, number cruncher, e-mail, program version. Press **Edit** on a row, change the value, press Save. Nothing changes in CCP4 Cloud until you press **Apply**. Hover a setting name for its technical name.
 
-Two settings matter when the old public address is retired: the public address and the address used in e-mails. Check with the developer before changing them.
+Address in e-mails is the link CCP4 Cloud puts in its e-mails. Set it to the MFF page people use, then press Apply. Check with the developer before changing the public address.
 
 ## Folders people can open {#folders}
 The folders CCP4 Cloud users can browse. `$LOGIN` in a path becomes the person's own login, so one row gives each person their own home folder. People who have no such folder see an empty entry. A change needs **Apply**.

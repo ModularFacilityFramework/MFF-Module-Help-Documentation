@@ -18,7 +18,7 @@ You never type a CCP4 Cloud password. You sign in to MFF (password and second st
 ## Your account {#your-account}
 Your CCP4 Cloud login is your MFF user name. The first time you open it, MFF makes the account for you if you do not have one. If you had a CCP4 Cloud account before, your projects are still there.
 
-Because MFF signs you in, the old CCP4 Cloud password no longer works. If you click **Log out** inside CCP4 Cloud, reload the MFF page to come back in.
+Because MFF signs you in, the old CCP4 Cloud password no longer works. If you click **Log out** inside CCP4 Cloud, you are signed in again at once; to really leave, go to another MFF page.
 
 ## Folders you can open {#folders-you-can-open}
 Inside CCP4 Cloud you can browse the facility's shared data folders and, if you have one, your own home folder. You see only your own home folder, never other people's.
