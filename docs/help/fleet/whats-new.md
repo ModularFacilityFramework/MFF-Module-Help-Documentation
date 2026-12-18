@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.172)
+- Saving the Lab equipment of a Windows PC (in Edit machine, or from Lab's Edit equipment window) now answers at once, because the link is stored first. Putting the right people on the PC takes up to a minute or more and runs in the background. Settings shows "<PC>: core is updating the computer for its equipment…" while it runs, then the result, which stays visible for about ten minutes.
+
 ## 18/12/2026 (version 0.1.170)
 - **Restart**, **Update** and **Install NVIDIA driver** now start at once when you press them, on Windows PCs and on Linux machines. There is no confirmation window, no typed machine name and no "who is signed in" question: anyone signed in loses what is not saved. The page shows only the progress line and the result. A Linux server with **Drain first** ticked in Settings still waits for its jobs to end first.
 
