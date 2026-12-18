@@ -8,11 +8,11 @@ For module version 0.1.92. Serves CCP-EM Doppio's own web interface inside MFF. 
 
 One `coreApi.getModuleConfig()` call in `register(coreApi)` gives the database credentials (`backend/config/database.js`), which core's provisioner writes on Install. The one other setting is `MODULE_DOPPIO_PATH` in core's `.env`: the full path of the Doppio installation (the folder holding `app/doppio-web`), for example `MODULE_DOPPIO_PATH=/path/to/doppio_1.6.0b1` (for the real path, see the internal notes). The manifest's `config` list names it as `PATH`. Restart the backend after changing it. Without it Doppio cannot be started. `MODULE_DOPPIO_LOAD_CMD` and `MODULE_DOPPIO_BIN` are no longer read. The server also needs a one-time set-up by an administrator: see the internal notes. The module never reads a config file of its own.
 
-The manifest has `"requires": ["science"]`, `"actsAsUsers": true`, `"identifiedRoutes": [{ "path": "/app", "origin": "apps" }]` (not needed for an embedded app from core 0.1.422, and ignored), `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is not required. Doppio’s interface is shown through core’s shared embedded program (`coreApi.createEmbeddedApp`, path `/app`, core 0.1.422 or later; see MFF-Core_module-core-api.md, "A program shown inside MFF"); the module has no proxy, ticket or frame code of its own.
+The manifest has `"requires": ["science"]`, `"actsAsUsers": true`, `"identifiedRoutes": [{ "path": "/app", "origin": "apps" }]`, `"accessLevels": true` and `"pages": [{ "key": "setup", "label": "Doppio setup", "admin": true }]`. `slurm` is not required. Doppio’s interface is shown through core’s shared embedded program (`coreApi.createEmbeddedApp`, path `/app`, core 0.1.419 or later; see MFF-Core_module-core-api.md, "A program shown inside MFF"); the module has no proxy, ticket or frame code of its own.
 
 ## What core must provide
 
-Core 0.1.422 or later, for the embedded program (see MFF-Core_module-core-api.md, "A program shown inside MFF"). Doppio is served on MFF's own address, so no separate web address (`APPS_ORIGIN`) is needed for it. Without a core that has it nothing can be started or opened, and the Doppio tab says so.
+A separate web address for Doppio's pages: `coreApi.appsOrigin` and manifest `"origin": "apps"`, core 0.1.255 or later (see MFF-Core_module-core-api.md, "A second address for proxied applications"). Core 0.1.419 or later is also needed for the embedded program. Without it nothing can be started or opened, and the Doppio tab says so.
 
 ## The Doppio window
 
@@ -64,7 +64,7 @@ Table `doppio_servers` (one row for each start); 0.1.69 adds three columns to it
 | `GET /server` | `{ server, liveView: { available, reason }, startBlockedReason }`. `server` is the caller's newest (`id`, `state` `starting`/`running`/`stopped`/`failed`, `message`, `startedAt`, `endedAt`) or `null`. |
 | `POST /server/start` | Starts the caller's Doppio, or returns the one already up. `201 { server }` (a launch that fails gives `server.state` `failed` with a message); `403` with the reason when it cannot be started |
 | `POST /server/stop` | Stops the caller's Doppio |
-| Doppio's interface and API | Core's embedded program at `<apiBase>/doppio/app`, on MFF's own address. The module only says which person's Doppio port to use and supplies Doppio's own token (held on the server) |
+| Doppio's interface and API | Core's embedded program at `<apiBase>/doppio/app` on the separate address. The module only says which person's Doppio port to use and supplies Doppio's own token (held on the server) |
 | `GET`/`PUT /settings` | `GET`: `{ settings }`. `PUT { settings: { idleStopHours } }` returns `{ settings }`; `400` for a value that is not offered. `GET` needs read on the `setup` page, `PUT` needs write (`403` without it). With read only, the tab shows the setting disabled with no Save button. Using Doppio itself is not affected by the levels. Needs core 0.1.329 or later for the levels (0.1.328 would have stopped ordinary users' changes) |
 
 `POST /server/start` and `POST /server/stop` work only for the user themselves: not while viewing as another user. Routes removed: `GET /live-view`, `POST /sessions`, `GET /sessions`, `GET /sessions/:id`.

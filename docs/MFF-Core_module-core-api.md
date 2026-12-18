@@ -393,7 +393,7 @@ The path must also be in the manifest's `identifiedRoutes`. On it, every method,
 **The module's part:** HttpOnly, SameSite, short-lived cookie (to end it when the user's sign-in ends, see "When a user's sign-in ends"; keep your own time limit too) whose Path reaches every route that needs it, including a WebSocket path; check that the ticket/cookie belongs to the resource in `params`; never create a ticket or cookie while `req.user.viewAs` is set (it would bypass read-only "view as"); do not mount `coreApi.authenticateToken` on these routes (header only); core's global `express.json` has already read JSON bodies, so a proxy must send `req.body` on (not on the apps port, see below); `identify` runs on every asset request, so keep it fast. Core's request log shows `?token=` and `?ticket=` as `[redacted]`. Sources: `App_backend/src/core/services/moduleIdentify.js`, `crossSite.js`, `tests/moduleIdentify.test.js`.
 
 ### A second address for proxied applications: `coreApi.appsOrigin` (core v0.1.255)
-An optional second address (the "apps origin"), with its own backend port (the "apps port"), for applications a module shows through its proxy. An administrator sets it up: `APPS_ORIGIN` and `APPS_BACKEND_PORT` in `MFF-Core_configuration.md`, and "A second address for proxied applications" in `MFF-Core_dev-setup.md`. An embedded app made with `coreApi.createEmbeddedApp` does not use it from core v0.1.422 (see "A program shown inside MFF").
+An optional second address (the "apps origin"), with its own backend port (the "apps port"), for applications a module shows through its proxy. An administrator sets it up: `APPS_ORIGIN` and `APPS_BACKEND_PORT` in `MFF-Core_configuration.md`, and "A second address for proxied applications" in `MFF-Core_dev-setup.md`.
 
 `coreApi.appsOrigin` is `"http(s)://host[:port]"` or `null`. On an older core it is `undefined`, so a module keeps a feature that needs it off unless the value is a string.
 
@@ -412,20 +412,16 @@ An optional second address (the "apps origin"), with its own backend port (the "
 
 **Pages on the apps origin:** a module must not rely on this address to keep its pages apart from other pages on it. It should send pages it does not trust (job output, reports, uploads) with `Content-Security-Policy: sandbox`, without `allow-same-origin`. The header does not cover HTML that a page puts into a frame it builds (an `iframe srcdoc` or a `blob:` URL takes the page's origin). Such a frame needs its own `sandbox` attribute without `allow-same-origin`, and untrusted HTML must never be inserted into the page itself (core v0.1.257, documentation only; behaviour unchanged). For the limits of this address's separation, see the internal notes.
 
-### A program shown inside MFF: `coreApi.createEmbeddedApp` (core v0.1.415 to 0.1.422)
-The one shared way to show a program (a web application the module runs or proxies) full page inside MFF, signed in for the person automatically. It builds on "Module's own sign-in" above, so a module does not write its own ticket, cookie or proxy.
-
-**Where it is served (core v0.1.422):** on MFF's OWN address, under `<API_BASE_PATH><module mount path><path>` (default path `/app`), for example `https://host/MFF-cloud-api/cryosparc/app`. It does NOT use the apps origin: no `APPS_ORIGIN`, no `APPS_BACKEND_PORT`, no second port. The web server needs only the rule it already has (`API_BASE_PATH` forwarded, with `upgrade=websocket`).
-
-**Same origin as MFF:** the program's pages are on the same origin as MFF, so its scripts can read what MFF keeps in the browser (sign-in tokens in local storage) and call MFF's API as the person. Only programs the facility runs itself belong here. Moorhen, CCP4i2 and Doppio keep their own proxies for now.
+### A program shown inside MFF: `coreApi.createEmbeddedApp` (core v0.1.415, 0.1.416)
+The one shared way to show a program (a web application the module runs or proxies) full page inside MFF, signed in for the person automatically. It builds on "Module's own sign-in" and "A second address for proxied applications" above, so a module does not write its own ticket, cookie or proxy. Moorhen, CCP4i2 and Doppio keep their own proxies for now.
 
 ```js
 const app = coreApi.createEmbeddedApp({
     router, target,                 // the module's express router, and the program's address (or a function, see below)
     path: '/app',                   // default; the mount is <mountPath><path>
-    rootPaths: [],                  // addresses the program uses at its own root, or '*' (ignored with root: true)
+    rootPaths: [],                  // addresses the program uses at its own root, or '*'
     cookies: 'hold',                // 'hold' (default) or 'pass'
-    root: false,                    // true: a program built for the host root (for example cryoSPARC); see below
+    root: false,                    // true: the program owns every address of the apps origin that no module owns
     prepare, upstream, upstreamResponse, injectScript, intercept, transformHtml, responseHeaders, page,
     ticketGuards: [],
     websocket: true,                // default
@@ -434,10 +430,10 @@ const app = coreApi.createEmbeddedApp({
 });
 // app = { path, ticketPath: '<path>-ticket', base, end(userId), setCookies(userId, cookies) }
 ```
-- **Manifest:** an embedded app needs NO `identifiedRoutes` entry and NO `"websocket": true`: core registers both (core v0.1.422). An `"origin": "apps"` flag on that path is ignored.
-- **Root mode** (`root: true`, core v0.1.422): for a program built for the host root. It no longer owns the root of the apps origin. Core moves EVERY root path under the program's path: HTML `src`, `href`, `action`, `poster` and `formaction`, CSS `url()` and `@import`, and at run time `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, elements made later and relative addresses. A script put first in every page replaces the address bar's path with the path inside the program (`history.replaceState`), so the program's router and `location.pathname` work. `rootPaths` is ignored with `root: true`; `/__mff/open` and the root fallback are gone. Limits: a page reloaded or sent away with `location.href = '/x'` leaves the proxy (MFF's frame reopens the program where the person was); `import('/x.js')` and root paths built inside the program's own JavaScript strings are not moved.
-- **Ticket route:** `POST <mount><path>-ticket`. Core's sign-in, module access; refused in "view as"; `409` with a plain message when there is no apps address. It answers `{ url, base, expiresIn: 60 }`. From core v0.1.422 `url` is a PATH of this site (not an origin URL) and `base` is `<API_BASE_PATH><mount path><path>`. The `409` for a missing apps address is gone. The first GET with the ticket sets the HttpOnly cookie and answers a `303` to a clean path, so the program's address never has a query string. Cookie `Path`: the program's path, `<API_BASE_PATH><mount path><path>`. Every later request and WebSocket is checked by core: the person, module access and the cross-site rule.
-- **Reopening where the person was** (core v0.1.418): core puts a script, `<base>/__mff/track.js`, in every HTML page it proxies . In a frame, it tells the page around it the address inside the program. `ui.EmbeddedApp` keeps that address per user (page state `core.embedded.<ticketPath>`) and the next ticket opens the program there. The `to` prop, when given, wins. A kept address that the program refuses is forgotten.
+- **Manifest, path mode:** `"identifiedRoutes": [{ "path": "<path>", "origin": "apps" }]` and `"websocket": true` (unless `websocket: false`). **Root mode** (`root: true`) needs no manifest entry.
+- **Root mode:** the program is served as it is at every address of the apps origin that no module owns. Only ONE program per deployment. It needs `APPS_ORIGIN` and `APPS_BACKEND_PORT`, and the web server must forward every path and the WebSocket upgrades of the apps address to that port.
+- **Ticket route:** `POST <mount><path>-ticket`. Core's sign-in, module access; refused in "view as"; `409` with a plain message when there is no apps address. It answers `{ url, base, expiresIn: 60 }` (`base` from core v0.1.418: the program's path under the apps address, `''` in root mode). The first GET with the ticket sets the HttpOnly cookie and answers a `303` to a clean path, so the program's address never has a query string. Cookie `Path`: `/api/<mount><path>` in path mode, `/` in root mode (the reserved address `/__mff/open`). Every later request and WebSocket is checked by core: the person, module access and the cross-site rule.
+- **Reopening where the person was** (core v0.1.418): core puts a script, `<base>/__mff/track.js`, in every HTML page it proxies (in root mode at the reserved path `/__mff/track.js`). In a frame, it tells the page around it the address inside the program. `ui.EmbeddedApp` keeps that address per user (page state `core.embedded.<ticketPath>`) and the next ticket opens the program there. The `to` prop, when given, wins. A kept address that the program refuses is forgotten.
 - **Cookies:** with `cookies: 'hold'` the program's own cookies stay on the server and the browser's cookies are never sent to it.
 - **Hooks:**
   - `prepare({ user, req }) -> { data?, cookies? }`: once per ticket; it may throw with `.status`.
@@ -448,8 +444,8 @@ const app = coreApi.createEmbeddedApp({
   - `transformHtml({ user, req, session: { data }, path, html }) -> html` (core v0.1.419): called for every HTML page, before core's own scripts are added.
 - **`responseHeaders`** (core v0.1.419): `{ name: value }`, set on every answer over the program's own headers (for example `Document-Isolation-Policy`).
 - **`target`** may be a function (core v0.1.419): it gets `{ user, req, session }` and is asked on every request.
-- Request bodies on these paths are streamed to the program, not parsed; core's 1 MB JSON limit does not apply.
-- **Path mode** (not `root`): addresses in `rootPaths` are moved under the proxy: HTML `src`, `href`, `action`, `poster` and `formaction`, `Location`, and a script that wraps `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `history` and the `src`/`href`/`action` setters. Limits: addresses built inside the program's own JS or CSS files are not moved, and `location.pathname` shows the proxy path.
+- Request bodies are streamed to the program, not parsed.
+- **Path mode:** addresses in `rootPaths` are moved under the proxy: HTML `src`, `href`, `action`, `poster` and `formaction`, `Location`, and a script that wraps `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `history` and the `src`/`href`/`action` setters. Limits: addresses built inside the program's own JS or CSS files are not moved, and `location.pathname` shows the proxy path.
 - Core drops the program's `X-Frame-Options`, CSP `frame-ancestors` and `Referrer-Policy`.
 - **Changing held cookies:** `app.setCookies(userId, { name: value | null })` (core v0.1.417) replaces or removes (`null`) held cookies in every open session of that person.
 - **A session ends** on its time limit, on sign-out, on `app.end(userId)`, and when the account can no longer sign in.
