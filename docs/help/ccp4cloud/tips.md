@@ -1,0 +1,10 @@
+## common
+- setup: Settings for the CCP4 Cloud installation. Staff only.
+
+## setup
+- scripts: The setup scripts from CCP4 that MFF keeps its own copy of.
+- patch: The facility's one change to the scripts (a restart stops everything, then starts it). In place means it is on the current copy.
+- ccp4cloud: The version of CCP4 Cloud that is installed. Update CCP4 Cloud restarts it.
+- settings: Every value of the setup, saved in MFF. Nothing is live until you press Apply.
+- folders: The folders CCP4 Cloud users can browse. $LOGIN becomes the person's own login.
+- apply: Writes the configuration from the saved settings and restarts CCP4 Cloud. Everybody is signed out of CCP4 Cloud.
