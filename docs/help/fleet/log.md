@@ -1,12 +1,12 @@
 ---
 title: Action log
 audience: all
-updated: 08/12/2026
+updated: 18/12/2026
 ---
 
 Every update, restart, driver installation, Join fleet run and Linux account change, including refused ones.
 
-- The box at the top filters by machine, person, command or result.
+- The search box at the top ("Search by machine, user, command, result") filters the list as you type. It shows "N of M" while you type, a × button clears it, every word you type must match (in any order, ignoring capitals and accents), and what you typed is remembered for you.
 - **Show** opens the output of a run. **Close output** closes it.
 - **Refresh** reloads the list. The newest 1000 runs are shown.
 

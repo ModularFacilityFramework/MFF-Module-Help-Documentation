@@ -4,6 +4,12 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.167)
+- Every search box in Fleet is now MFF's shared search box: **Search machines** on Summary, the Settings machines table, the Action log, and the list of programs to remove in the Windows setup recipe. It shows "N of M" while you type, a × button clears it, every word must match in any order, and what you typed is remembered for you. In the list of programs to remove, programs you have ticked stay in the list while you search.
+
+## 18/12/2026 (version 0.1.166)
+- The **Access** and **Administrators** columns of a Windows PC in Settings now show core's own answer: Access lists the groups in the PC's Users and Administrators boxes and everybody who may sign in, however they got that right; Administrators lists everybody who is an administrator on that PC, however they got it.
+
 ## 18/12/2026 (version 0.1.165)
 - The machines table in Settings is one list in sections, with a heading for each (the same order as the Summary page). The Section column is gone. For a Windows PC there are two new columns: **Access** (the groups that give access through its Lab equipment, and how many people may sign in) and **Administrators**. The search box also finds people by these names.
 

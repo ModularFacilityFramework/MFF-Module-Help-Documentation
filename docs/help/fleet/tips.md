@@ -2,6 +2,7 @@
 - refresh: Reads the machines again now. Nothing on them is changed.
 
 ## summary
+- search: Type any words to show only the rows that match. Every word you type must match, in any order; capitals and accents are ignored. The box shows "N of M" while you type, and the × button clears it. What you typed is remembered for you.
 - status: OK, WARNING, CRITICAL, DOWN, UNKNOWN or SHUT DOWN. A machine takes the colour of its worst check.
 - group: The section: GPU nodes and Other compute nodes come from SLURM, the rest from Settings. Compute nodes also show their partitions.
 - reason: Why the light is not OK.
@@ -27,15 +28,17 @@
 - signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Update Fleet setup.
 
 ## log
+- search: Type any words to show only the rows that match. Every word you type must match, in any order; capitals and accents are ignored. The box shows "N of M" while you type, and the × button clears it. What you typed is remembered for you.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
 
 ## settings
+- search: Type any words to show only the rows that match. Every word you type must match, in any order; capitals and accents are ignored. The box shows "N of M" while you type, and the × button clears it. What you typed is remembered for you.
 - drainFirst: Wait for the job system to free this compute server before an update, restart or driver installation.
 - end_sessions: Also signs these people out of this computer. Unsaved work in their sessions is lost.
 - name: The machine's name.
-- access: The groups that give access to this Windows PC through its Lab equipment, and how many people may sign in. Point at the cell for the members. Set only in core.
-- admins: Who is an administrator of this Windows PC, as set in the Administrators box of the Windows computers page of core. Point at the cell for the full names.
+- access: Core's own answer: the groups in this Windows PC's Users and Administrators boxes, and everybody who may sign in, however they got that right. Point at the cell for the members. Set only in core.
+- admins: Everybody who is an administrator on this Windows PC, however they got it. Point at the cell for the administrator groups and the full names. Set only in core.
 - nickname: A friendlier name, shown with the machine's real name.
 - address: The network address or name Fleet uses to reach the machine.
 - os: What the machine is. Fleet logs in to Linux machines, and to Windows PCs that have a login name.
