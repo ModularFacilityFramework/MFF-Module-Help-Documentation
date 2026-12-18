@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.406)
+- The search box has a × button that clears it. Equipment groups open **Add**, **Edit** and the group's card in a window, with a search box above the list. **Save** closes the window; **Cancel**, the × and Escape close it without saving, and what you typed is kept if you leave the page or reload.
+
 ## 18/12/2026 (version 0.1.405)
 - Every long list has a search box above it. Type in the box above the table to see only the rows with your words; the words stay when you come back.
 

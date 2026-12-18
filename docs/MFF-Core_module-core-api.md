@@ -268,6 +268,7 @@ Only active accounts in a group that is not archived count.
 
 ### Windows computers: `coreApi.windowsComputers` (core v0.1.403)
 
+- `access(machineId)` (core v0.1.407): who has access to one Windows computer, as the Windows computers page shows it. It returns `{ id, name, groups: [{ id, kind: 'group'|'equipment'|'role', name, level: 'user'|'admin', memberNames }], users: [{ id, name, signIn }], admins: [{ id, name, signIn }] }`. `groups` are the groups in the Users and Administrators boxes, or, for a computer attached to Lab equipment, that item's equipment groups. `users` and `admins` are everybody who may sign in as an ordinary user, or who is an administrator, on that computer (first name first); `signIn` is false for a person without a campus login. It rejects with 404 if the machine is not a listed Windows computer.
 - `apply(machineId, byUser)`: re-reads that Windows computer and the app server, works out its users again from its equipment groups and the Administrators box, then plans and applies as a box save does. It returns `{ changed: 0, done, failed, results, notDone, message }`. It rejects with a `404` if the computer is not a listed Windows computer.
 
 **Timing:** a Windows computer attached to Lab equipment gets its `equipmentId` from the provider's `machines()` (see the Linux accounts provider). Core learns a changed `equipmentId` on its regular compare, about every 5 minutes, or at once through `apply`. Once learned, access changes are applied within about 20 seconds.
@@ -1098,13 +1099,13 @@ const search = coreApi.useSearchedRows(rows, { rememberAs: 'mymodule.page.table'
 <coreApi.ui.SearchBox search={search} placeholder="Search ..." />   // above the table
 const table = coreApi.useSortedRows(search.rows, columns, { rememberAs: '...' });  // sort what the search left
 ```
-- It filters as you type. The text is kept per user as `<rememberAs>.search`.
+- It filters as you type. With `rememberAs: 'module.page.table'` the text is kept per user as `<rememberAs>.search` (`usePageState`). Without `rememberAs` nothing is kept.
 - A row matches when every word typed is found, in any order; capitals and accents are ignored.
 - By default it searches the row's values, one level into objects and lists. Dates are searched as dd/MM/yyyy and as stored.
 - `fields: ['name', 'owner.name', (row) => text]` or `text: (row) => string` change what is searched.
-- With text typed, the box shows "3 of 20".
+- With text typed, the box shows "3 of 20" and a × button ("Clear search", core v0.1.406) that empties it.
 - Call the hook at the top level of the component, before any early return. Draw `<SearchBox>` above the table, render `search.rows`, then pass `search.rows` to `useSortedRows`.
-- Standalone, without the hook: `<ui.SearchBox value onChange placeholder count total />` and `coreApi.filterRows(rows, text, { fields?, text? })`.
+- Standalone, without the hook: `<ui.SearchBox value onChange placeholder label count total />` and `coreApi.filterRows(rows, text, { fields?, text? })`.
 - Styles: `mff-search*` in shared.css.
 
 ### Sortable tables
