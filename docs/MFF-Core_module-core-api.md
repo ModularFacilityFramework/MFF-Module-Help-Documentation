@@ -16,6 +16,7 @@ This is the exhaustive, current `coreApi` object a module receives — not a sum
     pool,                                 // core's own MariaDB connection pool (see caveat below)
     listRoles,                            // () => Promise<string[]> - every role name that exists in this installation
     getUserRoles,                         // (req.user) => Promise<string[]> - the role names THIS user holds (see "The current user's roles")
+    isStaff, isAdministrator, staffRoles, // core v0.1.394: the staff checks, see "`isStaff`, `isAdministrator` and `staffRoles`"
     listUsers,                            // () => Promise<Array<{id, username, email, first_name, last_name, status, account_type, registration_pending, group_id, job_position, is_pi, roles: string[]}>>
     listGroups,                           // () => Promise<Array<{id, group_name, archived_at}>> - see "`listGroups()`"
     listJobPositions,                     // () => Promise<Array<{id, name}>> - core's job positions, see "`listJobPositions()`"
@@ -178,6 +179,14 @@ if (coreApi.onUserSignOut) coreApi.onUserSignOut(async ({ userId, reason }) => {
 - Not every end of a sign-in is reported. Keep your own time limit on your sessions.
 - Core has no "sign out everywhere" button and no change-password screen for a signed-in user, so there is no event for those.
 
+### `isStaff`, `isAdministrator` and `staffRoles` (core v0.1.394)
+
+- `coreApi.isStaff(user)`: true for `developer`, `administrator`, `facility_manager` and `facility_staff`. This is the one staff check; do not keep a list of your own.
+- `coreApi.isAdministrator(user)`: true for `developer`, `administrator`, and `SUPERUSER_ROLE` when it is set.
+- `coreApi.staffRoles`: the staff roles as an array, to pass to `checkRole(coreApi.staffRoles)`.
+
+`user` is `req.user`. The web app has the same checks in `useRoles` (below).
+
 ### `listRoles()`
 
 ```js
@@ -251,7 +260,8 @@ Guard every use with `coreApi.equipment &&`. All calls are async.
 - `groups()`: `[{ id, name, key, equipmentId, equipmentName, bookingNeeded, archived, memberIds }]`.
 - `members(groupId)`: the active members, no-login accounts included.
 - `groupsOf(userOrId)`: the person's groups.
-- `groupsUsing(equipmentId)`: `[{ id, name, archived }]`.
+- `groupsUsing(equipmentId)`: `[{ id, name, archived, bookingNeeded }]` (`bookingNeeded` from core v0.1.394).
+- `setBookingNeeded(equipmentId, on, by)` (core v0.1.394): sets `booking_needed` on every group that names that Lab item, archived groups too, and records `by` in the history of each group it changed. It does no role check: the caller's route decides, by write access to Lab's Equipment page. It throws an error with `status` `404` if no group uses the item, and returns the number of groups.
 
 Only active accounts in a group that is not archived count.
 
@@ -684,7 +694,7 @@ You get core's raw connection pool because some things (like the two functions a
     api, apiGet, apiPost, apiPut, apiDelete,   // the same authenticated axios client core's own pages use
     buildFileUrl, buildPublicAssetUrl,         // URL builders for private/public uploaded files; take a file name or path and ignore any query string
     useAuth,                                   // hook - call it yourself, inside your own component
-    useRoles,                                  // (userData) => { roles: string[], hasRole, hasAnyRole, hasAllRoles, canManageUsers } - see "The current user's roles"
+    useRoles,                                  // (userData) => { roles: string[], hasRole, hasAnyRole, hasAllRoles, canManageUsers, isStaff, isAdministrator } - see "The current user's roles"
     registerDashboardTab, registerMenuPage,    // the two extension points (see main README/CLAUDE.md)
     screens,                                   // generated screens: registerWidget, formats, contract (core v0.1.280; registerAction removed in v0.1.288) - see MFF-Core_screens.md; the component is ui.ScreenHost, and theme.chart(i) gives chart colour i
     menuPageOnSelect,                          // true: registerMenuPage calls onSelect on a menu click (core v0.1.237) - see the UI guide
@@ -750,7 +760,9 @@ Two-factor sign-in (core v0.1.308, not in predetermined mode): until the user ha
 | `coreApi.useRoles(userData).roles` | `string[]` | The user's role names, exact spelling as `listRoles()`, de-duplicated, `[]` when none — never `undefined`. This is the frontend counterpart of `getUserRoles`. |
 | `.hasRole(name)` | `(string) => boolean` | The user holds that role (case-insensitive). |
 | `.hasAnyRole(names)` / `.hasAllRoles(names)` | `(string[]) => boolean` | Any / all of the given roles held. `false` for a non-array. |
-| `.canManageUsers` | `boolean` | `true` when the user holds at least one of `developer`, `administrator`, `facility_manager`, `facility_staff`. This is the flag core's own Users & Groups and Preferences pages use. It is a convenience for core's own pages, not a statement about your module. |
+| `.isStaff` | `boolean` | (core v0.1.394) `true` when the user holds at least one of `developer`, `administrator`, `facility_manager`, `facility_staff`. Modules use it as the one staff check. The backend has the same: `coreApi.isStaff(user)`. |
+| `.isAdministrator` | `boolean` | (core v0.1.394) `true` for `developer` and `administrator`, and for `SUPERUSER_ROLE` when it is set. The backend has the same: `coreApi.isAdministrator(user)`. |
+| `.canManageUsers` | `boolean` | The same as `.isStaff`. It is the flag core's own Users & Groups and Preferences pages use; prefer `.isStaff` in a module. |
 
 **Developer "view as role / view as user" (sidebar):** while previewing, everything answers as the viewed identity. On the frontend `userData`, and so `useRoles(...)`, report the viewed user's roles; on the backend `req.user` (id, roles, group) is the viewed identity, and module access, page access, `requirePage` and `checkRole` answer as for that user's real login. A module needs no code for it. Viewing as a **role** has no user behind it: `req.user.id` stays the developer's own, with only that role, no group, and the developer's personal grants not counted, so data your module keys on the user id is still the developer's. The preview is **read-only**: anything but GET/HEAD/OPTIONS is refused with `403` (core's API client refuses it in the browser, before sending). Core's own developer tooling (modules management, database management, tester generation) and saved page state keep using the developer's real identity. Reloading the page ends the preview.
 
