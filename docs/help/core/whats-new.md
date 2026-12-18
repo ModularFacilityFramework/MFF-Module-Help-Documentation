@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.405)
+- Every long list has a search box above it. Type in the box above the table to see only the rows with your words; the words stay when you come back.
+
 ## 18/12/2026 (version 0.1.404)
 - Pictures can be cropped before they are uploaded. Drag the frame to move it, drag a corner to make it bigger or smaller, then press Crop. Cancel, the cross and Escape leave the picture as it was.
 

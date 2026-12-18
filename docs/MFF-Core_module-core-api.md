@@ -712,9 +712,10 @@ You get core's raw connection pool because some things (like the two functions a
     useHoldReload, holdReload, onBeforeReload, // hold off, or act before, the automatic page reload after an update - see "Automatic reload after an update" (core v0.1.266)
     registerProjectsProvider,                  // (provider) => void - owner module only (Science); fallback when the server has no provider, see "Projects"
     useProjectStatus, notifyProjectsChanged,   // does this person have a project; tell core's project components something changed - see "Projects"
-    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, PeopleBoxes, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, EquipmentPicker, ImageCropper, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
+    ui: { ScreenHost, ProjectTabs, ProjectTask, ProjectLockedBanner, ProjectPicker, ShareDialog, PeopleBoxes, UserPicker, GroupPicker, JobPositionPicker, PeopleAndEmails, SortHeader, ServerFolderPicker, EquipmentPicker, ImageCropper, SearchBox, DateInput, DateTimeInput, dateInputReportsText },  // shared components - see "Projects", "People, group and job position pickers" and "Sortable tables"
     dates,                                     // day-month-year date formatting - see "Dates" (core v0.1.247)
     useSortedRows, sortRows, naturalCompare,   // natural table sorting - see "Sortable tables"
+    useSearchedRows, filterRows,               // the search box over a table (core v0.1.405) - see "Searchable tables"
     getAllRoles,                               // () => Promise<string[]>
     getAllUsers,                               // (params) => Promise<{success, items, total, page, pages, limit}>
     DrillDownPie, fetchSlices, normalizeSlices // the shared pie chart - see "Charts: the shared drill-down pie"
@@ -1087,6 +1088,24 @@ The `onChange` contract (as of v0.1.248):
 - `style` and `className` apply to the text box only, not the calendar button or the wrapper; a wrong date's red border replaces a border given in `style`.
 
 Props: `value`, `onChange`, `min`, `max` (a `max` without a time includes that whole day), `id`, `name` (a form gets the ISO value), `title`, `disabled`, `readOnly`, `required`, `autoFocus`, `placeholder`, `className`, `style`, `onBlur`, `aria-label`, `aria-labelledby`, `aria-describedby`, `data-testid`. No `label` prop. A wrong date is said under the box when it loses focus, and an HTML form containing it does not submit.
+
+### Searchable tables (core v0.1.405)
+**Rule (the user's rule 4b): every list or table longer than a screen has core's search box above it, filtering as you type, kept per user.**
+
+```js
+const search = coreApi.useSearchedRows(rows, { rememberAs: 'mymodule.page.table', fields, text });
+// returns { rows, query, setQuery, searching, total }
+<coreApi.ui.SearchBox search={search} placeholder="Search ..." />   // above the table
+const table = coreApi.useSortedRows(search.rows, columns, { rememberAs: '...' });  // sort what the search left
+```
+- It filters as you type. The text is kept per user as `<rememberAs>.search`.
+- A row matches when every word typed is found, in any order; capitals and accents are ignored.
+- By default it searches the row's values, one level into objects and lists. Dates are searched as dd/MM/yyyy and as stored.
+- `fields: ['name', 'owner.name', (row) => text]` or `text: (row) => string` change what is searched.
+- With text typed, the box shows "3 of 20".
+- Call the hook at the top level of the component, before any early return. Draw `<SearchBox>` above the table, render `search.rows`, then pass `search.rows` to `useSortedRows`.
+- Standalone, without the hook: `<ui.SearchBox value onChange placeholder count total />` and `coreApi.filterRows(rows, text, { fields?, text? })`.
+- Styles: `mff-search*` in shared.css.
 
 ### Sortable tables
 
