@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.156)
+- The Windows PC button that installs the recommended software updates is now called just **Windows Update**, and so is its line in the Action log. Earlier runs keep their old text in the log. The question "Run Windows Update?" still says that it installs the recommended updates without asking questions, leaves feature upgrades and optional updates alone, and does not restart the PC.
+
 ## 18/12/2026 (version 0.1.154)
 - A Windows PC's one setup button is now in the Actions row at the top of the machine page, next to Windows Update and Restart, and nowhere else (the Windows setup box has only **Check again**, and the sign-in program box only **Undo the setup**). On a PC that has not joined it reads **Join Fleet**; once the PC has joined it reads **Update Fleet setup**. It is the same button and the same run: the name from the DHCP list (with the restart and the wait for a new name), the sign-in setup, then our Windows setup; steps that are already current are skipped. It works also on a PC that is blocked only because its name is wrong.
 
