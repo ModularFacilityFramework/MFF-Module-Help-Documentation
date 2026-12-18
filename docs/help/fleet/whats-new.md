@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.148)
+- A Windows PC with a record in the DHCP list whose name does not match is no longer refused. When you press **Join Fleet** (or any action), or when Fleet's own check of the PC finds the other name, Fleet first gives the PC its DHCP name, restarts it only if nobody is signed in, and carries on with what you asked in the same click. If somebody is signed in, the PC keeps the old name until its next restart and the Action log says so. There is no button to find for this. Any other machine with a wrong name is blocked until it has the right name.
+
 ## 18/12/2026 (version 0.1.147)
 - The tick **Standard folder links shown** now also puts four icons on every person's desktop, new people included: This PC, the person's own files folder, Network and the Recycle Bin. People see them at their next sign-in. If a person hides an icon, **Check again** shows the PC as not in line and **Apply our Windows setup** shows them again.
 

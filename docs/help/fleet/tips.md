@@ -23,8 +23,7 @@
 - reboot_name: Type the machine's name exactly, so that the wrong machine is not restarted.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
-- accept_key: Pins the new key shown on this line, writes it in the Action log, and lets Fleet log in again at once. A Windows PC whose name differs from its DHCP record is then given that name.
-- rename_pc: Gives the PC the name it has in the DHCP list, restarts it when nobody is signed in, and writes it in the Action log.
+- accept_key: Pins the new key shown on this line, writes it in the Action log, and lets Fleet log in again at once.
 - signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Apply our Windows setup.
 
 ## log
@@ -40,7 +39,7 @@
 - os: What the machine is. Fleet logs in to Linux machines, and to Windows PCs that have a login name.
 - group: The section the machine is listed under. For a compute node SLURM decides, whatever is chosen here.
 - network: Which of the facility's networks the machine is on.
-- expectedHostname: The name the machine should report; for a Windows PC, its computer name. If it is renamed, Fleet blocks it until its name is the expected one again. Empty if it is the same as the name.
+- expectedHostname: The name the machine should report; for a Windows PC, its computer name. If it reports another name, Fleet gives a Windows PC with a record in the DHCP list that name itself; any other machine is blocked until it has the right name. Empty if it is the same as the name.
 - ssh_user: Windows only. The administrator account Fleet signs in with over SSH. Fill it in only for a PC set up to accept Fleet. While empty, Fleet does not sign in and shows the PC grey: nothing is read.
 - equipment: The piece of Lab equipment this Windows computer belongs to, or none. The people who may sign in to it are then the people in that equipment's groups.
 - muninAddress: Only if the usage monitoring answers at another address than the machine.

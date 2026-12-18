@@ -12,7 +12,7 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - Among the types, **Ping only (switch)** is for a network switch and **Management controller** for a server's built-in controller (see [Management controllers](fleet/machine#management-controllers)).
 - To move a machine into another section, open Settings, click **Edit** on its row, choose the **Section** (for example Windows workstations) and click **Save**. A section only groups the list: it changes nothing on the machine.
 - **Login name on the PC** (Windows PCs only): the name of the administrator account that Fleet signs in with over SSH. Fill it in only for a PC that has been set up to accept Fleet. While it is empty, Fleet does not sign in to the PC and shows it grey: nothing is read.
-- **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until its name is the expected one again. Fleet never takes the name a machine reports. For a Windows PC the name Fleet expects is the name of its record in the DHCP list, and a reinstalled PC can be given that name again from its own tab (see [The name of a Windows PC](fleet/machine#windows-name)).
+- **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. Fleet never takes the name a machine reports. For a Windows PC the name Fleet expects is the name of its record in the DHCP list, and Fleet gives a renamed PC that name itself (see [The name of a Windows PC](fleet/machine#windows-name)). Any other machine that reports another name is blocked until it has the right name.
 - A machine is listed once: a second entry under the same host name is refused.
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
 
@@ -42,7 +42,7 @@ When you change the equipment and save, the computer is updated at once; if it i
 Lists the accounts still on computers that are no longer in Fleet. **Forget computer** deletes only this record, for example after the computer was wiped; it does not touch the computer.
 
 ## Verifying a machine {#verify}
-The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key has changed or the machine's name does not match. Such a machine shows a red warning. The key dialog here only accepts a key; a name that does not match is dealt with on the machine's own tab (see The host key has changed there, and The name of a Windows PC).
+The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key has changed. Such a machine shows a red warning. A person with write access to Fleet can check and accept the new key on the red line of the machine's own page (see The host key has changed there). A machine whose name does not match is not dealt with here: see The name of a Windows PC.
 
 For a Windows PC Fleet checks the PC's computer name and remembers its SSH identity the first time it connects, as for Linux machines, and warns if either ever changes.
 
