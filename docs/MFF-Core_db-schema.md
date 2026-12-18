@@ -248,6 +248,15 @@ Files attached to an announcement (core v0.1.306). Created from `schema.sql`, an
 - created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 
+### core_equipment_admins (core v0.1.412)
+Who administers a Lab item: one list for each item. A Windows computer attached to the item carries the same people and groups in its Administrators box.
+- equipment_id: the Lab item
+- subject_type: `user` or `group`
+- subject_id: the user or group
+- changed_by, changed_at: who changed it and when
+
+Changes are recorded in `core_grant_changes` with the page `equipment-admins:<id>`.
+
 ### Requests (core v0.1.410)
 - `core_requests`: one row per "Request a feature or change" (number `REQ-<id>`): `id`, `user_id`, `text`, `page_path`, `page_title`, `project_label`, `status` (`open`, `in_progress`, `declined`, `done`), `assigned_to_id`, `done_module`, `done_version`, `done_commit`, `done_at`, `created_at`, `updated_at`.
 - `core_request_notes`: `id`, `request_id`, `user_id`, `note`, `created_at`.

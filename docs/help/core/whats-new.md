@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.412)
+- **Who administers a piece of equipment** is now one list for each item. Click or drag a person or group across the boxes. On a computer attached to the equipment, they become administrators of that computer.
+
 ## 18/12/2026 (version 0.1.410)
 - **Request a feature or change**: a small outlined button just left of the round **?** at the top of a page (a page with no **?** has none). Write what you would like added or changed and press **Send**; you get a number such as REQ-12. **Support → Requests** lists your requests and their state. When the change is installed on the live site you get an e-mail. See [Request a feature or change](core/requests).
 
