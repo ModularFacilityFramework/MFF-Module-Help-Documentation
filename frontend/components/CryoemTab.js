@@ -2,7 +2,6 @@
 import React from 'react';
 import Magnifications from './Magnifications';
 import SessionOutcomes from './SessionOutcomes';
-import { buttonStyle } from './ui';
 
 const SECTIONS = [
   { key: 'magnifications', title: 'Magnification reference', component: Magnifications },
@@ -25,7 +24,7 @@ function CryoemTab({ coreApi }) {
         return (
           <section key={key} style={{ marginBottom: '16px' }}>
             <h2 style={{ fontSize: '14px', margin: '0 0 8px' }}>
-              <button type="button" aria-expanded={open} style={{ ...buttonStyle, border: 'none', fontSize: '14px', fontWeight: 600 }}
+              <button type="button" aria-expanded={open} className="mff-btn mff-btn-small" style={{ border: 'none', fontSize: '14px', fontWeight: 600 }}
                 onClick={() => setClosed(open ? [...closed, key] : closed.filter(k => k !== key))}>
                 {open ? '▾' : '▸'} {title}
               </button>

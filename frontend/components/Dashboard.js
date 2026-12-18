@@ -27,35 +27,7 @@ const TABS = [
   { key: 'wiki', label: 'Wiki', page: 'wiki', wikiOnly: true, component: WikiTab }
 ];
 
-// Colours are core's theme variables (docs/MFF-Core_module-ui-guide.md,
-// "Theme and layout"), never hex, so dark mode works.
-const tabBarStyle = {
-  display: 'flex',
-  borderBottom: '1px solid var(--line)',
-  marginBottom: '8px',
-  backgroundColor: 'var(--surface-alt)'
-};
-
-function tabStyle(isActive) {
-  return {
-    padding: '6px 14px',
-    cursor: 'pointer',
-    color: isActive ? 'var(--brand)' : 'var(--ink)',
-    backgroundColor: isActive ? 'var(--surface)' : 'transparent',
-    borderBottom: isActive ? '2px solid var(--brand)' : 'none',
-    fontWeight: isActive ? 600 : 'normal',
-    fontSize: '13px'
-  };
-}
-
 const helpIconStyle = { alignSelf: 'center', marginLeft: '8px' };
-
-const contentPanelStyle = {
-  backgroundColor: 'var(--surface)',
-  color: 'var(--ink)'
-};
-
-const loadingStyle = { textAlign: 'center', padding: '20px' };
 
 function Dashboard({ coreApi }) {
   const { HelpIcon } = coreApi.ui;
@@ -83,7 +55,7 @@ function Dashboard({ coreApi }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);
 
-  if (loading || wiki === undefined) return <div style={loadingStyle}>Loading...</div>;
+  if (loading || wiki === undefined) return <div className="mff-loading">Loading...</div>;
 
   const wikiOn = !!wiki?.enabled;
   const visibleTabs = TABS.filter(tab => (!tab.page || pages === null || pages.includes(tab.page))
@@ -94,22 +66,25 @@ function Dashboard({ coreApi }) {
 
   return (
     <div>
-      <div style={tabBarStyle}>
+      <div className="mff-tabs" role="tablist">
         {visibleTabs.map(tab => (
-          <div
+          <button
+            type="button"
+            role="tab"
             key={tab.key}
-            style={tabStyle(tab.key === currentTab.key)}
+            className="mff-tab"
+            aria-selected={tab.key === currentTab.key}
             onClick={() => pickTab(tab.key)}
           >
             {tab.label}
-          </div>
+          </button>
         ))}
         {/* "?" for the inner tab shown; core draws nothing while it has no page. */}
         <span style={helpIconStyle}>
           <HelpIcon module="help" page={currentTab.key} label={currentTab.label} />
         </span>
       </div>
-      <div style={contentPanelStyle}>
+      <div>
         <ActiveComponent coreApi={coreApi} wiki={wiki} />
       </div>
     </div>

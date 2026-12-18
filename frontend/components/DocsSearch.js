@@ -1,7 +1,7 @@
 // Search results: core's help pages (by section, with the wiki's articles
 // tagged for a module), and the facility wiki's pages (with a wiki).
 import React, { useEffect, useState } from 'react';
-import { wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, linkButtonStyle, mutedStyle, ErrorText, errorMessage } from './ui';
+import { ErrorText, errorMessage } from './ui';
 
 function Results({ coreApi, rows, moduleLabel, onOpen }) {
   const { useSortedRows } = coreApi;
@@ -12,23 +12,23 @@ function Results({ coreApi, rows, moduleLabel, onOpen }) {
     heading: r => r.heading,
     snippet: r => r.snippet
   }, { rememberAs: 'help.read.results' });
-  const header = (column, label) => <SortHeader table={table} column={column} label={label} style={thStyle}>{label}</SortHeader>;
+  const header = (column, label) => <SortHeader table={table} column={column} label={label}>{label}</SortHeader>;
   return (
-    <div style={wrapperStyle}>
-      <table style={tableStyle}>
-        <thead style={theadStyle}><tr>
+    <div className="mff-table-wrap">
+      <table className="mff-table">
+        <thead><tr>
           {header('module', 'Module')}{header('title', 'Page')}{header('heading', 'Section')}{header('snippet', 'Text found')}
         </tr></thead>
         <tbody>
           {table.rows.map(r => (
             <tr key={`${r.wiki || `${r.module}/${r.page}`}/${r.anchor || ''}/${r.heading || ''}/${r.snippet || ''}`}>
-              <td style={tdStyle}>{r.where || moduleLabel(r.module)}</td>
-              <td style={tdStyle}>
-                <button type="button" style={linkButtonStyle}
+              <td>{r.where || moduleLabel(r.module)}</td>
+              <td>
+                <button type="button" className="mff-btn-link"
                   onClick={() => onOpen(r.wiki ? { wiki: r.wiki } : { module: r.module, page: r.page }, r.anchor || '')}>{r.title}</button>
               </td>
-              <td style={tdStyle}>{r.heading}</td>
-              <td style={tdStyle}>{r.snippet}</td>
+              <td>{r.heading}</td>
+              <td>{r.snippet}</td>
             </tr>
           ))}
         </tbody>
@@ -49,8 +49,7 @@ function DocsSearch({ coreApi, query, moduleLabel, onOpen, wikiMode }) {
     setError('');
     const wait = setTimeout(() => {
       Promise.all([
-        // An older core has no help search.
-        api.get('/user-help/_search', { params: { q: query } }).then(res => res.data.results).catch(() => []),
+        api.get('/user-help/_search', { params: { q: query } }).then(res => res.data.results),
         wikiMode ? api.get('/help/wiki/search', { params: { q: query } }).then(res => res.data.results) : Promise.resolve([])
       ]).then(([pages, found]) => live && setRows([
         // Articles are wiki pages tagged for a module: core finds them too.
@@ -65,8 +64,8 @@ function DocsSearch({ coreApi, query, moduleLabel, onOpen, wikiMode }) {
     <div>
       <h2 style={{ fontSize: '16px', marginTop: 0 }}>Search results{rows ? ` (${rows.length})` : ''}</h2>
       <ErrorText>{error}</ErrorText>
-      {rows === null && !error && <p style={mutedStyle}>Searching...</p>}
-      {rows && rows.length === 0 && <p style={mutedStyle}>Nothing matches your search.</p>}
+      {rows === null && !error && <p className="mff-muted">Searching...</p>}
+      {rows && rows.length === 0 && <p className="mff-muted">Nothing matches your search.</p>}
       {rows && rows.length > 0 && <Results coreApi={coreApi} rows={rows} moduleLabel={moduleLabel} onOpen={onOpen} />}
     </div>
   );

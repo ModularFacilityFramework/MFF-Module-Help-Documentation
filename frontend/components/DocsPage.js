@@ -9,11 +9,11 @@ import React, { useEffect, useState } from 'react';
 import PageFeedback from './PageFeedback';
 import WikiContent from './WikiContent';
 import { articleId, headings, partHeadings, docKey, helpWikiTitle, NOTES } from './docs';
-import { linkButtonStyle, buttonStyle, mutedStyle, Loading, ErrorText, errorMessage, ArticleText } from './ui';
+import { Loading, ErrorText, errorMessage, ArticleText } from './ui';
 
 const tocStyle = { border: '1px solid var(--line)', borderRadius: '4px', padding: '8px 12px', marginBottom: '12px', fontSize: '13px' };
 const tocRow = level => ({ display: 'flex', gap: '8px', alignItems: 'baseline', padding: `2px 0 2px ${Math.max(0, level - 2) * 14}px` });
-const copyStyle = { ...buttonStyle, padding: '0 6px', fontSize: '11px', color: 'var(--ink-muted)' };
+const copyStyle = { padding: '0 6px', fontSize: '11px', color: 'var(--ink-muted)' };
 const actionsStyle = { display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '0 0 12px' };
 
 function request(api, doc, wikiMode) {
@@ -92,7 +92,7 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
   if (!ready) return <Loading />;
 
   const copyButton = (anchor, label) => (
-    <button type="button" style={copyStyle} aria-label={label} title={label} onClick={() => copy(anchor)}>
+    <button type="button" className="mff-btn mff-btn-small" style={copyStyle} aria-label={label} title={label} onClick={() => copy(anchor)}>
       {copied === anchor ? 'Link copied' : 'Copy link'}
     </button>
   );
@@ -105,17 +105,17 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
   return (
     <article>
       <h2 style={{ fontSize: '20px', margin: '0 0 4px' }}>{loaded.title}</h2>
-      <p style={mutedStyle}>
+      <p className="mff-muted">
         {[where, ...loaded.about()].filter(Boolean).join(' · ')} {copyButton('', 'Copy a link to this page')}
       </p>
       {mayEdit && loaded.fromDocs && (
-        <p style={mutedStyle}>This page comes from the MFF documentation and is replaced at each update, so it cannot be edited here. Facility notes can be added below it.</p>
+        <p className="mff-muted">This page comes from the MFF documentation and is replaced at each update, so it cannot be edited here. Facility notes can be added below it.</p>
       )}
       {mayEdit && (loaded.editTitle || loaded.notesTitle) && (
         <div style={actionsStyle}>
-          {loaded.editTitle && <button type="button" style={buttonStyle} onClick={() => onEdit(loaded.editTitle)}>Edit this page</button>}
+          {loaded.editTitle && <button type="button" className="mff-btn mff-btn-small" onClick={() => onEdit(loaded.editTitle)}>Edit this page</button>}
           {loaded.notesTitle && (
-            <button type="button" style={buttonStyle} onClick={() => onEdit(loaded.notesTitle)}>
+            <button type="button" className="mff-btn mff-btn-small" onClick={() => onEdit(loaded.notesTitle)}>
               {hasNotes ? 'Edit the facility notes' : 'Add facility notes'}
             </button>
           )}
@@ -126,7 +126,7 @@ function DocsPage({ coreApi, doc, moduleLabel, onOpen, onLoaded, onGone, linkTo,
           <strong>On this page</strong>
           {contents.map(h => (
             <div key={h.anchor} style={tocRow(h.level)}>
-              <button type="button" style={linkButtonStyle} onClick={() => onOpen(doc, h.anchor)}>{h.title}</button>
+              <button type="button" className="mff-btn-link" onClick={() => onOpen(doc, h.anchor)}>{h.title}</button>
               {copyButton(h.anchor, `Copy a link to ${h.title}`)}
             </div>
           ))}

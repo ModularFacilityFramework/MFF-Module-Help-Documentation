@@ -15,14 +15,14 @@ export function register(coreApi) {
   coreApi.registerDashboardTab(manifest.id, {
     key: manifest.id,
     label: manifest.label,
-    icon: '?', // older cores ignore it
+    icon: '?',
     component: Page
   });
 
   coreApi.registerMenuPage(manifest.id, {
     key: manifest.id,
     label: manifest.label,
-    icon: '?', // older cores ignore it
+    icon: '?',
     path: `/${manifest.id}`,
     component: Page
   });

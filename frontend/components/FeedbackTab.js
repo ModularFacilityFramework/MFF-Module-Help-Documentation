@@ -1,9 +1,7 @@
 // Answers to "Was this useful?" and problem reports. Shown, and served, only
 // for people with the "feedback" page.
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, toolbarStyle, inputStyle, buttonStyle, Loading, Empty, ErrorText, errorMessage
-} from './ui';
+import { Loading, Empty, ErrorText, errorMessage } from './ui';
 
 const KIND_LABELS = { problem: 'Problem', useful: 'Useful', not_useful: 'Not useful' };
 const FILTERS = { open: 'Problems to deal with', problems: 'All problems', all: 'Everything' };
@@ -39,12 +37,12 @@ function FeedbackTab({ coreApi }) {
 
   if (rows === null) return <Loading />;
 
-  const header = (column, label) => <SortHeader table={table} column={column} label={label} style={thStyle}>{label}</SortHeader>;
+  const header = (column, label) => <SortHeader table={table} column={column} label={label}>{label}</SortHeader>;
   return (
     <div>
-      <div style={toolbarStyle}>
+      <div className="mff-toolbar">
         <label>Show{' '}
-          <select style={inputStyle} value={filter} onChange={e => setFilter(e.target.value)}>
+          <select className="mff-input" value={filter} onChange={e => setFilter(e.target.value)}>
             {Object.entries(FILTERS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>
@@ -53,24 +51,24 @@ function FeedbackTab({ coreApi }) {
       </div>
       <ErrorText>{error}</ErrorText>
       {shown.length === 0 ? <Empty>Nothing to show.</Empty> : (
-        <div style={wrapperStyle}>
-          <table style={tableStyle}>
-            <thead style={theadStyle}><tr>
+        <div className="mff-table-wrap">
+          <table className="mff-table">
+            <thead><tr>
               {header('date', 'Date')}{header('where', 'Help page')}{header('kind', 'Answer')}
               {header('message', 'Message')}{header('from', 'From')}{header('done', 'Done')}
             </tr></thead>
             <tbody>
               {table.rows.map(r => (
                 <tr key={r.id}>
-                  <td style={tdStyle}>{dates.formatDateTime(r.created_at)}</td>
-                  <td style={tdStyle}>{r.module_id} / {r.page}</td>
-                  <td style={tdStyle}>{KIND_LABELS[r.kind]}</td>
-                  <td style={{ ...tdStyle, whiteSpace: 'pre-wrap' }}>{r.message}</td>
-                  <td style={tdStyle}>{r.from}</td>
-                  <td style={tdStyle}>
+                  <td>{dates.formatDateTime(r.created_at)}</td>
+                  <td>{r.module_id} / {r.page}</td>
+                  <td>{KIND_LABELS[r.kind]}</td>
+                  <td style={{ whiteSpace: 'pre-wrap' }}>{r.message}</td>
+                  <td>{r.from}</td>
+                  <td>
                     {r.kind === 'problem' && (r.handled_at
-                      ? <>{dates.formatDate(r.handled_at)}{' '}<button type="button" style={buttonStyle} onClick={() => mark(r, false)}>Reopen</button></>
-                      : <button type="button" style={buttonStyle} onClick={() => mark(r, true)}>Mark done</button>)}
+                      ? <>{dates.formatDate(r.handled_at)}{' '}<button type="button" className="mff-btn mff-btn-small" onClick={() => mark(r, false)}>Reopen</button></>
+                      : <button type="button" className="mff-btn mff-btn-small" onClick={() => mark(r, true)}>Mark done</button>)}
                   </td>
                 </tr>
               ))}

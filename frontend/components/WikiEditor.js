@@ -5,15 +5,13 @@
 // enough; a larger one holds the page's automatic reload instead.
 import React, { useEffect, useRef, useState } from 'react';
 import WikiContent from './WikiContent';
-import {
-  toolbarStyle, inputStyle, primaryButtonStyle, buttonStyle, mutedStyle, Loading, ErrorText, errorMessage
-} from './ui';
+import { Loading, ErrorText, errorMessage } from './ui';
 
 const KEPT_CHARS = 45000; // page state holds at most 64 KB
 const STAFF = 'Staff only';
 const NEW_PREFIX = 'MFF:Facility/';
 const fieldStyle = { display: 'block', marginBottom: '8px', fontSize: '13px' };
-const textStyle = { ...inputStyle, width: '100%', boxSizing: 'border-box', fontFamily: 'monospace', fontSize: '13px', minHeight: '24em' };
+const textStyle = { width: '100%', boxSizing: 'border-box', fontFamily: 'monospace', fontSize: '13px', minHeight: '24em' };
 const boxesStyle = { display: 'flex', flexWrap: 'wrap', gap: '4px 14px', margin: '4px 0 8px', fontSize: '13px' };
 const previewStyle = { border: '1px solid var(--line)', borderRadius: '4px', padding: '8px 12px', margin: '8px 0' };
 
@@ -122,7 +120,7 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
 
   const cancel = onCancel;
 
-  if (!state.isNew && !(state.loaded && (state.wikitext || text))) return error ? <><ErrorText>{error}</ErrorText><button type="button" style={buttonStyle} onClick={onCancel}>Back</button></> : <Loading />;
+  if (!state.isNew && !(state.loaded && (state.wikitext || text))) return error ? <><ErrorText>{error}</ErrorText><button type="button" className="mff-btn mff-btn-small" onClick={onCancel}>Back</button></> : <Loading />;
 
   const checked = name => hasCategory(text, name);
   return (
@@ -130,14 +128,14 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
       <h2 style={{ fontSize: '18px', margin: '0 0 8px' }}>{state.isNew ? 'New wiki page' : `Editing ${state.title}`}</h2>
       {state.askTitle && (
         <label style={fieldStyle}>Title {tip('title')}<br />
-          <input style={{ ...inputStyle, width: '40em', maxWidth: '100%' }} value={state.title} maxLength={230}
+          <input className="mff-input" style={{ width: '40em', maxWidth: '100%' }} value={state.title} maxLength={230}
             onChange={e => update({ title: e.target.value, dirty: true })} placeholder={`${NEW_PREFIX}...`} />
         </label>
       )}
       <div style={boxesStyle} role="group" aria-label="Where the page shows">
         <label><input type="checkbox" checked={checked(STAFF)} onChange={e => change(setCategory(text, STAFF, e.target.checked))} /> Staff only</label>
         {tip('staff_only')}
-        <span style={mutedStyle}>Shown in the help of:</span>{tip('modules')}
+        <span className="mff-muted">Shown in the help of:</span>{tip('modules')}
         {modules.map(m => {
           const name = `MFF module ${m.id}`;
           return (
@@ -148,27 +146,27 @@ function WikiEditor({ coreApi, state, setState, onDone, onCancel }) {
         })}
       </div>
       <label style={fieldStyle}>Text (wiki markup) {tip('text')}
-        <textarea style={textStyle} value={text} onChange={e => change(e.target.value)} spellCheck />
+        <textarea className="mff-input" style={textStyle} value={text} onChange={e => change(e.target.value)} spellCheck />
       </label>
-      {big && <p style={mutedStyle}>This text is too long to be kept if you leave the page: save it before you go.</p>}
+      {big && <p className="mff-muted">This text is too long to be kept if you leave the page: save it before you go.</p>}
       <label style={fieldStyle}>What changed {tip('summary')}<br />
-        <input style={{ ...inputStyle, width: '40em', maxWidth: '100%' }} maxLength={200} value={state.summary || ''}
+        <input className="mff-input" style={{ width: '40em', maxWidth: '100%' }} maxLength={200} value={state.summary || ''}
           onChange={e => update({ summary: e.target.value, dirty: true })} />
       </label>
       <ErrorText>{error}</ErrorText>
       {conflict && (
         <div style={previewStyle}>
           <strong>The page as it is now</strong>
-          <textarea style={{ ...textStyle, minHeight: '12em' }} value={conflict.wikitext || ''} readOnly aria-label="The page as it is now" />
-          <p style={mutedStyle}>Your text is unchanged above. Copy what you need from theirs, then save over their version.</p>
-          <button type="button" style={buttonStyle} onClick={keepMine}>Save over their version next time</button>
+          <textarea className="mff-input" style={{ ...textStyle, minHeight: '12em' }} value={conflict.wikitext || ''} readOnly aria-label="The page as it is now" />
+          <p className="mff-muted">Your text is unchanged above. Copy what you need from theirs, then save over their version.</p>
+          <button type="button" className="mff-btn mff-btn-small" onClick={keepMine}>Save over their version next time</button>
         </div>
       )}
-      <div style={toolbarStyle}>
-        <button type="button" style={primaryButtonStyle} disabled={busy || !!conflict} onClick={save}>Save</button>
-        <button type="button" style={buttonStyle} disabled={busy} onClick={showPreview}>Preview</button>
-        <button type="button" style={buttonStyle} disabled={busy} onClick={cancel}>Cancel</button>
-        {busy && <span style={mutedStyle}>Working...</span>}
+      <div className="mff-toolbar">
+        <button type="button" className="mff-btn mff-btn-primary" disabled={busy || !!conflict} onClick={save}>Save</button>
+        <button type="button" className="mff-btn mff-btn-small" disabled={busy} onClick={showPreview}>Preview</button>
+        <button type="button" className="mff-btn mff-btn-small" disabled={busy} onClick={cancel}>Cancel</button>
+        {busy && <span className="mff-muted">Working...</span>}
       </div>
       {preview && (
         <div style={previewStyle} aria-label="Preview">

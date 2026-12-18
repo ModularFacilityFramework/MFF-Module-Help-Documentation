@@ -11,7 +11,7 @@ import DocsPage from './DocsPage';
 import DocsSearch from './DocsSearch';
 import WikiEditor, { isEditing } from './WikiEditor';
 import { HELP_PATH, START, docKey, isDoc, plainDoc, readLink, linkSearch, afterSave } from './docs';
-import { inputStyle, buttonStyle, toolbarStyle, mutedStyle, GENERAL } from './ui';
+import { GENERAL } from './ui';
 
 const KEPT_PLACES = 50;
 const isFind = value => typeof value?.q === 'string' && typeof value.open === 'boolean';
@@ -38,7 +38,7 @@ function useFillHeight() {
   return [ref, height];
 }
 
-const noticeStyle = { ...mutedStyle, border: '1px solid var(--line)', borderRadius: '4px', padding: '4px 8px', marginBottom: '8px' };
+const noticeStyle = { border: '1px solid var(--line)', borderRadius: '4px', padding: '4px 8px', marginBottom: '8px' };
 
 function DocsTab({ coreApi, wiki = null }) {
   const { api, usePageState, dates } = coreApi;
@@ -86,7 +86,7 @@ function DocsTab({ coreApi, wiki = null }) {
       .catch(() => {}); // modules then show as their ids
     api.get('/user-help')
       .then(res => setHelpModules(res.data.modules))
-      .catch(() => {}); // an older core has no help pages to list
+      .catch(() => {}); // the list stays as it was
   }, [api]);
 
   const moduleLabel = useCallback(id => (id === GENERAL ? 'General' : names[id] || id), [names]);
@@ -203,19 +203,19 @@ function DocsTab({ coreApi, wiki = null }) {
   return (
     <div>
       {wikiMode && wiki.reachable === false && (
-        <p style={noticeStyle} role="status">
+        <p className="mff-muted" style={noticeStyle} role="status">
           The facility wiki cannot be reached just now. You are reading MFF's copy{wiki.lastRefresh ? ` from ${dates.formatDateTime(wiki.lastRefresh)}` : ''}.
         </p>
       )}
-      <div style={toolbarStyle}>
-        <input type="search" style={{ ...inputStyle, width: '24em', maxWidth: '100%' }} aria-label="Search the documentation"
+      <div className="mff-toolbar">
+        <input type="search" className="mff-input" style={{ width: '24em', maxWidth: '100%' }} aria-label="Search the documentation"
           placeholder="Search the documentation" value={find.q} onChange={e => search(e.target.value)} />
         <HelpTip module="help" tab="read" tipKey="search" />
         {query && !find.open && (
-          <button type="button" style={buttonStyle} onClick={() => search(find.q)}>Back to the results</button>
+          <button type="button" className="mff-btn mff-btn-small" onClick={() => search(find.q)}>Back to the results</button>
         )}
         {wiki?.mayEdit && (
-          <button type="button" style={buttonStyle} onClick={() => onEdit('')}>New wiki page</button>
+          <button type="button" className="mff-btn mff-btn-small" onClick={() => onEdit('')}>New wiki page</button>
         )}
         {wiki?.mayEdit && <HelpTip module="help" tab="read" tipKey="new_page" />}
       </div>
@@ -232,7 +232,7 @@ function DocsTab({ coreApi, wiki = null }) {
             </div>
           )}
           {!(editing && wiki?.mayEdit) && searching && <DocsSearch coreApi={coreApi} query={query} moduleLabel={moduleLabel} onOpen={openDoc} wikiMode={wikiMode} />}
-          {!(editing && wiki?.mayEdit) && !searching && missing === key && <p style={mutedStyle}>Pick a page from the contents, or search the documentation.</p>}
+          {!(editing && wiki?.mayEdit) && !searching && missing === key && <p className="mff-muted">Pick a page from the contents, or search the documentation.</p>}
           {!(editing && wiki?.mayEdit) && !searching && missing !== key && (
             <div style={readingStyle}>
               <DocsPage coreApi={coreApi} doc={current} moduleLabel={moduleLabel} onOpen={openDoc}

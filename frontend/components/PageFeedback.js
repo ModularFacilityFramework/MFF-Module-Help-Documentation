@@ -1,7 +1,7 @@
 // "Was this useful?" and "Report a problem" under a help page. A report being
 // typed is kept until it is sent or cancelled.
 import React, { useState } from 'react';
-import { toolbarStyle, inputStyle, buttonStyle, primaryButtonStyle, mutedStyle, ErrorText, errorMessage } from './ui';
+import { ErrorText, errorMessage } from './ui';
 
 const isReport = value => value === null || (typeof value?.page === 'string' && typeof value.text === 'string');
 
@@ -26,20 +26,20 @@ function PageFeedback({ coreApi, module, page }) {
 
   return (
     <div style={{ borderTop: '1px solid var(--line)', marginTop: '16px', paddingTop: '8px' }}>
-      <div style={toolbarStyle}>
+      <div className="mff-toolbar">
         <span>Was this useful?</span>
-        <button type="button" style={buttonStyle} disabled={sending} onClick={() => send({ useful: true }, 'Thank you.')}>Yes</button>
-        <button type="button" style={buttonStyle} disabled={sending} onClick={() => send({ useful: false }, 'Thank you.')}>No</button>
-        <button type="button" style={buttonStyle} onClick={() => { setNote(''); setReport({ page: id, text: open ? report.text : '' }); }}>Report a problem</button>
-        {note && <span style={mutedStyle} role="status">{note}</span>}
+        <button type="button" className="mff-btn mff-btn-small" disabled={sending} onClick={() => send({ useful: true }, 'Thank you.')}>Yes</button>
+        <button type="button" className="mff-btn mff-btn-small" disabled={sending} onClick={() => send({ useful: false }, 'Thank you.')}>No</button>
+        <button type="button" className="mff-btn mff-btn-small" onClick={() => { setNote(''); setReport({ page: id, text: open ? report.text : '' }); }}>Report a problem</button>
+        {note && <span className="mff-muted" role="status">{note}</span>}
       </div>
       {open && (
         <form onSubmit={e => { e.preventDefault(); send({ problem: report.text }, 'Your report was sent to staff.'); }}>
-          <textarea style={{ ...inputStyle, display: 'block', width: '100%', minHeight: '80px', marginBottom: '8px', fontFamily: 'inherit' }}
+          <textarea className="mff-input" style={{ display: 'block', width: '100%', minHeight: '80px', marginBottom: '8px', fontFamily: 'inherit' }}
             aria-label="What is wrong?" placeholder="What is wrong?" maxLength={2000} required
             value={report.text} onChange={e => setReport({ page: id, text: e.target.value })} />
-          <button type="submit" style={primaryButtonStyle} disabled={sending}>{sending ? 'Sending...' : 'Send'}</button>{' '}
-          <button type="button" style={buttonStyle} onClick={() => resetReport()}>Cancel</button>
+          <button type="submit" className="mff-btn mff-btn-primary" disabled={sending}>{sending ? 'Sending...' : 'Send'}</button>{' '}
+          <button type="button" className="mff-btn mff-btn-small" onClick={() => resetReport()}>Cancel</button>
         </form>
       )}
       <ErrorText>{error}</ErrorText>

@@ -1,10 +1,7 @@
 // The magnification table: one block per magnification, one line per hole size.
 import React from 'react';
 import { useEntries } from './CryoemForm';
-import {
-  wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, toolbarStyle, inputStyle,
-  primaryButtonStyle, buttonStyle, dangerButtonStyle, Loading, Empty, ErrorText
-} from './ui';
+import { Loading, Empty, ErrorText } from './ui';
 
 const NUMBERS = [
   ['pixel_size', 'Pixel size (Å)', '0.001'],
@@ -21,7 +18,7 @@ const HOLES = [
 const emptyHole = () => Object.fromEntries(HOLES.map(([column]) => [column, '']));
 const isDraft = value => value === null
   || (typeof value === 'object' && typeof value.magnification === 'string' && Array.isArray(value.holeSizes));
-const smallInput = { ...inputStyle, width: '9em' };
+const smallInput = { width: '9em' };
 
 // Hole columns sort a magnification by its smallest value in that column.
 const smallest = (row, column) => (row.holeSizes.length ? Math.min(...row.holeSizes.map(h => Number(h[column]))) : null);
@@ -46,25 +43,25 @@ function Magnifications({ coreApi, canWrite }) {
   const startNew = () => form.open({ id: null, magnification: '', core_tag_id: null, pixel_size: '', field_of_view: '', total_dose: '', holeSizes: [emptyHole()] });
   const edit = r => form.open({ ...r, holeSizes: r.holeSizes.length ? r.holeSizes : [emptyHole()] });
   const header = (column, label) => (
-    <SortHeader key={column} table={table} column={column} label={label} style={thStyle}>
+    <SortHeader key={column} table={table} column={column} label={label}>
       <HelpTip module="help" tab="cryoem" tipKey={column}>{label}</HelpTip>
     </SortHeader>
   );
   const number = (value, onChange, step, label, required) => (
-    <input type="number" min="0" step={step} style={smallInput} required={required} aria-label={label}
+    <input type="number" min="0" step={step} className="mff-input" style={smallInput} required={required} aria-label={label}
       value={value} onChange={e => onChange(e.target.value)} />
   );
 
   return (
     <div>
-      {canWrite && <div style={toolbarStyle}><button type="button" style={primaryButtonStyle} onClick={startNew}>Add magnification</button></div>}
+      {canWrite && <div className="mff-toolbar"><button type="button" className="mff-btn mff-btn-primary" onClick={startNew}>Add magnification</button></div>}
       <ErrorText>{form.error}</ErrorText>
 
       {canWrite && draft && (
         <form onSubmit={form.save} style={{ marginBottom: '16px' }}>
-          <div style={toolbarStyle}>
+          <div className="mff-toolbar">
             <label>Magnification (k){' '}
-              <input style={smallInput} maxLength={50} required value={draft.magnification} onChange={e => form.set({ magnification: e.target.value })} />
+              <input className="mff-input" style={smallInput} maxLength={50} required value={draft.magnification} onChange={e => form.set({ magnification: e.target.value })} />
             </label>
             {/* One tag per magnification: the last one picked wins. */}
             <TagPicker label="Tag" value={draft.core_tag_id ? [draft.core_tag_id] : []}
@@ -74,29 +71,29 @@ function Magnifications({ coreApi, canWrite }) {
             ))}
           </div>
           {draft.holeSizes.map((hole, i) => (
-            <div key={i} style={toolbarStyle}>
+            <div key={i} className="mff-toolbar">
               {HOLES.map(([column, label, step]) => (
                 <label key={column}>{label}{' '}{number(hole[column], v => setHole(i, { [column]: v }), step, `${label}, row ${i + 1}`, false)}</label>
               ))}
-              <button type="button" style={buttonStyle} onClick={() => form.set({ holeSizes: draft.holeSizes.filter((h, n) => n !== i) })}>Remove</button>
+              <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: draft.holeSizes.filter((h, n) => n !== i) })}>Remove</button>
             </div>
           ))}
-          <div style={toolbarStyle}>
-            <button type="button" style={buttonStyle} onClick={() => form.set({ holeSizes: [...draft.holeSizes, emptyHole()] })}>Add hole size</button>
-            <button type="submit" style={primaryButtonStyle} disabled={form.saving}>{form.saving ? 'Saving...' : 'Save magnification'}</button>
-            <button type="button" style={buttonStyle} disabled={form.saving} onClick={form.cancel}>Cancel</button>
+          <div className="mff-toolbar">
+            <button type="button" className="mff-btn mff-btn-small" onClick={() => form.set({ holeSizes: [...draft.holeSizes, emptyHole()] })}>Add hole size</button>
+            <button type="submit" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save magnification'}</button>
+            <button type="button" className="mff-btn mff-btn-small" disabled={form.saving} onClick={form.cancel}>Cancel</button>
           </div>
         </form>
       )}
 
       {rows.length === 0 ? <Empty>No magnifications yet.</Empty> : (
-        <div style={wrapperStyle}>
-          <table style={tableStyle}>
-            <thead style={theadStyle}><tr>
+        <div className="mff-table-wrap">
+          <table className="mff-table">
+            <thead><tr>
               {header('magnification', 'Magnification (k)')}{header('tag', 'Tag')}
               {NUMBERS.map(([column, label]) => header(column, label))}
               {HOLES.map(([column, label]) => header(column, label))}
-              {canWrite && <th style={thStyle}>Actions</th>}
+              {canWrite && <th>Actions</th>}
             </tr></thead>
             {table.rows.map(r => {
               const holes = r.holeSizes.length ? r.holeSizes : [null];
@@ -105,15 +102,15 @@ function Magnifications({ coreApi, canWrite }) {
                   {holes.map((hole, i) => (
                     <tr key={hole ? hole.id : 'none'}>
                       {i === 0 && [r.magnification, r.tag, ...NUMBERS.map(([column]) => r[column])].map((v, n) => (
-                        <td key={n} rowSpan={holes.length} style={tdStyle}>{v}</td>
+                        <td key={n} rowSpan={holes.length}>{v}</td>
                       ))}
                       {hole
-                        ? HOLES.map(([column]) => <td key={column} style={tdStyle}>{hole[column]}</td>)
-                        : <td colSpan={HOLES.length} style={{ ...tdStyle, color: 'var(--ink-muted)' }}>No hole sizes</td>}
+                        ? HOLES.map(([column]) => <td key={column}>{hole[column]}</td>)
+                        : <td colSpan={HOLES.length} style={{ color: 'var(--ink-muted)' }}>No hole sizes</td>}
                       {canWrite && i === 0 && (
-                        <td rowSpan={holes.length} style={{ ...tdStyle, whiteSpace: 'nowrap' }}>
-                          <button type="button" style={buttonStyle} onClick={() => edit(r)}>Edit</button>{' '}
-                          <button type="button" style={dangerButtonStyle}
+                        <td rowSpan={holes.length} style={{ whiteSpace: 'nowrap' }}>
+                          <button type="button" className="mff-btn mff-btn-small" onClick={() => edit(r)}>Edit</button>{' '}
+                          <button type="button" className="mff-btn mff-btn-danger mff-btn-small"
                             onClick={() => form.remove(r.id, `Delete magnification ${r.magnification} and its hole sizes? This cannot be undone.`)}>Delete</button>
                         </td>
                       )}

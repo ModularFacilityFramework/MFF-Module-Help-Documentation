@@ -1,10 +1,7 @@
 // Session outcomes: what a data collection session gave. All typed in.
 import React from 'react';
 import { useEntries } from './CryoemForm';
-import {
-  wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, toolbarStyle, inputStyle,
-  primaryButtonStyle, buttonStyle, dangerButtonStyle, Loading, Empty, ErrorText
-} from './ui';
+import { Loading, Empty, ErrorText } from './ui';
 
 // [column, form label, table heading, step]
 const NUMBERS = [
@@ -42,59 +39,59 @@ function SessionOutcomes({ coreApi, canWrite }) {
 
   const startNew = () => form.open({ id: null, session_date: '', microscope: '', ...Object.fromEntries(NUMBERS.map(n => [n[0], ''])) });
   const header = (column, label) => (
-    <SortHeader key={column} table={table} column={column} label={label} style={thStyle}>
+    <SortHeader key={column} table={table} column={column} label={label}>
       <HelpTip module="help" tab="cryoem" tipKey={column}>{label}</HelpTip>
     </SortHeader>
   );
 
   return (
     <div>
-      {canWrite && <div style={toolbarStyle}><button type="button" style={primaryButtonStyle} onClick={startNew}>Add session</button></div>}
+      {canWrite && <div className="mff-toolbar"><button type="button" className="mff-btn mff-btn-primary" onClick={startNew}>Add session</button></div>}
       <ErrorText>{form.error}</ErrorText>
 
       {canWrite && draft && (
         <form onSubmit={form.save} style={{ marginBottom: '16px' }}>
-          <div style={toolbarStyle}>
+          <div className="mff-toolbar">
             <label>Date{' '}
-              <DateInput value={draft.session_date} required style={inputStyle} aria-label="Date" onChange={v => form.set({ session_date: v })} />
+              <DateInput value={draft.session_date} required className="mff-input" aria-label="Date" onChange={v => form.set({ session_date: v })} />
             </label>
             <label>Microscope{' '}
-              <input style={inputStyle} maxLength={100} required value={draft.microscope} onChange={e => form.set({ microscope: e.target.value })} />
+              <input className="mff-input" maxLength={100} required value={draft.microscope} onChange={e => form.set({ microscope: e.target.value })} />
             </label>
             {NUMBERS.map(([column, label, , step]) => (
               <label key={column}>{label}{' '}
-                <input type="number" min="0" step={step} required style={{ ...inputStyle, width: '9em' }} aria-label={label}
+                <input type="number" min="0" step={step} required className="mff-input" style={{ width: '9em' }} aria-label={label}
                   value={draft[column]} onChange={e => form.set({ [column]: e.target.value })} />
               </label>
             ))}
           </div>
-          <div style={toolbarStyle}>
-            <button type="submit" style={primaryButtonStyle} disabled={form.saving}>{form.saving ? 'Saving...' : 'Save session'}</button>
-            <button type="button" style={buttonStyle} disabled={form.saving} onClick={form.cancel}>Cancel</button>
+          <div className="mff-toolbar">
+            <button type="submit" className="mff-btn mff-btn-primary" disabled={form.saving}>{form.saving ? 'Saving...' : 'Save session'}</button>
+            <button type="button" className="mff-btn mff-btn-small" disabled={form.saving} onClick={form.cancel}>Cancel</button>
           </div>
         </form>
       )}
 
       {rows.length === 0 ? <Empty>No session outcomes yet.</Empty> : (
-        <div style={wrapperStyle}>
-          <table style={tableStyle}>
-            <thead style={theadStyle}><tr>
+        <div className="mff-table-wrap">
+          <table className="mff-table">
+            <thead><tr>
               {header('session_date', 'Date')}{header('microscope', 'Microscope')}
               {SHOWN.map(([column, , label]) => header(column, label))}
-              {canWrite && <th style={thStyle}>Actions</th>}
+              {canWrite && <th>Actions</th>}
             </tr></thead>
             <tbody>
               {table.rows.map(r => (
                 <tr key={r.id}>
-                  <td style={tdStyle}>{dates.formatDate(r.session_date)}</td>
-                  <td style={tdStyle}>{r.microscope}</td>
+                  <td>{dates.formatDate(r.session_date)}</td>
+                  <td>{r.microscope}</td>
                   {SHOWN.map(([column]) => (
-                    <td key={column} style={tdStyle}>{column === 'range' ? `${r.particles_range_min}-${r.particles_range_max}` : r[column]}</td>
+                    <td key={column}>{column === 'range' ? `${r.particles_range_min}-${r.particles_range_max}` : r[column]}</td>
                   ))}
                   {canWrite && (
-                    <td style={{ ...tdStyle, whiteSpace: 'nowrap' }}>
-                      <button type="button" style={buttonStyle} onClick={() => form.open({ ...r })}>Edit</button>{' '}
-                      <button type="button" style={dangerButtonStyle}
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <button type="button" className="mff-btn mff-btn-small" onClick={() => form.open({ ...r })}>Edit</button>{' '}
+                      <button type="button" className="mff-btn mff-btn-danger mff-btn-small"
                         onClick={() => form.remove(r.id, `Delete the session of ${dates.formatDate(r.session_date)} on ${r.microscope}? This cannot be undone.`)}>Delete</button>
                     </td>
                   )}

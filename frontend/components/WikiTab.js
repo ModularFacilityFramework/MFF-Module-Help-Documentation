@@ -3,9 +3,7 @@
 // Update all or "Write again"), what failed, "Write again", and the edits saved
 // through MFF.
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  wrapperStyle, tableStyle, theadStyle, thStyle, tdStyle, toolbarStyle, primaryButtonStyle, mutedStyle, Loading, Empty, ErrorText, errorMessage
-} from './ui';
+import { Loading, Empty, ErrorText, errorMessage } from './ui';
 
 const REASONS = { update: 'Update', 'write-again': 'Write again' };
 const POLL_MS = 5000;
@@ -15,12 +13,12 @@ function Failed({ coreApi, rows }) {
   const { useSortedRows } = coreApi;
   const { SortHeader } = coreApi.ui;
   const table = useSortedRows(rows, { item: r => r.item, error: r => r.error }, { rememberAs: 'help.wiki.failed' });
-  const header = (column, label) => <SortHeader table={table} column={column} label={label} style={thStyle}>{label}</SortHeader>;
+  const header = (column, label) => <SortHeader table={table} column={column} label={label}>{label}</SortHeader>;
   return (
-    <div style={wrapperStyle}>
-      <table style={tableStyle}>
-        <thead style={theadStyle}><tr>{header('item', 'File or page')}{header('error', 'What went wrong')}</tr></thead>
-        <tbody>{table.rows.map((r, i) => <tr key={i}><td style={tdStyle}>{r.item}</td><td style={tdStyle}>{r.error}</td></tr>)}</tbody>
+    <div className="mff-table-wrap">
+      <table className="mff-table">
+        <thead><tr>{header('item', 'File or page')}{header('error', 'What went wrong')}</tr></thead>
+        <tbody>{table.rows.map((r, i) => <tr key={i}><td>{r.item}</td><td>{r.error}</td></tr>)}</tbody>
       </table>
     </div>
   );
@@ -36,20 +34,20 @@ function Edits({ coreApi, rows }) {
     summary: r => r.summary,
     kind: r => (r.created_page ? 'New page' : 'Change')
   }, { rememberAs: 'help.wiki.edits', defaultSort: { column: 'saved', direction: 'desc' } });
-  const header = (column, label) => <SortHeader table={table} column={column} label={label} style={thStyle}>{label}</SortHeader>;
+  const header = (column, label) => <SortHeader table={table} column={column} label={label}>{label}</SortHeader>;
   return (
-    <div style={wrapperStyle}>
-      <table style={tableStyle}>
-        <thead style={theadStyle}><tr>
+    <div className="mff-table-wrap">
+      <table className="mff-table">
+        <thead><tr>
           {header('saved', 'Saved')}{header('title', 'Page')}{header('kind', 'Kind')}{header('by', 'By')}{header('summary', 'What changed')}
         </tr></thead>
         <tbody>{table.rows.map(r => (
           <tr key={r.id}>
-            <td style={tdStyle}>{dates.formatDateTime(r.saved_at)}</td>
-            <td style={tdStyle}>{r.title}</td>
-            <td style={tdStyle}>{r.created_page ? 'New page' : 'Change'}</td>
-            <td style={tdStyle}>{r.by}</td>
-            <td style={tdStyle}>{r.summary}</td>
+            <td>{dates.formatDateTime(r.saved_at)}</td>
+            <td>{r.title}</td>
+            <td>{r.created_page ? 'New page' : 'Change'}</td>
+            <td>{r.by}</td>
+            <td>{r.summary}</td>
           </tr>
         ))}</tbody>
       </table>
@@ -88,8 +86,8 @@ function WikiTab({ coreApi }) {
     // The status could not be read: still offer the button (the server decides).
     return (
       <div>
-        <div style={toolbarStyle}>
-          <button type="button" style={primaryButtonStyle} onClick={writeAgain}>Write again</button>
+        <div className="mff-toolbar">
+          <button type="button" className="mff-btn mff-btn-primary" onClick={writeAgain}>Write again</button>
           <HelpIcon module="help" page="wiki" anchor="write-again" label="Write again" />
         </div>
         <ErrorText>{error}</ErrorText>
@@ -106,14 +104,14 @@ function WikiTab({ coreApi }) {
 
   return (
     <div>
-      <div style={toolbarStyle}>
-        <button type="button" style={primaryButtonStyle} disabled={running || !status.mayWrite} onClick={writeAgain}>
+      <div className="mff-toolbar">
+        <button type="button" className="mff-btn mff-btn-primary" disabled={running || !status.mayWrite} onClick={writeAgain}>
           {running ? 'Writing...' : 'Write again'}
         </button>
         <HelpTip module="help" tab="wiki" tipKey="write_again" />
         <HelpIcon module="help" page="wiki" anchor="write-again" label="Write again" />
       </div>
-      {whyNot && <p style={mutedStyle}>{whyNot}</p>}
+      {whyNot && <p className="mff-muted">{whyNot}</p>}
       <ErrorText>{error}</ErrorText>
       {status.writerError && <ErrorText>{status.writerError}</ErrorText>}
       {failure && (
@@ -128,7 +126,7 @@ function WikiTab({ coreApi }) {
             Last run: {dates.formatDateTime(last.finishedAt || last.startedAt)}, by {REASONS[last.reason] || last.reason}{last.by ? ` (${last.by})` : ''}.
             {' '}{counts}. {last.failed.length ? `${last.failed.length} failed.` : 'Nothing failed.'}
           </p>
-          {last.commit && <p style={mutedStyle}>Documentation version: {last.commit.slice(0, 10)}</p>}
+          {last.commit && <p className="mff-muted">Documentation version: {last.commit.slice(0, 10)}</p>}
           {last.failed.length > 0 && <Failed coreApi={coreApi} rows={last.failed} />}
         </>
       )}
@@ -137,7 +135,7 @@ function WikiTab({ coreApi }) {
         {status.pages} pages, last read {status.lastRefresh ? dates.formatDateTime(status.lastRefresh) : 'never'}.
         {' '}{status.reachable === false ? 'The wiki cannot be reached just now: readers see this copy.' : ''}
       </p>
-      {status.error && <p style={mutedStyle}>{status.error}</p>}
+      {status.error && <p className="mff-muted">{status.error}</p>}
       <h3 style={sectionTitle}>Edits saved in MFF</h3>
       {edits === null ? <Loading /> : edits.length === 0 ? <Empty>No page has been saved through MFF yet.</Empty> : <Edits coreApi={coreApi} rows={edits} />}
     </div>
