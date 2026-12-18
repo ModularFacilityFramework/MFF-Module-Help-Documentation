@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.162)
+- **Update Fleet setup** (and **Check again**) now reads every account that has signed in to the PC, plus the settings new people get. The line of each per-person setting names the accounts it covers, and an account that is missing a setting shows as "to do" with its name. If no account can be read, the line says "failed" and why: it is never "done". For a person who is signed in at that moment, Fleet also refreshes their desktop and puts Desktop, Documents, Downloads, Pictures, Music and Videos in Explorer's Quick access where they are now, without signing out; if an icon still does not show, it shows at the next sign-in. An old Desktop folder in a person's Linux home stays, and files with a colon in the name have to be removed from Linux by the person.
+
 ## 18/12/2026 (version 0.1.160)
 - The **Updates** line of a Windows PC now searches Windows Update when you open the PC's page and when you press **Refresh**. It does not wait any more, and shows the answer as soon as Windows gives it. While it searches, the line says "Searching Windows Update…" and shows the last result with the date and time it was found. If the search fails, the line says why and the PC shows amber, with the last result next to it. The result is kept for each PC, so it is still there after MFF restarts. The page searches again by itself if it stays open and the result is over 4 hours old, and right after a Windows Update run.
 
