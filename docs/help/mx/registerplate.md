@@ -12,7 +12,7 @@ Ask the facility for crystallisation plates in one of your projects. Staff set t
 
 ## Ask for plates {#ask-for-plates}
 1. Choose your project in the project tabs at the top.
-2. In **Ask for plates**, choose the **Plate format**.
+2. Press **Ask for plates…**, above the list of requests. The form opens in a window over the page. Choose the **Plate format**.
 3. Choose the **Screen**. If yours is not in the list, choose **Other / optimisation (type it)** and describe it.
 4. Set the number of **Plates** (1 to 24).
 5. In **Notes**, add the protein, its concentration, the drop ratio and any wishes.
@@ -21,7 +21,7 @@ Ask the facility for crystallisation plates in one of your projects. Staff set t
 What you type is kept until you send it, even if you leave the page.
 
 ## Your requests {#plate-requests}
-Under the form, the table lists every plate request in the project. Click a number (#) to open a request.
+The table lists every plate request in the project. A search box above it (person, barcode, screen, format) It filters as you type and is remembered for you. Click a number (#) to open a request.
 
 States:
 - **Requested**: sent, waiting for staff.
@@ -46,11 +46,13 @@ Staff see a second view, **All requests (staff)**: open requests (Requested and 
 
 Inside a request, staff can:
 - **Accept** a Requested request.
-- **Decline**, with a reason, while no plate has a barcode yet.
+- **Decline…**, with a reason, while no plate has a barcode yet. It opens a window for the reason.
 - **Cancel request** while it is Requested or Accepted.
-- Give each plate its **Barcode** and click **Save**. Use **Correct** to change a barcode. When every plate has one, the request becomes Set up.
+- Give each plate its **Barcode** with **Give barcode…** on the plate, which opens a small window for the barcode; **Save** closes it. Use **Correct barcode…** to change a barcode. When every plate has one, the request becomes Set up.
 - **Retry link** when a plate is not linked in CrystalEye.
-- Write a **Staff note**, which the person who asked can also see.
+- Write a **Staff note** with **Add staff note…** (**Edit staff note…** afterwards), which opens a window for the note. The person who asked can also see it.
+
+These windows close with **Save**. **Cancel**, the × and Escape close them without saving, and what you typed is kept.
 
 Barcodes:
 - A barcode is 1 to 64 letters, digits, dots, dashes or underscores, with at least one letter or digit.
