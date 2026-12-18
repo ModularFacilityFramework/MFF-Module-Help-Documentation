@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.143)
+- A reinstalled PC usually has a new name as well as a new key. If the machine reports another name than the one Fleet expects, its tab shows the expected and the new name with an **Accept the new name** button. If both changed, **Accept the new key** covers both in one click. The Action log records who accepted what and when.
+
 ## 18/12/2026 (version 0.1.141)
 - When a machine presents another SSH host key than the one Fleet pinned, its tab shows both keys and an **Accept the new key** button, so the key can be accepted from the machine's page instead of Settings. The Action log records who accepted it and when.
 

@@ -38,7 +38,7 @@ When you change the equipment and save, the computer is updated at once; if it i
 Lists the accounts still on computers that are no longer in Fleet. **Forget computer** deletes only this record, for example after the computer was wiped; it does not touch the computer.
 
 ## Verifying a machine {#verify}
-The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key or the machine's name has changed. Such a machine shows a red warning. When only the security key has changed, it can also be accepted from the machine's own tab (see The host key has changed there); a changed name is still accepted here.
+The buttons of a machine stay off until it is verified, so that Fleet only runs things on the right machine. Many machines are verified automatically. Fleet records the machine's security key at the first contact by itself. A person is needed only when the key or the machine's name has changed. Such a machine shows a red warning. The new key and the new name can also be accepted from the machine's own tab (see The host key has changed there), by anybody who may use the machine buttons.
 
 For a Windows PC Fleet checks the PC's computer name and remembers its SSH identity the first time it connects, as for Linux machines, and warns if either ever changes.
 
