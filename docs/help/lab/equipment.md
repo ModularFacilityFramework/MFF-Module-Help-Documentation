@@ -12,6 +12,11 @@ A card shows the item's picture (an empty grey space if it has none), its name a
 ## Which equipment you see {#yours}
 Facility staff, facility managers, administrators, developers and anyone who can add or change equipment see all of it. If you can only look at this page, you see only the equipment of the equipment groups you are in. If something you use is missing, ask facility staff.
 
+## Booking required {#booking}
+With write access, each card has a **Booking required** tick box. Tick it and every equipment group that uses the item asks for a booking. The setting is kept in the equipment groups, and they record who changed it. Untick it to stop asking. An item that no equipment group uses shows **Not in an equipment group** instead of the tick box. With read access you cannot change it: a card that needs a booking shows a **Booking required** label.
+
+Needs MFF-core 0.1.394 or later. On an older core nothing about booking is shown.
+
 ## With read access {#read-only}
 Choose **View** on a card to see all of an item's details, including notes; **Close** shuts them. You can download the manual and SOP. Adding and changing buttons, and Cloud browse, are not shown.
 

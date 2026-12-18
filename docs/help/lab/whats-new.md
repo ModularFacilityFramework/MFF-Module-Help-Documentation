@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.31)
+- Each equipment card has a **Booking required** tick box if you can change equipment. Ticking it makes every equipment group that uses the item ask for a booking. Everyone else sees a **Booking required** label on the card when the item needs one. Needs MFF-core 0.1.394 or later.
+
 ## 18/12/2026 (version 0.1.30)
 - Equipment is now a card for each item, not a table. A card shows the item's picture, its name and status, and the equipment groups that use it.
 - An item can have a picture (JPG, PNG or WebP).
