@@ -8,6 +8,9 @@ updated: 18/12/2026
 
 For administrators and developers. Everything that used to be edited by hand in files is here and is saved in MFF. Add and Edit open a window; Save closes it. Nothing asks "are you sure".
 
+## Places {#places}
+Three places the module itself uses, saved in MFF: where it keeps its own files (its copy of the setup scripts, the files it writes for them and the logs), and where today's setup settings and folder list are read from. The old files are only read, never changed. Press **Edit** to change a place; **Use the usual place** puts the usual one back. **Import** copies the settings and folders found in the two old files into MFF: values with the same name are replaced, folders with the same name get the new path, nothing is removed. Do this once, on first use.
+
 ## Setup scripts {#scripts}
 CCP4 Cloud is installed and configured by the ccp4cloud-setup scripts from CCP4 (Harwell). MFF keeps its own copy.
 - **Version** shows which copy MFF has and when it was made.

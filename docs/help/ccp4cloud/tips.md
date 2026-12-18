@@ -2,6 +2,7 @@
 - setup: Settings for the CCP4 Cloud installation. Staff only.
 
 ## setup
+- places: Where the module keeps its files and where today's setup is read from. Import copies it into MFF.
 - scripts: The setup scripts from CCP4 that MFF keeps its own copy of.
 - patch: The facility's one change to the scripts (a restart stops everything, then starts it). In place means it is on the current copy.
 - ccp4cloud: The version of CCP4 Cloud that is installed. Update CCP4 Cloud restarts it.
