@@ -95,13 +95,6 @@ Registration-time enrollment (public — requires the `mfaSetupToken` returned b
 - `POST /auth/mfa/setup/register-init` — Body: `{ mfa_setup_token }` — same response shape as `setup/init`
 - `POST /auth/mfa/setup/register-confirm` — Body: `{ mfa_setup_token, code }` — same response shape as `setup/confirm`
 
-## Email (`/email`)
-
-POST /email/send-local-mail
-- Access: Protected, `developer` or `administrator` only (core v0.1.308)
-- Body: `{ to, subject, body }`
-- Response: `{ success: true, message }`
-
 ## Users (`/users`)
 
 GET /users
@@ -239,8 +232,6 @@ GET /login-logo
 ## Page access (`/page-access`)
 
 - `GET /page-access` — Protected — full list of configured pages
-- `GET /page-access/my-pages` — Protected — pages the current user can see, filtered by role (`developer` sees everything)
-- `GET /page-access/check/:pageKey` — Protected — `{ success, canAccess }`
 - `PATCH /page-access/:id` — Protected, `developer`/`administrator`/`facility_manager` — Body: `{ allowed_roles?, is_enabled? }`
 
 ## Announcements (`/announcements`)
@@ -252,17 +243,10 @@ GET /login-logo
 - `DELETE /announcements/:id` — Protected, `administrator` only
 - `attachment_ids?: [file ids]` on `POST` and `PUT` (core v0.1.306): ids from `POST /files/upload`, at most 10. Left out on `PUT`: unchanged; `[]`: none. `400 { error, missing: [ids] }` if a file does not exist.
 
-## Notifications (`/notifications`)
-
-- `GET /notifications` — Protected — latest 100 for the current user, unread first
-- `POST /notifications/:id/read` — Protected — marks one as read
-
 ## Comments (`/comments`)
 
 - `GET /comments?entity=&entityId=` — Protected — comments on a given entity
 - `POST /comments` — Protected — Body: `{ entity, entityId, body }`
-- `PUT /comments/:id` — Protected, owner or admin — Body: `{ body }`
-- `DELETE /comments/:id` — Protected, owner or admin — soft delete (`is_deleted = 1`)
 
 ## Tickets (`/tickets`)
 
@@ -367,7 +351,6 @@ Errors: `400` for a bad key or value; `413` for a value over 64 KB or more than 
 
 "Update all" on the Modules page (`docs/MFF-Core_module-install-finalize.md`, "Update all"). `developer`/`administrator` only.
 
-- `GET /modules-management/update-all/preview` — checks every installed module with `git fetch`. The page does not use this route any more. Response: `{ updates: [{ id, label, from, to, behind }], unchecked: [{ id, reason }] }`. From core v0.1.217 an entry may also carry `retry: true` and `reasons: [text]` (an unfinished update, see `docs/MFF-Core_module-install-finalize.md`, "Retrying an unfinished update"); the same applies to `update-all` and to the job's `modules`
 - `POST /modules-management/update-all` — starts the job. Body: `{ modules?: [ids] }` (only the named modules that still have an update). Response: `{ job, updates, unchecked, message }`
 - `GET /modules-management/health` — installed modules whose last update is unfinished (core v0.1.217). Response: `{ success, modules: [{ id, label, registered, reasons: [{ code: 'failed' | 'deps' | 'build' | 'loaded', message }] }] }`; only modules with reasons are listed.
 - `GET /modules-management/available` — the modules that can be installed. Core no longer filters repos by name: every repo of the `ModularFacilityFramework` organisation (all pages of the GitHub listing, not just the first 100) whose default branch has a valid `module.manifest.json` with an `id` is a candidate, whatever the repo is called. Each entry has `id`, `label`, `repo`, `duplicateId`, `archived`, `alreadyCloned`, `pendingRestart`, `requires`, `requirementsError` and `missingRequirements`. The response also has `skippedRepos: [{ repo, reason }]` (repos without a usable manifest) and `reposSeen: [names]`. Nothing is cached (v0.1.356): every call reads the organisation's repos and manifests from GitHub. `discoveryError` is a text when the listing failed (then `available` is empty) or some repos could not be read.
@@ -388,7 +371,6 @@ Added in core v0.1.227 (all need a login, not access to the owner module):
 - `GET /projects/status` — `{ available, module_id, can_create, has_writable_project (true|false|null), can_request, is_approver, pending_request, request_link, can_open_owner }`.
 - `GET /projects/settings` — `{ members_may_create }`. `PUT /projects/settings` — administrators and developers; body `{ members_may_create: true|false }`, else `400`/`403`.
 - `GET /projects/requests` — your own requests. `POST /projects/requests` — `{ title, description, group_id?, pi_user_id? }`, `201`; `400` with no title. `POST /projects/requests/:id/cancel` — `{ cancelled: true }`. `404` when the provider has no requests.
-- `GET /projects/:id/items?module_id=` — items; `404` if the project is not readable or items are not available.
 - `POST /projects` now answers `403` to a person with no project (see the rules in `docs/MFF-Core_module-core-api.md`, "Projects").
 
 A provider failure answers `500` "The projects request failed".
@@ -413,7 +395,6 @@ A provider failure answers `500` "The projects request failed".
 ## Search (`/search`)
 
 - `GET /search?q=<term>` — Protected — aggregated results across users and files (top 10 each); user results are sorted by name. `developer` and `administrator` search every account, and results include e-mail; others get only active login accounts, names only. Files are limited as in `GET /files` (core v0.1.308)
-- `GET /search/health` — Public — `{ ok: true, service: 'search' }`
 
 ## Health, Config, Metrics
 
