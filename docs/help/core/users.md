@@ -23,7 +23,7 @@ Nobody can register, be added or be approved with the name of a system account o
 - **Edit**, on the person's row, opens **Edit User** in a window over the page, where you change their details and role. It opens in a window over the page: **Save** closes it; **Cancel**, the × and Escape close it without saving, and what you typed is kept if you leave the page.
 - **Username**, in Edit user: administrators and developers can change a user name. It is 1 to 50 letters, digits, '.', '_' or '-', with at least one letter, not starting with '.' or '-', and no other account may have it (capitals do not make it different). System and blocked names are refused, and so is a name that belongs to a Linux account on record with no current person (a service account, or a deleted person's): "This name belongs to a Linux account on record. Choose another user name." A user name with a Linux account, or one that is in the job system (see [Resources](core/resources#linux)), cannot be changed. The person signs in with the new name from then on; their files, projects and settings stay theirs. If a change is refused, the reason is shown beside the Save button.
 - **Make inactive** stops them signing in. Their work is kept.
-- **Job position** is set in the **Edit User** window, not in the list.
+- **Group**, **status**, **account type**, **job position** and **role** are all set in the **Edit User** window, not in the list. The rows show them as text.
 - **Server storage** is now given on the [Resources](core/resources#server-storage) tab, also to a whole group or role.
 
 ## Accounts without sign-in {#no-login}

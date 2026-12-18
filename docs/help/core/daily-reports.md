@@ -18,7 +18,7 @@ You only see the modules you can open. Desk is never in the report.
 Developers and administrators, and other people if they are given **Daily reports** on the **Access** page.
 
 ## The list {#list}
-Every report, by date. Search by date, module or words; each column has two sort buttons. **E-mail** shows **Sent**, **Partly sent**, **Not sent** or **Not e-mailed**. Click a date to open the report as it was sent. There you can **Download PDF**, or **Close**.
+Every report, by date. The search box above the list finds a report by date, module or words, and what you typed is still there when you come back; each column has two sort buttons. **E-mail** shows **Sent**, **Partly sent**, **Not sent** or **Not e-mailed**. Click a date to open the report as it was sent. There you can **Download PDF**, or **Close**.
 
 ## Make today's report now {#today}
 **Make today's report now** reports on today so far and e-mails it to you only. It is marked **test** in the list. If it takes long it carries on by itself and appears in the list.

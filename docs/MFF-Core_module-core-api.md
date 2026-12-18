@@ -1116,7 +1116,7 @@ const table = coreApi.useSortedRows(search.rows, columns, { rememberAs: '...' })
 - `fields: ['name', 'owner.name', (row) => text]` or `text: (row) => string` change what is searched.
 - With text typed, the box shows "3 of 20" and a × button ("Clear search", core v0.1.406) that empties it.
 - Call the hook at the top level of the component, before any early return. Draw `<SearchBox>` above the table, render `search.rows`, then pass `search.rows` to `useSortedRows`.
-- Standalone, without the hook: `<ui.SearchBox value onChange placeholder label count total />` and `coreApi.filterRows(rows, text, { fields?, text? })`.
+- Standalone, without the hook: `<ui.SearchBox value onChange placeholder label count total />`; `onChange` receives the TEXT, a string (`(text) => ...`), never an event, and the × button calls `onChange('')`. With `search={search}` there is no `onChange`: the hook's `setQuery` is used and `coreApi.filterRows(rows, text, { fields?, text? })`.
 - Styles: `mff-search*` in shared.css.
 
 ### Sortable tables

@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.42)
+- On the Equipment cards the name is now the card's title, with the room under it. The room is searchable.
+- The Add and Edit equipment window has **Room**, **Equipment groups that use this item** and **Booking required**. **Save** saves the details, the groups and Booking required together. Needs core 0.1.408.
+
 ## 18/12/2026 (version 0.1.40)
 - On the Equipment cards the picture is bigger: about 40 % of the card's width on the left, as tall as the text beside it, and shown whole (not cut).
 
