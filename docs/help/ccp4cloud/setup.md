@@ -28,6 +28,8 @@ Every value of the setup: folders, front end, number cruncher, e-mail, program v
 
 Address in e-mails is the link CCP4 Cloud puts in its e-mails. Set it to the MFF page people use, then press Apply. Check with the developer before changing the public address.
 
+MFF now reads the front end address, the users folder, the install folder and the number cruncher address from the running CCP4 Cloud itself. Values you did not save yourself show in the Settings table as "value (found in CCP4 Cloud)". A value you save always wins. The CCP4 Cloud box has a **Front end** line that says whether the front end is running and which config file was read. Nobody has to type these values. If the front end is not running, the page says so.
+
 ## Folders people can open {#folders}
 The folders CCP4 Cloud users can browse. `$LOGIN` in a path becomes the person's own login, so one row gives each person their own home folder. People who have no such folder see an empty entry. A change needs **Apply**.
 
