@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
+
+## 18/12/2026 (version 0.1.401)
+- Coming with 0.1.401: a Windows computer attached to a piece of Lab equipment in Fleet takes its users from that equipment's [groups](core/resources#windows-equipment). Access follows by itself when people join or leave the groups.
 
 ## 17/12/2026 (version 0.1.390)
 - Coming with 0.1.390: people are chosen with boxes of names everywhere: click a name to add it or take it out, or drag it between boxes. This covers sharing, daily report recipients, notification lists, a group's PIs and collaboration.

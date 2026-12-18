@@ -1,7 +1,7 @@
 ---
 title: Resources
 audience: staff
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 Open **Users & Groups**, then **Resources**. For developers and administrators. It shows what each person, group and role gets in MFF: which modules, which pages of them, and server storage. It uses the same grants as **Setup**, **Preferences**, **Modules** and **Access**: a change made here shows there too.
@@ -65,6 +65,11 @@ Click a name in **No access** to add it to **Users**, or drag it to **Administra
 The **Users** and **Administrators** boxes also take [equipment groups](core/equipment-groups), shown with a microscope icon. Members follow the group.
 
 Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
+
+### A computer attached to Lab equipment {#windows-equipment}
+*Coming with 0.1.401:* a Windows computer can be attached to one piece of Lab equipment. This is chosen in Fleet, not here. For such a computer the **Users** box is not shown. Instead you see "Users come from <equipment> (groups: A, B)" and the names of the people. Those people are every active member of every equipment group (not archived) of that equipment. The **Administrators** box works as before. Someone who is both in the groups and in **Administrators** is an administrator. Being an MFF administrator or developer gives no access here by itself.
+
+When someone joins or leaves one of those groups, or a group is archived, access follows by itself within a few minutes. You do not need to save. If the computer is detached from the equipment in Fleet, the **Users** box you had before comes back.
 
 Changes in the boxes are only a draft. "Unsaved changes: nothing has been sent to the computer yet." shows until you click **Save and apply**. The draft is kept if you leave the page or reload. Only MFF administrators can change the boxes. **Save and apply** asks nothing further.
 
