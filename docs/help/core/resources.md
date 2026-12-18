@@ -67,7 +67,7 @@ The **Users** and **Administrators** boxes also take [equipment groups](core/equ
 Someone in both boxes is an administrator. Both boxes start empty: nobody can sign in until you add them. Being an MFF administrator or developer gives no access to a Windows computer by itself.
 
 ### A computer attached to Lab equipment {#windows-equipment}
-*Coming with 0.1.401:* a Windows computer can be attached to one piece of Lab equipment. This is chosen in Fleet, not here. For such a computer the **Users** box is not shown. Instead you see "Users come from <equipment> (groups: A, B)" and the names of the people. Those people are every active member of every equipment group (not archived) of that equipment. The **Administrators** box works as before. Someone who is both in the groups and in **Administrators** is an administrator. Being an MFF administrator or developer gives no access here by itself.
+A Windows computer can be attached to one piece of Lab equipment. This is chosen in Fleet, not here. For such a computer the **Users** box is not shown. Instead you see "Users come from <equipment> (groups: A, B)" and the names of the people. Those people are every active member of every equipment group (not archived) of that equipment. The **Administrators** box works as before. Someone who is both in the groups and in **Administrators** is an administrator. Being an MFF administrator or developer gives no access here by itself.
 
 When someone joins or leaves one of those groups, or a group is archived, access follows by itself within a few minutes. You do not need to save. If the computer is detached from the equipment in Fleet, the **Users** box you had before comes back.
 
