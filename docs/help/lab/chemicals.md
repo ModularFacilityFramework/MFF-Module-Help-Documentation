@@ -1,7 +1,7 @@
 ---
 title: Chemicals
 audience: all
-updated: 08/12/2026
+updated: 18/12/2026
 ---
 
 A chemical is a substance (one for each CAS number). Each bottle of it has its own line, with supplier, catalogue number, location, lot, expiry date and quantity. An expiry date in the past is shown in the warning colour.
@@ -13,7 +13,7 @@ Type in **Search by name, CAS, supplier…**. Click a short name to see storage,
 Click a short name to see all the details of the chemical and that bottle. Adding and editing buttons are not shown.
 
 ## Add a chemical {#add}
-**+ Add chemical** has four steps. The form is kept if you leave the page or reload. It is also kept if you open another form; **Cancel** throws it away.
+**+ Add chemical** opens a popup over the page, with four steps. The steps and their buttons are at the bottom of the popup: **Back**, **Next** or **Save**, and **Cancel**. **Save** closes it. **Cancel**, the × and Escape close it without saving. What you typed is kept if you reload before closing.
 
 1. **Search**: find the substance (below), or **Skip and fill manually**.
 2. **Chemical data**: short name and full name are required. A label shows what was filled from the supplier or from PubChem.
@@ -33,8 +33,10 @@ Some suppliers do not let a server read their pages, and the web search sometime
 
 ## Bottles and edits {#bottles}
 - **+ Add bottle** (in the details): another bottle of the same chemical.
-- **✏ Edit bottle**: change a bottle. **Delete bottle** removes it and cannot be undone.
+- **✏ Edit bottle**: change a bottle. **Delete bottle**, at the bottom of the popup, removes it and cannot be undone.
 - **Edit chemical** (in the details): change the substance's data.
+
+Add bottle, Edit bottle and Edit chemical also open in a popup over the page, with the same buttons at the bottom: **Cancel**, the × and Escape close it without saving, **Save** closes it, and what you typed is kept if you reload before closing.
 - A chemical itself cannot be deleted.
 
 ## If the CAS number is already there {#cas}

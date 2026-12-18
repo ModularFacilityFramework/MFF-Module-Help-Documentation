@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.38)
+- Chemicals: **+ Add chemical**, **Edit chemical**, **+ Add bottle** and **Edit bottle** now open in a popup over the page. The steps and their buttons are at the bottom of the popup. **Cancel**, the × and Escape close it without saving; what you typed is kept if you reload before closing.
+- Tools: each list (X-ray PUCKs, CryoEM PUCKs, PUCK shelves, Dry shippers) has a **Search** box above it. Your search is kept for next time.
+
 ## 18/12/2026 (version 0.1.37)
 - Choosing a picture for equipment now opens a crop window: drag the frame to move it, drag a corner to make it bigger or smaller, then press **Crop**. The picture is kept as a JPG, at most 800 pixels wide. **Cancel** or Escape drops the chosen picture. A picture taken from the cloud files is used as it is.
 

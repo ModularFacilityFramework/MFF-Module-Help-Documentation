@@ -38,6 +38,8 @@
 - retirement_date: When it is due to be, or was, taken out of use.
 - notes: Anything else worth knowing. Shown in this form, not in the list.
 
+- search: Type any words to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). Every word you type must be in the row. Your search is kept for next time. Clear removes it.
+
 ## chemicals
 - list_search: Shows lines whose name, CAS number or supplier contains what you type.
 - search_lookup: A name or CAS number, or the address of a supplier's product page.
