@@ -1,7 +1,7 @@
 ---
 title: Costing Model
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 ## What it is for {#costing-model}
@@ -19,7 +19,7 @@ For each service give its name, the **quantity per year** the facility offers (a
 A service cannot be deleted while PhD entries or grants use it, and a year must keep at least one service.
 
 ## Salary, Non-Salary and Depreciation {#costing-items}
-Click **+ Add**, fill in the cost, then share it between the services in percent. The shares can add up to 100 % at most; the rest stays unallocated. *Coming with 0.1.68:* for a salary's **Staff name**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
+Click **+ Add**, fill in the cost, then share it between the services in percent. The shares can add up to 100 % at most; the rest stays unallocated. For a salary's **Staff name**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
 
 - **Non-Salary:** the category **Consumables** is the one the Recovery tab and the Spending summary treat as consumables.
 - **Depreciation:** give the purchase cost, the life in years and the purchase date. The yearly figure is cost divided by life. It counts in a year if the equipment is within its life during any part of that year.

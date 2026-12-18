@@ -1,14 +1,14 @@
 ---
 title: What's new in Finance
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 ## 17/12/2026 (version 0.1.68)
-- Coming with 0.1.68: people and groups are chosen with the same search boxes as the rest of MFF.
+- People and groups are chosen with the same search boxes as the rest of MFF.
 
 ## 17/12/2026 (version 0.1.67)
-- Coming with 0.1.67: ticks, the open reconcile and import windows and the email inbox choices are remembered when you leave the page or reload. The inbox Action column, the ticks column and the lines of an opened reconciliation can be sorted.
+- Ticks, the open reconcile and import windows and the email inbox choices are remembered when you leave the page or reload. The inbox Action column, the ticks column and the lines of an opened reconciliation can be sorted.
 
 ## 17/12/2026 (version 0.1.66)
 - The daily report now says how many orders of the current financial year are waiting to be linked to a purchase order. It shows the number only. Orders are linked under Spending, in the reconciliation screen.

@@ -1,7 +1,7 @@
 ---
 title: Spending
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 ## What it is for {#spending}
@@ -19,7 +19,7 @@ Costing items on this tab are the **Non-Salary** items of the year's Costing Mod
 ## Requisitions {#spending-requisitions}
 **Import PDF:** choose the requisition PDF and any attachments (up to 10 files, 30 MB each), then click **Import**. The REQ goes into the financial year of its date of request. If that REQ is already there you can **Replace existing** or **Only add the files**. Replacing removes the old items and anything entered on the old one.
 
-*Coming with 0.1.68:* for a requisition's **Pre-approved by**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
+For a requisition's **Pre-approved by**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
 
 **Email inbox** lists requisitions waiting there. Choose what to do with each and click **Process**.
 
@@ -52,7 +52,7 @@ Rules run in their **Order** number; if several match, the later one wins. Capit
 
 One PO has one requisition. One requisition can serve several POs.
 
-*Coming with 0.1.67:* ticks, and what you chose or typed in an open reconcile window, are still there when you come back.
+Ticks, and what you chose or typed in an open reconcile window, are still there when you come back.
 
 ## Summary {#spending-summary}
 Totals for the year: reconciled and not yet reconciled amounts, unclassified transactions, requisitions, and EM and MX spend against the Costing Model's budgets. Excluded rows count nowhere. EM and MX spend count reconciled transactions only.

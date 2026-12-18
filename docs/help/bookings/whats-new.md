@@ -5,7 +5,7 @@ updated: 18/12/2026
 ---
 
 ## 18/12/2026 (version 0.1.20)
-- Coming: staff can make equipment unavailable for a period. It shows on the calendar, nobody can book over it, and a booking already inside it shows 'Equipment unavailable' with the reason.
+- Staff can make equipment unavailable for a period. It shows on the calendar, nobody can book over it, and a booking already inside it shows 'Equipment unavailable' with the reason.
 
 ## 17/12/2026 (version 0.1.15)
 - Book equipment on a week or day calendar, with a list of your own bookings.

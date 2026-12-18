@@ -1,13 +1,13 @@
 ---
 title: Users
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 Who can use the cluster, in which account, and with what limits. You see this tab if it has been given to you on the Access page; administrators and developers always do.
 
 ## Add a person {#users-add}
-1. Under **MFF users with no Slurm user**, press **Add to Slurm**. Or press **Add user...** and pick the person under **User name**. For a Linux account with no MFF login (for example a service account), type its name and choose **Use "..." (not in the app)**. (Picking a person is coming with 0.1.91.)
+1. Under **MFF users with no Slurm user**, press **Add to Slurm**. Or press **Add user...** and pick the person under **User name**. For a Linux account with no MFF login (for example a service account), type its name and choose **Use "..." (not in the app)**.
 2. Choose the account and the number of GPUs.
 3. Press **Add user**. The change is made at once.
 
