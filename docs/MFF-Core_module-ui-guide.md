@@ -72,7 +72,7 @@ Core's `styles/shared.css` is global: put the class on the element. No module st
 
 - **Buttons:** `mff-btn` (plain/secondary), `mff-btn-primary` (main action), `mff-btn-danger` (delete), `mff-btn-accent`, `mff-btn-small` (row buttons), `mff-btn-link` (looks like a link). `aria-pressed="true"` is the toggled look.
 - **Tables:** `mff-table-wrap` (border and scroll) around `mff-table`; modifiers `mff-table-compact`, `mff-table-sticky`; row classes `mff-row-click`, `mff-row-selected`, `mff-row-off`, `mff-row-total`; cell class `mff-num` (right-aligned numbers). The header look comes from `thead th`.
-- **Tabs:** `mff-tabs` (the bar, `role="tablist"`) with `mff-tab` buttons (`role="tab"`; the active one is `aria-selected="true"`, not a class); sub-tabs are `mff-tabs mff-subtabs`.
+- **Tabs and menus (one font and size everywhere):** the size is the theme variable `--menu-font-size` (13px), used by the left menu, the tab row, `mff-tab` and ProjectTabs; levels differ only by underline or background, never by font or size. Draw every tab bar with `coreApi.ui.Tabs`, or the shared classes `mff-tabs` (the bar, `role="tablist"`) with `mff-tab` buttons (`role="tab"`; the active one is `aria-selected="true"`, not a class); sub-tabs and inner tabs are `mff-tabs mff-subtabs` (`<Tabs subtabs>`). A module writes no font, size, padding or weight on a tab or menu entry and has no tab/menu CSS of its own. An embedded program (CCP4i2, Moorhen, Doppio, ABCFold's report) keeps its own.
 - **Fields:** `mff-field` (one row), `mff-label`, `mff-input` (input, select, textarea; `mff-input-block` for full width; `aria-invalid="true"` gives a red border), `mff-check`, `mff-field-error`, `mff-form-grid`, `mff-toolbar` (a row of controls), `mff-spacer`, `mff-actions` (right-aligned buttons).
 - **Boxes:** `mff-box` (with `mff-box-head`, `mff-box-title`, `mff-box-danger`), `mff-grid`, `mff-facts` (a `dl` of label and value), `mff-section` (a `details`), `mff-tiles` and `mff-tile`.
 - **Chips and lights:** `mff-chip` with `-brand`, `-ok`, `-warn`, `-danger`, `-info` or `-muted`; `mff-chip-outline`; `mff-dot` with `-ok`, `-warn` or `-danger`.
@@ -95,6 +95,7 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `onError(message)`: called when the structure cannot be loaded.
   - Controls on the viewer: Colour by (Chain, pLDDT, B-factor), Surface on or off, Reset view. With the mouse, drag rotates, the wheel zooms and a right drag moves. pLDDT colours use the theme variables `--plddt-very-high`, `--plddt-confident`, `--plddt-low` and `--plddt-very-low`.
   - Structure viewers are not graphs: they are the one viewer for structures, so a module does not bring its own.
+- `Tabs({ tabs, value, onChange, subtabs?, label?, className? })` (core v0.1.414): the one tab bar. `tabs` is `[{ key, label, count?, title?, disabled?, hidden? }]`; `count` is shown as "Label (3)", `hidden` leaves the tab out, and `onChange(key)` is called with the tab's key. `subtabs` draws sub-tabs and inner tabs (`mff-tabs mff-subtabs`).
 - `RoomPicker({ value, onChange, disabled, current, label })` (core v0.1.408): chooses ONE room, or none. `value` is the room's id. `onChange({ id, name } | null)`. Keep the id and ask core (`coreApi.rooms.item(id)`) for the name; do not keep a copy of the name.
 - `EquipmentAdminBoxes({ value: { userIds, groupIds }, onChange({ userIds, groupIds }), disabled, title, outTitle })` (core v0.1.412): the boxes of names, in and not in, for people AND groups that administer a piece of equipment; it lists them itself. Use it with the server call `coreApi.equipment.setAdmins`.
 - `EquipmentGroupBoxes({ value, onChange, disabled, title, outTitle })` (core v0.1.408): the boxes of names for equipment groups, in and not in; it lists the groups itself. `value` is an array of group ids and `onChange(ids)` is called with the new array. Use it with the server call `coreApi.equipment.setGroupsUsing`.
@@ -123,7 +124,7 @@ No custom font stack — the browser default. Sizes used consistently:
 
 - **16px, bold-ish via `<h1>`** — the one page-level title (header banner). A module should not need another one of these.
 - **14px** — body copy, descriptive paragraph text above a table/section (e.g. `color: 'var(--ink-muted)', fontSize: '14px'`).
-- **12–13px** — the default for almost everything interactive: table cell text, button labels, tab labels.
+- **12–13px** — the default for almost everything interactive: table cell text and button labels (tab labels use `--menu-font-size`, 13px).
 - **11px** — small/meta text: sidebar nav buttons, status chips, version strings, per-item counters.
 - **Bold** (`fontWeight: 'bold'` or `600`) marks the active/selected state (active tab, active sidebar button) — not used for general emphasis.
 
@@ -139,7 +140,7 @@ No custom font stack — the browser default. Sizes used consistently:
 
 The page has **no title**: the tab already names it, so no big `h1` or `h2` page headings. Content starts right under the 62 px of bars (header 32 px plus tab row 30 px). The page padding is `var(--page-padding)`, 8 px (0 around a viewer).
 
-**Tab** (in the 30 px row, 13 px text): text `var(--ink)`, hover background `var(--surface-hover)`. The **active** tab has a 2 px bottom border `var(--brand)`, background `var(--surface)`, text `var(--brand)` and weight 600. The row has background `var(--surface-alt)` and a 1 px `var(--line)` bottom border.
+**Tab** (in the 30 px row, text at `--menu-font-size`, 13px): text `var(--ink)`, hover background `var(--surface-hover)`. The **active** tab has a 2 px bottom border `var(--brand)`, background `var(--surface)`, text `var(--brand)` and weight 600. The row has background `var(--surface-alt)` and a 1 px `var(--line)` bottom border.
 
 **Sub-tabs** inside a module: `mff-tabs mff-subtabs` (see "Shared styles").
 

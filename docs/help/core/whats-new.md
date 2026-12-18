@@ -4,6 +4,12 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.414)
+- Every menu and tab, in core and in all modules, now has the same font and size at every level (top menu, module tabs, page tabs, inner tabs). Only the underline or background tells the levels apart.
+
+## 18/12/2026 (version 0.1.413)
+- A piece of Lab equipment now tells its room.
+
 ## 18/12/2026 (version 0.1.412)
 - **Who administers a piece of equipment** is now one list for each item. Click or drag a person or group across the boxes. On a computer attached to the equipment, they become administrators of that computer.
 
