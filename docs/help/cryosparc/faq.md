@@ -19,7 +19,7 @@ cryoSPARC runs as its own program and cannot be shown inside an MFF page. The bu
 No. When you sign out of MFF, your cryoSPARC session ends too. The next time, sign in to MFF and press **Open cryoSPARC**.
 
 ## Why does it say I do not have a cryoSPARC account? {#no-account}
-Your MFF user name has no matching cryoSPARC account yet. Ask the facility to create it; the name is the same as your MFF user name.
+cryoSPARC has no account with your MFF user name. Ask the facility to create one with the same name as your MFF user name; capital letters do not matter.
 
 ## Why can't I see another person's project? {#other-projects}
 You see only your own projects and the ones shared with you, as in cryoSPARC itself. Ask the owner to share the project with you in cryoSPARC.

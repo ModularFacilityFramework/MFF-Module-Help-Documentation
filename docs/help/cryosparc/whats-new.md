@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.12)
+- MFF now finds your cryoSPARC account in cryoSPARC itself, by your MFF user name; the CryoEM module is no longer needed for this page.
+
 ## 18/12/2026 (version 0.1.10)
 - cryoSPARC now opens on its own page, in the same tab, signed in, when you press **Open cryoSPARC**. It is no longer shown inside MFF.
 
