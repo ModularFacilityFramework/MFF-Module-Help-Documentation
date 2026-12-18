@@ -1,7 +1,7 @@
 ---
 title: Settings
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
@@ -15,6 +15,11 @@ The list of machines and the limits of the traffic light. Settings is for admini
 - **Hostname the machine should report** also applies to Windows PCs: it is the PC's computer name. If the PC is renamed, Fleet blocks it until you accept the new name (see Verifying a machine).
 - A machine is listed once: a second entry under the same host name is refused.
 - **Drain first** (compute servers only, off to start with): see [Drain first](fleet/machine#drain) on the machine tab. Try it on one server first.
+
+## Lab equipment (Windows computers) {#equipment}
+*Coming:* a Windows computer can be attached to one piece of Lab equipment. Choose it in the **Lab equipment** box when you edit the computer, or leave it empty. When it is attached, the people who may sign in to the computer are the people in the groups of that equipment: core works them out, and Fleet puts the list on the computer. Who is an administrator of the computer is still set in Users & Groups, Resources, Windows computers.
+
+When you change the equipment and save, the computer is updated at once; if it is off, it is brought into line when it answers again. If the equipment has no group, nobody gets in through it. Only Windows computers have this box.
 
 ## Disc roles {#discs}
 - **Discs**: choose whether each disc is for the system (OS), temporary files (Cache) or data (Data storage). Only OS and Cache discs raise a warning when they fill up. A change is saved at once.

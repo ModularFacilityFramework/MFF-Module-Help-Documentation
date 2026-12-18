@@ -1,7 +1,7 @@
 ---
 title: A machine's tab
 audience: all
-updated: 17/12/2026
+updated: 18/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
@@ -28,6 +28,7 @@ If a button is greyed out, point at it to see why.
 A Windows PC is read once its **Login name on the PC** is filled in under [Settings](fleet/settings#machines). Its tab shows the same top line and the same sections.
 
 - **Identity card**: the system, hardware, memory, discs, network and the last installed update.
+  - **Lab equipment** (*coming*): the piece of equipment this Windows PC is attached to, shown only when it has one.
 - **Health**: memory; each disc (C: is the system disc, and the others are data storage, as set under Discs); the drives' own health report; a few essential Windows services; Windows Security (on, real-time protection, and the age of the virus definitions); the waiting Windows updates (the PC's own list, read again about every 30 minutes); and whether a restart is waiting.
 
 The light of a Windows PC:
