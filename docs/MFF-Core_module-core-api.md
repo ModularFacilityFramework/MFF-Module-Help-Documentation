@@ -260,10 +260,17 @@ Guard every use with `coreApi.equipment &&`. All calls are async.
 - `groups()`: `[{ id, name, key, equipmentId, equipmentName, bookingNeeded, archived, memberIds }]`.
 - `members(groupId)`: the active members, no-login accounts included.
 - `groupsOf(userOrId)`: the person's groups.
+- `item(id, user?)` (core v0.1.402): `{ id, name }`, or `null`. It asks Lab as `user`, or as an active administrator when none is given.
 - `groupsUsing(equipmentId)`: `[{ id, name, archived, bookingNeeded }]` (`bookingNeeded` from core v0.1.394).
 - `setBookingNeeded(equipmentId, on, by)` (core v0.1.394): sets `booking_needed` on every group that names that Lab item, archived groups too, and records `by` in the history of each group it changed. It does no role check: the caller's route decides, by write access to Lab's Equipment page. It throws an error with `status` `404` if no group uses the item, and returns the number of groups.
 
 Only active accounts in a group that is not archived count.
+
+### Windows computers: `coreApi.windowsComputers` (core v0.1.403)
+
+- `apply(machineId, byUser)`: re-reads that Windows computer and the app server, works out its users again from its equipment groups and the Administrators box, then plans and applies as a box save does. It returns `{ changed: 0, done, failed, results, notDone, message }`. It rejects with a `404` if the computer is not a listed Windows computer.
+
+**Timing:** a Windows computer attached to Lab equipment gets its `equipmentId` from the provider's `machines()` (see the Linux accounts provider). Core learns a changed `equipmentId` on its regular compare, about every 5 minutes, or at once through `apply`. Once learned, access changes are applied within about 20 seconds.
 
 ### `getUserWorkspacePath(user)`
 
