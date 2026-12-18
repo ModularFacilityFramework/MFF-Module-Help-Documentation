@@ -4,6 +4,11 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.76)
+- Every long list has a search box above it. Several words: a row must contain all of them. The box shows how many rows match. Your search is kept.
+- **Tips per plate** on Usage has a **Change** button that opens a small window.
+- **Create first year** opens a window that asks for the name of the year.
+
 ## 17/12/2026 (version 0.1.68)
 - People and groups are chosen with the same search boxes as the rest of MFF.
 

@@ -38,6 +38,8 @@ Click **Import SAP export (.xlsx)** and choose the file (25 MB at most). It must
 For each row choose the **Costing item** and the **Service** (MX or EM). The choice is saved at once. A negative value is a credit (money back). **Exclude** stops a row counting.
 
 ## Rules {#spending-rules}
+The Rules list has a search box above it. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 A rule says: when a field (name, company, PO or cost element) matches a text, set the costing item, the service, or both.
 
 1. Click **+ Add rule** and save it.
@@ -46,6 +48,8 @@ A rule says: when a field (name, company, PO or cost element) matches a text, se
 Rules run in their **Order** number; if several match, the later one wins. Capital letters make no difference. Reconciled transactions are never changed.
 
 ## Reconcile {#spending-reconcile}
+The lists Open POs, Transactions without a PO and Reconciled each have a search box above them. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 - **Open POs:** the button is off until every transaction of the PO has a costing item and a service. Click **Reconcile**, pick the requisition (or none), add a note and click **Reconcile**. A number in square brackets before a requisition shows how well it matches, from its amount and date; check it yourself.
 - **Transactions without a PO:** tick the ones that belong together, then click **Reconcile selected**.
 - **Reconciled:** click a PO to see its transactions. **Change REQ** links a different requisition. **Undo** opens the transactions again.

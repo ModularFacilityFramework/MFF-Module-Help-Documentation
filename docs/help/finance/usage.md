@@ -22,11 +22,13 @@ The year's Costing Model needs a service called **MX**. Without it there are no 
 2. Choose the **User**, check the **Usage login** (the user name in the robot's data) and give the number of tips.
 3. Click **Save**.
 
-Each person's login has one row of their own in a year. **Edit** and **Delete** are on every row. To change **Tips per plate**, type the number and click **Save**.
+Each person's login has one row of their own in a year. **Edit** and **Delete** are on every row. **Tips per plate**: the number of tips that make one plate. It is shown as a number with a **Change** button: click **Change** to set it for this financial year. A small window opens with the number; **Save** closes it, **Cancel** or Escape closes it without saving.
 
 **Upload raw data** is not available yet.
 
 ## Move tips to another group (managers) {#usage-move}
+The move history has a search box above it. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 Use this when someone did plates for another group.
 1. Click **Move** on the row.
 2. Choose the group, the number of tips (or plates, or **All**) and the rate. The list has all groups, and the person's own group is named under the box.

@@ -8,6 +8,9 @@ updated: 18/12/2026
 
 GPU allocations, a list of PhD students who use EM IT, and the tracking of grants.
 
+## Searching the lists {#grants-search}
+Each status list, the GPU allocations and the PhD allocations have a search box above them. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 ## GPU allocations {#grants-gpu}
 One line says that a group has a number of GPUs from a start date to an end date. Both days count. No end date means open-ended. A group can have several lines. The lines running today decide how many GPUs the group gets on the cluster.
 

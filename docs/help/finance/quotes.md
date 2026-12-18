@@ -10,6 +10,8 @@ updated: 18/12/2026
 - The selected year needs services in its Costing Model, or you can only write free-text lines.
 - Add a **facility profile** (the letterhead) before printing.
 
+The quotes list has a search box above it. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 ## Write a quote {#quotes-write}
 1. Click **+ New quote**.
 2. Choose the **Facility profile** and the dates.

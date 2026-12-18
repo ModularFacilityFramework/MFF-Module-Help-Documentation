@@ -19,6 +19,8 @@ For each service give its name, the **quantity per year** the facility offers (a
 A service cannot be deleted while PhD entries or grants use it, and a year must keep at least one service.
 
 ## Salary, Non-Salary and Depreciation {#costing-items}
+The Non-Salary, Salary, Depreciation and Rooms lists each have a search box above them. Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+
 Click **+ Add**, fill in the cost, then share it between the services in percent. The shares can add up to 100 % at most; the rest stays unallocated. For a salary's **Staff name**, pick a person, or type a name and choose **Use "<name>" (not in the app)**.
 
 - **Non-Salary:** the category **Consumables** is the one the Recovery tab and the Spending summary treat as consumables.
