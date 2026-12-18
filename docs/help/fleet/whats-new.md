@@ -4,6 +4,10 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.157)
+- The **Updates** check of a Windows PC now asks Microsoft (a real search of Windows Update, which takes a minute or more and runs in the background) and counts only the updates that the **Windows Update** button would install. Feature upgrades, optional updates and updates that ask a question are not counted; the line says how many of those are left to a person, and when it was searched. Fleet searches again about every four hours (half an hour after a search that failed) and right after every Windows Update run, so after a run that installed everything it shows "No updates to install". Before the first search has ended the line says "Not searched yet: Fleet is searching Windows Update now"; if the search fails it says why.
+- The setup button reads the PC again right after renaming it and at the end of every run (also when it stops), so the page no longer keeps saying the name is wrong after a rename that waits for a restart.
+
 ## 18/12/2026 (version 0.1.156)
 - The Windows PC button that installs the recommended software updates is now called just **Windows Update**, and so is its line in the Action log. Earlier runs keep their old text in the log. The question "Run Windows Update?" still says that it installs the recommended updates without asking questions, leaves feature upgrades and optional updates alone, and does not restart the PC.
 

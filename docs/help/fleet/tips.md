@@ -11,7 +11,7 @@
 - diskCache: How full the discs for temporary files are.
 - diskData: How full the data storage is. It is shown but never raises a warning.
 - gpu: Number of graphics cards and how busy the busiest one is, or their state where the driver is not working.
-- updates: Number of software updates waiting to be installed.
+- updates: Number of software updates waiting to be installed. For a Windows PC, only the updates that the Windows Update button would install are counted.
 - reboot: Whether the machine needs a restart to finish an update.
 - uptime: Time since the machine was last started.
 - speed: Speed of the network connection Fleet uses to reach the machine.
