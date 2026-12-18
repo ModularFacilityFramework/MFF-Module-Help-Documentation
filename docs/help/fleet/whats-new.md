@@ -4,6 +4,9 @@ audience: all
 updated: 18/12/2026
 ---
 
+## 18/12/2026 (version 0.1.153)
+- In **Join Fleet**, when step 1 changes the PC's name, Fleet restarts the PC at once, whether or not someone is signed in (anyone signed in is signed out by the restart), waits until it answers again with its new name (up to 15 minutes), and then carries on with the sign-in setup and our Windows setup in the same run. If the PC does not come back, Join Fleet stops with "Not back: ...". The automatic rename that Fleet does by itself when a page opens, at start and at its regular pass still restarts the PC only when nobody is signed in.
+
 ## 18/12/2026 (version 0.1.152)
 - **Join Fleet** now has three steps and no separate restart step: the PC's name becomes its DHCP name (if it had another name and nobody is signed in, Fleet restarts the PC and waits up to 15 minutes until it answers again, then goes on); the sign-in setup; our Windows setup. If the PC does not come back, Join Fleet stops there and says so. While the PC restarts, its page says "Restarting ... Fleet waits for it to answer again" instead of "It is asleep, switched off or disconnected". Only one run at a time works on a PC: while Join Fleet runs, Fleet's own rename leaves the PC alone and the PC's other buttons are refused with "Join Fleet is running on this computer: it may restart it. Try again when it has ended."
 
