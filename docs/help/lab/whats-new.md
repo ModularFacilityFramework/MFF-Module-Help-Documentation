@@ -4,6 +4,9 @@ audience: all
 updated: 19/12/2026
 ---
 
+## 19/12/2026 (version 0.1.51)
+- CryoEM PUCKs now show a diagram of the puck seen from above, with the grid box number in each of the 12 positions.
+
 ## 19/12/2026 (version 0.1.49)
 - CryoEM PUCKs now follow the paper puck form with 12 positions and a history; dry shippers have a Diamond dewar code.
 
