@@ -21,7 +21,7 @@ In the list, **Edit** (**View** if you can only read it) opens a form, **Export 
 1. Start it with **+ New form**.
 2. Give a **Proposal title**. It is only for finding your draft; it is not printed. **BAG / session** and **Status** are optional.
 3. Check the **Applicant**, job status and group. You can pick from the list or type your own.
-4. Fill in the safety declaration (protein acronym, function, expression organism) and the nature of the sample. **Insert** copies in the details of a sample from the Sample tab.
+4. Fill in the safety declaration (protein acronym, function, expression organism) and the nature of the sample. **Add details from a sample** lists the samples kept in Science and copies in the details of the one you choose.
 5. Add pictures: atlas, screening micrographs, 2D classes and 3D maps.
 6. Give particle size, mass and symmetry, the pixel size you want, how many particles per micrograph and micrographs (or how many tomograms), number of samples and grid type.
 7. Press **Save draft**, or **Save and export .docx** to download the filled form.

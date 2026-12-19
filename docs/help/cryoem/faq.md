@@ -20,10 +20,10 @@ No. **Detach**, on an experiment's Forms sub-tab, only removes the link. The for
 You can read the project but not change it, or the project is archived. The reason is shown with the record.
 
 ## Where is the sample I added before? {#old-records}
-Check the project tab at the top. Records made before projects existed are under **Project template**.
+Samples are now made and changed in Science. The ones you made in CryoEM were moved there, with their owner and date. Look on Science's **Sample declarations** tab. Forms made before projects existed are under **Project template** at the top of the CryoEM page.
 
 ## I left the page half way through a form. Is it lost? {#drafts}
-No. Unsaved sample forms, proposals and session reports are kept until you save, cancel or close them. Your choices in the export window are kept for the datasets you worked on last.
+No. Unsaved proposals and session reports are kept until you save, cancel or close them. Your choices in the export window are kept for the datasets you worked on last.
 
 ## My dataset is not in Raw data. {#no-dataset}
 It appears once its data folder has been added and scanned. Clear your filters first, then ask facility staff.

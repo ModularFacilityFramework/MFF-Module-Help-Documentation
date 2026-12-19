@@ -1,14 +1,6 @@
 ## common
 - sort: Each column has two sort buttons, up and down. Your choice is remembered.
 
-## sample
-- acronym: A short name for your sample. It is the only field you must fill in.
-- copies: How many identical copies of this part are in one assembly.
-- kda: Size of this part in kilodaltons.
-- symmetry: The point group of the assembly, if you know it. C1 means no symmetry.
-- nomenclature: Worked out from the parts and copies. Type in Override to use your own words.
-- leftover: Whether you take the leftover sample away or the facility stores it at -80 °C.
-
 ## forms
 - title: Only for finding your draft again. It is not printed on the form.
 - pixel_size: The pixel size you would like the data collected at.
