@@ -21,7 +21,7 @@ CCP4 Cloud is installed and configured by the ccp4cloud-setup scripts from CCP4 
 The facility changes one thing in the scripts: a restart stops everything and then starts it again, instead of "restart all". MFF keeps that change and puts it back after every update. If CCP4 changes the same lines one day, the chip shows "Does not fit the new scripts" and the restart still uses CCP4's own version: tell the developer.
 
 ## Versions of CCP4 Cloud {#ccp4-cloud}
-The CCP4 Cloud box shows the version installed on the server (the version text, the code's short id and its date), the version the running programs report, and the CCP4 version the server uses. Below is the list of versions you can install: CCP4's own published releases, CCP4's latest master and develop, your fork's master, and places this server has been at before.
+The CCP4 Cloud box shows the version installed on the server (the version text, the code's short id and its date), the version the running programs report, and the CCP4 version the server uses. Below is the list of versions you can install: CCP4's own published releases, CCP4's latest master and develop, and places this server has been at before.
 
 **Look for new versions** reads CCP4's GitLab for new releases; nothing is ever sent to it. **Update** installs a newer version and **Roll back** goes back to an older one, including the one installed before. A click acts at once. MFF checks out that version, installs the packages only when the package files differ, restarts the CCP4 Cloud programs, and asks CCP4 Cloud which version it now reports. The output of the run is in the log below.
 
