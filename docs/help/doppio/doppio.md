@@ -1,24 +1,22 @@
 ---
 title: The Doppio page
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
 
-Here you start and stop your own Doppio and work in it. People who have been given **Doppio setup** also see a second tab of that name.
+Here you work in your own Doppio. People who have been given **Doppio setup** also see a second tab of that name.
 
 ## Before you start {#before-you-start}
 - You need the Doppio module and your own account on the facility's server. See [what you need](doppio/overview#what-you-need).
 - For help while you work, press a **?** button, or open the **Help** tab.
 
-## Starting and stopping {#start-and-stop}
-1. Press **Start Doppio**. Starting can take a minute or two.
-2. When the page says "Doppio is running.", Doppio appears below, with the time it was started.
-3. When you have finished, press **Stop Doppio**. Jobs that Doppio has already started keep running.
+## Opening Doppio {#start-and-stop}
+Open **Doppio** in MFF's menu. This starts your own Doppio, or uses the one that is already running. The page says "Starting Doppio..." while it starts, usually for less than half a minute. Then Doppio fills the page. There is nothing else to click.
 
-Closing the page or signing out of MFF does not stop Doppio.
+There is no Start or Stop button. Closing the page or signing out of MFF does not close Doppio.
 
 ## Working in Doppio {#working}
-- The screen below the buttons is Doppio itself, with your projects, jobs and results.
+- The screen is Doppio itself, with your projects, jobs and results.
 - Doppio opens where you were when you last used it.
 - **Reload Doppio** loads Doppio's screen again. Anything you typed there and did not save is lost.
 - For more room, use MFF's Focus mode: click outside Doppio, then press F. Press Esc to leave it.
@@ -32,20 +30,18 @@ Doppio's jobs go to the cluster queue (SLURM) and run as you. In a job's queue o
 - **GPUs**: how many GPUs the job needs. The default is 0. If it is more than 0, use the `gpu` partition.
 
 ## When Doppio stops by itself {#stopping}
-- After a long time without use: 12 hours, unless the facility has chosen another time. It is not stopped while a job it started on the server is still running.
-- When the server or MFF is restarted, including after an update. This can also end jobs running on the server itself. Jobs sent to a cluster queue are not affected.
+- After a long time without use: 12 hours, unless the facility has chosen another time. It is not closed while a job it started on the server is still running.
+- When the server or MFF is updated or restarted. This can also end jobs running on the server itself. Jobs sent to the cluster queue are not affected.
 - When you no longer have the Doppio module.
 - When your MFF user name is changed. Doppio then runs under the account on the server with the new name.
 
-Press **Start Doppio** to start it again.
-
-## When MFF is updated {#updates}
-While Doppio is shown, MFF does not reload the page after an update, so your work in Doppio is not lost. The page reloads by itself once Doppio is no longer shown, for example when you go to another page.
+Open the Doppio page again to start it again.
 
 ## If something goes wrong {#problems}
-- "Doppio cannot be started or opened on this server yet", or a message that Doppio is not set up: tell facility staff.
-- "Doppio runs as your own account on the server, and there is no account named ... on it", or a message that MFF is not allowed to run Doppio for you: ask facility staff.
-- "Doppio did not start.": press **Start Doppio** again. If it fails again, send facility staff the message shown under the buttons.
+If Doppio cannot start, the page tells you why in plain words.
+- Doppio is not set up on this server: tell facility staff.
+- You have no account on the server (the message names the account): ask facility staff. The same if a message says MFF is not allowed to run Doppio for you.
+- "Doppio did not start.", or Doppio has stopped: open the Doppio page again to start it. If it fails again, send facility staff the message the page shows.
 - The Doppio screen stays blank or stops answering: press **Reload Doppio**.
 - A message that a file or folder must be changeable by you alone: run `chmod go-w` on the file or folder it names, or ask facility staff.
 - "Missing, invalid or expired ticket", "Open Doppio from its start page" or "Doppio is not running": go back to the Doppio page in MFF.
@@ -56,6 +52,6 @@ The **Doppio setup** tab explains how Doppio is run. It is shown only to people 
 <!-- staff -->
 ## Setup for staff {#setup-staff}
 - **Who can use Doppio**, and who sees **Doppio setup**, is set on MFF's Access page (Setup → Preferences → Access).
-- **Stop an unused Doppio** sets how long Doppio may be unused before it is stopped. Choose the time and press **Save**. **Discard changes** drops an unsaved choice.
-- Doppio cannot be started, stopped or opened while you view MFF as another user.
+- **Stop an unused Doppio** sets how long Doppio may be unused before it is closed. Choose the time and press **Save**. **Discard changes** drops an unsaved choice.
+- Doppio cannot be opened while you view MFF as another user.
 <!-- /staff -->
