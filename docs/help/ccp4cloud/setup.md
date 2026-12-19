@@ -30,7 +30,7 @@ The CCP4 Cloud box shows the version installed on the server (the version text, 
 
 Files that belong to the server and are not part of CCP4 Cloud's code (for example `.idea` and `.pm2`) are left alone. If CCP4 Cloud's code has been changed by hand, the buttons stay off and the box says which files. Choosing a version also moves the CCP4 Cloud server to the CCP4 it needs, and nothing has to be typed. Version 1.8.017 and newer run on CCP4 10; older versions run on CCP4 9. Updating to 1.8.017 moves the server from CCP4 9 to CCP4 10, and going back to 1.8.015 puts CCP4 9 back. The list says under a version "The server will move from CCP4 9 to CCP4 10." If that CCP4 is not installed on the server, the page says so and changes nothing.
 
-Everyone using CCP4 Cloud is signed out when the programs restart; the update restarts them through the install's own update script. Running jobs on the number cruncher carry on.
+Everyone using CCP4 Cloud is signed out when the programs restart; the update restarts them through the install's own update script.
 
 ## Settings {#settings}
 Every value of the setup: folders, front end, number cruncher, e-mail, program version. Press **Edit** on a row, change the value, press Save. Nothing changes in CCP4 Cloud until you press **Apply**. Hover a setting name for its technical name.
