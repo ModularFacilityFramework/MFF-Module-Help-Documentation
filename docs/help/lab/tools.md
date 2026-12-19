@@ -32,6 +32,7 @@ CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The
 - **Storage**: where the puck is kept (for example the dewar or tank), in your own words.
 - **Shelf**: one of the PUCK shelves listed on the PUCK shelves tab, or "No shelf" if the puck is not on one.
 - **Positions (one grid box in each)**: a puck has 12 positions. Choose the grid box that sits in each one, or Empty. Each line then shows the grid box's protein, user and lab, as the CryoEM module has them. A grid box can be in only one position of one puck. If it is already in another puck, take it out there first; Lab says which puck. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when.
+- **Capacity (pins)**: how many pins the puck holds, as a whole number.
 - **Notes**: free text.
 
 **Show history** lists what was in each position and when it was placed and taken out, and by whom. "Still there" marks what is in the puck now. It has a search box and sortable columns, and it remembers how you left it.
@@ -41,7 +42,7 @@ The puck list has a **Grid boxes** column, for example "1: 12, 2: 15" (position:
 If the CryoEM module does not answer, the positions still show the grid box numbers saved earlier, without protein, user and lab, and the list of grid boxes cannot be opened. Try again later.
 
 ## PUCK shelves {#puck-shelves}
-Shelves for PUCKs, with their capacity. Add one with **+ Add PUCK shelf**. A CryoEM PUCK can be put on a shelf in its own Add and Edit window.
+Shelves for PUCKs, with their capacity. Add one with **+ Add PUCK shelf**. Only a CryoEM PUCK can be put on a shelf, in its own Add and Edit window; X-ray PUCKs cannot.
 
 ## Dry shippers {#dry-shippers}
 Dry shippers, with lifetime, volume, weight, holding time and retirement date. Add one with **+ Add dry shipper**. **Diamond dewar code** is the facility code of the dewar in Diamond's dewar registry, written DLS-BI-1234 or DLS-MX-1234 (BI or MX, then the number). Capitals are added for you, and Lab refuses anything that does not look like that. Leave it empty if the shipper has no Diamond code. It is used later to match the shipper to Diamond's registry. Lab does not set units for these figures; note them in **Notes** if it matters.
