@@ -9,7 +9,7 @@ updated: 19/12/2026
 For administrators and developers. Everything that used to be edited by hand in files is here and is saved in MFF. Add and Edit open a window; Save closes it. Nothing asks "are you sure".
 
 ## Last run {#last-run}
-The first box of the page shows the latest run: its state, its name and its date, and its live log, including the full output of npm. A run started by **Update**, **Roll back**, **Apply** or **Update scripts** shows here at once, at the top of the page.
+The first box of the page shows the latest run: its state, its name and its date, the **Apply** button next to them, and its live log below, including the full output of npm. A run started by **Update**, **Roll back**, **Apply** or **Update scripts** shows here at once, at the top of the page.
 
 ## Places {#places}
 Three places the module itself uses, saved in MFF: where it keeps its own files (its copy of the setup scripts, the files it writes for them and the logs), and where today's setup settings and folder list are read from. The old files are only read, never changed. Press **Edit** to change a place; **Use the usual place** puts the usual one back. **Import** copies the settings and folders found in the two old files into MFF: values with the same name are replaced, folders with the same name get the new path, nothing is removed. Do this once, on first use.
@@ -30,6 +30,8 @@ The CCP4 Cloud box shows the version installed on the server (the version text, 
 
 Files that belong to the server and are not part of CCP4 Cloud's code (for example `.idea` and `.pm2`) are left alone. If CCP4 Cloud's code has been changed by hand, the buttons stay off and the box says which files. Choosing a version also moves the CCP4 Cloud server to the CCP4 it needs, and nothing has to be typed. Version 1.8.017 and newer run on CCP4 10; older versions run on CCP4 9. Updating to 1.8.017 moves the server from CCP4 9 to CCP4 10, and going back to 1.8.015 puts CCP4 9 back. The list says under a version "The server will move from CCP4 9 to CCP4 10." If that CCP4 is not installed on the server, the page says so and changes nothing.
 
+When an update moves the server to another CCP4, nothing has to be done first. MFF copies today's settings into MFF and copies the setup scripts by itself if it does not have them yet; the first update then takes longer, and the Last run log says so. **Import** and **Update scripts** are no longer needed before an update.
+
 Everyone using CCP4 Cloud is signed out when the programs restart; the update restarts them through the install's own update script.
 
 ## Settings {#settings}
@@ -43,4 +45,4 @@ MFF now reads the front end address, the users folder, the install folder and th
 The folders CCP4 Cloud users can browse. `$LOGIN` in a path becomes the person's own login, so one row gives each person their own home folder. People who have no such folder see an empty entry. A change needs **Apply**.
 
 ## Apply {#apply}
-Writes the setup files from the saved settings, runs the setup's own install step to rebuild CCP4 Cloud's configuration, then restarts CCP4 Cloud. The output appears in the **Last run** box at the top of the page; the Apply box has only the Apply button. **A restart signs everybody out of CCP4 Cloud**; running jobs on the number cruncher carry on. If a step fails, the run stops there and the output says why.
+Writes the setup files from the saved settings, runs the setup's own install step to rebuild CCP4 Cloud's configuration, then restarts CCP4 Cloud. The **Apply** button is in the **Last run** box at the top of the page, next to the state and date of the run, above the live log. The output appears in that log. **A restart signs everybody out of CCP4 Cloud**; running jobs on the number cruncher carry on. If a step fails, the run stops there and the output says why.

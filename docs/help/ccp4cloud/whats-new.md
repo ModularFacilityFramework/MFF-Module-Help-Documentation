@@ -6,6 +6,9 @@ updated: 19/12/2026
 
 # What's new {#whats-new}
 
+## 19/12/2026 (version 0.1.16)
+- Staff: **Apply** is now at the top of the Setup page, in the **Last run** box. An update to another CCP4 prepares the settings and the setup scripts by itself.
+
 ## 19/12/2026 (version 0.1.15)
 - Staff: the update no longer fails at the package step, and it moves the server to the right CCP4. The **Last run** box at the top of the Setup page shows every run.
 
