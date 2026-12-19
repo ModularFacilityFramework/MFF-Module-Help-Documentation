@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
+
+## 19/12/2026 (version 0.1.49)
+- CryoEM PUCKs now follow the paper puck form with 12 positions and a history; dry shippers have a Diamond dewar code.
 
 ## 18/12/2026 (version 0.1.45)
 - An Equipment card shows "Administrators: ..." under the computer, and the Add and Edit equipment window has an **Administrators** section. Choosing another computer for an item that already has one now just replaces it. Needs core 0.1.412.
