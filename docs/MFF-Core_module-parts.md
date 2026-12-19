@@ -2,7 +2,7 @@
 
 Core v0.1.283 or later. A module that core lists as a part of another module is a **part** of that module: for
 example `crystaleye` in `mx`. It stays a module of its own, with its own repository, version, database, Update, Remove
-and access grants. Where a module sits is set in core, in one list (from core v0.1.421; to move a module, a module session asks `mff-core`). Today: under `mx`: scouteum, guidamx, crystaleye, ccp4i2, xchem and ccp4cloud; under `cryoem`: cremp, temcontrol and cryosparc. A manifest's `parent` line is ignored: core logs one line at start and nothing else. The parent only decides where the module's entry sits in the menu and which page shows its tabs. It is never a dependency (core v0.1.424): it does not gate Install, Update or Remove, and it is not `requires`. It gives no right to call the parent. `requires` is the real dependency and still gates install, update order and removal.
+and access grants. Where a module sits is set in core, in one list (from core v0.1.421; to move a module, a module session asks `mff-core`). Today: under `mx`: scouteum, guidamx, crystaleye, ccp4i2, xchem and ccp4cloud; under `cryoem`: cremp, temcontrol, cryosparc and doppio (core v0.1.425). A manifest's `parent` line is ignored: core logs one line at start and nothing else. The parent only decides where the module's entry sits in the menu and which page shows its tabs. It is never a dependency (core v0.1.424): it does not gate Install, Update or Remove, and it is not `requires`. It gives no right to call the parent. `requires` is the real dependency and still gates install, update order and removal.
 
 ### What the user sees
 
