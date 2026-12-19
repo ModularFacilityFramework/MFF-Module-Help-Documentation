@@ -39,6 +39,14 @@ CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The
 
 The puck list has a **Grid boxes** column, for example "1: 12, 2: 15" (position: grid box number). The search also finds grid box numbers.
 
+### Puck diagram {#puck-diagram}
+Each CryoEM PUCK is drawn as the physical puck seen from above, with the notch (the slot) at the top. It shows the grid box number in each of the 12 positions, so you can check MFF against the puck in your hand.
+- The outer ring has 8 positions, numbered clockwise from the notch: 1 is just right of the notch, then 2 upper right, 3 lower right, 4 bottom right, 5 bottom left, 6 lower left, 7 upper left, and 8 just left of the notch.
+- The inner ring has 4 positions, clockwise: 9 upper right (below 1), 10 lower right, 11 lower left, 12 upper left (below 8).
+- A coloured circle holds a grid box and shows its number. A grey circle is empty. Hover a circle to see its position and grid box.
+
+You see the diagram in the CryoEM PUCKs list (in the **Grid boxes** column), in the puck's Edit window next to the 12 positions (it changes as you choose grid boxes, before you save), and when you only have read access.
+
 If the CryoEM module does not answer, the positions still show the grid box numbers saved earlier, without protein, user and lab, and the list of grid boxes cannot be opened. Try again later.
 
 ## PUCK shelves {#puck-shelves}

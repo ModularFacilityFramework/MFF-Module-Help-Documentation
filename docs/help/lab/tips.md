@@ -38,7 +38,7 @@
 - puck_number: The number written on the puck.
 - storage: Where the puck is kept (for example the dewar or tank), in your own words.
 - shelf_asset_id: One of the PUCK shelves listed on the PUCK shelves tab. "No shelf" if it is not on one.
-- positions: A puck has 12 positions. Choose the grid box that sits in each one, or Empty. A grid box can be in only one position of one puck; if it is in another puck, take it out there first. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when.
+- positions: A puck has 12 positions. Choose the grid box that sits in each one, or Empty. A grid box can be in only one position of one puck; if it is in another puck, take it out there first. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when. The drawing beside the list shows the puck from above, notch at the top.
 - dls_code: The facility code of the dewar in Diamond's dewar registry, written DLS-BI-1234 or DLS-MX-1234. Capitals are added for you. Leave empty if the shipper has no Diamond code.
 - lifetime: Expected lifetime, as a whole number.
 - volume: The shipper's volume, as a number.
