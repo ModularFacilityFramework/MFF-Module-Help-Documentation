@@ -20,7 +20,7 @@ Modules offer only projects you may write in, and not archived ones. If you have
 Read lets you look at the project and what is in it. Write also lets you run jobs and record work in it.
 
 ## What happens to my files if a project is deleted? {#delete-files}
-Nothing. Science never deletes files or other modules' data. Only the project entry, its shares, its item list and its links to proteins, complexes and ligands go.
+Nothing. Science never deletes files or other modules' data. Only the project entry, its shares, its item list and its links to ligands go.
 
 ## Is archiving the same as deleting? {#archive}
 No. An archived project keeps everything and can be restored at any time. It is only hidden from pickers and from the list unless you tick **Show archived**.
@@ -28,7 +28,7 @@ No. An archived project keeps everything and can be restored at any time. It is 
 ## Why do I see only some items in the Project template? {#template-items}
 The Project template holds older work from everyone. Each person sees only the items they made there.
 
-## Why can't I delete a protein or ligand record? {#delete-material}
+## Why can't I delete a ligand record? {#delete-material}
 It is still used in at least one project. Remove it from those projects first, or keep it.
 
 ## I left the page with a form half filled in. Is it lost? {#draft}

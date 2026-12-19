@@ -21,9 +21,6 @@ updated: 19/12/2026
 - sharing.level: Read lets someone look at the project. Write also lets them run jobs and record work in it. Each move between the boxes is saved at once.
 - sharing.hand_over: Gives the project to a new owner. You stay on it with Write access.
 - delete.confirm_number: Type the project number exactly to confirm. Deleting cannot be undone; files and module data are kept.
-- materials.kind: Protein, complex (several chains together, such as a ribosome) or ligand.
-- materials.uniprot_id: The protein's UniProt accession, for example P69905. Optional.
-- materials.sequence: The amino-acid sequence, in one-letter code. Optional.
 - materials.smiles: The ligand's structure as a SMILES string. Optional.
 - materials.visibility: Private records can be used only in your own projects. Public records can be found and used by everyone.
 - materials.in_projects: How many projects use this record. A record in use cannot be deleted.
@@ -39,9 +36,10 @@ updated: 19/12/2026
 - samples.expression_organism: The organism it is expressed or produced in, for example E. coli. Optional.
 - samples.pis: The PIs responsible for this sample. Click a name in Not chosen to add it. Only people whose job position is PI are offered.
 - samples.users: The people who work with this sample. Click a name in Not chosen to add it. Being named lets them see the sample.
+- samples.visibility: Private: the people who can see the sample's project, and those named on it. Public: everyone with the Samples page can see it, read only; they cannot change it.
 - samples.project: The project the sample belongs to. You can choose projects you have Write access to.
 - samples.immediate_source_organism: The organism the material was taken from just before this sample was made. Optional.
-- samples.components: The proteins, DNA and RNA in the sample. Add them with + Protein, + DNA or + RNA. Ligands stay in the Materials tab.
+- samples.components: The proteins, DNA and RNA in the sample. Add them with + Protein, + DNA or + RNA. Ligands are in the Materials tab.
 - samples.model: A homology model for a protein, available after the sample is saved. Find online reads the AlphaFold DB by the UniProt ID; if there is none, Calculate with ABCFold starts a job in the sample's project.
 - samples.symmetry: The possible symmetry of the sample, for cryo-EM: C1 to C8, D2 to D8, T, O or I.
 - samples.assembly_size_angstrom: The size of the assembly, in Angstrom.

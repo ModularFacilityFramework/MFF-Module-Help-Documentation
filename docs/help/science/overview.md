@@ -4,7 +4,7 @@ audience: all
 updated: 04/12/2026
 ---
 
-Science is where your research projects live. A project groups the work you and your colleagues do in MFF: the jobs other modules run, the proteins, complexes and ligands you work on, and who may see or add to it.
+Science is where your research projects live. A project groups the work you and your colleagues do in MFF: the jobs other modules run, the samples and ligands you work on, and who may see or add to it.
 
 ## What a project is {#what-a-project-is}
 - Each project has a number (for example P-0012), a title, a short description and one owner.
@@ -28,6 +28,6 @@ The first project in the list is the **Project template**. Everyone can read it.
 
 ## The tabs {#tabs}
 - **Projects**: your projects and the ones shared with you. See [Projects](science/science#projects).
-- **Materials**: your proteins, complexes and ligands. See [Materials](science/science#materials).
+- **Materials**: your ligands. See [Materials](science/science#materials).
 - **Sample declarations**: your samples, per project: what they are made of, their data and their safety declaration for Diamond. See [Sample declarations](science/science#samples).
 - **Project requests**: ask for a project, or decide on requests if you approve them. See [Project requests](science/science#requests).

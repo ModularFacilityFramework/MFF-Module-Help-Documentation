@@ -4,6 +4,12 @@ audience: all
 updated: 19/12/2026
 ---
 
+## 19/12/2026 (version 0.1.53)
+- The **Materials** tab now holds ligands only. Proteins and complexes that were there are now samples, on the **Sample declarations** tab and a project's **Samples** tab. Each old record became a sample with one protein component that kept its name, sequence and UniProt ID; its description went into **Notes about the construct**; its owner is the maker; private or public was kept. One sample was made for each project it was linked to. A record in no project, or only in the Project template, became a sample with no project.
+- The button is **+ New ligand** (it was **+ New record**). The kind choice, the Kind and UniProt columns and the sequence and UniProt fields are gone.
+- A project's **Proteins, complexes & ligands** tab is now **Ligands**.
+- New field in the sample window: **Who can see it**, Private or Public (everyone with the Samples page can see a public sample, read only).
+
 ## 19/12/2026 (version 0.1.52)
 - The sample window has more fields, as CryoEM's sample data moves in. Construct: **Assembly size (Angstrom)** and **Name of the assembly, if not worked out from the components**. Sample data: **Quantity unit**, **Concentration unit**, what happens to what is left is now a choice (**Removed by the user** or **Stored at -80 C**), **Notes on what is left**, and **What is expected on the Tundra (cryo-EM)**.
 

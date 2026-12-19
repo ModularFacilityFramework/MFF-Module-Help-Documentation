@@ -4,7 +4,7 @@ audience: all
 updated: 19/12/2026
 ---
 
-The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Proteins, complexes & ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
+The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
 
 ## Projects {#projects}
 The list of projects you can see.
@@ -34,10 +34,10 @@ The jobs and records that other modules have added to this project, for example 
 - Click a title to open it in its module. An item from a module you cannot use is shown greyed out.
 - In the Project template you see only the items you made.
 
-## Inside a project: Proteins, complexes & ligands {#project-materials}
-- Lists the records linked to this project.
+## Inside a project: Ligands {#project-materials}
+- Lists the ligands linked to this project. Proteins and complexes are samples: they are on the **Samples** tab.
 - With Write access you can **Add an existing record** from the Materials tab (the button is above the list), or **Remove** one from the project. Removing only unlinks it; the record itself stays.
-- To make a new record, create it on the **Materials** tab first.
+- To make a new ligand, create it on the **Materials** tab first.
 
 ## Inside a project: Samples {#project-samples}
 The samples of this project: the same list and window as the **Sample declarations** tab, for this project only. See [Sample declarations](science/science#samples).
@@ -55,15 +55,15 @@ Only the owner, administrators and developers see this tab. It lists every chang
 
 ## Deleting a project {#delete}
 1. On the Overview tab, click **Delete project...**.
-2. Read the summary of what goes: the project, its shares, its list of items and its links to proteins, complexes and ligands.
+2. Read the summary of what goes: the project, its shares, its list of items and its links to ligands.
 3. Type the project number (for example P-0012) and click **Delete for good**. This cannot be undone.
 
-What stays: the protein, complex and ligand records themselves, every module's own data and files, the project's folder and all files in it, the project's history and its sample declarations. The declarations then belong to no project; the person who made each one, the people named on it, administrators and developers still see it. The Project template cannot be deleted.
+What stays: the ligand records themselves, every module's own data and files, the project's folder and all files in it, the project's history and its sample declarations. The declarations then belong to no project; the person who made each one, the people named on it, administrators and developers still see it. The Project template cannot be deleted.
 
 ## Materials {#materials}
-Your proteins, complexes and ligands, kept once and linked into as many projects as you need.
-- Choose **All kinds** or one kind, search by name, UniProt ID or owner, and show **All I can see**, **Mine** or **Public**.
-- **+ New record** opens a window: choose the Kind, enter a Name and, if you have them, a UniProt ID, a sequence or a SMILES string. Then choose the Visibility and **Save**. **Save** closes the window; **Cancel**, the × and Escape close it without saving.
+Your ligands, kept once and linked into as many projects as you need. Proteins and complexes are not here any more: they are samples, on the **Sample declarations** tab and a project's **Samples** tab. Each protein or complex record that was here became a sample with one protein component that kept its name, sequence and UniProt ID. Its description went into **Notes about the construct**, its owner is the person who made it, and private or public was kept. One sample was made for each project it was linked to. A record that was in no project, or only in the Project template, became a sample with no project: its owner, administrators and developers see it, and everyone if it was public.
+- Search by name or owner, and show **All I can see**, **Mine** or **Public**.
+- **+ New ligand** opens a window: enter a Name and, if you have it, a SMILES string. Then choose the Visibility and **Save**. **Save** closes the window; **Cancel**, the × and Escape close it without saving.
 - **Private** records can only be used in your own projects. **Public** records can be found by everyone and used in their projects.
 - **Edit** (it opens the same window) and **Delete** are offered on your own records. A record still used in a project cannot be deleted: remove it from those projects first.
 - The **In projects** column says how many projects use the record.
@@ -82,7 +82,7 @@ To add a sample:
 The sample's name in the table opens it read-only. **Edit** opens the same window to change it.
 
 ### The sections of the window {#sample-sections}
-- **Sample**: the project, the name (acronym), the function, the source organism, the immediate source organism, the expression organism, the PIs and the users. Choose people in the boxes: click a name in **Not chosen** to add it, or click it in its box to take it out.
+- **Sample**: the project, the name (acronym), the function, the source organism, the immediate source organism, the expression organism, who can see it, the PIs and the users. **Who can see it** is **Private** (the people who can see its project, and those named on it) or **Public** (everyone with the Samples page can see it, read only: they cannot change it). Choose people in the boxes: click a name in **Not chosen** to add it, or click it in its box to take it out.
 - **Components**: add proteins, DNA or RNA with **+ Protein**, **+ DNA** or **+ RNA**. Each has a name, a function, a sequence, its kDa and its number of copies; a protein also has a UniProt ID. The sequence takes letters only: a FASTA header, spaces and numbers are ignored. The copies give the biological unit as a number of mers, and the window shows, for example, "Biological unit: 4-mer, 160 kDa". Ligands stay in the **Materials** tab.
 - **Construct**: the possible symmetry (C1 to C8, D2 to D8, T, O or I; for cryo-EM), the **Assembly size (Angstrom)**, and notes about the construct. **Name of the assembly, if not worked out from the components** is for a name you type yourself: it replaces the term CryoEM works out, such as homodimer or A2B1.
 - **Sample data**: the buffer, pH, quantity and its unit, concentration and its unit, what happens to what is left (a choice: **Removed by the user** or **Stored at -80 C**), notes on what is left, what is expected on the Tundra (cryo-EM), and the scientific question.
