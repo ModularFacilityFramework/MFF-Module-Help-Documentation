@@ -6,6 +6,9 @@ updated: 19/12/2026
 
 # What's new {#whats-new}
 
+## 19/12/2026 (version 0.1.15)
+- Staff: the update no longer fails at the package step, and it moves the server to the right CCP4. The **Last run** box at the top of the Setup page shows every run.
+
 ## 19/12/2026 (version 0.1.11)
 - Staff: the Setup page can update CCP4 Cloud to a newer version and roll back to an earlier one, with the output of the run in the log.
 

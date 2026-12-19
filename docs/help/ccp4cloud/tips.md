@@ -2,6 +2,7 @@
 - setup: Settings for the CCP4 Cloud installation. Staff only.
 
 ## setup
+- lastrun: Last run: the first box of the Setup page. It shows the state, name and date of the latest run and its live log, including the full output of npm. A run started by Update, Roll back, Apply or Update scripts shows here at once.
 - places: Where the module keeps its files and where today's setup is read from. Import copies it into MFF.
 - scripts: The setup scripts from CCP4 that MFF keeps its own copy of.
 - patch: The facility's one change to the scripts (a restart stops everything, then starts it). In place means it is on the current copy.
