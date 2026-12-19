@@ -17,6 +17,14 @@ Facility, visit or proposal number, title, start and end (dd/mm/yyyy hh:mm), mic
 ## Samples {#samples}
 One line per sample, from any project; samples are made in Science first. **+ Add samples** offers the ones you may see, in a window. Type in the search box above the list to see only the rows with your words; the words stay when you come back. Set the decision on the line (Not decided, Taken forward, Reserve, Not taken). **Edit** (**Details** if you can only look) opens the reason and the **Grid boxes** in a window: press **Save**. Add the boxes the sample used. Each box's grid type, glow discharge, device and blot values are then shown, and used in the Methods text and in the eBIC proposal. Grid boxes are made on the [Grid boxes](cryoem/gridboxes) tab. Values typed before grid boxes existed are kept and shown as "Typed before grid boxes existed" until a box is added. **Also put on…** copies the sample to another experiment. Everyone who can see experiments sees each sample's name, owner and decision; its own details only if they can see its project.
 
+## Grids {#grids}
+One row for each position of each grid box the samples used. The columns are Grid box, Position, Sample, Cassette position, Data, Raw folder and Atlas. There is a search box, and every column sorts. **Edit** opens a window.
+- **Cassette position** (1 to 12) is the place of the grid in the microscope's cassette. It shows only when the microscope is a Krios (or none is named). Two grids of one experiment cannot have the same place.
+- **Data on this grid** (**Not said**, **Collected** or **Atlas only**) and **Raw folder of the data** show only for facilities that use PATO/SCAUP (eBIC). Choose the folder from the datasets already on the Data part, or from the Raw data datasets (you need the Raw data right). It is put on the Data part as the sample's dataset.
+- **Atlas**: every grid should have one. **Import the atlases** (all grids that have a cassette position) or **Import the atlas from the downloaded data** (one grid) copies the pictures from the downloaded data. They come from the atlas folder `atlas/<visit>_atlas(es)/Sample<cassette position>/` of a Raw data dataset linked on the Data part. You need the Raw data right. At most 3 pictures are copied (those named Atlas first), jpg or png up to 8 MB. Running it again adds nothing twice.
+- A message lists, for each grid, what was found or why not: no atlas folder for that cassette position, no linked dataset, or a file that cannot be read.
+- The atlas is also a picture of that grid's [Screening](cryoem/experiments#screening) record. The × on a grid's picture removes it.
+
 ## Screening {#screening}
 Tundra screening is optional. It is usually the first experiment, but not always. Add one record for each grid screened, with:
 - the sample, and the grid box and its position (1 to 4);
@@ -29,7 +37,7 @@ Tundra screening is optional. It is usually the first experiment, but not always
 
 **Delete** removes a screening record and its pictures for good. It asks first: "Delete this screening and its pictures for good?"
 
-For now these are entered by hand; TemControl will send them later. For facilities that use the sample proposal, the **Summary** lists "Processed screening results for N samples taken forward" while a sample has none.
+For now these are entered by hand; TemControl will send them later. For facilities that use the sample proposal, the **Summary** lists "Processed screening results for N samples taken forward" while a sample has none. A results record of the sample counts too.
 
 ## Forms {#forms}
 A new form and a form's editor open in a window over the page too.
@@ -56,11 +64,21 @@ Under **Data collection**, **Read values from the files** fills in what the data
 A dataset's folder, values and records are shown only to people who may see the sample's project, or who have the EPU import or Raw data right. Others see its sample, kind and dates.
 
 ## Results {#results}
-One line per dataset (add the datasets on Data first). People who manage experiments press **Edit** (**Details** for viewers), which opens a window, choose the cryoSPARC project and the **final job**, and press **Use this job**. The projects the dataset was sent to from MFF are offered; with the cryoSPARC right every project is, for data sent to cryoSPARC another way.
+One line per **sample** (not per dataset). The table has Sample, Latest final job, Resolution, Symmetry, Particles, Records and State (**Validated**, **Not validated** or **Earlier choice**). **Edit** (**Details** for viewers) opens the sample. Only people who may see the sample's project see its results.
 
-MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, particles, micrographs, box and pixel size, symmetry, defocus range and cryoSPARC version. If the chosen job does not hold a resolution itself (for example local resolution), the one of the refinement before it is shown, and the page says so. A figure cryoSPARC does not record shows **not recorded**.
+To choose the result, press **Link to cryoSPARC** (the first time) or **Update**. In the window:
+1. Choose the cryoSPARC project: those the sample's data was sent to, or any project if you have the cryoSPARC right. You can choose a workspace to narrow the list.
+2. Choose the **final job** (the best refinement) and, if you like, a local refinement.
+3. Press **Save as a new record**.
 
-**Read again** reads the job afresh, **Choose another job** replaces it, **Remove choice** forgets it. Nothing in cryoSPARC is changed. Results are shown only to people who may see the sample's project.
+MFF reads the figures from cryoSPARC and keeps them: resolution, B-factor, particles, micrographs, pixel and box size, and defocus. Nothing in cryoSPARC is changed.
+
+Every **Update** makes a NEW record. The earlier ones stay below, newest first, as the history. Each record says who chose it and when, and whether a person validated it.
+- **Validate** marks a record as checked by a person. **Take back the validation** undoes it.
+- **Read again** reads the same jobs afresh. It removes the validation.
+- **Delete** removes a record. It asks first: "Delete this record for good? It cannot be brought back."
+
+Choices made before this change (one for each dataset) are shown as **Earlier choice** and can only be deleted.
 
 ## Methods {#methods}
 **Text of** chooses the whole experiment or one sample; each has its own text.

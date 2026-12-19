@@ -4,6 +4,11 @@ audience: all
 updated: 19/12/2026
 ---
 
+## 19/12/2026 (version 0.1.200)
+- New **Grids** sub-tab on an experiment: one row for each position of each grid box the samples used, with the cassette position, the data on the grid, its raw folder and its atlas. Atlases can be imported from the downloaded data.
+- The **Results** sub-tab is now for each sample, not each dataset. **Link to cryoSPARC** or **Update** saves a new record each time, and the earlier ones stay as the history. A person can **Validate** a record. Choices made before are shown as **Earlier choice** and can only be deleted.
+- The Summary line about processed screening results is also met by a results record of the sample.
+
 ## 19/12/2026 (version 0.1.198)
 - Grid boxes are drawn wherever a box is shown: in the grid box window, as a small picture in the **Positions** column of the list, and in an experiment's sample window. The box is seen from above with the notch at the bottom; slot 1 is next to the notch. Each slot says the sample and Clipped, Unclipped or Not said. SCAUP numbers the boxes differently: MFF's numbering is the correct one.
 

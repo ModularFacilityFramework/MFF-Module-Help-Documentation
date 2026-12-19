@@ -22,6 +22,11 @@
 
 ## experiments
 - screening_magnification: The magnification used for acquiring particles. It is kept for documentation.
+- cassette_position: The place of the grid in the microscope's cassette, 1 to 12.
+- grid_collected: Collected means data was taken on the grid. Atlas only means only the atlas was taken.
+- grid_raw_folder: The raw data folder of the data collected on this grid.
+- grid_atlas: Where atlases come from: the atlas folder of a Raw data dataset linked on the Data part, Sample<cassette position>. At most 3 pictures, jpg or png up to 8 MB. Running it again adds nothing twice.
+- results_update: Update makes a new results record and keeps the old ones as the history.
 - decision: Whether this sample goes: Taken forward, Reserve or Not taken.
 - grid_preparation: How the grids were made. The methods text is written from this later.
 - acknowledgement: The wording this facility asks for in publications. It is copied as written.
