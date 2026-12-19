@@ -1,7 +1,7 @@
 ---
 title: Science tips
 audience: all
-updated: 17/12/2026
+updated: 19/12/2026
 ---
 
 ## common
@@ -38,5 +38,23 @@ updated: 17/12/2026
 - samples.source_organism: The organism the sample or its gene comes from. Optional.
 - samples.expression_organism: The organism it is expressed or produced in, for example E. coli. Optional.
 - samples.pis: The PIs responsible for this sample. Click a name in Not chosen to add it. Only people whose job position is PI are offered.
-- samples.users: The people who work with this sample. Click a name in Not chosen to add it. Being named lets them see the declaration.
+- samples.users: The people who work with this sample. Click a name in Not chosen to add it. Being named lets them see the sample.
 - samples.project: The project the sample belongs to. You can choose projects you have Write access to.
+- samples.immediate_source_organism: The organism the material was taken from just before this sample was made. Optional.
+- samples.components: The proteins, DNA and RNA in the sample. Add them with + Protein, + DNA or + RNA. Ligands stay in the Materials tab.
+- samples.model: A homology model for a protein, available after the sample is saved. Find online reads the AlphaFold DB by the UniProt ID; if there is none, Calculate with ABCFold starts a job in the sample's project.
+- samples.symmetry: The possible symmetry of the sample, for cryo-EM: C1 to C8, D2 to D8, T, O or I.
+- samples.construct_notes: Notes about the construct.
+- samples.buffer: The buffer the sample is in.
+- samples.ph: The pH of the buffer.
+- samples.quantity: How much sample there is.
+- samples.concentration: The concentration of the sample.
+- samples.leftover: What should happen to what is left of the sample.
+- samples.scientific_question: What you want to find out with this sample.
+- samples.hazards: Biological, chemical, radiological or non-hazardous. Non-hazardous excludes the others. This is the health and safety declaration Diamond asks for.
+- samples.sample_type: The type of the sample, for the safety declaration.
+- samples.holder: What the sample is held in, for example a cryo-EM grid.
+- samples.hazard_group: The hazard group, 1 to 4.
+- samples.containment_level: The containment level, CL1 to CL4.
+- samples.specific_hazards: Any specific hazards of the sample.
+- samples.control_measures: How the hazards are controlled.

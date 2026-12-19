@@ -1,7 +1,7 @@
 ---
 title: Science
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
 
 The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Proteins, complexes & ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
@@ -40,7 +40,7 @@ The jobs and records that other modules have added to this project, for example 
 - To make a new record, create it on the **Materials** tab first.
 
 ## Inside a project: Samples {#project-samples}
-The sample declarations of this project: the same list and window as the **Sample declarations** tab, for this project only. See [Sample declarations](science/science#samples).
+The samples of this project: the same list and window as the **Sample declarations** tab, for this project only. See [Sample declarations](science/science#samples).
 
 ## Inside a project: Sharing {#sharing}
 - Shows the owner and everyone the project is shared with, directly or through a group, with their level.
@@ -69,21 +69,36 @@ Your proteins, complexes and ligands, kept once and linked into as many projects
 - The **In projects** column says how many projects use the record.
 
 ## Sample declarations {#samples}
-A sample declaration says what a sample is and who it belongs to, inside a project.
-- Each declaration has a **Sample name (acronym)** (required), a **Function**, a **Source organism** and an **Expression organism** (all free text). It also lists its **PIs** and **Users**.
+A sample is the one place for everything about a sample: what it is, what it is made of, its data and its safety declaration. It lives inside a project. Diamond's user administration system (UAS) asks for the health and safety declaration, so Science collects it for proteins, DNA and RNA. Other modules will read and write the same samples.
+- The list shows the samples of every project you can see, plus any you made or are named on. Search by sample, organism, PI or user, choose one project, and sort any column.
+- The table also has **Components** (the names, kinds, copies and the biological unit, for example "4-mer") and **Hazards**.
 - PIs are chosen from people whose job position is PI. Users can be anyone with an active MFF account, including contacts who never sign in.
-- The list shows the declarations of every project you can see, plus any you made or are named on. Search by sample, organism, PI or user, choose one project, and sort any column.
 
-To declare a sample:
-1. Click **+ New sample declaration**. A window opens over the page. You need Write access to a project; the Project template and archived projects cannot hold declarations.
-2. Choose the **Project** and enter the **Sample name (acronym)**. Fill in the other fields you know.
-3. Choose people in the boxes **PIs** (principal investigators) and **Users**: click a name in **Not chosen** to add it, or click it in its box to take it out. They are saved with **Create**, or with **Save** when you edit.
-4. Click **Create**. The window closes. **Cancel**, the × and Escape close it without saving.
+To add a sample:
+1. Click **+ New sample**. A window opens over the page. You need Write access to a project; the Project template and archived projects cannot hold samples.
+2. Fill in the sections below. Only the **Project** and the **Sample name (acronym)** are required.
+3. Click **Create**. The window closes. **Cancel**, the × and Escape close it without saving.
 
-- **Edit** (it opens the same window) and **Delete** are offered to people with Write access on the declaration's project, and to administrators and developers. If the project was deleted, the person who made the declaration can still edit or delete it.
-- Editing lets you move a declaration to another project you can write in.
-- Being named as a PI or user lets you see the declaration. It gives no other rights.
-- Every declaration added, changed, moved or deleted is recorded on the project's **History** tab.
+The sample's name in the table opens it read-only. **Edit** opens the same window to change it.
+
+### The sections of the window {#sample-sections}
+- **Sample**: the project, the name (acronym), the function, the source organism, the immediate source organism, the expression organism, the PIs and the users. Choose people in the boxes: click a name in **Not chosen** to add it, or click it in its box to take it out.
+- **Components**: add proteins, DNA or RNA with **+ Protein**, **+ DNA** or **+ RNA**. Each has a name, a function, a sequence, its kDa and its number of copies; a protein also has a UniProt ID. The sequence takes letters only: a FASTA header, spaces and numbers are ignored. The copies give the biological unit as a number of mers, and the window shows, for example, "Biological unit: 4-mer, 160 kDa". Ligands stay in the **Materials** tab.
+- **Construct**: the possible symmetry (C1 to C8, D2 to D8, T, O or I; for cryo-EM) and notes about the construct.
+- **Sample data**: the buffer, pH, quantity, concentration, what happens to what is left, and the scientific question.
+- **Safety**: the declaration for Diamond. Choose the hazards: biological, chemical, radiological or non-hazardous (non-hazardous excludes the others). Then the sample type, the holder (for example a cryo-EM grid), the hazard group (1 to 4), the containment level (CL1 to CL4), and whether it falls under Schedule 5, is genetically modified or has human cells. Add the specific hazards and the control measures.
+
+### A homology model for a protein {#homology-model}
+After the sample is saved, a protein can have a homology model.
+- **Find online** reads the AlphaFold DB by the protein's UniProt ID.
+- If none exists, **Calculate with ABCFold** starts a job in the sample's project. You need access to ABCFold's Run and Results pages. The job shows in the project's **Items**. Open the sample later and press **Check the job**; when the job is done, the model is kept on the protein.
+- You can also **Download** and **Remove** the model. A changed sequence drops the old model.
+
+### Who can do what {#sample-rights}
+- **Edit** and **Delete** are offered to people with Write access on the sample's project, and to administrators and developers. If the project was deleted, the person who made the sample can still edit or delete it.
+- Editing lets you move a sample to another project you can write in.
+- Being named as a PI or user lets you see the sample. It gives no other rights.
+- Every sample added, changed, moved or deleted is recorded on the project's **History** tab.
 - An unsaved window is kept if you leave the page and come back.
 
 ## Project requests {#requests}

@@ -1,8 +1,14 @@
 ---
 title: What's new in Science
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
+
+## 19/12/2026 (version 0.1.51)
+- The **Sample declarations** tab and a project's **Samples** tab are rebuilt. **+ New sample** opens a window with the sections Sample, Components, Construct, Sample data and Safety. The sample's name in the table opens it read-only; **Edit** changes it.
+- Add proteins, DNA and RNA to a sample, with their copies and the biological unit. A protein can get a homology model, found online in the AlphaFold DB or calculated with ABCFold.
+- The Safety section is the health and safety declaration Diamond asks for, collected for proteins, DNA and RNA.
+- The table has new columns **Components** and **Hazards**.
 
 ## 18/12/2026 (version 0.1.48)
 - Every add or edit form now opens in a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving. This covers new projects, a project's Edit, Materials, Sample declarations and project requests (**+ Request a project** is now a button that opens the window).
