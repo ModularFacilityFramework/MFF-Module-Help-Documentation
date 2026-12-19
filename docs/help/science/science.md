@@ -61,7 +61,7 @@ Only the owner, administrators and developers see this tab. It lists every chang
 What stays: the ligand records themselves, every module's own data and files, the project's folder and all files in it, the project's history and its sample declarations. The declarations then belong to no project; the person who made each one, the people named on it, administrators and developers still see it. The Project template cannot be deleted.
 
 ## Materials {#materials}
-Your ligands, kept once and linked into as many projects as you need. Proteins and complexes are not here any more: they are samples, on the **Sample declarations** tab and a project's **Samples** tab. Each protein or complex record that was here became a sample with one protein component that kept its name, sequence and UniProt ID. Its description went into **Notes about the construct**, its owner is the person who made it, and private or public was kept. One sample was made for each project it was linked to. A record that was in no project, or only in the Project template, became a sample with no project: its owner, administrators and developers see it, and everyone if it was public.
+Your ligands, kept once and linked into as many projects as you need. Proteins, DNA and RNA are not here: they are samples, on the **Sample declarations** tab and a project's **Samples** tab.
 - Search by name or owner, and show **All I can see**, **Mine** or **Public**.
 - **+ New ligand** opens a window: enter a Name and, if you have it, a SMILES string. Then choose the Visibility and **Save**. **Save** closes the window; **Cancel**, the × and Escape close it without saving.
 - **Private** records can only be used in your own projects. **Public** records can be found by everyone and used in their projects.
