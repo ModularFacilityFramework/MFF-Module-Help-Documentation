@@ -4,6 +4,9 @@ audience: all
 updated: 19/12/2026
 ---
 
+## 19/12/2026 (version 0.1.198)
+- Grid boxes are drawn wherever a box is shown: in the grid box window, as a small picture in the **Positions** column of the list, and in an experiment's sample window. The box is seen from above with the notch at the bottom; slot 1 is next to the notch. Each slot says the sample and Clipped, Unclipped or Not said. SCAUP numbers the boxes differently: MFF's numbering is the correct one.
+
 ## 19/12/2026 (version 0.1.195)
 - The **Sample** tab is gone. Samples are made and kept in Science. In an experiment, **+ Add samples** lists the Science samples you may see, and **Edit** on a sample shows its grid boxes. The sample proposal's **Add details from a sample** lists the samples kept in Science.
 

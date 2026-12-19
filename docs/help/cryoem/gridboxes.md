@@ -26,6 +26,14 @@ The online version of the paper grid box form. One box holds up to 4 grids made 
 ### The four grids {#grids}
 Each of the four grid positions has its own conditions, whether it is clipped or unclipped, and a note.
 
+## The diagram {#diagram}
+Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box.
+- The box is seen from above, with the notch at the bottom, the way it is usually kept.
+- It is one row of four slots. Slot 1 is next to the notch and slot 4 is the farthest from it.
+- Each slot says the sample and **Clipped**, **Unclipped** or **Not said**.
+- You see it in the grid box window, beside the four grid positions; it follows what you type. You see it as a small picture in the **Positions** column of the Grid boxes list, and in an experiment's sample window, under each grid box.
+- SCAUP numbers the boxes differently. MFF's numbering is the correct one, so check the physical box against MFF.
+
 ## Who can change a box {#rights}
 A box can be changed by whoever made it, its user, people of its group, and administrators.
 - **Archive** hides the box from Lab and from the default list. **Show archived** brings it back into view.
