@@ -412,7 +412,7 @@ An optional second address (the "apps origin"), with its own backend port (the "
 
 **Pages on the apps origin:** a module must not rely on this address to keep its pages apart from other pages on it. It should send pages it does not trust (job output, reports, uploads) with `Content-Security-Policy: sandbox`, without `allow-same-origin`. The header does not cover HTML that a page puts into a frame it builds (an `iframe srcdoc` or a `blob:` URL takes the page's origin). Such a frame needs its own `sandbox` attribute without `allow-same-origin`, and untrusted HTML must never be inserted into the page itself (core v0.1.257, documentation only; behaviour unchanged). For the limits of this address's separation, see the internal notes.
 
-### A program shown inside MFF: `coreApi.createEmbeddedApp` (core v0.1.415, 0.1.416)
+### A program shown inside MFF: `coreApi.createEmbeddedApp` (core v0.1.415, 0.1.416, 0.1.426)
 The one shared way to show a program (a web application the module runs or proxies) full page inside MFF, signed in for the person automatically. It builds on "Module's own sign-in" and "A second address for proxied applications" above, so a module does not write its own ticket, cookie or proxy. Moorhen, CCP4i2 and Doppio keep their own proxies for now.
 
 ```js
@@ -423,6 +423,8 @@ const app = coreApi.createEmbeddedApp({
     cookies: 'hold',                // 'hold' (default) or 'pass'
     root: false,                    // true: the program owns every address of the apps origin that no module owns
     prepare, upstream, upstreamResponse, injectScript, intercept, transformHtml, responseHeaders, page,
+    open,                           // core 0.1.426: calls answered before any sign-in, see below
+    launcher: false,                // core 0.1.426: true lets a browser on the person's own computer use the address
     ticketGuards: [],
     websocket: true,                // default
     sessionMinutes: 480,            // maximum 1440
@@ -442,6 +444,15 @@ const app = coreApi.createEmbeddedApp({
   - `injectScript({ user, req, session })`: returns JS text, served at `<base>/__mff/inject.js`.
   - `intercept({ user, req, res, session: { data }, path })` (core v0.1.419): returns `true` when the module has answered a route of its own under the program's address. Core has read no body, and sign-in and access are already checked. A falsy return lets the request go on to the program.
   - `transformHtml({ user, req, session: { data }, path, html }) -> html` (core v0.1.419): called for every HTML page, before core's own scripts are added.
+- **`open`** (core v0.1.426): `open: async ({ req, res, method, path }) => boolean`. The module answers a request under the program's address BEFORE any sign-in, cross-site or module-access check. It is for the few calls a program on the person's own computer makes without a browser (CCP4 Cloud: `whoareyou`, `job_finished`, the jobball download). `path` has no query, repeated slashes are made one, and it has no leading slash. `true` means answered; anything else lets the request go on to the normal sign-in. It is not asked for the ticket route or for `/__mff/...`. Core reads no body. The module must check its own token. An error answers `500`.
+- **`launcher: true`** (core v0.1.426): a browser on the person's own `http://localhost:PORT` or `http://127.0.0.1:PORT` (through a local proxy such as CCP4 10's `ccp4cloud-remote`) can use the same program address.
+  - The ticket route then accepts `{ launcher: { origin } }`. Only those two kinds of address, with a port, are accepted; anything else answers `400`. It answers `<origin>/__mff/open?ticket=T`.
+  - That address sets a host-only cookie once (60 s; `Path=/`, `HttpOnly`, `SameSite=Lax`, no `Secure`) and goes on with a relative redirect.
+  - In a launcher session nothing is moved under the program's path, and core's scripts are at `/__mff/...`, root-relative.
+  - A browser with no session that asks for a page gets a page that sends it to MFF's sign-in (`open-app`) and back. Frames and other requests get the plain `401`.
+  - Core's route `POST /open-app { module, return, to? }` and web page `/open-app?module=<id>&return=<origin>`: signed in (two-step code included), the person goes straight on to the program on their own computer in the same tab; signed out, the normal sign-in comes first. Module access is checked as always; a module the person may not use answers as if it did not exist.
+  - Core's `.env` must have `FRONTEND_URL` and `PUBLIC_URL_PATH`: the sign-in address of the launcher page is built from them.
+  - Limits: tried with fakes only. A WebSocket from the local page passes only by the browser's `Sec-Fetch-Site: same-origin`.
 - **`responseHeaders`** (core v0.1.419): `{ name: value }`, set on every answer over the program's own headers (for example `Document-Isolation-Policy`).
 - **`target`** may be a function (core v0.1.419): it gets `{ user, req, session }` and is asked on every request.
 - Request bodies are streamed to the program, not parsed.
