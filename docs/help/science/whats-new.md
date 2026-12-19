@@ -4,6 +4,9 @@ audience: all
 updated: 19/12/2026
 ---
 
+## 19/12/2026 (version 0.1.52)
+- The sample window has more fields, as CryoEM's sample data moves in. Construct: **Assembly size (Angstrom)** and **Name of the assembly, if not worked out from the components**. Sample data: **Quantity unit**, **Concentration unit**, what happens to what is left is now a choice (**Removed by the user** or **Stored at -80 C**), **Notes on what is left**, and **What is expected on the Tundra (cryo-EM)**.
+
 ## 19/12/2026 (version 0.1.51)
 - The **Sample declarations** tab and a project's **Samples** tab are rebuilt. **+ New sample** opens a window with the sections Sample, Components, Construct, Sample data and Safety. The sample's name in the table opens it read-only; **Edit** changes it.
 - Add proteins, DNA and RNA to a sample, with their copies and the biological unit. A protein can get a homology model, found online in the AlphaFold DB or calculated with ABCFold.

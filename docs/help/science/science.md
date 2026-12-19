@@ -84,8 +84,8 @@ The sample's name in the table opens it read-only. **Edit** opens the same windo
 ### The sections of the window {#sample-sections}
 - **Sample**: the project, the name (acronym), the function, the source organism, the immediate source organism, the expression organism, the PIs and the users. Choose people in the boxes: click a name in **Not chosen** to add it, or click it in its box to take it out.
 - **Components**: add proteins, DNA or RNA with **+ Protein**, **+ DNA** or **+ RNA**. Each has a name, a function, a sequence, its kDa and its number of copies; a protein also has a UniProt ID. The sequence takes letters only: a FASTA header, spaces and numbers are ignored. The copies give the biological unit as a number of mers, and the window shows, for example, "Biological unit: 4-mer, 160 kDa". Ligands stay in the **Materials** tab.
-- **Construct**: the possible symmetry (C1 to C8, D2 to D8, T, O or I; for cryo-EM) and notes about the construct.
-- **Sample data**: the buffer, pH, quantity, concentration, what happens to what is left, and the scientific question.
+- **Construct**: the possible symmetry (C1 to C8, D2 to D8, T, O or I; for cryo-EM), the **Assembly size (Angstrom)**, and notes about the construct. **Name of the assembly, if not worked out from the components** is for a name you type yourself: it replaces the term CryoEM works out, such as homodimer or A2B1.
+- **Sample data**: the buffer, pH, quantity and its unit, concentration and its unit, what happens to what is left (a choice: **Removed by the user** or **Stored at -80 C**), notes on what is left, what is expected on the Tundra (cryo-EM), and the scientific question.
 - **Safety**: the declaration for Diamond. Choose the hazards: biological, chemical, radiological or non-hazardous (non-hazardous excludes the others). Then the sample type, the holder (for example a cryo-EM grid), the hazard group (1 to 4), the containment level (CL1 to CL4), and whether it falls under Schedule 5, is genetically modified or has human cells. Add the specific hazards and the control measures.
 
 ### A homology model for a protein {#homology-model}

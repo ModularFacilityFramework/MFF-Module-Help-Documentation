@@ -44,12 +44,18 @@ updated: 19/12/2026
 - samples.components: The proteins, DNA and RNA in the sample. Add them with + Protein, + DNA or + RNA. Ligands stay in the Materials tab.
 - samples.model: A homology model for a protein, available after the sample is saved. Find online reads the AlphaFold DB by the UniProt ID; if there is none, Calculate with ABCFold starts a job in the sample's project.
 - samples.symmetry: The possible symmetry of the sample, for cryo-EM: C1 to C8, D2 to D8, T, O or I.
+- samples.assembly_size_angstrom: The size of the assembly, in Angstrom.
+- samples.nomenclature_override: A name for the assembly that you type yourself. It replaces the term CryoEM works out from the components, such as homodimer or A2B1. Leave it empty to use the worked-out name.
 - samples.construct_notes: Notes about the construct.
 - samples.buffer: The buffer the sample is in.
 - samples.ph: The pH of the buffer.
 - samples.quantity: How much sample there is.
+- samples.quantity_unit: The unit of the quantity.
 - samples.concentration: The concentration of the sample.
-- samples.leftover: What should happen to what is left of the sample.
+- samples.concentration_unit: The unit of the concentration.
+- samples.leftover: What should happen to what is left of the sample: removed by the user, or stored at -80 C.
+- samples.leftover_notes: Notes on what is left of the sample.
+- samples.tundra_expectation: What you expect from screening on the Tundra (cryo-EM).
 - samples.scientific_question: What you want to find out with this sample.
 - samples.hazards: Biological, chemical, radiological or non-hazardous. Non-hazardous excludes the others. This is the health and safety declaration Diamond asks for.
 - samples.sample_type: The type of the sample, for the safety declaration.
