@@ -1,8 +1,14 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
+
+## 19/12/2026 (version 0.1.194)
+- New **Grid boxes** tab: the online version of the paper grid box form. One box holds up to 4 grids made the same way, with the grid type, glow discharge, freezing device (Vitrobot or Leica GP2) and the conditions of each grid. It has its own page on MFF's Access page.
+- In an experiment's **Samples** tab, **Edit** on a sample now picks grid boxes instead of free-text grid fields. Their values are used in the Methods text and the eBIC proposal. Values typed earlier are kept as "Typed before grid boxes existed" until a box is added.
+- New **Screening** sub-tab on every experiment: one record per grid screened on the Tundra, with the grid box and position, the processed dataset and pictures.
+- Making an eBIC sample proposal from an experiment now fills grid foil, metal, mesh and holes from the sample's grid boxes (only where all its boxes agree), and copies the atlas, square and hole pictures from the screening.
 
 ## 18/12/2026
 - On the cryoSPARC tab the number of projects now counts only attached projects (not detached, archived or others): **Active projects (attached)** on the Dashboard and the Projects tab, and "N active (attached) of M folder(s)" on each group's bar.

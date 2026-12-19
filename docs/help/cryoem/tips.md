@@ -22,7 +22,14 @@
 - report_title: One or two sentences on the session. Printed in the report's first line.
 - paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
+## gridboxes
+- number: The number written on the grid box.
+- sample: The sample on the grids. You can choose the samples you may see.
+- storage: Where the box is kept. It is shown only: the puck and position (1 to 12) are set in Lab.
+- side: Which side of the grid the sample goes on, carbon or metal.
+
 ## experiments
+- screening_magnification: The magnification used for acquiring particles. It is kept for documentation.
 - decision: Whether this sample goes: Taken forward, Reserve or Not taken.
 - grid_preparation: How the grids were made. The methods text is written from this later.
 - acknowledgement: The wording this facility asks for in publications. It is copied as written.

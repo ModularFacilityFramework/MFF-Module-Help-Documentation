@@ -1,7 +1,7 @@
 ---
 title: Experiments
 audience: all
-updated: 08/12/2026
+updated: 19/12/2026
 ---
 
 **Experiments: see** on MFF's Access page opens the tab; **Experiments: manage** creates and changes experiments and the facility list.
@@ -15,7 +15,19 @@ The summary shows the values, with an **Edit** button that opens a window over t
 Facility, visit or proposal number, title, start and end (dd/mm/yyyy hh:mm), microscope, who leads, status (Planning, Shipped, Collected, Processing, Closed) and notes. **Still missing** lists what is not filled in yet, and also names missing sample proposals and the session report, samples taken forward that have no parcel (once there is a parcel), the sending date when the status is Shipped, and the datasets when the status is Collected or Processing. What you type is kept until you press **Save**. **Delete experiment** removes only the experiment: samples, forms and data stay.
 
 ## Samples {#samples}
-One line per sample, from any project; samples are entered on the Sample tab first. **+ Add samples** offers the ones you may see, in a window. Type in the search box above the list to see only the rows with your words; the words stay when you come back. Set the decision on the line (Not decided, Taken forward, Reserve, Not taken). **Edit** (**Details** if you can only look) opens the reason and the grid preparation in a window (grid type, glow discharge, vitrification device, blot time, blot force, humidity, temperature): press **Save**. **Also put on…** copies the sample to another experiment. Everyone who can see experiments sees each sample's name, owner and decision; its own details only if they can see its project.
+One line per sample, from any project; samples are entered on the Sample tab first. **+ Add samples** offers the ones you may see, in a window. Type in the search box above the list to see only the rows with your words; the words stay when you come back. Set the decision on the line (Not decided, Taken forward, Reserve, Not taken). **Edit** (**Details** if you can only look) opens the reason and the **Grid boxes** in a window: press **Save**. Add the boxes the sample used. Each box's grid type, glow discharge, device and blot values are then shown, and used in the Methods text and in the eBIC proposal. Grid boxes are made on the [Grid boxes](cryoem/gridboxes) tab. Values typed before grid boxes existed are kept and shown as "Typed before grid boxes existed" until a box is added. **Also put on…** copies the sample to another experiment. Everyone who can see experiments sees each sample's name, owner and decision; its own details only if they can see its project.
+
+## Screening {#screening}
+Tundra screening is optional. It is usually the first experiment, but not always. Add one record for each grid screened, with:
+- the sample, and the grid box and its position (1 to 4);
+- the day;
+- the magnification for acquiring particles (kept for documentation);
+- how the grid looked;
+- the screening dataset that was processed (its result then shows in the table);
+- notes;
+- pictures: an atlas screenshot, square images, hole images and other pictures. Paste with Ctrl+V, drop files or upload; each at most 8 MB.
+
+For now these are entered by hand; TemControl will send them later. For facilities that use the sample proposal, the **Summary** lists "Processed screening results for N samples taken forward" while a sample has none.
 
 ## Forms {#forms}
 A new form and a form's editor open in a window over the page too.
@@ -23,7 +35,7 @@ A new form and a form's editor open in a window over the page too.
 Shown for facilities that use the eBIC forms. These are the same forms as on the Forms tab, saved in their projects; opening them needs the Forms right and access to the project.
 
 - **eBIC session report**: choose the project at the top and press **New report from this experiment** (visit, dates, microscope, who leads and one column per dataset are filled in; one per sample taken forward while there is no dataset), or attach a report you already have.
-- **eBIC sample proposals**: one per sample. **New from sample** starts one in the sample's own project with what the sample already holds; **Attach** links one you already have.
+- **eBIC sample proposals**: one per sample. **New from sample** starts one in the sample's own project with what the sample already holds. The grid foil, metal, mesh and holes are filled in from the sample's grid boxes, but only where all its boxes agree. The sample's atlas screenshot is copied into **Atlas**, and its square and hole images into **Screening micrographs**. **Attach** links one you already have.
 
 **Open** edits a form here, **← Back to the forms** returns, **Export .docx** downloads it. **Detach** only removes the link: the form itself is kept. Without the Forms right you see that a form exists and its status, nothing more.
 
