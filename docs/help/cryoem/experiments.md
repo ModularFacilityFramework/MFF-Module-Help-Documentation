@@ -27,6 +27,8 @@ Tundra screening is optional. It is usually the first experiment, but not always
 - notes;
 - pictures: an atlas screenshot, square images, hole images and other pictures. Paste with Ctrl+V, drop files or upload; each at most 8 MB.
 
+**Delete** removes a screening record and its pictures for good. It asks first: "Delete this screening and its pictures for good?"
+
 For now these are entered by hand; TemControl will send them later. For facilities that use the sample proposal, the **Summary** lists "Processed screening results for N samples taken forward" while a sample has none.
 
 ## Forms {#forms}

@@ -29,6 +29,6 @@ Each of the four grid positions has its own conditions, whether it is clipped or
 ## Who can change a box {#rights}
 A box can be changed by whoever made it, its user, people of its group, and administrators.
 - **Archive** hides the box from Lab and from the default list. **Show archived** brings it back into view.
-- **Delete** is permanent and takes the box out of every experiment.
+- **Delete** is permanent and takes the box out of every experiment. It asks first: "Delete this grid box for good? It is taken out of every experiment that has it, and cannot be brought back."
 
 The grid box is then chosen in an experiment: see [Samples in an experiment](cryoem/experiments#samples).
