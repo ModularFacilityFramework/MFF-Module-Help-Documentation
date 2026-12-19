@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
 
 # Questions {#questions}
@@ -20,3 +20,9 @@ Use it through MFF. The old address will show a page pointing you here.
 
 ## CCP4 Cloud asks me to confirm my account details. {#confirm-account}
 That is CCP4 Cloud's own first-time page (licence and feedback). Fill it in once.
+
+## Which address do I give CCP4 Cloud Configuration? {#desktop-address}
+Give it the CCP4 Cloud launcher address your facility gives you, ending in /ccp4cloud/app/. See [CCP4 Cloud desktop programs](ccp4cloud/cloud#desktop-programs).
+
+## I see MFF's sign-in page when I start CCP4 Cloud Remote. {#desktop-sign-in}
+That is expected the first time, or after you signed out of MFF. Sign in and you land in CCP4 Cloud.

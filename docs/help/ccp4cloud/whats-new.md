@@ -1,10 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 19/12/2026
 ---
 
 # What's new {#whats-new}
+
+## 19/12/2026 (version 0.1.10)
+- CCP4 10's desktop programs "CCP4 Cloud Configuration" and "CCP4 Cloud Remote" can sign in through MFF. You set the server to the CCP4 Cloud launcher address your facility gives you and need no CCP4 Cloud password.
 
 ## 18/12/2026 (version 0.1.8)
 - Staff: the Setup tab now reads the front end address, the users folder, the install folder and the number cruncher address from the running CCP4 Cloud. Values you did not save show as "value (found in CCP4 Cloud)"; a value you save always wins.
