@@ -5,7 +5,7 @@ updated: 19/12/2026
 ---
 
 ## 19/12/2026 (version 0.1.195)
-- The **Sample** tab is gone. Samples are made and changed in Science; the ones made here were moved there automatically, with their owner and date. In an experiment, **+ Add samples** lists the Science samples you may see, and **Edit** on a sample shows its grid boxes. The sample proposal's **Add details from a sample** lists the samples kept in Science.
+- The **Sample** tab is gone. Samples are made and kept in Science. In an experiment, **+ Add samples** lists the Science samples you may see, and **Edit** on a sample shows its grid boxes. The sample proposal's **Add details from a sample** lists the samples kept in Science.
 
 ## 19/12/2026 (version 0.1.194)
 - New **Grid boxes** tab: the online version of the paper grid box form. One box holds up to 4 grids made the same way, with the grid type, glow discharge, freezing device (Vitrobot or Leica GP2) and the conditions of each grid. It has its own page on MFF's Access page.
