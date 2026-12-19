@@ -26,3 +26,6 @@ Give it the CCP4 Cloud launcher address your facility gives you, ending in /ccp4
 
 ## I see MFF's sign-in page when I start CCP4 Cloud Remote. {#desktop-sign-in}
 That is expected the first time, or after you signed out of MFF. Sign in and you land in CCP4 Cloud.
+
+## Why does CCP4 Cloud Remote say the server is too old? {#remote-too-old}
+Its version has to match the server's. An administrator can install the newer version on the Setup page, in the CCP4 Cloud box.

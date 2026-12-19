@@ -1,7 +1,7 @@
 ---
 title: Setup tab
 audience: staff
-updated: 18/12/2026
+updated: 19/12/2026
 ---
 
 # Setup tab {#setup-tab}
@@ -20,8 +20,12 @@ CCP4 Cloud is installed and configured by the ccp4cloud-setup scripts from CCP4 
 ## Local restart change {#local-restart-change}
 The facility changes one thing in the scripts: a restart stops everything and then starts it again, instead of "restart all". MFF keeps that change and puts it back after every update. If CCP4 changes the same lines one day, the chip shows "Does not fit the new scripts" and the restart still uses CCP4's own version: tell the developer.
 
-## CCP4 Cloud {#ccp4-cloud}
-Shows which version of CCP4 Cloud itself is installed. **Update CCP4 Cloud** pulls the newest version and restarts it. It signs everybody out of CCP4 Cloud for a moment; people come back in by reloading the MFF page. It needs **Apply** to have been done once.
+## Versions of CCP4 Cloud {#ccp4-cloud}
+The CCP4 Cloud box shows the version installed on the server (the version text, the code's short id and its date), the version the running programs report, and the CCP4 version the server uses. Below is the list of versions you can install: CCP4's own published releases, CCP4's latest master and develop, your fork's master, and places this server has been at before.
+
+**Look for new versions** reads CCP4's GitLab for new releases; nothing is ever sent to it. **Update** installs a newer version and **Roll back** goes back to an older one, including the one installed before. A click acts at once. MFF checks out that version, installs the packages only when the package files differ, restarts the CCP4 Cloud programs, and asks CCP4 Cloud which version it now reports. The output of the run is in the log below.
+
+Files that belong to the server and are not part of CCP4 Cloud's code (for example `.idea` and `.pm2`) are left alone. If CCP4 Cloud's code has been changed by hand, the buttons stay off and the box says which files. If a version needs a newer CCP4 than the server runs, a red line under its name says so. Restarting the programs signs everybody out of CCP4 Cloud for a moment.
 
 ## Settings {#settings}
 Every value of the setup: folders, front end, number cruncher, e-mail, program version. Press **Edit** on a row, change the value, press Save. Nothing changes in CCP4 Cloud until you press **Apply**. Hover a setting name for its technical name.

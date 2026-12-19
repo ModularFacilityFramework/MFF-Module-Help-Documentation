@@ -6,6 +6,9 @@ updated: 19/12/2026
 
 # What's new {#whats-new}
 
+## 19/12/2026 (version 0.1.11)
+- Staff: the Setup page can update CCP4 Cloud to a newer version and roll back to an earlier one, with the output of the run in the log.
+
 ## 19/12/2026 (version 0.1.10)
 - CCP4 10's desktop programs "CCP4 Cloud Configuration" and "CCP4 Cloud Remote" can sign in through MFF. You set the server to the CCP4 Cloud launcher address your facility gives you and need no CCP4 Cloud password.
 
