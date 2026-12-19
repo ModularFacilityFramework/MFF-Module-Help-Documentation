@@ -5,9 +5,9 @@ updated: 19/12/2026
 ---
 
 ## 19/12/2026 (version 0.1.95)
-- There is no Start or Stop button any more. Opening **Doppio** in the menu starts your own Doppio, or uses the one already running, and shows "Starting Doppio..." until it is ready.
+- The Doppio page has no buttons any more. Opening **Doppio** in the menu starts your own Doppio, or uses the one already running, and shows "Starting Doppio..." until it is ready.
 - If Doppio cannot start, the page says why. Open the page again to start it.
-- The status line, the Started and Ended times and the note about updating MFF are gone. **Reload Doppio** stays.
+- The status line, the Started and Ended times and the note about updating MFF and **Reload Doppio** are gone.
 
 ## 18/12/2026 (version 0.1.92)
 - No more one-time link of your account: **Start Doppio** just starts it.

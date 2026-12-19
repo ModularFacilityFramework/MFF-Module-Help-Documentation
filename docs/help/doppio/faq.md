@@ -20,7 +20,7 @@ The common reasons are a long time without use and an update or restart of MFF. 
 In your home folder on the server, as Doppio keeps them. Doppio is not linked to MFF projects.
 
 ## Can I open Doppio on two computers? {#two-computers}
-It is the same Doppio on both. The place where you opened it last is the one that works. On the other, press **Reload Doppio** to use it there again.
+It is the same Doppio on both. The place where you opened it last is the one that works. On the other, reload the MFF page in your browser to use it there again.
 
 ## Can I use Moorhen? {#moorhen}
 Not yet from MFF.

@@ -13,12 +13,11 @@ Here you work in your own Doppio. People who have been given **Doppio setup** al
 ## Opening Doppio {#start-and-stop}
 Open **Doppio** in MFF's menu. This starts your own Doppio, or uses the one that is already running. The page says "Starting Doppio..." while it starts, usually for less than half a minute. Then Doppio fills the page. There is nothing else to click.
 
-There is no Start or Stop button. Closing the page or signing out of MFF does not close Doppio.
+The page has no buttons. Closing the page or signing out of MFF does not close Doppio.
 
 ## Working in Doppio {#working}
 - The screen is Doppio itself, with your projects, jobs and results.
 - Doppio opens where you were when you last used it.
-- **Reload Doppio** loads Doppio's screen again. Anything you typed there and did not save is lost.
 - For more room, use MFF's Focus mode: click outside Doppio, then press F. Press Esc to leave it.
 - Moorhen, Doppio's 3D viewer, does not work here yet.
 - Some job reports may appear without all their pictures or data.
@@ -42,7 +41,7 @@ If Doppio cannot start, the page tells you why in plain words.
 - Doppio is not set up on this server: tell facility staff.
 - You have no account on the server (the message names the account): ask facility staff. The same if a message says MFF is not allowed to run Doppio for you.
 - "Doppio did not start.", or Doppio has stopped: open the Doppio page again to start it. If it fails again, send facility staff the message the page shows.
-- The Doppio screen stays blank or stops answering: press **Reload Doppio**.
+- The Doppio screen stays blank or stops answering: reload the MFF page in your browser. Anything you typed in Doppio and did not save is lost.
 - A message that a file or folder must be changeable by you alone: run `chmod go-w` on the file or folder it names, or ask facility staff.
 - "Missing, invalid or expired ticket", "Open Doppio from its start page" or "Doppio is not running": go back to the Doppio page in MFF.
 
