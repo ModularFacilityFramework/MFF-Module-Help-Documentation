@@ -1,7 +1,7 @@
 ---
 title: Tools
 audience: all
-updated: 19/12/2026
+updated: 20/12/2026
 ---
 
 Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, with a **Search** box above it, and an add button. Only the name is required, and a barcode can belong to one item only.
@@ -31,21 +31,18 @@ CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The
 - **Puck name**: the name of the puck.
 - **Storage**: where the puck is kept (for example the dewar or tank), in your own words.
 - **Shelf**: one of the PUCK shelves listed on the PUCK shelves tab, or "No shelf" if the puck is not on one.
-- **Positions (one grid box in each)**: a puck has 12 positions. Choose the grid box that sits in each one, or Empty. Each line then shows the grid box's protein, user and lab, as the CryoEM module has them. A grid box can be in only one position of one puck. If it is already in another puck, take it out there first; Lab says which puck. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when.
-- **Capacity (pins)**: how many pins the puck holds, as a whole number.
+- **Kind**: which puck this is, MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.
+- **Positions (one grid box in each well)**: a puck has 12 positions (11 for Molecular Dimensions). Choose the grid box that sits in each one, or Empty. Each line then shows the grid box's protein, user and lab, as the CryoEM module has them. A grid box can be in only one position of one puck. If it is already in another puck, take it out there first; Lab says which puck. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when.
 - **Notes**: free text.
 
 **Show history** lists what was in each position and when it was placed and taken out, and by whom. "Still there" marks what is in the puck now. It has a search box and sortable columns, and it remembers how you left it.
 
 The puck list has a **Grid boxes** column, for example "1: 12, 2: 15" (position: grid box number). The search also finds grid box numbers.
 
-### Puck diagram {#puck-diagram}
-Each CryoEM PUCK is drawn as the physical puck seen from above, with the notch (the slot) at the top. It shows the grid box number in each of the 12 positions, so you can check MFF against the puck in your hand.
-- The outer ring has 8 positions, numbered clockwise from the notch: 1 is just right of the notch, then 2 upper right, 3 lower right, 4 bottom right, 5 bottom left, 6 lower left, 7 upper left, and 8 just left of the notch.
-- The inner ring has 4 positions, clockwise: 9 upper right (below 1), 10 lower right, 11 lower left, 12 upper left (below 8).
-- A coloured circle holds a grid box and shows its number. A grey circle is empty. Hover a circle to see its position and grid box.
+### Puck drawing {#puck-diagram}
+Each CryoEM PUCK is drawn as the real puck seen from above, with the notch at the top. Each grid box sits in its well, drawn as the real box, with its number and the colour that CryoEM gives it (grey if CryoEM has no colour for it). Click a box to see it beside the puck, with its grids. Click it again to close it.
 
-You see the diagram in the CryoEM PUCKs list (in the **Grid boxes** column), in the puck's Edit window next to the 12 positions (it changes as you choose grid boxes, before you save), and when you only have read access.
+You see the drawing in the CryoEM PUCKs list (in the **Grid boxes** column), in the puck's Edit window (it changes as you choose grid boxes, before you save), and when you only have read access.
 
 If the CryoEM module does not answer, the positions still show the grid box numbers saved earlier, without protein, user and lab, and the list of grid boxes cannot be opened. Try again later.
 

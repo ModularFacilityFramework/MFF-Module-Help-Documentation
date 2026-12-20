@@ -79,6 +79,8 @@ Core's `styles/shared.css` is global: put the class on the element. No module st
 - **Messages:** `mff-card-title` (the name on a card: 1.3rem, bold, wraps; core v0.1.408) with `mff-meta` for the muted line under it, `mff-note`, `mff-ok`, `mff-warning`, `mff-error` (boxes), `mff-empty`, `mff-loading`, `mff-hint`, `mff-meta`, `mff-muted`, `mff-danger-text`, `mff-warn-text`; `mff-progress` (with `-ok`, `-warn` or `-danger` on the inner bar); `mff-pre` (plain output) and `mff-mono`.
 - **New theme variables:** `--neutral`, `--brand-soft`, `--info-soft`, `--ok-soft`, `--warn-soft`, `--danger-soft`, `--shade`, `--shadow`.
 
+- **Item picture variables (core v0.1.428)**, used by `GridBoxDiagram` and `PuckDiagram`: `--item-copper`, `--item-copper-dark`, `--item-box-grey`, `--item-puck-violet`, `--item-on-light`, `--item-on-dark`.
+
 A module's own stylesheet holds only what core cannot have, such as a calendar grid.
 
 ## Components (`coreApi.ui.*`, web app)
@@ -95,6 +97,20 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `onError(message)`: called when the structure cannot be loaded.
   - Controls on the viewer: Colour by (Chain, pLDDT, B-factor), Surface on or off, Reset view. With the mouse, drag rotates, the wheel zooms and a right drag moves. pLDDT colours use the theme variables `--plddt-very-high`, `--plddt-confident`, `--plddt-low` and `--plddt-very-low`.
   - Structure viewers are not graphs: they are the one viewer for structures, so a module does not bring its own.
+- `GridBoxDiagram({ boxNumber, colour, clipped, unclipped, clippedLabels, unclippedLabels, orientation, size, rememberAs })` (core v0.1.428): the one picture of a cryo-EM grid box. It draws the NanoSoft Hybrid Grid Box (SKU 14011042) seen from above. A module does not draw a grid box of its own.
+  - Layout: four clipped positions on the left (2 pockets of 2 autogrid seats) and four unclipped diamond pockets on the right. Positions 1 to 4 are counted from the notch end. An autogrid moves straight across to the unclipped place with the same number.
+  - `boxNumber`: the number shown on the box. `colour`: the hex colour of the box record; none gives grey (`#C8CACD`). The pockets are a darker shade of the box colour.
+  - `clipped` and `unclipped`: the positions (1 to 4) that hold a grid. Give `[1, 3]`, or `[{ position, label }]`, or `{ 1: true }`. A place with a grid shows a copper disc; an empty place is plain.
+  - `clippedLabels` and `unclippedLabels`: `{ position: text }`, a text shown for a position.
+  - `orientation`: `'down'` or `'up'`, the notch end. Left out, the notch is down and a "Notch down / Notch up" switch is shown; the choice is kept per user under `rememberAs`. When `orientation` is given it is fixed and there is no switch. Numbers, labels and the words "Clipped" and "Unclipped" always stay upright.
+  - `size`: `'small'` (150 px), `'normal'` (280 px, default) or a number of pixels.
+  - `rememberAs`: the key of the kept choice (default `core.gridBoxDiagram.orientation`).
+- `PuckDiagram({ kind, positions, selected, onSelect, size })` (core v0.1.428): the one picture of a cryo-EM puck seen from above. A module does not draw a puck of its own.
+  - `kind`: which puck. `PuckDiagram.kinds` lists the kinds. The first is `'mitegen-gen2-cryoem'` (MiTeGen Gen 2.0 cryo-EM puck, M-CEMG2-1: 12 wells, violet; wells 1 to 8 are outside with their numbers engraved on the rim, 9 to 12 are inside). More kinds are added when the user names them.
+  - `positions`: `{ n: { boxNumber, colour, label } }`, the grid box in well `n`. A grid box in a well is drawn as a disc in the box colour with the well number and the box number. An empty well shows its number faintly. The faint outline is the clear lid with its slot.
+  - `selected`: the well that is selected. `onSelect(n)`: called when a well is clicked. The wells can be clicked (click, Enter or Space) only when `onSelect` is given.
+  - `size`: pixels, default 360.
+  - Grid box and puck pictures are item viewers, not graphs (like the structure viewer): they use no chart colours.
 - `Tabs({ tabs, value, onChange, subtabs?, label?, className? })` (core v0.1.414): the one tab bar. `tabs` is `[{ key, label, count?, title?, disabled?, hidden? }]`; `count` is shown as "Label (3)", `hidden` leaves the tab out, and `onChange(key)` is called with the tab's key. `subtabs` draws sub-tabs and inner tabs (`mff-tabs mff-subtabs`).
 - `EmbeddedApp({ ticketPath, to?, title?, offset?, allow? })` (core v0.1.415): shows a program full page in a frame, signed in for the person automatically. `ticketPath` is the `ticketPath` that the module's backend `coreApi.createEmbeddedApp` returns, with the mount in front: `/<mount><path>-ticket`. `allow` is the frame's `allow` attribute (core v0.1.419), by default `"cross-origin-isolated; fullscreen; clipboard-read; clipboard-write"`. It remembers, per user, the address the person was at inside the program, and opens the program there next time (core v0.1.418); a given `to` wins over it. The module writes no frame, ticket or sign-in code of its own. Setup and rules are in `MFF-Core_module-core-api.md`, "A program shown inside MFF".
 - `RoomPicker({ value, onChange, disabled, current, label })` (core v0.1.408): chooses ONE room, or none. `value` is the room's id. `onChange({ id, name } | null)`. Keep the id and ask core (`coreApi.rooms.item(id)`) for the name; do not keep a copy of the name.
