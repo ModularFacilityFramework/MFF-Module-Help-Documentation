@@ -25,6 +25,8 @@ Choose **View** on a line to see all of an item's details, including notes; **Cl
 ## X-ray PUCKs {#xray-pucks}
 X-ray PUCKs, with their capacity. Add one with **+ Add X-ray PUCK**.
 
+X-ray PUCKs show a drawing of the Unipuck (16 positions) in their window, so you can compare with the real puck. It is empty because MFF does not record what is in an X-ray puck.
+
 ## CryoEM PUCKs {#cryoem-pucks}
 CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The Add and Edit window has:
 - **Puck number**: the number written on the puck.

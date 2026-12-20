@@ -38,7 +38,7 @@
 - puck_number: The number written on the puck.
 - storage: Where the puck is kept (for example the dewar or tank), in your own words.
 - shelf_asset_id: One of the PUCK shelves listed on the PUCK shelves tab. "No shelf" if it is not on one.
-- puck_kind: Which puck this is: MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.
+- kind: Which puck this is: MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.
 - positions: One grid box in each well (12 wells, or 11 for Molecular Dimensions). Choose the grid box that sits in each one, or Empty. A grid box can be in only one position of one puck; if it is in another puck, take it out there first. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when. The drawing shows the real puck from above, notch at the top; click a box in it to see its grids.
 - dls_code: The facility code of the dewar in Diamond's dewar registry, written DLS-BI-1234 or DLS-MX-1234. Capitals are added for you. Leave empty if the shipper has no Diamond code.
 - lifetime: Expected lifetime, as a whole number.

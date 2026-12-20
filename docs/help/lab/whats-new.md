@@ -6,6 +6,7 @@ updated: 20/12/2026
 
 ## 20/12/2026 (version 0.1.52)
 - CryoEM PUCKs have a kind: MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The puck is drawn as the real puck with each grid box in its colour; click a box to see it with its grids. This needs the matching MFF-core update.
+- X-ray PUCKs show a drawing of the Unipuck (16 positions) in their window, so you can compare with the real puck. It is empty because MFF does not record what is in an X-ray puck.
 
 ## 19/12/2026 (version 0.1.51)
 - CryoEM PUCKs now show a diagram of the puck seen from above, with the grid box number in each of the 12 positions.
