@@ -30,6 +30,7 @@ Each of the four grid positions has its own conditions, whether it is clipped or
 ## The diagram {#diagram}
 Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box. The picture is MFF's own drawing of the NanoSoft Hybrid Grid Box (the only box type used here), seen from above, in the colour you chose for the box.
 - The left side, **Clipped**, is where autogrids (grids in a clip ring) sit: 2 in each of 2 pockets. The right side, **Unclipped**, has 4 diamond places for grids.
+- The notch, a round bite at the top or bottom, is exactly between the Clipped and Unclipped sides.
 - The places are numbered 1 to 4, counted from the notch end. An autogrid moves straight across to the unclipped place with the same number.
 - A copper disc means a grid is in that place. An empty place is plain. A position marked "not said" is left empty.
 - Each grid shows its sample name.

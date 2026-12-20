@@ -42,7 +42,10 @@ CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The
 The puck list has a **Grid boxes** column, for example "1: 12, 2: 15" (position: grid box number). The search also finds grid box numbers.
 
 ### Puck drawing {#puck-diagram}
-Each CryoEM PUCK is drawn as the real puck seen from above, with the notch at the top. Each grid box sits in its well, drawn as the real box, with its number and the colour that CryoEM gives it (grey if CryoEM has no colour for it). Click a box to see it beside the puck, with its grids. Click it again to close it.
+Each puck is drawn as the real puck seen from above, of the kind the record says: the MiTeGen cryo-EM puck with 12 wells under a clear lid, the Molecular Dimensions cryo-EM puck with 11 wells, or, for X-ray pucks, the MX Unipuck with 16 pin places.
+- A grid box in a well is drawn as a small picture of the box, notch down, in the colour that CryoEM gives it (grey if CryoEM has no colour for it), with the box number on a white label at the top of the well. An empty well shows its number.
+- On the Unipuck, a pin in place is a steel cap with a small coloured dot.
+- Click a box to see it beside the puck, with its grids. Click it again to close it.
 
 You see the drawing in the CryoEM PUCKs list (in the **Grid boxes** column), in the puck's Edit window (it changes as you choose grid boxes, before you save), and when you only have read access.
 
