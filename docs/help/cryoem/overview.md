@@ -16,6 +16,7 @@ The CryoEM module is where you write a request for microscope time or a session 
 | **Raw data** | The datasets on the facility's discs, and export to cryoSPARC |
 | **cryoSPARC** | The cryoSPARC project folders, their sizes and who they are shared with |
 | **TemControl** | Remote control of the microscope |
+| **Setup** | The list of grid box colours (for administrators and developers by default) |
 
 Each tab has its own help page. Export to cryoSPARC, a button in Raw data, has one too.
 

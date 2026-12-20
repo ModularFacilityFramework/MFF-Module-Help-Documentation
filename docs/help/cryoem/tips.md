@@ -19,6 +19,12 @@
 - sample: The sample on the grids. You can choose the samples you may see.
 - storage: Where the box is kept. It is shown only: the puck and position (1 to 12) are set in Lab.
 - side: Which side of the grid the sample goes on, carbon or metal.
+- colour: The colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the Setup tab.
+
+## setup
+- colours: The colours a grid box can have, so the picture of the box looks like the real one. Boxes with no colour are shown grey.
+- colour_name: What people call the colour, for example Pink. Two colours cannot have the same name.
+- colour_value: Pick the colour in the colour box, or type its code, for example #ECC0C7.
 
 ## experiments
 - screening_magnification: The magnification used for acquiring particles. It is kept for documentation.

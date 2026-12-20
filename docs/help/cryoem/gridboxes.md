@@ -1,7 +1,7 @@
 ---
 title: Grid boxes
 audience: all
-updated: 19/12/2026
+updated: 20/12/2026
 ---
 
 The online version of the paper grid box form. One box holds up to 4 grids made the same way. The tab is there if you were given **Grid boxes** on MFF's Access page (Setup, Preferences, Access): **read** shows the tab, **write** changes boxes.
@@ -14,6 +14,7 @@ The online version of the paper grid box form. One box holds up to 4 grids made 
 
 ## The window {#window}
 - **Grid box number**.
+- **Colour of the box**: the colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the [Setup](cryoem/setup) tab. In the list of boxes, each box number has a small coloured square beside it (grey when the box has no colour).
 - **User** (pick a person), **Group** and **Sample** (the samples you may see).
 - **Stored in** is only shown: the puck and the position (1 to 12) are set in Lab, not here.
 - **Grid type**: hole size 1.2 or 2 µm, spacing 1, 1.3 or 2 µm, mesh 200 or 300, Quantifoil, UltrAuFoil or other, Au or Cu, and which side the sample goes on (carbon or metal).
@@ -27,11 +28,13 @@ The online version of the paper grid box form. One box holds up to 4 grids made 
 Each of the four grid positions has its own conditions, whether it is clipped or unclipped, and a note.
 
 ## The diagram {#diagram}
-Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box.
-- The box is seen from above, with the notch at the bottom, the way it is usually kept.
-- It is one row of four slots. Slot 1 is next to the notch and slot 4 is the farthest from it.
-- Each slot says the sample and **Clipped**, **Unclipped** or **Not said**.
-- You see it in the grid box window, beside the four grid positions; it follows what you type. You see it as a small picture in the **Positions** column of the Grid boxes list, and in an experiment's sample window, under each grid box.
+Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box. The picture is MFF's own drawing of the NanoSoft Hybrid Grid Box (the only box type used here), seen from above, in the colour you chose for the box.
+- The left side, **Clipped**, is where autogrids (grids in a clip ring) sit: 2 in each of 2 pockets. The right side, **Unclipped**, has 4 diamond places for grids.
+- The places are numbered 1 to 4, counted from the notch end. An autogrid moves straight across to the unclipped place with the same number.
+- A copper disc means a grid is in that place. An empty place is plain. A position marked "not said" is left empty.
+- Each grid shows its sample name.
+- The notch is down by default. **Notch down** / **Notch up** turns the picture round; the numbers stay upright and your choice is remembered.
+- You see it in the grid box window, in the list (small), and under each box in an experiment's Samples tab.
 - SCAUP numbers the boxes differently. MFF's numbering is the correct one, so check the physical box against MFF.
 
 ## Who can change a box {#rights}

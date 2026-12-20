@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 19/12/2026
+updated: 20/12/2026
 ---
+
+## 20/12/2026 (version 0.1.201)
+- New field **Colour of the box** on a grid box. Boxes with no colour are shown grey.
+- The grid box picture is now MFF's own drawing of the NanoSoft Hybrid Grid Box in its colour: clipped and unclipped places 1 to 4 from the notch, each grid with its sample name. A switch turns it notch down or notch up and MFF remembers your choice.
+- New **Setup** tab with the list of **Grid box colours**: add, edit and remove colours. The Lab puck drawing shows each box in its colour.
 
 ## 19/12/2026 (version 0.1.200)
 - New **Grids** sub-tab on an experiment: one row for each position of each grid box the samples used, with the cassette position, the data on the grid, its raw folder and its atlas. Atlases can be imported from the downloaded data.
