@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 14/12/2026
+updated: 21/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
@@ -14,7 +14,7 @@ A few of your jobs can be with the cluster at a time; this one waits until one o
 The cluster is waiting for free computers of the kind you asked for. Asking for more GPUs or memory can make the wait longer.
 
 ## Can I stop a running job? {#stop}
-Not from ABCFold yet. A queued job can be cancelled. For a running job, ask facility staff.
+Yes. **Cancel all including running** on the job stops a job that is running now. **Cancel not running** stops it only if it has not started. See [Cancelling a job](abcfold/results#cancel).
 
 ## Why is there no report? {#no-report}
 The report is written when the job finishes, and only if at least one program produced a structure. There is also no report if **Skip visualizations** was ticked. Look at the **stdout** and **stderr** sections.

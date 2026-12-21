@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
+
+## 21/12/2026
+- A job that is waiting or has been sent to the cluster has two buttons: **Cancel not running** (stops it only if it has not started) and **Cancel all including running** (also stops a running job).
 
 ## 18/12/2026
 - Two new search boxes: **Search jobs** above the job cards on Results, and **Search the history** above the history table on Databases. Your text is remembered.

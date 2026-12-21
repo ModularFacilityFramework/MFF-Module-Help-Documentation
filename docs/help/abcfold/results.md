@@ -1,7 +1,7 @@
 ---
 title: Results: jobs
 audience: all
-updated: 17/12/2026
+updated: 21/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -28,7 +28,7 @@ You can read anyone's job, open its report, read its logs and download its files
 | draft | Could not be sent to the cluster |
 
 ## Waiting jobs {#queue}
-Only a few of your jobs are with the cluster at a time (4, unless the facility has set another number). Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it or **Cancel (leave the queue)**. A job that has already been sent cannot be cancelled from ABCFold.
+Only a few of your jobs are with the cluster at a time (4, unless the facility has set another number). Others wait in your queue and are sent automatically, oldest first, even if you close your browser. While a job is queued you can **Edit** it. To stop a job that is waiting or has been sent to the cluster, see [Cancelling a job](abcfold/results#cancel).
 
 If the AlphaFold 3 model parameters folder set in Setup is missing or wrong, a queued job that needs it waits and shows **Waiting to be sent to Slurm:** with the reason. It is sent by itself once an administrator puts the folder right.
 
@@ -42,6 +42,13 @@ Under a job are sections, all closed at first. Click a heading to open or close 
 - **Job definition**: the input file and the command.
 - **MSAs & methods**: where each protein's MSA came from. See "MSAs and the shared library" below.
 - **Files**: download one file, or **Download all** for the whole job as one zip file.
+
+## Cancelling a job {#cancel}
+A job that is waiting, or has been sent to the cluster, has two buttons:
+- **Cancel not running** stops the job only if it has not started yet: it is waiting in the ABCFold queue, or pending on the cluster. If it has already started, it keeps running and finishes, and ABCFold says so.
+- **Cancel all including running** also stops a job that is running now.
+
+There is no "are you sure" question. A cancelled job becomes **Cancelled**, and you can resubmit, clone or delete it like any finished job. The buttons are for the job's owner and administrators; people with read access cannot press them. Until the cluster's launcher is updated, **Cancel not running** can answer that it is not available yet; nothing is cancelled then.
 
 ## MSAs and the shared library {#msa}
 An MSA (multiple sequence alignment) is the set of related sequences the programs learn from. Finding one takes time, so the facility can keep a shared library of them. When it does, a job looks there first, for each protein:
