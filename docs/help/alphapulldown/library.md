@@ -1,7 +1,7 @@
 ---
 title: Library
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
 
 The Library holds UniProt proteomes. There is one copy of each, shared by everyone, so a proteome someone else downloaded is already there for you.
@@ -126,7 +126,9 @@ Before you start you see how many proteins there are, how many are already done,
 
 This is a facility service for everyone. The work runs as cluster jobs under the facility's service account, with settings chosen by the facility. The log records who started, stopped or resumed it, and anyone with this right can stop or resume any run. You can leave the page.
 
-**Other work goes first.** Precompute jobs run in the low-priority queue **bulk**. When someone else's job needs the room, Slurm can stop (**preempt**) a precompute job. The job has then ended at once. While the run is going, the module sends its batch again as a new Slurm job by itself; the same happens when a job is lost because its computer (node) failed. What the batch had finished is kept, and the protein it was searching starts again from the beginning. The log says **sent again**, with the old job id. This also covers a batch that was preempted earlier and never sent again, as long as its proteins are not already in a later batch. A job somebody sent by hand is not sent again by the module when it is preempted: its batch waits for **Resume**. Nothing half-written is kept.
+**One protein, one job.** The features of a proteome are searched one protein per cluster job: a job does one protein and ends. If a job is cut off (for example a node restarts), only that one protein's search is lost, and the module sends it again by itself. Finished proteins are never searched again. A job that was lost with its computer, or that someone sent by hand, is handled as described under the progress and log heading below.
+
+**Other work does not push it out.** The jobs run in partitions where other users' jobs do not take their place. A search that has started is left to finish; only a node restart ends it.
 
 A finished feature file is never deleted, so a protein's searches are not computed again. Redo templates (Genetic databases tab) replaces a file with one that has the same searches and newer templates.
 
@@ -137,7 +139,9 @@ A finished feature file is never deleted, so a protein's searches are not comput
 - Features are kept in one shared store, found by the protein's sequence. A protein anybody has already searched with the same databases (in a precompute, an MSA run or ABCFold, under any name or proteome) is never searched again.
 - If the cluster does not accept the job, you see why and nothing is started. Ask staff.
 
-**Jobs are sent a few at a time.** At most 25 jobs of a run wait in the cluster queue at once. The others show as **still to send** and are sent as earlier ones start (checked every minute). This keeps other runs' jobs from waiting behind hundreds of jobs.
+**Jobs are sent a few at a time.** At most 25 of these jobs are on the cluster together (waiting or running). The others show as **still to send** and follow as earlier ones end.
+
+**One run at a time.** If two proteomes are started, the second one waits until the first has no job left. The second shows as running with all its jobs waiting, and its jobs are not sent yet.
 
 **Shortest proteins first.** A run's jobs are made and sent shortest proteins first: batch 1 holds the shortest proteins, the last batch the longest. So short proteins finish first, and the long ones come last and take longest.
 

@@ -1,8 +1,14 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
+
+## 21/12/2026 (version 0.1.160)
+- Library, precompute: the features of a proteome are searched one protein per cluster job. If a job is cut off, only that protein's search is lost and the module sends it again by itself. Finished proteins are never searched again.
+- The jobs run in partitions where other users' jobs do not take their place, so a search that has started is left to finish.
+- At most 25 of these jobs are on the cluster together; the rest follow as they end.
+- One run at a time: a second proteome that is started waits until the first has no job left.
 
 ## 18/12/2026 (version 0.1.158)
 - The 3D view of a model is now MFF's structure viewer: a see-through surface with the backbone inside, **Colour by** (chain, pLDDT, B-factor), **Surface** and **Reset view**, remembered for you. It is used on the Modelling, Screen and Summary tabs. Needs MFF-core 0.1.409.
