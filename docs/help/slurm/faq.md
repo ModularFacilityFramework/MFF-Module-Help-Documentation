@@ -8,7 +8,7 @@ updated: 21/12/2026
 A pending job is waiting for free resources, for its turn, or for you to be below your limit. Check on **Monitor** and **Partitions** whether nodes are free. This module does not show the reason for one particular job.
 
 ## How many GPUs may I use? {#faq-gpus}
-There can be a limit on you, one on your group's account and one for a single job, and the lowest counts. Ask facility staff what yours is.
+There can be a limit on you, one on your group's account and one for a single job, and the lowest counts. Your group's number comes from its grants in Finance. Ask facility staff what yours is.
 
 ## My job was refused and says it asks for too many GPUs {#faq-refused}
 The job asked for more GPUs than you or your group may use at once, so it was refused when you sent it, instead of waiting for ever. The message says how many you may ask for, for example "Ask for 3 or fewer." Ask for that number or fewer and send it again. If you need more, ask facility staff to change the limit. You see the message in the output of `sbatch`, or in cryoSPARC's job event log.

@@ -14,6 +14,14 @@ The list of Slurm accounts has a search box. Type in the search box to show only
 
 If a change is refused, the form stays open with the reason.
 
+## GPUs from Finance {#accounts-finance}
+An account that a Finance group is linked to (by the choice in the [Allocations](slurm/allocations) tab, or because the group and the account have the same name) shows the line "GPUs from Finance: <group>" under its name.
+- The **Limits / QOS** window of that account says: "The number of GPUs of this account comes from the Finance grants of <group>. Change the grant in Finance, not gres/gpu here."
+- If you type a different gres/gpu number in **Group TRES**, it is refused: "The GPUs of account '<account>' come from the grants of group <group> in Finance, so the gres/gpu number is not typed here. Change the grant in Finance; the Allocations tab then applies it."
+- Other entries of **Group TRES** (for example cpu=...) and all other limits can still be saved.
+- A group with no grant at all in Finance is not touched: the number stays as it is and can be typed.
+- A limit for one person on the Users tab is still typed there. The lowest limit applies.
+
 ## Good to know {#accounts-notes}
 - Limits on an account apply to everything under it.
 - A job that asks for more GPUs than the account's GPU limit allows is refused when it is sent, with a message that says so. See [Users](slurm/users#gpu-refused).

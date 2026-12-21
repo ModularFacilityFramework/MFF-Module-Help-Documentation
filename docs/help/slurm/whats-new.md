@@ -4,6 +4,9 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.101)
+- The number of GPUs of an account linked to a Finance group comes from that group's grants in Finance. The Accounts tab shows "GPUs from Finance: <group>" and refuses a typed gres/gpu number. Other limits can still be saved.
+
 ## 21/12/2026 (version 0.1.100)
 - A job that asks for more GPUs than its user or group may use at once is now refused when it is sent, with a message that says how many it may ask for, instead of waiting for ever.
 
