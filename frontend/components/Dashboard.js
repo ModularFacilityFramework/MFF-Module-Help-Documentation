@@ -17,11 +17,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import DocsTab from './DocsTab';
 import CryoemTab from './CryoemTab';
 import FeedbackTab from './FeedbackTab';
+import KnowledgeTab from './KnowledgeTab';
 import WikiTab from './WikiTab';
 import { HELP_PATH, readLink } from './docs';
 
 const TABS = [
   { key: 'read', label: 'Documentation', component: DocsTab },
+  { key: 'knowledge', label: 'Knowledge base', component: KnowledgeTab },
   { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
   { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab },
   { key: 'wiki', label: 'Wiki', page: 'wiki', wikiOnly: true, component: WikiTab }

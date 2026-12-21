@@ -9,6 +9,7 @@ const buildFeedbackRouter = require('./routes/feedbackRoutes');
 const buildModulesRouter = require('./routes/modulesRoutes');
 const buildCryoemRouter = require('./routes/cryoemRoutes');
 const buildWikiRouter = require('./routes/wikiRoutes');
+const buildKnowledgeRouter = require('./routes/knowledgeRoutes');
 const { createClient } = require('./lib/wiki/client');
 const { createReader } = require('./lib/wiki/reader');
 const { createWriter, describe } = require('./lib/wiki/writer');
@@ -77,6 +78,7 @@ module.exports = function register(coreApi) {
   router.use(buildModulesRouter(moduleApi));
   router.use(buildFeedbackRouter(moduleApi));
   router.use(buildCryoemRouter(moduleApi));
+  router.use(buildKnowledgeRouter(moduleApi));
   router.use(buildWikiRouter(moduleApi, { wiki, reader, writer, editor }));
   return {
     router,

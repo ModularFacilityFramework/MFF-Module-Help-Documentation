@@ -46,6 +46,9 @@ updated: 04/12/2026
 
 The module and the tab come from the path, so they are not repeated here. The viewer does not require front matter: a page without it is titled by its first heading, else its file name. `updated` is shown only when it is exactly `dd/MM/yyyy`.
 
+## Knowledge base articles
+Longer articles (how something works, how to tune it) are not help pages: they are files in `docs/knowledge/`, tagged with the parts of MFF they are about, and shown on the Knowledge base tab of Help & documentation and in each tagged part's help. See `docs/MFF-Module-Help_knowledge-base.md`.
+
 ## Anchors and links
 - A section that can be linked to has an explicit, stable anchor: `## Choosing a bait {#choosing-a-bait}`. Use lower-case letters, digits and hyphens; each anchor is unique in its file.
 - A heading without `{#...}` cannot be linked to.

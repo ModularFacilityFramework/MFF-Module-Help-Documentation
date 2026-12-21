@@ -1,6 +1,7 @@
 ---
 title: Leica EM GP2: settings, how they work, and how to tune ice thickness
 audience: all
+modules: cryoem
 updated: 21/12/2026
 ---
 

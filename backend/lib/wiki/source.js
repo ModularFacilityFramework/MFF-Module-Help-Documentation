@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const convert = require('./convert');
+const knowledge = require('../knowledge');
 const { DOCS } = require('./writer');
 
 const HELP = path.join(DOCS, 'help');
@@ -56,7 +57,7 @@ function createSource({ wiki, reader, dates }) {
 
   return {
     async modules() {
-      const ids = new Set(fileModules());
+      const ids = new Set([...fileModules(), ...knowledge.modules().filter(m => convert.MODULE.test(m))]);
       if (wiki.enabled()) {
         // Modules that have only facility pages tagged for them.
         for (const entry of reader.index(true).facility.flatMap(g => g.pages)) {
@@ -71,7 +72,8 @@ function createSource({ wiki, reader, dates }) {
     },
 
     async pages(id) {
-      const files = filePages(id);
+      // The Knowledge base articles tagged for this module are pages of its help.
+      const files = [...filePages(id), ...knowledge.pagesFor(id)];
       if (!wiki.enabled()) return files;
       const pages = files.map(file => {
         const entry = reader.helpPage(id, file.page);
