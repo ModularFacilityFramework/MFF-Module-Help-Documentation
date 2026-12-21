@@ -473,7 +473,7 @@ A service job belongs to its module: it can be read and cancelled through that m
 
 Cancels a previously-submitted job, as the account it runs as (also when
 an administrator cancels it). A job queued by a version before 0.1.62 is
-cancelled directly. No request body. Same access checks,
+cancelled directly. An optional request body `{ "pendingOnly": true }` (see "Cancel only while pending" below). Same access checks,
 in the same order, as `GET /jobs/:jobId`: valid session, then the Slurm
 access gate (`403 { error: 'No Slurm access', ... }`), then ownership -
 the job's original submitter or an mff-core admin (`403 { error: 'Not your
@@ -490,6 +490,16 @@ submitted through this API.
 - `scancel` (or the preceding `sacct` state lookup) fails:
   `502 { "error": "Failed to cancel job", "message": "..." }`.
 - The sender's account can no longer be used (not allowed): `403` or `503` with `reason` and `message` as for `POST /jobs`.
+
+**Cancel only while pending (as of 0.1.103).** The call takes an optional JSON body `{ "pendingOnly": true }` (or `?pendingOnly=true`). The user's rule is that a Cancel in MFF never kills a running job, so a module's Cancel button sends it.
+- Without it nothing changes: a running job is cancelled too, and the answers are those above (`200 { jobId, state: "CANCELLED" }`, or `409` if the job has already finished).
+- With it the job is cancelled only while it is still pending (`scancel --state=PENDING`, run as the job's owner), and the answer is always `200 { jobId, cancelled, started, state }`:
+  - pending and cancelled: `cancelled: true, started: false, state: "CANCELLED"`;
+  - it had already started: `cancelled: false, started: true, state: "RUNNING"`, and nothing is cancelled;
+  - it had already finished: `200` with `cancelled: false, started: true, state: "<final state>"`, not a `409`.
+- A body that is not valid JSON is refused with `400` and reason `bad_body`; nothing is cancelled.
+- For jobs run as the user's own account the root-owned launcher must be the 0.1.103 copy (new action `cancel_pending`). With an older copy the call is refused with `503` and reason `launcher_outdated`, and nothing is cancelled. Precompute service jobs need no launcher.
+- Install: the launcher file is only copied over the installed one (owner root, mode 0755, see `launcher/README.md` in the module). No sudoers or config change is needed, and it is safe to install before Update all.
 
 No filesystem access is involved.
 
