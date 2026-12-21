@@ -11,6 +11,8 @@ A group's account gets as many GPUs as the total of its allocation lines active 
 
 This number is the account's GPU limit. It is applied every day when the daily sync is on, or at once with **Sync now**. A job that asks for more GPUs than this number allows is refused when it is sent, so the two always match. The number is not typed on the [Accounts](slurm/accounts#accounts-finance) tab; change the grant in Finance.
 
+When a sync lowers a group (a grant ends or shrinks), every member of that account whose own GPU limit is above the new number is lowered to it. The result of the sync lists them, for example "alice in labA: 4 -> 2 GPUs (not more than the group)", and each change is written to the Audit tab. A member with no GPU limit of their own is left alone. When Finance cannot be asked, or has no grants, nobody is capped and nothing is lowered.
+
 ## What to do {#allocations-sync}
 The list of groups has a search box. Type in the search box to show only the rows that contain what you typed. It searches every column. What you typed is kept for next time.
 
@@ -24,4 +26,4 @@ Press **+** beside a group to see its lines.
 ## If something goes wrong {#allocations-problems}
 - **No Slurm account** or **Account missing in Slurm**: choose an account for the group.
 - **Bad allocation data** or **dates assumed**: correct the lines in Finance.
-- "Could not read the allocations": nothing is changed while this lasts.
+- "Could not read the allocations": nothing is changed while this lasts. Nobody's limit is lowered either.

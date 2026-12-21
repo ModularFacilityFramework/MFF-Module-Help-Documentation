@@ -4,6 +4,9 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.102)
+- No member of a group can have more GPUs than the group's number from Finance. The Users tab refuses more, and when a sync lowers a group, members above the new number are lowered to it and listed in the result and on the Audit tab.
+
 ## 21/12/2026 (version 0.1.101)
 - The number of GPUs of an account linked to a Finance group comes from that group's grants in Finance. The Accounts tab shows "GPUs from Finance: <group>" and refuses a typed gres/gpu number. Other limits can still be saved.
 
