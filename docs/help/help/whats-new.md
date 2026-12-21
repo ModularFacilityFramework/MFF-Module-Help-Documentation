@@ -5,6 +5,7 @@ updated: 21/12/2026
 ---
 
 ## 21/12/2026
+- The **CryoEM reference** tab is gone, and so are its tables of magnifications and session outcomes, which were empty. Reference topics are articles in the Knowledge base now.
 - New **Knowledge base** tab: articles about how things work and how to tune them, each tagged with the part of MFF it is about, with a search box. All articles are listed here; inside a part's own **Help** only that part's articles show. The first article is about the Leica EM GP2 and ice thickness.
 
 <!-- staff -->

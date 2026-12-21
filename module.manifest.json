@@ -1,20 +1,12 @@
 {
   "id": "help",
   "label": "Help & documentation",
-  "version": "0.1.1215",
+  "version": "0.1.1216",
   "tablePrefix": "help_",
   "mountPath": "/help",
   "backendEntry": "backend/index.js",
   "frontendEntry": "frontend/index.js",
   "pages": [
-    {
-      "key": "cryoem",
-      "label": "CryoEM reference"
-    },
-    {
-      "key": "cryoemedit",
-      "label": "CryoEM reference: change"
-    },
     {
       "key": "feedback",
       "label": "Read help feedback"

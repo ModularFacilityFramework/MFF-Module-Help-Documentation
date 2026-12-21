@@ -1,13 +1,13 @@
 ---
 title: Questions and answers
 audience: all
-updated: 08/12/2026
+updated: 21/12/2026
 ---
 
 ## I cannot see an article a colleague mentioned. Why? {#missing-article}
 It may be for staff only, or it may have been removed. Type words from its title in **Search the documentation**, or open the part of MFF it is about in the contents on the left.
 
-## I cannot see CryoEM reference, Feedback or Wiki. Why? {#missing-tabs}
+## I cannot see Feedback or Wiki. Why? {#missing-tabs}
 They are given separately by an administrator. Ask one if you need them.
 
 ## I cannot see Help & documentation. Why? {#cannot-see}

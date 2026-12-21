@@ -25,4 +25,4 @@ There is no access list of its own (rule 13). The files are read on every reques
 
 ## Adding an article
 
-Add the file, commit and push. Tag every part of MFF it is about. The old CryoEM reference tab (magnifications, hole sizes, session outcomes) stays as it is: it is data in tables, not articles.
+Add the file, commit and push. Tag every part of MFF it is about. The old CryoEM reference tab (magnifications, hole sizes, session outcomes) was removed in module 0.1.1216; its three tables were empty and are dropped at start-up only while they are empty (`dropCryoemReferenceTables` in `backend/index.js`). A reference topic is an article tagged `cryoem`.

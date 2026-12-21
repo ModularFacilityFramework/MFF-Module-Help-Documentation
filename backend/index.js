@@ -7,7 +7,6 @@ const createModulePool = require('./config/database');
 const registerHelpProvider = require('./lib/helpProvider');
 const buildFeedbackRouter = require('./routes/feedbackRoutes');
 const buildModulesRouter = require('./routes/modulesRoutes');
-const buildCryoemRouter = require('./routes/cryoemRoutes');
 const buildWikiRouter = require('./routes/wikiRoutes');
 const buildKnowledgeRouter = require('./routes/knowledgeRoutes');
 const { createClient } = require('./lib/wiki/client');
@@ -37,6 +36,28 @@ async function dropOldArticleTables(pool) {
   }
 }
 
+// The CryoEM reference tab (magnifications, hole sizes, session outcomes) is
+// gone: its reference topics are Knowledge base articles now. Drop its three
+// tables once, but only while all are empty; one with rows is left and logged.
+async function dropCryoemReferenceTables(pool) {
+  const tables = ['help_hole_sizes', 'help_magnifications', 'help_session_outcomes'];
+  try {
+    for (const name of tables) {
+      const found = await pool.query('SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?', [name]);
+      if (!Number(found[0].n)) continue;
+      const rows = await pool.query(`SELECT COUNT(*) AS n FROM ${name}`);
+      if (Number(rows[0].n)) {
+        console.warn(`help: ${name} still has ${rows[0].n} rows; the CryoEM reference tables are left in place and no longer used.`);
+        return;
+      }
+    }
+    for (const name of tables) await pool.query(`DROP TABLE IF EXISTS ${name}`);
+    console.log('help: dropped the empty tables of the CryoEM reference.');
+  } catch (err) {
+    console.warn('help: could not drop the CryoEM reference tables:', err.message);
+  }
+}
+
 module.exports = function register(coreApi) {
   // backend/index.js shadows coreApi.pool with this module's own pool.
   const moduleApi = { ...coreApi, pool: createModulePool(coreApi.getModuleConfig()) };
@@ -61,6 +82,7 @@ module.exports = function register(coreApi) {
   dbReady.catch(err => console.error(`help: ${err.message}; start-up work skipped.`));
   reader.start(dbReady);
   dbReady.then(() => dropOldArticleTables(pool)).catch(() => {});
+  dbReady.then(() => dropCryoemReferenceTables(pool)).catch(() => {});
 
   // Update all (and Install / Update) writes the docs to the wiki once this
   // module's new code is running.
@@ -77,7 +99,6 @@ module.exports = function register(coreApi) {
   const router = express.Router();
   router.use(buildModulesRouter(moduleApi));
   router.use(buildFeedbackRouter(moduleApi));
-  router.use(buildCryoemRouter(moduleApi));
   router.use(buildKnowledgeRouter(moduleApi));
   router.use(buildWikiRouter(moduleApi, { wiki, reader, writer, editor }));
   return {

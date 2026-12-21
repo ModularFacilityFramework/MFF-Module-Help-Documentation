@@ -14,6 +14,5 @@ The facility's documentation, at full page: the help pages of every part of MFF 
 ## What is where {#where}
 - [Knowledge base](help/knowledge): articles about how things work and how to tune them, each tagged with the part of MFF it is about, with a search box.
 - [Documentation](help/read): contents by part of MFF, full pages, search and links to any section.
-- **CryoEM reference**, if you have been given it: magnifications, hole sizes and session outcomes.
 - [Wiki](help/wiki), once the wiki is connected, for people given that page: how the documentation was written to it.
 - An article about a particular part of MFF is also in that part's **Help**.

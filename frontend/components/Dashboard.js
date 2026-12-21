@@ -9,13 +9,12 @@
 // (Preferences/File Upload) exactly, so this stays visually native.
 //
 // Who sees what is set on core's Access page: the module itself, then the
-// "cryoem", "cryoemedit", "feedback", "editwiki" and "wiki" pages declared
+// "feedback", "editwiki" and "wiki" pages declared
 // in module.manifest.json. Articles live on the facility wiki only; the "Wiki"
 // tab shows, once a wiki is set up, to those given it.
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DocsTab from './DocsTab';
-import CryoemTab from './CryoemTab';
 import FeedbackTab from './FeedbackTab';
 import KnowledgeTab from './KnowledgeTab';
 import WikiTab from './WikiTab';
@@ -24,7 +23,6 @@ import { HELP_PATH, readLink } from './docs';
 const TABS = [
   { key: 'read', label: 'Documentation', component: DocsTab },
   { key: 'knowledge', label: 'Knowledge base', component: KnowledgeTab },
-  { key: 'cryoem', label: 'CryoEM reference', page: 'cryoem', component: CryoemTab },
   { key: 'feedback', label: 'Feedback', page: 'feedback', component: FeedbackTab },
   { key: 'wiki', label: 'Wiki', page: 'wiki', wikiOnly: true, component: WikiTab }
 ];
