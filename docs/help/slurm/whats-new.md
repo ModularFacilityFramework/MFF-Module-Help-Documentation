@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
+
+## 21/12/2026 (version 0.1.100)
+- A job that asks for more GPUs than its user or group may use at once is now refused when it is sent, with a message that says how many it may ask for, instead of waiting for ever.
 
 ## 17/12/2026 (version 0.1.91)
 - **Add user...** on the **Users** tab has a person picker.
