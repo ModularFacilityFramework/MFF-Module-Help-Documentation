@@ -1,8 +1,11 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
+
+## 21/12/2026 (version 0.1.173)
+- Cache discs now have their own limit, 100% by default, set in Settings under **Edit limits** as **Cache disc %: warning (only at this value)**. A cache disc (and its inodes) is flagged, as a warning, only when it is that full; 95% full is no longer a warning. The system discs keep their two limits, now called **OS disc %: warning** and **OS disc %: critical** (85 and 95 by default). Data storage still has no limit. The Summary heading reads **Cache discs (limit 100%)**, and the bars and the Machine tab show the limit of each disc's role.
 
 ## 18/12/2026 (version 0.1.172)
 - Saving the Lab equipment of a Windows PC (in Edit machine, or from Lab's Edit equipment window) now answers at once, because the link is stored first. Putting the right people on the PC takes up to a minute or more and runs in the background. Settings shows "<PC>: core is updating the computer for its equipment…" while it runs, then the result, which stays visible for about ten minutes.

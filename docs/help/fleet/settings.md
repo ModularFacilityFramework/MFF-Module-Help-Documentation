@@ -1,7 +1,7 @@
 ---
 title: Settings
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
@@ -32,7 +32,7 @@ A Windows computer can be attached to one piece of Lab equipment, and a piece of
 When you save the Lab equipment (here, or from Lab's **Edit equipment** window), the answer is immediate: the link is stored first. Putting the right people on the computer then takes up to a minute or more and runs in the background. While it runs, the Settings page says "<PC>: core is updating the computer for its equipment…". Then it says "Computer brought into line: N done, M failed", followed by the failed logins with their reason and the ones waiting for the computer (a computer that is off is brought into line when it answers again). If it cannot be done, it says "the equipment is saved, but core could not update the computer: …" with the reason. The result stays visible for about ten minutes. If the equipment has no group, nobody gets in through it. Only Windows computers have this box.
 
 ## Disc roles {#discs}
-- **Discs** opens **Disc roles**: choose whether each disc is for the system (OS), temporary files (Cache) or data (Data storage). Only OS and Cache discs raise a warning when they fill up. A change is saved at once, and **Close** closes the window.
+- **Discs** opens **Disc roles**: choose whether each disc is for the system (OS), temporary files (Cache) or data (Data storage). OS discs have two limits, Cache discs have their own limit, and Data storage has no limit and never raises a warning (see [Traffic-light limits](fleet/settings#limits)). A change is saved at once, and **Close** closes the window.
 
 ## Other buttons {#other}
 - **Verify** opens **SSH verification**: see Verifying a machine below.
@@ -40,6 +40,9 @@ When you save the Lab equipment (here, or from Lab's **Edit equipment** window),
 
 ## Traffic-light limits {#limits}
 - The box lists the limits with an **Edit limits** button. The window has **Cancel**, **Use defaults** (puts the standard values back) and **Save limits**. Change the numbers at which a light turns amber or red, then **Save limits**.
+- **OS disc %: warning** and **OS disc %: critical** (85 and 95 by default): the two limits of the system discs.
+- **Cache disc %: warning (only at this value)** (100 by default): a cache disc, and its inodes, is flagged only when it is this full, and then as a warning. A cache disc that is 95% full is not a warning.
+- Data storage has no limit.
 
 ## Removing a machine {#remove}
 **Remove** takes a machine off Fleet's list and keeps its action log. A machine where MFF made and took over no Linux accounts is removed as soon as you press Remove. It changes nothing on the computer. If MFF made or took over Linux accounts there, Fleet lists them first: you can **Disable the accounts, then remove** or **Disable the accounts, end their sessions, then remove**, or **Remove, leave the accounts**. Nothing is deleted either way.

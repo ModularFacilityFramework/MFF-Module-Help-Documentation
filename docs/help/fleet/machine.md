@@ -1,13 +1,13 @@
 ---
 title: A machine's tab
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
 
 - **Identity card**: what the machine is (system, processors, memory, discs, RAID, graphics cards, network ports). It is collected once a day. **Collect now** collects it again.
-- **Health**: read every 12 seconds while the tab is open. It has gauges, the connected network port and a list of checks with the reading and its limit. Discs are real storage only: memory, firmware and other system areas that look like discs (such as /run, /dev/shm or /boot/efi) are not listed, drawn or counted in the traffic light.
+- **Health**: read every 12 seconds while the tab is open. It has gauges, the connected network port and a list of checks with the reading and its limit. Each disc is shown against the limit of its role: system discs have a warning and a critical limit, cache discs only a warning limit (100% by default), and data storage none. Discs are real storage only: memory, firmware and other system areas that look like discs (such as /run, /dev/shm or /boot/efi) are not listed, drawn or counted in the traffic light.
 - **Usage**: graphs for 24 hours, 7 days or 30 days.
 - **Action history**: what has been run on this machine. **Show** opens the output of a run.
 

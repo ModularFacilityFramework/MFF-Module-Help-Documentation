@@ -8,8 +8,8 @@
 - reason: Why the light is not OK.
 - cpu: How busy the processors are. Above 100% means more work is waiting than there are processor threads.
 - memory: Share of the working memory in use.
-- diskOs: How full the system discs are.
-- diskCache: How full the discs for temporary files are.
+- diskOs: How full the system discs are. They turn amber at the OS disc warning limit and red at the critical limit (85% and 95% by default).
+- diskCache: How full the discs for temporary files are. A cache disc, and its inodes, is flagged only when it is at its own limit, 100% by default, and then as a warning.
 - diskData: How full the data storage is. It is shown but never raises a warning.
 - gpu: Number of graphics cards and how busy the busiest one is, or their state where the driver is not working.
 - updates: Number of software updates waiting to be installed. For a Windows PC, only the updates that the Windows Update button would install are counted.
@@ -56,3 +56,6 @@
 - shutDown: Tick for a machine that is off on purpose. It is grey, not checked and has no buttons.
 - verification: Whether Fleet has confirmed this is the right machine. Its buttons stay off until then.
 - printerAddress: The network address of the facility printer (numbers or a host name). Change it here if the printer moves; it is used when the printer is added to a PC.
+- diskWarn: OS disc %: the percentage at which a system disc turns amber. 85 by default.
+- diskCrit: OS disc %: the percentage at which a system disc turns red. 95 by default.
+- diskCacheWarn: Cache disc %: warning (only at this value). A cache disc, and its inodes, is flagged only when it is this full. 100 by default.
