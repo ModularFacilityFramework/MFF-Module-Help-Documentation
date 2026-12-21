@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 21/12/2026
 ---
+
+## 21/12/2026 (version 0.1.15)
+<!-- staff -->
+- The nightly daily report has a line for cryoSPARC: how many people opened it through MFF, how many were newly linked, and how many are linked in all.
+<!-- /staff -->
 
 ## 18/12/2026 (version 0.1.14)
 - If cryoSPARC's session ends, MFF signs you in again by itself instead of showing cryoSPARC's sign-in page.
