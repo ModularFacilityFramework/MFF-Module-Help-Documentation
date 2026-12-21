@@ -1,7 +1,7 @@
 ---
 title: Health
 audience: staff
-updated: 04/12/2026
+updated: 21/12/2026
 ---
 
 Use this tab when the desktop is slow or will not open.
@@ -34,3 +34,11 @@ The **Type** column says "new tab" or "reconnect".
 
 ## Details and logs {#details}
 Click **Details** on a row to see each step explained, when the picture arrived, and the server's log lines from that time. **Read again** reloads the logs. A log marked as unreadable needs a permission set by whoever runs the server. Send them the connection's date and time when you report a problem.
+
+## Daily report {#daily-report}
+Desk adds one line to the nightly daily report, shown only to the Desk user. It says how many remote desktop connections were made the day before and how many did not work, with the typical total time.
+- **Green:** all worked, or none was made.
+- **Amber:** some failed.
+- **Red:** none worked.
+
+Connections still being made or lost half-way are not counted. The link goes to this Health tab, where each connection shows which step was slow or stopped.
