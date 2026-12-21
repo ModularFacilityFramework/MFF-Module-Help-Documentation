@@ -85,6 +85,18 @@ This panel appears on the tab of a Windows PC for people who can change Settings
 ## Management controllers {#management-controllers}
 A management controller (the small built-in computer that looks after a server) is only pinged; Fleet never logs in to it. **Open its web page**, on its row, its card and its tab, opens the controller's own web page in a new tab. It works only if your computer can reach the controller's network.
 
+## Controller temperatures and fans {#controller-sensors}
+On the machine's tab, under **Health**, below the Gauges. Many servers have a small separate computer inside, the management controller (iDRAC, iLO, BMC). It measures the temperature of the air going in, the air coming out and each processor, and the speed of every fan. Fleet reads these every 5 minutes and shows them here.
+- Each dial is the temperature as a share of the controller's own critical limit. The real degrees are written on the dial, and the controller's warning and critical limits are written under it.
+- The fan line gives the fastest fan. A fan that turns slower than its own limit is written in red.
+- The limits are the ones each controller carries; they are not set in Fleet, so they differ from machine to machine.
+
+Two checks in the Health table, and so in the machine's light, the Summary page and the daily report:
+- **Controller temperatures**: amber over the controller's warning limit, red over its critical limit. The reason names the sensor, for example "Inlet Temp 38 °C over the controller's critical limit 37 °C".
+- **Controller fans**: amber or red when a fan is under its lower limit.
+
+The **Usage** tab has three charts for 24 hours, 7 days or 30 days: **Controller temperatures: air in and out**, **Controller temperatures: processors** and **Controller fans**. The controller's limits are the dashed lines.
+
 ## Signing in on a Windows computer {#signing-in-on-a-windows-computer}
 A computer is set up from its own tab here, in the panel **Sign-in program**, not from the **Windows computers** tab under Resources. The panel appears for the same people as **Windows setup**, who also need write access to Fleet's **Settings** page. It is not shown for a computer with no login name in Settings, or one marked as shut down.
 

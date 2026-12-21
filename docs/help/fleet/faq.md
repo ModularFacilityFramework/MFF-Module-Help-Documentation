@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 14/12/2026
+updated: 21/12/2026
 ---
 
 ## Why is a machine grey (UNKNOWN)? {#grey}
@@ -27,6 +27,12 @@ Fleet signs in to machines with a key, never with a password, and needs to admin
 
 ## Why is there no NVIDIA driver button? {#nvidia}
 It appears only where the machine reports an NVIDIA graphics card. If it has one and there is no button, press **Refresh**. If the button is greyed out, point at it to see why.
+
+## Why does a machine show no controller section? {#no-controller}
+It has no management controller, `ipmitool` is not on it, or Fleet's update has not reached it yet. Fleet updates its own code on every machine by itself within an hour.
+
+## Why is the limit different on each machine? {#controller-limits}
+The limits are the ones each controller carries; they are not set in Fleet.
 
 ## There are no usage graphs {#graphs}
 The graphs come from the facility's monitoring system. A new machine needs a little while before it has data. If Fleet says the history stopped on a date, tell the person who looks after the machines.

@@ -4,6 +4,9 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.174)
+- Fleet reads the temperature and fan sensors of the servers' management controllers, shows them under Health, keeps their history in three charts on the Usage tab, and flags readings over the controller's limits with two new checks, **Controller temperatures** and **Controller fans**.
+
 ## 21/12/2026 (version 0.1.173)
 - Cache discs now have their own limit, 100% by default, set in Settings under **Edit limits** as **Cache disc %: warning (only at this value)**. A cache disc (and its inodes) is flagged, as a warning, only when it is that full; 95% full is no longer a warning. The system discs keep their two limits, now called **OS disc %: warning** and **OS disc %: critical** (85 and 95 by default). Data storage still has no limit. The Summary heading reads **Cache discs (limit 100%)**, and the bars and the Machine tab show the limit of each disc's role.
 

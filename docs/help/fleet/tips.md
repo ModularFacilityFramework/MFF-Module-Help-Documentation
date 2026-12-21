@@ -20,6 +20,10 @@
 
 ## machine
 - light: The traffic light of this check.
+- inlet: The temperature of the air the server breathes in from the room. If it is over the limit, the room or the rack is too warm, or air is blocked.
+- exhaust: The temperature of the air leaving the server. It is always warmer than the air in; it is only shown, unless the controller gives it a limit.
+- cpu_temp: The temperature of one processor. Where the controller gives no limit, Fleet uses its own CPU limits from Settings (80 warning, 90 critical).
+- fans: Fan speed in RPM (turns per minute). A fan below the controller's lower limit is stopped or failing.
 - collect_now: Reads the machine's hardware details again. Nothing on it is changed.
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
