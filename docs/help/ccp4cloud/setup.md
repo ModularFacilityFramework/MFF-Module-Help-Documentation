@@ -1,7 +1,7 @@
 ---
 title: Setup tab
 audience: staff
-updated: 19/12/2026
+updated: 21/12/2026
 ---
 
 # Setup tab {#setup-tab}
@@ -46,3 +46,11 @@ The folders CCP4 Cloud users can browse. `$LOGIN` in a path becomes the person's
 
 ## Apply {#apply}
 Writes the setup files from the saved settings, runs the setup's own install step to rebuild CCP4 Cloud's configuration, then restarts CCP4 Cloud. The **Apply** button is in the **Last run** box at the top of the page, next to the state and date of the run, above the live log. The output appears in that log. **A restart signs everybody out of CCP4 Cloud**; running jobs on the number cruncher carry on. If a step fails, the run stops there and the output says why.
+
+## In the daily report {#daily-report}
+CCP4 Cloud adds a part to the nightly daily report (area Computing). It says in one sentence which CCP4 Cloud version runs on which CCP4, and how many setup runs (Apply, updates and roll backs) and new accounts there were that day. Its figures are: setup runs, failed runs, new accounts and accounts kept. No names of people are in it.
+- **Red:** CCP4 Cloud does not answer on the server.
+- **Yellow:** a setup run of that day failed and no later run of the same kind worked. A failure that was put right is not reported.
+- **Green:** all other days.
+
+Each line links to the CCP4 Cloud page. The log of a failed run is in the [Last run](ccp4cloud/setup#last-run) box at the top of this tab.

@@ -1,10 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 19/12/2026
+updated: 21/12/2026
 ---
 
 # What's new {#whats-new}
+
+## 21/12/2026 (version 0.1.17)
+- Staff: CCP4 Cloud reports in the nightly daily report.
 
 ## 19/12/2026 (version 0.1.16)
 - Staff: **Apply** is now at the top of the Setup page, in the **Last run** box. An update to another CCP4 prepares the settings and the setup scripts by itself.
