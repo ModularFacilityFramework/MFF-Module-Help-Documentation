@@ -4,6 +4,9 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.175)
+- The controller temperature dials show the real temperature in °C, with the lower limit written on the dial.
+
 ## 21/12/2026 (version 0.1.174)
 - Fleet reads the temperature and fan sensors of the servers' management controllers, shows them under Health, keeps their history in three charts on the Usage tab, and flags readings over the controller's limits with two new checks, **Controller temperatures** and **Controller fans**.
 

@@ -87,7 +87,7 @@ A management controller (the small built-in computer that looks after a server) 
 
 ## Controller temperatures and fans {#controller-sensors}
 On the machine's tab, under **Health**, below the Gauges. Many servers have a small separate computer inside, the management controller (iDRAC, iLO, BMC). It measures the temperature of the air going in, the air coming out and each processor, and the speed of every fan. Fleet reads these every 5 minutes and shows them here.
-- Each dial is the temperature as a share of the controller's own critical limit. The real degrees are written on the dial, and the controller's warning and critical limits are written under it.
+- Each dial shows the real temperature in °C and writes the lower limit on the dial (for example "limit 33 °C"). The note under it gives both the controller's warning limit and its critical limit.
 - The fan line gives the fastest fan. A fan that turns slower than its own limit is written in red.
 - The limits are the ones each controller carries; they are not set in Fleet, so they differ from machine to machine.
 
