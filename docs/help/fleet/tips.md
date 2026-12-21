@@ -58,4 +58,4 @@
 - printerAddress: The network address of the facility printer (numbers or a host name). Change it here if the printer moves; it is used when the printer is added to a PC.
 - diskWarn: OS disc %: the percentage at which a system disc turns amber. 85 by default.
 - diskCrit: OS disc %: the percentage at which a system disc turns red. 95 by default.
-- diskCacheWarn: Cache disc %: warning (only at this value). A cache disc, and its inodes, is flagged only when it is this full. 100 by default.
+- cacheWarn: Cache disc %: warning (only at this value). A cache disc, and its inodes, is flagged only when it is this full. 100 by default.
