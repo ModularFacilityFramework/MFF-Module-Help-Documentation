@@ -4,6 +4,9 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026
+- The **Windows Update** button of a Windows PC now stays usable while a new search runs, if the last search already found updates. When it is greyed out, the reason is written beside it.
+
 ## 21/12/2026 (version 0.1.175)
 - The controller temperature dials show the real temperature in °C, with the lower limit written on the dial.
 
