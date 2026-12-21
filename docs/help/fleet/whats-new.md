@@ -4,6 +4,10 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.182)
+- The **Join Fleet** / **Update Fleet setup** button is now greyed when there is nothing for it to do, with **Up to date** beside it. It becomes usable again when the PC's name, the sign-in setup or our Windows setup is behind.
+- The **Windows Update** button does not install drivers either: do those on the PC, in Settings > Windows Update.
+
 ## 21/12/2026
 - The **Windows Update** button of a Windows PC now stays usable while a new search runs, if the last search already found updates. When it is greyed out, the reason is written beside it.
 
