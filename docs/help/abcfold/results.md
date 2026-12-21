@@ -14,7 +14,7 @@ Everyone who can read a project sees all its jobs and results in ABCFold: cards,
 <!-- staff -->
 **Administrators and developers** see every user's ABCFold jobs here, not only their own. Each card and each open job shows **Owner:** with the person's name and username. An empty project reads "No jobs in this project." A job in a project you cannot open shows "A project you cannot open" instead of the project name.
 
-You can read anyone's job, open its report, read its logs and download its files. You can also **Resubmit**, **Rerun**, **Edit**, cancel a queued job and **Delete** anyone's job. A job you resubmit still runs as its owner, in the owner's folder. **Clone** makes a new job of your own.
+You can read anyone's job, open its report, read its logs and download its files. You can also **Resubmit**, **Rerun**, **Edit**, cancel a job and **Delete** anyone's job. A job you resubmit still runs as its owner, in the owner's folder. **Clone** makes a new job of your own.
 <!-- /staff -->
 
 | Status | What it means |
