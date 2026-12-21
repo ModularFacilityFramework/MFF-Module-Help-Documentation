@@ -56,7 +56,9 @@ An MSA (multiple sequence alignment) is the set of related sequences the program
 - **a piece of a longer stored protein** (at least 30 residues, exactly matching): the matching part of its MSA is used;
 - **not found**: the job searches as usual, and adds the new MSA to the library when it can, for the next job.
 
-The **MSAs & methods** section says for each chain whether its MSA was reused or computed, from which set, how it was made and with which databases and software, where that was recorded. Under **For a methods section** is a paragraph you can copy. Anything not recorded is left out, so check it before you publish.
+The library keeps jackhmmer and MMseqs2 MSAs side by side, and a job reads only the sets made with the **MSA method** it asked for (see the Run page).
+
+The **MSAs & methods** section starts with the **MSA method**: jackhmmer (local sequence databases) or MMseqs2 (public ColabFold server). It is shown for every job, also one that did not use the shared library. Then, for each chain, it says whether its MSA was reused or computed, which set was used (its name), and its **provenance**: a short code for the record of who made the set, with which tool, databases and software, and when. A set made before such records existed says "no provenance file (an older set, read as jackhmmer)". Under **For a methods section** is a paragraph you can copy; it starts with the MSA method. Anything not recorded is left out, so check it before you publish.
 
 If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. A job that searches the facility's own databases (not MMseqs2) with AlphaFold 3 searches for the missing ones itself first and adds them to the library. If someone else's job is already searching for the same protein, yours waits for it and reuses the result. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
 

@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 17/12/2026
+updated: 21/12/2026
 ---
 
 ## common
@@ -15,7 +15,7 @@ updated: 17/12/2026
 - default_cpus_per_task: Number of processor cores each job asks for.
 - default_mem: Memory each job asks for, for example 64G.
 - default_time: Longest time a job may run, as hours:minutes:seconds, for example 24:00:00. The job is stopped after that.
-- default_mmseqs2: New jobs start with MMseqs2 ticked. It sends sequences to the public ColabFold service.
+- default_mmseqs2: New jobs start with the MSA method MMseqs2 (public ColabFold server) instead of jackhmmer. It sends sequences to the public ColabFold service.
 - default_templates: New jobs start with Use templates ticked.
 - account: The account your jobs are charged to on the cluster. It comes from your MFF account and cannot be changed here.
 - email: Where the cluster writes to you. It comes from your MFF account and cannot be changed here.
@@ -32,7 +32,8 @@ updated: 17/12/2026
 - copies: How many chains of this protein to predict together, 1 to 50.
 - model_seeds: Whole numbers separated by commas. Each seed gives another set of predictions and takes more time.
 - models: The prediction programs to run. Tick at least one.
-- mmseqs2: Searches for related sequences with the public ColabFold service. Your sequences are sent over the internet.
+- msa_method: How the job searches for related sequences. jackhmmer uses the facility's own sequence databases. MMseqs2 (public ColabFold server) sends your sequences over the internet. MMseqs2 (local service) cannot be chosen until the facility has installed it.
+- msa_sets: For each protein you typed, which methods already have an MSA in the shared library, and when it was made. A job reads only the sets made with its own method.
 - templates: Lets the programs use known structures as a guide.
 - custom_template_path: Optional. Your own template. It is a file in your own workspace, so you need storage of your own to use one.
 - affinity: Optional Boltz-2 affinity score for one ligand: give its SMILES or CCD code and, if needed, its chain.

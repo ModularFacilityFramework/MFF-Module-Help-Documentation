@@ -4,6 +4,10 @@ audience: all
 updated: 21/12/2026
 ---
 
+## 21/12/2026 (version 0.1.179)
+- On the Run tab, the **Use MMseqs2** tick box is now a choice called **MSA method**: jackhmmer, MMseqs2 (public ColabFold server) or MMseqs2 (local service, not installed yet). Under it, **Alignments already in the shared library** shows, for each protein, which methods are stored and when. A job reads only the sets made with its own method.
+- On Results, **MSAs & methods** now starts with the MSA method and gives, for each chain, the set used and its provenance.
+
 ## 21/12/2026
 - A job that is waiting or has been sent to the cluster has two buttons: **Cancel not running** (stops it only if it has not started) and **Cancel all including running** (also stops a running job).
 
