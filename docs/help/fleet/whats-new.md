@@ -9,7 +9,7 @@ updated: 21/12/2026
 - The **Windows Update** button does not install drivers either: do those on the PC, in Settings > Windows Update.
 
 ## 21/12/2026
-- The **Windows Update** button of a Windows PC now stays usable while a new search runs, if the last search already found updates. When it is greyed out, the reason is written beside it.
+- The **Windows Update** button of a Windows PC now stays usable while a new search runs, if the last search already found updates. When it is greyed out, the reason is written beside it. A click runs it at once, with no question.
 
 ## 21/12/2026 (version 0.1.175)
 - The controller temperature dials show the real temperature in °C, with the lower limit written on the dial.

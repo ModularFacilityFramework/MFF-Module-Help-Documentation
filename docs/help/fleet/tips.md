@@ -28,7 +28,7 @@
 - status: Waiting, Running, Succeeded, Failed, Refused or Result unknown.
 - exit: A number from the command. 0 means it finished without an error.
 - accept_key: Pins the new key shown on this line, writes it in the Action log, and lets Fleet log in again at once.
-- windows_update_button: Installs the updates Windows Update recommends for this PC, at once. It is greyed only when there is nothing it can install, or before the first search has found updates; the reason is written beside it. Drivers, feature upgrades, optional updates and ones that ask a question are not installed by this button: do those on the PC, in Settings > Windows Update.
+- windows_update_button: Installs the updates Windows Update recommends for this PC, at once. It is greyed only when a search found nothing it can install, while the very first search is running, or before any search was made; the reason is written beside it. Drivers, feature upgrades, optional updates and ones that ask a question are not installed by this button: do those on the PC, in Settings > Windows Update.
 - windows_setup_button: The button is greyed when there is nothing for it to do: the PC has its right name, the sign-in setup is current and our Windows setup is applied. It becomes usable again when one of these is behind, for example after the Windows setup recipe in Settings or Fleet's setup scripts change.
 - signout: Not set leaves the PC as it is. None: nobody is signed out automatically. After minutes unused: 5 to 1440. Every day at a time: 24-hour time such as 08:00. Set by Update Fleet setup.
 
