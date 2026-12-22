@@ -1,7 +1,7 @@
 ---
 title: Fleet
 audience: all
-updated: 17/12/2026
+updated: 22/12/2026
 ---
 
 Fleet shows how the facility's computers and storage are doing, and lets people with the right access update, restart and set up the Linux ones.
@@ -11,6 +11,7 @@ Fleet shows how the facility's computers and storage are doing, and lets people 
 - Open one machine to see what it is, how it is doing now and how it was used over the last days.
 - Run an update, a restart or an NVIDIA driver installation on a Linux machine, if you have that access.
 - Look up who ran what, and with what result.
+- Look at the facility's Munin graphs, on the **Munin** tab.
 
 ## How to start {#how-to-start}
 1. Open Fleet from the left menu.
@@ -20,7 +21,7 @@ Fleet shows how the facility's computers and storage are doing, and lets people 
 What you see depends on your access. Administrators grant Fleet's pages in Setup, Preferences, Access. Access to Fleet can be read or write. With read you can look at everything on a page and refresh readings. Changing something needs write. If Fleet says you have no access to any page, ask an administrator.
 
 ## The pages {#pages}
-Fleet has a row of pages at the top (Summary, Action log, Settings) and below it one tab per machine. You only see the ones you have access to. Fleet remembers the page you were on. The **?** icons on a page open the help for it.
+Fleet has a row of pages at the top (Summary, Action log, Munin, Settings) and below it one tab per machine. You only see the ones you have access to. Fleet remembers the page you were on. The **?** icons on a page open the help for it.
 
 ## The traffic light {#traffic-light}
 Each light has its own colour, shape and word. A machine takes the colour of its worst check.

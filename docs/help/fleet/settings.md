@@ -1,7 +1,7 @@
 ---
 title: Settings
 audience: all
-updated: 21/12/2026
+updated: 22/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
@@ -84,3 +84,6 @@ For all three, **Check again** shows whether a PC has them and **Update Fleet se
 **Printer:** tick **Facility printer (HP Color LaserJet M552)** to have it added by **Update Fleet setup**. It is off until ticked. It is added with colour and two-sided printing and set to A4 paper. Nothing is downloaded, it is not made the default printer and no test page is printed. A printer put on a PC earlier by mistake (the Brother, or this one without colour) is cleared away at the same time. A PC that already has the printer keeps it as it is; if the printer moves, change **Address of the printer**, click **Save the recipe**, and on a PC that no longer prints, remove the printer in Windows and apply again. If a PC cannot reach the printer, its tab says so and the printer is not set up there.
 
 Save the recipe with the button at the bottom. Unsaved changes are kept if you leave the page.
+
+## Munin pages {#munin}
+The folder on the MFF server where Munin writes its web pages and graphs. The Munin tab shows what is in this folder. Normally /var/www/munin. **Use default** puts that back. A red note under the folder name says the folder is missing or Munin has not written its pages there. Only administrators can change it.

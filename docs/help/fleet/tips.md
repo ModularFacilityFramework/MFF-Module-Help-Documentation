@@ -57,6 +57,7 @@
 - nfsExports: The shared folders this storage device offers. Leave empty to use those the Linux machines use.
 - uncheckedNote: Say why nobody has checked this entry yet. Such a machine is never shown red while it answers.
 - checked: Whether a person has checked this entry.
+- munin_dir: Full path of the folder on the MFF server that holds Munin's index.html and one folder per computer group. Normally /var/www/munin.
 - notes: Shown to the person confirming an action, so write warnings here.
 - enabled: Untick to stop checking the machine.
 - shutDown: Tick for a machine that is off on purpose. It is grey, not checked and has no buttons.
