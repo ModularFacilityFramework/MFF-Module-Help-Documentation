@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.228)
+- Grid boxes and Setup: the colour list now also has **Light purple**, a pale lavender, so it is Pink, Blue, Green, Yellow, White and Light purple. Lists already in use get it once. It can be renamed, recoloured or removed in the [Setup](cryoem/setup#colours) tab like any colour, and a removed one is not put back.
+
 ## 23/12/2026 (version 0.1.227)
 - Grid boxes and Setup: the colour list now also has **White**, so it is Pink, Blue, Green, Yellow and White. Lists already in use get it once. It can be renamed or removed in the [Setup](cryoem/setup#colours) tab like any colour, and a removed White is not put back. White is shown with an outline so it can be seen on a white page.
 
