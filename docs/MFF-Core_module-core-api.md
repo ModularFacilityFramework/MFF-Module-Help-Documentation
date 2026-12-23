@@ -447,7 +447,7 @@ const app = coreApi.createEmbeddedApp({
 - **`open`** (core v0.1.426): `open: async ({ req, res, method, path }) => boolean`. The module answers a request under the program's address BEFORE any sign-in, cross-site or module-access check. It is for the few calls a program on the person's own computer makes without a browser (CCP4 Cloud: `whoareyou`, `job_finished`, the jobball download). `path` has no query, repeated slashes are made one, and it has no leading slash. `true` means answered; anything else lets the request go on to the normal sign-in. It is not asked for the ticket route or for `/__mff/...`. Core reads no body. The module must check its own token. An error answers `500`.
 - **`launcher: true`** (core v0.1.426): a browser on the person's own `http://localhost:PORT` or `http://127.0.0.1:PORT` (through a local proxy such as CCP4 10's `ccp4cloud-remote`) can use the same program address.
   - The ticket route then accepts `{ launcher: { origin } }`. Only those two kinds of address, with a port, are accepted; anything else answers `400`. It answers `<origin>/__mff/open?ticket=T`.
-  - That address sets a host-only cookie once (60 s; `Path=/`, `HttpOnly`, `SameSite=Lax`, no `Secure`) and goes on with a relative redirect.
+  - That address sets a host-only cookie once (60 s; `Path=/`, `HttpOnly`, `SameSite=Lax`, no `Secure`) and answers `200` with a tiny page that goes on with `location.replace(<to>)` (core v0.1.427; not a redirect: the person came from MFF's own page, so the browser counts every request of a redirect chain as cross-site and the apps address refused the last one. A new navigation from the person's own localhost address is same-origin).
   - In a launcher session nothing is moved under the program's path, and core's scripts are at `/__mff/...`, root-relative.
   - A browser with no session that asks for a page gets a page that sends it to MFF's sign-in (`open-app`) and back. Frames and other requests get the plain `401`.
   - Core's route `POST /open-app { module, return, to? }` and web page `/open-app?module=<id>&return=<origin>`: signed in (two-step code included), the person goes straight on to the program on their own computer in the same tab; signed out, the normal sign-in comes first. Module access is checked as always; a module the person may not use answers as if it did not exist.
@@ -548,6 +548,7 @@ Guard with `coreApi.registerDailyReport &&`.
 - `path` is a page of MFF starting with one `/`; other paths are dropped.
 - A throw, a wrong answer or no answer in time shows "did not answer".
 - Accepted states must not be reported as problems.
+- Every module reports, Desk included (core v0.1.430). Desk's line is shown only to people Desk's own rule lets in (core's access check for a private module: administrators and developers are not let in by their role), in the e-mail, the PDF and the Daily reports page; nobody else sees it, and it is not shown from an old report once Desk is removed.
 
 `jobStates(ids)` (core v0.1.380):
 

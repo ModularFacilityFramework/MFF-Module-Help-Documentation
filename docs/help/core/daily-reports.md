@@ -1,7 +1,7 @@
 ---
 title: Daily reports
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 ## What it is {#what}
@@ -12,7 +12,7 @@ Just after midnight MFF asks each installed module what happened the day before,
 - **Did not answer** means the module could not be asked. The rest of the report is still there.
 - MFF has a line of its own: failed sign-ins, open tickets and unfinished module updates. Only developers and administrators see it.
 
-You only see the modules you can open. Desk is never in the report.
+You only see the modules you can open. Desk is in the report too, but its line is shown only to the people Desk itself lets in (Desk is private, so administrators and developers do not see it unless they are named for it). Nobody else sees it, not in the page, the e-mail or the PDF.
 
 ## Who can open this page {#who}
 Developers and administrators, and other people if they are given **Daily reports** on the **Access** page.

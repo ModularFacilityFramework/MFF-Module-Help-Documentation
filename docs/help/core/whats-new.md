@@ -1,8 +1,37 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.439)
+- Every large text box in a window (for example the Description of a new project) is now as wide as the window.
+
+## 23/12/2026 (version 0.1.438)
+- The drawing of a grid box is the same size for every type of box, with or without labels in it.
+
+## 23/12/2026 (version 0.1.437)
+- The **box of 4 clipped grids** can be drawn, with a name instead of a number, alone or in a puck.
+
+## 23/12/2026 (version 0.1.436)
+- Items can be dragged onto a position of a puck drawing, and what is in a position can be dragged out to another place, where a module allows it.
+
+## 23/12/2026 (versions 0.1.433 to 0.1.435)
+- The puck drawing can also be shown from the side, at the same scale and in the same colours as the top view, with the puck's number engraved round the label (letters on the left, digits on the right). A caption can be written under a puck.
+
+## 21/12/2026 (versions 0.1.430 to 0.1.432)
+- Desk now reports in the daily report too, and only the people Desk lets in see its line.
+- A dial can show other units than a percentage, for example a temperature (36 °C), and dials sit in one row, getting smaller, and scroll sideways only when the row is too narrow.
+
+## 20/12/2026 (versions 0.1.428 and 0.1.429)
+- One shared drawing of a grid box and of a puck (MiTeGen Gen 2.0, Molecular Dimensions, Unipuck) for every module, drawn from photographs.
+
+## 19/12/2026 (version 0.1.425)
+- Doppio now sits under CryoEM in the menu.
+
+## 18/12/2026 (versions 0.1.420 to 0.1.424)
+- The Modules page tells the real state of a module: **Not installed** with **Install**, **Installing...**, **Updating...**, and **Install failed** or **Update failed** only when a job really failed. See [Modules](core/modules).
+- Where a module sits in the menu is now decided by MFF, not by the module. CCP4 Cloud is under MX and cryoSPARC under CryoEM. It only decides where the menu entry is; every module still installs and works on its own.
 
 ## 18/12/2026 (version 0.1.414)
 - Every menu and tab, in core and in all modules, now has the same font and size at every level (top menu, module tabs, page tabs, inner tabs). Only the underline or background tells the levels apart.
