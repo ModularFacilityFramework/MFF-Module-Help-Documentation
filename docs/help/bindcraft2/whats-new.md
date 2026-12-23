@@ -1,8 +1,17 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.18)
+- The tab bar (New campaign, Runs) now uses the same tabs as every other MFF page.
+
+## 18/12/2026 (version 0.1.17)
+- The Runs list and the ranked designs have the search box: type to show only the rows that contain your words. It is remembered for you.
+
+## 18/12/2026 (version 0.1.14 to 0.1.16)
+- The module now uses MFF's shared look, log viewer, dates and help, so its buttons, tables, forms and log look like the rest of MFF. What each page shows is the same.
 
 ## 17/12/2026 (version 0.1.8)
 - The daily report asks the cluster what happened, so campaigns are counted as finished or failed on the day they really ended, even if nobody opened the Runs page.

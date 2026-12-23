@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 17/12/2026
+updated: 23/12/2026
 ---
 
 ## Why was a campaign "Not sent"? {#not-sent}
@@ -16,7 +16,7 @@ BindCraft2's part of MFF's daily report works like this.
 - The report asks the cluster for the state and end time of the campaigns that are not finished when the report is made. So finished and failed are counted on the day they really ended, even if nobody opened the Runs page.
 - A campaign the cluster put back in the queue (for example after another job pushed it out) is waiting again; it is not counted as failed and not as "waited a long time".
 - If the cluster cannot be read at that moment, the report says "Slurm could not be read just now" and does not show zero.
-- Only if the report cannot ask the cluster at all (for example an older MFF), it uses what was last saved, and a campaign nobody looked at for about 6 hours is listed as "not looked at lately".
+- Only if the report cannot ask the cluster at all (Slurm is not installed), it uses what was last saved, and a campaign nobody looked at for about 6 hours is listed as "not looked at lately".
 - A campaign you cancelled yourself is not counted as failed.
 - A campaign that could not be sent to the cluster is not in the report.
 - Dates in the report are written day month year.
