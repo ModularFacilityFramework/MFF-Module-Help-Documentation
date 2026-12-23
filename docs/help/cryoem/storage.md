@@ -53,6 +53,17 @@ Lab keeps the record, and its rules apply. A grid box that is already in a place
 
 Clicking a place still shows the grid box in it below the picture. People who may only look can click a place, but cannot drag.
 
+### Changing a grid box's grids without leaving Storage {#edit-box}
+You can edit a grid box here, with no need to go to the Grid boxes tab.
+- In the list of boxes under the puck picture (for example "Place 3: 123"), click the box's drawing or its **Edit** button.
+- In **Grid boxes in no puck**, use the **Edit** button on the box's card. The drawing on those cards is for dragging, so use **Edit**.
+
+The same box window as on the [Grid boxes](cryoem/gridboxes#window) page opens: box, colour, sample, grid type, glow discharge, freezing device, the four grid positions (clipped or unclipped), notes, Clearings and Delete. **Save** closes it, and Storage is updated at once. The puck and the place you had selected stay selected.
+
+Both lists also have **Clear**, which disposes of the box's grids and sample at once, with no question: see [Clearing a box](cryoem/gridboxes#clear).
+
+You need the right to change that grid box, as on the Grid boxes page. A grid box that Lab has but CryoEM does not know has no buttons.
+
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.
 

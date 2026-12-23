@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.230)
+- Storage: you can edit a grid box's grids without leaving Storage. Click the box's drawing or its **Edit** button in the list under the puck picture, or use **Edit** on a card in **Grid boxes in no puck** (drag with its drawing). The same box window as on the Grid boxes page opens; **Save** closes it and Storage is updated at once, with your puck and place still selected. Both lists also have **Clear**. You need the right to change that grid box. See [Changing a grid box's grids without leaving Storage](cryoem/storage#edit-box).
+
 ## 23/12/2026 (version 0.1.228)
 - Grid boxes and Setup: the colour list now also has **Light purple**, a pale lavender, so it is Pink, Blue, Green, Yellow, White and Light purple. Lists already in use get it once. It can be renamed, recoloured or removed in the [Setup](cryoem/setup#colours) tab like any colour, and a removed one is not put back.
 

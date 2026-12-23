@@ -37,6 +37,7 @@
 - well: A place on the puck. Click it to see the grid box in it. With the right to change Storage, drag a grid box from the list onto it, or drag the box out of it back onto the list.
 - pool: The grid boxes that are in no puck. Drag one onto a place of the puck to put it there. Search by box number or protein.
 - away: Every cryo-EM puck that is in no slot. Drag a puck onto an empty slot to give it one, or edit the slot.
+- box_edit: Edit opens the same box window as on the Grid boxes tab: sample, grid type, glow discharge, freezing device, the four grids and notes. Save updates Storage. Clear disposes of the grids and sample at once.
 - puck: The cryo-EM puck in this slot, by its puck number, or Empty. The pucks are made in Lab. Drag a puck onto an empty slot to move it, or click it to see its grid boxes. A checked-out puck cannot be placed.
 
 ## experiments
