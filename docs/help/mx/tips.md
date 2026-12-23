@@ -1,7 +1,7 @@
 ---
 title: MX tips
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
 
 ## common
@@ -46,7 +46,6 @@ updated: 08/12/2026
 - dataset: The visit the file belongs to. Click it to open the dataset.
 - folder: The folder the file or series is in.
 - show_gone: Also list what has been removed since it was recorded.
-- filter: Type part of a visit, BAG or path to narrow the list.
 
 ## registerplate
 - project: Choose the project the plates are for. You need write access to it.
@@ -68,4 +67,4 @@ updated: 08/12/2026
 - last_change: When the request last changed.
 - plate: The plate number within the request.
 - set_up_by: Who gave the plate its barcode, and when.
-- staff_filter (staff): Show open requests (Requested, Accepted) or all, and filter by project, person, barcode and more.
+- staff_filter (staff): Show open requests (Requested, Accepted) or all. The search box next to it narrows the list by project, person, barcode and more.

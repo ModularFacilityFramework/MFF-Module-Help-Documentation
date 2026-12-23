@@ -1,8 +1,11 @@
 ---
 title: What's new in MX
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 22/12/2026 (version 0.1.43)
+- The tab bars of MX use the same font and size as the rest of MFF.
 
 ## 18/12/2026 (version 0.1.39)
 - Forms open in a window over the page, and long lists have a search box.

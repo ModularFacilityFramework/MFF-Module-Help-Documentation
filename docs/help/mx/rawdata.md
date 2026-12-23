@@ -1,7 +1,7 @@
 ---
 title: Raw data
 audience: all
-updated: 04/12/2026
+updated: 23/12/2026
 ---
 
 The Raw data tab shows the MX data the facility has recorded, such as the diffraction images from synchrotron trips. It only shows records. Nothing here changes, moves or deletes your data.
@@ -16,7 +16,7 @@ Raw data has three views: **Datasets**, **Search files** and **Folders**.
 
 ## Datasets {#datasets}
 Each row is one **visit**: one session at the synchrotron, in a folder named like lbNNNNN-NN.
-1. Narrow the list with **All years**, **All trips**, or by typing part of a visit, BAG or path.
+1. Narrow the list with **All years** and **All trips**, or type in the search box above the list (visit, BAG, trip or path). It filters as you type and is remembered for you.
 2. Tick **Show gone** to also list datasets whose folder has been removed. They are shown in grey.
 3. Click a visit to open it.
 
@@ -24,9 +24,9 @@ The line next to the filters says how many datasets are shown, and their total s
 
 ## Inside a dataset {#dataset-page}
 At the top you see the dataset's folder, year and trip, BAG and experiment, number of files and size, image series, the dates when data was written, and the last scan.
-- **Image series**: every series of images, with its folder, prefix, run number, format, first and last image number, number of images and size. Click a folder to open it below. Click the heading to fold the table away. A search box above the list (folder, prefix, format) It filters as you type and is remembered for you.
+- **Image series**: every series of images, with its folder, prefix, run number, format, first and last image number, number of images and size. Click a folder to open it below. Click the heading to fold the table away. A search box above the list searches folder, prefix and format. It filters as you type and is remembered for you.
 - **Folders and files**: browse the dataset's folders. Click a folder to open it; use the path above the table to go back up. A name with ▸ is an archive file, which you can open like a folder.
-- A search box above the folders and files of the folder you are in (name, kind, format) It filters as you type and is remembered for you.
+- A search box above the folders and files of the folder you are in searches name, kind and format. It filters as you type and is remembered for you. (It is not shown for a very large folder: see the next point.)
 - A very large folder is shown one page at a time. Type part of a file name in the **Part of a file name** box to filter it on the server, and use **Previous** and **Next** to move between pages.
 - Tick **Show gone files and folders** to see what has been removed since it was recorded.
 - **← All datasets** takes you back to the list.
@@ -40,7 +40,7 @@ At the top you see the dataset's folder, year and trip, BAG and experiment, numb
 Results come in pages. Sorting a column sorts only the page you are looking at.
 
 ## Folders {#folders}
-This view lists the folders the scanner reads (**Scanned**) and the places it must skip (**Excluded**). A search box above the list (path, note, person) It filters as you type and is remembered for you. For each scanned folder you see its scan state, when it was last scanned, and its current scan job.
+This view lists the folders the scanner reads (**Scanned**) and the places it must skip (**Excluded**). A search box above the list (path, note, person). It filters as you type and is remembered for you. For each scanned folder you see its scan state, when it was last scanned, and its current scan job.
 
 Scan states:
 - **Not scanned yet**: no scan has finished.
@@ -53,7 +53,7 @@ Scan states:
 Scan jobs: **Waiting**, **Running** (with how far it has got), **Done**, **Failed** or **Stopped**. "asked by" names the person who started it. "last known state" means MFF could not check the job just now, so it shows what it last knew.
 
 People who manage folders also see:
-- **Add folder…**: choose a folder on the MFF server. MX checks it and asks for a scan straight away.
+- **Add folder…**: opens a folder browser on the MFF server (inside the users' home area). Choose a folder; MX checks it and asks for a scan straight away. A folder MX refuses is explained in the browser, which stays open.
 - **Exclude a place…**, next to **Add folder…**: opens a window with the place the scanner must never read (such as a folder inside an archive) and an optional note. **Exclude** closes it; **Cancel**, the × and Escape close it without saving, and what you typed is kept.
 - **Rescan**: ask for a new scan of a folder. A folder has one scan at a time.
 - **Stop scan**: stop a running scan. What it has recorded so far is kept, and the folder is marked Incomplete.
@@ -69,7 +69,6 @@ The scanner expects this layout: year (a folder or an archive), then trip (such 
 - **No datasets yet**: the scanner has not recorded anything. Ask staff to check the Folders view.
 - **Only the first N datasets are listed**: narrow the list with the filters.
 - **This folder could not be read at the last scan**: the scanner was not allowed to read it. Tell the facility staff.
-- **Scans cannot be started from here**: the scan service is not available just now. The reason is shown. Try again later or tell staff.
 - **No scan could be started**: the reason is shown. Often the folder cannot be read by the person who asked for the scan.
 
 <!-- staff -->
