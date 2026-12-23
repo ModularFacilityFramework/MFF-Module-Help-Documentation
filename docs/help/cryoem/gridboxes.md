@@ -11,7 +11,7 @@ Choose the kind first, in the box window, under **Kind of grid box**. New boxes 
 - **Grid box (with a number)**: the usual NanoSoft box, with a number, as before.
 - **4 clipped grid box (with a name)**: a box that holds four clipped grids only. These boxes usually have no number, only some made-up name that people use, so you give it a **Name** (required) instead of a number. The four grid positions are all **Clipped** and cannot be changed; everything else about each grid is filled in as usual.
 
-Boxes made before this stay the usual kind. The name is shown wherever the box is shown: the list, the Storage tab (the pool and the places of a puck), the Samples tab of an experiment, and in Lab.
+The drawing of a 4 clipped box needs MFF-core 0.1.437: see [the drawing](#clipped4-diagram). Boxes made before this stay the usual kind. The name is shown wherever the box is shown: the list, the Storage tab (the pool and the places of a puck), the Samples tab of an experiment, and in Lab.
 
 ### The drawing of a 4 clipped box {#clipped4-diagram}
 The picture of a 4 clipped box has four pockets in 2 rows of 2, with the notch up: 1 top left, 2 top right, 3 bottom left, 4 bottom right. The name is shown under the drawing. There are no **Clipped** and **Unclipped** words, because all four grids are clipped. In a place of a puck, the small label shows the name cut at 7 characters, and the full name is in the hover text.
