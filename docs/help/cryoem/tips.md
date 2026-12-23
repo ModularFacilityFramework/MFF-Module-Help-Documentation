@@ -15,6 +15,7 @@
 - paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
 ## gridboxes
+- clearings: What the box held each time it was cleared, with the date, time and who cleared it. Open shows it; it is read only and stays even if the box is deleted.
 - box_type: Grid box (with a number) is the usual box. 4 clipped grid box (with a name) holds four clipped grids only and has a name instead of a number. New boxes start as the usual kind.
 - name: The name people use for a 4 clipped grid box, which usually has no number. Required for that kind.
 - number: The number written on the grid box.

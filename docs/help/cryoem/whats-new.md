@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.221)
+- Grid boxes: **Clear** on a box's row and in its window says the box is finished with. Its sample, grid type, glow discharge, freezing device and four grid positions go back to a new box's, and the box can be used again. Nothing is deleted: the **Clearings** section keeps what the box held, with the date, time and who cleared it. An older experiment's Methods text shows the cleared values afterwards. See [Clearing a box](cryoem/gridboxes#clear).
+
 ## 23/12/2026 (version 0.1.220)
 - Grid boxes and Storage: the 4 clipped grid box is now drawn, with four pockets in 2 rows of 2 and its name under the drawing, also in the places of a puck. The drawing is not yet measured from the real box. Needs MFF-core 0.1.437. See [Grid boxes](cryoem/gridboxes#clipped4-diagram).
 
