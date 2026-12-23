@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (versions 0.1.57 to 0.1.64)
+- The tabs, tables, buttons and search boxes now look and work the same as on the rest of MFF. Nothing else changes.
 
 ## 18/12/2026 (version 0.1.59)
 - RockMaker users: **Edit** on a row opens a window with one box, **RockMaker user**. **Save** closes it; **Cancel**, the × and Escape close it without saving. The table is no longer edited in place.

@@ -1,10 +1,11 @@
 # CrystalEye module: projects
 
-Module `crystaleye`. Needs core v0.1.227 or later and `"requires": ["science"]`. A plate is linked to a Science project (see "Plate links"). Not deployed.
+Module `crystaleye`. Needs core 0.1.421 or later (core's Tabs, SearchBox, shared styles and placement list) and `"requires": ["science"]`. A plate is linked to a Science project (see "Plate links"). Not deployed.
 
 ## Page
 - From module 0.1.47 the page is only CrystalEye's own window: core's ScreenHost with app `crystaleye`, screen `mainwindow`, the desktop program's window drawn from its screens (left panel; views Plate map, Whole plate picture, Drop, Imaging history, Drop information, Plate list, Location; Tools > Setup with Plate links and Scoring). The manifest's `nucleoScreens` lists the 12 screens (`mainwindow`, `setupwindow`, `leftpanel`, `platemapview`, `wholeplateview`, `dropview`, `historyview`, `dropinfoview`, `platelistview`, `locationview`, `platelinksview`, `scoringview`) for the page `plates`. It needs a core with ScreenHost and Nucleo grants for all 12 screens. The tab came in 0.1.46.
 - "RockMaker users" stays as a second tab, for administrators (page `rockmaker_users`).
+- Sent e-mails is a third tab (page `sent_emails`, `admin`). The tab row is core's `coreApi.ui.Tabs` (shown when the user has more than one tab). RockMaker users and Sent e-mails use core's shared `mff-*` styles, `useSortedRows` with `SortHeader`, `useSearchedRows` with `SearchBox` (each table), `usePageState` and `Dialog`: a name or the test address is changed in a Dialog opened by an Edit button (one draft kept per user), never in the table or at the top of the page. The module's own stylesheet (`frontend/styles/WindowWidgets.module.css`) holds only the plate drawing (`PlateMapWidget`) and `HeatLegend`. The module keeps no copies of core's helpers and no older-core fallbacks (since 0.1.57 to 0.1.61).
 - Removed in 0.1.47: the hand-built (React) Plates and Setup tabs, and with them `coreApi.ui.ProjectTabs` (`rememberAs="crystaleye.dashboard"`) on this page. `MFF-Module-Crystaleye_views.md` describes them as they were.
 - Page access is core's Access page only (module 0.1.42): the manifest declares the pages `plates` (`openByDefault`), `rockmaker_users` and `sent_emails` (the unused page `setup` was removed in 0.1.55), and every route checks `coreApi.requirePage`. `/user-map` needs `rockmaker_users`. Developers and administrators always have every page. CrystalEye's tools still decide who may save the scoring setup or the user map. The old Page Access tab, the table `crystaleye_page_access`, the routes `/page-access*` and `GET /user-map/can-edit` no longer exist. From module 0.1.44 (core v0.1.328) the manifest has `"accessLevels": true` and `rockmaker_users` is `"admin": true`: `GET` routes need read, all others write, and the screens hide edit controls when `useModuleAccess().canWrite(page)` is false (`frontend/components/access.js`).
 - Routes deleted in 0.1.47: `GET /crystaleye/plates`, `GET /crystaleye/view/plate`, `/view/conditions`, `/view/location`, `/view/setup` and `PUT /crystaleye/setup/scoring`.
@@ -12,14 +13,7 @@ Module `crystaleye`. Needs core v0.1.227 or later and `"requires": ["science"]`.
 
 ## Menu
 
-CrystalEye registers its left-menu entry with `underModule: 'mx'`. The module does not require MX.
-
-With core v0.1.240 or later:
-- A user who sees MX reaches CrystalEye through the entry directly below MX (`/crystaleye`). CrystalEye then has no Dashboard tab and no sidebar shortcut for its tab.
-- A link to `/dashboard?tab=crystaleye` (such as a notification link) opens `/crystaleye` and keeps the other query parameters. A remembered Dashboard tab does not redirect.
-- A user who does not see MX keeps the Dashboard tab and an ordinary menu entry.
-
-The exact rules for `underModule` are in MFF-Core_module-ui-guide.md.
+Where CrystalEye sits is decided only by core's list (`moduleParent.js`, core 0.1.421 or later), which puts it under MX in the menu and inside MX's page. The module sets nothing: the manifest has no `parent`, and `registerMenuPage` has no `underModule`. The module does not require MX and works without it installed (from core 0.1.424 it installs on its own). Links to `/dashboard?tab=crystaleye` open the module's page.
 
 ## Plate links (v0.1.14, list routes from v0.1.15, not deployed)
 Which MFF project a crystallisation plate belongs to is kept in the module's table `crystaleye_plate_links`: one row per plate barcode, so one project at a time. The plates themselves stay in RockMaker/RockImager. The project's plate list in CrystalEye shows the linked plates. In the Project template a person sees only the plates they linked, unless they own it or are an administrator or developer. For who sees a plate's details (v0.1.26), see "Who sees a plate's details" in `MFF-Module-Crystaleye_views.md`.
@@ -40,14 +34,14 @@ Links to archived projects and to the Project template are refused.
 Answers: `{linked: [barcode], skipped: [{barcode, reason, projectId}], itemsNotUpdated}`. Reasons: `linked_individually`, `in_another_request`, `no_write_access_to_current_project`.
 
 ## Plate format and screen lists (for MX), read live from RockMaker (v0.1.21, not deployed)
-CrystalEye does not copy or store these lists. Each call to its routes runs a Nucleo quick request through `coreApi.nucleo.quick` (needs core 0.1.246 or later), for the calling user. The module manifest declares them under `"nucleoQuick"`: app `crystaleye`, requests `formats.list`, `screens.list`, `barcode.check`, `usermap.list` and `usermap.set` (the last two for the RockMaker users tab). Nucleo 0.15.0 or later must also allow them (server setup).
+CrystalEye does not copy or store these lists. Each call to its routes runs a Nucleo quick request through `coreApi.nucleo.quick`, for the calling user. The module manifest declares them under `"nucleoQuick"`: app `crystaleye`, requests `formats.list`, `screens.list`, `barcode.check`, `usermap.list` and `usermap.set` (the last two for the RockMaker users tab). Nucleo 0.15.0 or later must also allow them (server setup).
 
 Routes, callable only by the MX module:
 - `GET /crystaleye/external/containers` -> `{ containers:[{id,name,rows,columns,drops}], listedAt }`. Formats that RockMaker has disabled or that take no drop are left out.
 - `GET /crystaleye/external/screens` -> `{ screens:[{id,name,folder}], listedAt }`. Screen names repeat between folders, so show the folder too.
 - `GET /crystaleye/external/barcode-check?barcode=` -> `{ exists, plates:[{barcode,rockmakerPlateId,format}], checkedAt }`. RockMaker ignores case and may have more than one plate for a barcode; link a plate under the returned barcode. `exists` false does not mean the barcode is free. The plate's owner is not returned. 400 for a barcode that is not 1-64 of `A-Z a-z 0-9 _ . -` (but not just `.` or `..`).
 
-`listedAt` and `checkedAt` are when RockMaker was read. A failed read answers 503 (Nucleo not set up or unreachable, or core too old) or 502 (any other failure) with `{ error, reason }`, never an empty list.
+`listedAt` and `checkedAt` are when RockMaker was read. A failed read answers 503 (Nucleo not set up or unreachable) or 502 (any other failure) with `{ error, reason }`, never an empty list.
 
 ## Scores, crystal marks and scoring setup (v0.1.17, not deployed)
 Three tables for the CrystalEye desktop window, which is to write them through Nucleo (not built yet). Manual scoring and crystal marking are not in MFF yet. The scoring setup has a page and routes from v0.1.26 (see `MFF-Module-Crystaleye_views.md`). Rows are never deleted; times are UTC.
@@ -68,7 +62,7 @@ Each mapping of a model's result also says whether it is scaled. For the heat ma
 - `crystaleye_mail_state` now holds only the row `test_to` (v0.1.51): the test address. Missing means the e-mail of the first active developer account; `''` means the plate owners. With an address, every e-mail goes only there, with the subject starting "[TEST for <owner's address>]" and the text saying who it would have gone to.
 - `crystaleye_mail_log`: one row per imaging (sent, imaged, plate, barcode, images, `owner_email` (the owner's address in RockMaker), `to_email` (who it was really sent to), state, Sent or Failed with the reason). A failed e-mail (the mail server refused it, or the owner has no address in RockMaker) is logged as Failed and never tried again; only a row left in `sending` is sent again by the sweep.
 - Route `GET /api/crystaleye/mail-log` (page `sent_emails`): the log for the **Sent e-mails** tab, with `test: { address, isDefault }`.
-- Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51): sets the test address; `''` sends to the plate owners.
+- Route `PUT /api/crystaleye/mail-test` `{ address }` (v0.1.51; page `sent_emails`): sets the test address; `''` sends to the plate owners.
 
 ## Daily report (v0.1.56, core v0.1.379)
 `backend/dailyReport.js` registers area `data`. For the day that ended it gives one sentence counting new plate imagings (e-mailed to the owner / to the test address / failed, from `crystaleye_mail_log` by the time the e-mail was handled), drop scores given, crystals marked and plates linked to a project. Failed e-mails make the light `watch` and add a `needs` entry linking to `/crystaleye`. Nothing that day: `null`.
