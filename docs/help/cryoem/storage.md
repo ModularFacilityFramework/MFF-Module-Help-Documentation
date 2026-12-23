@@ -41,14 +41,17 @@ Click a puck, in a slot or in **Pucks in no slot**. Its grid boxes appear larger
 - Without a click on a place, all the puck's grid boxes are listed under the picture.
 
 ### Putting a grid box in a place {#well}
-People who may change Storage can click a place (well) in the picture of the clicked puck, the top view on the right. A window opens with **Grid box in this place**: a list of the grid boxes ("number · protein"; a box that is already in another place is marked "(in puck X, place n)") and **Empty**. Choose a box, or **Empty** to take the box out, and press **Save**. The picture updates at once.
+People who may change Storage see, next to the picture of the clicked puck, a list **Grid boxes in no puck**: every grid box (not archived) that is in no place of any puck. Each is shown as its box picture in its colour, with its number and protein. Above the list is a search box, **Search box or protein**.
 
-Lab keeps the record, and its rules apply. If Lab refuses, its message is shown in the window and nothing is changed.
-- A grid box that is already in a place of **another** puck cannot be put here: take it out there first. The list marks such boxes "(in puck X, place n)".
-- The same grid box cannot be in two places of one puck.
-- Choosing another box for a place that already holds one replaces it; Lab keeps the history.
-- If someone changed the puck meanwhile, you are told and the picture is read again. Choose again.
-- Archived grid boxes are not offered. People who may only look still click a place to see the box in it.
+Put boxes in and out of the puck by dragging:
+- Drag a grid box from the list onto a place of the puck picture. It snaps into that place and is saved at once; there is no Save button.
+- Drag a box from a place back onto the list to take it out of that place.
+- Drag a box from one place to another to move it.
+- A drop on a place that already holds a box replaces it. Lab keeps the history, and the old box goes back to the list.
+
+Lab keeps the record, and its rules apply. A grid box that is already in a place of **another** puck cannot be dropped here: take it out there first (that box is not in the list). The same grid box cannot be in two places of one puck. If Lab refuses, its message is shown in red above the picture and nothing changes. If someone changed the puck meanwhile, you are told and the picture is read again.
+
+Clicking a place still shows the grid box in it below the picture. People who may only look can click a place, but cannot drag.
 
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.
