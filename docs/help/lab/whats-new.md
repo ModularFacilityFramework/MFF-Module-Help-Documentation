@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.60)
+- A PUCK shelf can be renamed and given more or fewer slots from CryoEM's Storage tab. You cannot give it fewer slots than the highest slot that holds a puck. A puck that is checked out (status In use) cannot be put in a storage slot until it is checked back in.
+
 ## 23/12/2026 (version 0.1.59)
 - You can add a PUCK shelf from CryoEM's Storage tab (name and number of slots). It also appears in Lab > Tools > PUCK shelves, where its capacity is the number of slots.
 
