@@ -30,9 +30,8 @@
 - shelf: The PUCK shelf as a column of slots. The top of the list is the top slot; slot 1 is at the bottom. Edit shelf changes its name and number of slots; it cannot be shorter than its highest slot that holds a puck.
 - shelf_name: The name of the new shelf, up to 255 characters.
 - shelf_slots: How many slots the shelf has, 1 to 200. They start empty, with slot 1 at the bottom.
-- away: Every cryo-EM puck that is in no slot, for example one away at another facility, with where it is now. Edit changes only where it is now; to give it a slot, edit the slot.
+- away: Every cryo-EM puck that is in no slot. Drag a puck onto an empty slot to give it one, or edit the slot.
 - puck: The cryo-EM puck in this slot, by its puck number, or Empty. The pucks are made in Lab. Drag a puck onto an empty slot to move it, or click it to see its grid boxes. A checked-out puck cannot be placed.
-- location: Where the puck is now, in a few words (up to 500 characters), for example "at another facility over the break". Empty the text to say it is back in its slot.
 
 ## experiments
 - screening_magnification: The magnification used for acquiring particles. It is kept for documentation.

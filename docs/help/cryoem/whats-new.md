@@ -4,19 +4,22 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.213)
+- "Where it is now" is removed from the Storage tab: no text under the pucks, no such field in a slot's Edit window, and no Edit on **Pucks in no slot**. A slot's **Edit** only chooses the puck for the slot, and you can still drag pucks in and out of the slots.
+
 ## 23/12/2026 (version 0.1.212)
 - Storage: on the shelf each puck is drawn from the side, as you see a puck standing in the storage, stacked from slot 1 at the bottom, with its number engraved on it (letters left of the round barcode label, digits right of it). Click a puck to see it from above, with its grid boxes, on the right. Only the MiTeGen puck has a side picture. Needs MFF-core 0.1.435.
 
 ## 23/12/2026 (version 0.1.209)
-- Storage: every puck is drawn as the puck seen from above, with its number, where it is now and how many grid boxes it holds, in the slots and in **Pucks in no slot**. Click a puck to see its grid boxes larger on the right.
+- Storage: every puck is drawn as the puck seen from above, with its number and how many grid boxes it holds, in the slots and in **Pucks in no slot**. Click a puck to see its grid boxes larger on the right.
 - Storage: drag a puck and drop it on an empty slot, or back onto **Pucks in no slot**. A drop is saved at once. **Edit shelf**, next to the shelf's name, changes its name and number of slots; it cannot be shorter than its highest slot that holds a puck.
 - Storage: a puck that is checked out in Lab shows **Checked out** and cannot be placed in a slot until it is checked back in. See [Storage](cryoem/storage).
 
 ## 23/12/2026 (version 0.1.208)
-- Storage: **+ Add shelf** makes a new shelf with a name and a number of slots, and **Pucks in no slot** lists the pucks that are not in a slot (for example away at another facility), with where each one is now. See [Storage](cryoem/storage).
+- Storage: **+ Add shelf** makes a new shelf with a name and a number of slots, and **Pucks in no slot** lists the pucks that are not in a slot. See [Storage](cryoem/storage).
 
 ## 23/12/2026 (version 0.1.205)
-- New **Storage** tab: where the cryo-EM pucks are kept, as one column of slots (slot 1 at the bottom), with the puck number in each slot and where it is now. Click a slot to see the puck as a picture and its grid boxes; **Edit** changes the puck in the slot and where it is now. See [Storage](cryoem/storage). Added in 0.1.203; since 0.1.205 a slot shows the puck number only.
+- New **Storage** tab: where the cryo-EM pucks are kept, as one column of slots (slot 1 at the bottom), with the puck number in each slot. Click a slot to see the puck as a picture and its grid boxes; **Edit** changes the puck in the slot. See [Storage](cryoem/storage). Added in 0.1.203; since 0.1.205 a slot shows the puck number only.
 
 ## 20/12/2026 (version 0.1.201)
 - New field **Colour of the box** on a grid box. Boxes with no colour are shown grey.
