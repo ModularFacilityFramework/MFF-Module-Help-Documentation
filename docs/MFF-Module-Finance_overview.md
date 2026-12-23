@@ -12,7 +12,7 @@ Everything is per financial year = academic year, **1 August to 31 July**, named
 API). Every year-scoped table has a `year_id` pointing at it; child rows (allocations, requisition items,
 files, reconciliation links) reach the year through their parent. Each tab has a year selector, defaulting to
 the current year, ordered oldest on the left and newest on the right (`GET /finance/years` returns `start_date`
-ascending). A "+" (add a year) button sits right of the selector, shared by every tab. It is a placeholder: it only
+ascending). A "+" (add a year) button sits right of the selector, shared by every tab. It only
 makes the year after the current one (`POST /years/next`) by copying forward what is still current, in one transaction: services, salary, non-salary, space types and rooms (each with its allocations), equipment with life left in the new year, PhD recoveries with their services, classification rules, the Usage tips per plate and the GPU lines still running in the new year. Not copied: transactions, requisitions, reconciliations, quotes, Usage and its logs, the freeze log, grants. The current year is only read. A hidden next year is taken over (unhidden, everything in it kept, a kind it already holds is left alone). A GPU line copied forward makes the older line count only up to the day before the new year, so GPUs are never counted twice.
 
 A year with `hidden = 1` keeps all its rows, but the module never lists it, answers `404` for it, and leaves its
@@ -30,12 +30,11 @@ Endpoints (under `/api/finance`):
 - `GET /years/:id/freeze-log`
 - `GET /years` also returns `frozen`, `frozen_at` and `frozen_by`
 
-In the UI, a padlock button in the year bar next to the "+" (confirmation dialog; managers only) freezes the year. A frozen year shows a lock icon in the selector, and every tab's edit controls are off. A year is frozen by a user's click, never by a script.
+In the UI, a padlock button in the year bar next to the "+" (managers only; it acts at once, no question) freezes the year. A frozen year shows a lock icon in the selector, and every tab's edit controls are off. A year is frozen by a user's click, never by a script.
 
 ## Tabs (pages)
 
-Declared in `module.manifest.json` `pages`; granted at Setup -> Preferences -> Access (a page nobody has been
-granted is developer/administrator only until an admin grants it):
+Declared in `module.manifest.json` `pages`; access is set only on core's Access page; the module has no access setting of its own; administrators and developers always have every page:
 `grants`, `commercial`, `costing_model`, `quotes`, `spending`, `usage`, `recovery`, `reports_stats`.
 Every tab is built except Commercial, which is a placeholder (as in the old app). The Usage tab is built, for MX only for now (see "Usage tab" below). Reports & Stats holds the graphs. The routes, files and configuration behind the tabs are in `MFF-Module-Finance_api-and-config.md`.
 
@@ -58,12 +57,7 @@ The cluster size is asked of Slurm at runtime: `coreApi.callModule(token, 'slurm
 
 ## People pickers
 
-The pickers for PI, supervisors, PhD student and "prepared by" show users as "First Last (username)", sorted by first name, then last name (case-insensitive).
-- The PI picker lists only users that core marks `is_pi` (core 0.1.199 or newer; on an older core it falls back to the users listed as a PI of a group). It keeps an already chosen PI even if that user is no longer a PI.
-- The supervisor, student and prepared-by pickers keep all users.
-- `GET /people` returns the users sorted that way, each with `job_position` and `is_pi`, plus `pi_ids` (see `MFF-Module-Finance_api-and-config.md`).
-
-Tables of people are sorted by first name, then last name (case-insensitive), like the pickers: the Recovery PhD entries and by-staff table, the Grants "PhD students using EM IT" table, and the Costing Model salary rows (`ORDER BY LOWER(staff_name)`). Money and date tables keep their natural order.
+Persons and groups are chosen with core's `UserPicker` and `GroupPicker` (frontend/pickers.js: PersonPicker for an id, NamePicker for a stored name that may be typed, GroupPick). The PI picker offers only users core marks `is_pi`; an already chosen person stays shown. `GET /people` returns { users, pi_ids }: users in core's order (first name, then last name), each with `job_position`, `is_pi` (true/false) and `is_staff` (core's `coreApi.isStaff`). Tables of people are sorted by first name, then last name; money and date tables keep their natural order.
 
 ## Totals and rounding
 
@@ -97,7 +91,7 @@ Totals (the Costing Model charge total, the Recovery totals, the Summary PhD con
 - "Move history", collapsible at the bottom of the tab, lists the move log.
 
 **UI:**
-- A "Tips per plate" box at the top (manager roles).
+- The tips per plate is shown at the top with a Change button (manager roles) that opens a dialog with the number. The move target is picked with core's `GroupPicker`.
 - "+ Add row": a user picker ("First Last (username)"), the usage login (defaulting to the username) and the tips. Edit and delete (manager roles). Changing the rate is a manager-only write, refused (`423`) on a frozen year.
 - One bordered table per group (a title bar with the group name and its PI(s), the user rows, and a shaded bold total line), separated by space. The columns are User, Usage login, Tips, Plates, Rate, Unit price, Total and % of group. Then a summary table with the columns Group, Users, Tips, Plates, Total and % of total, plus the grand total.
 - A "Generate IPR" button in each group's title bar (see "Generate IPR" below).
@@ -117,7 +111,7 @@ The 2025-2026 table was loaded once by a throw-away script kept outside the repo
 
 ## Table sorting
 
-Sorting (every table): each column with data has ascending and descending buttons, using core's `coreApi.useSortedRows` and `coreApi.ui.SortHeader` (core 0.1.223+; on an older core the tables show rows as they come, with plain headings). Natural order, empty values last, saved per user per table (`finance.<page>.<table>.sort`; each Usage group table has its own). Clicking the active button again returns to the default order. People tables in Recovery and Grants default to the shown First Last name. Total lines stay at the bottom. Sorting changes the screen only, not saved data or the IPR. Costing Model > Services: Up/Down are off while a column sort is on. Quote line editor: the order holds still while a line is typed in.
+Sorting (every table): each column with data has ascending and descending buttons, using core's `coreApi.useSortedRows` and `coreApi.ui.SortHeader` (core 0.1.223+). Natural order, empty values last, saved per user per table (`finance.<page>.<table>.sort`; each Usage group table has its own). Clicking the active button again returns to the default order. People tables in Recovery and Grants default to the shown First Last name. Total lines stay at the bottom. Sorting changes the screen only, not saved data or the IPR. Every long list has core's search box (`coreApi.useSearchedRows` + `coreApi.ui.SearchBox`, core 0.1.406) through `<Sorted search>` in frontend/sorting.js, the same box on Spending Transactions and Requisitions, and the requisition picker of Reconcile (`coreApi.filterRows`). The text is kept per user by core as `finance.<table>.search`. Costing Model > Services: Up/Down are off while a column sort is on. Quote line editor: the order holds still while a line is typed in.
 
 ## Page state
 
@@ -129,12 +123,24 @@ Every tab keeps its state when the user leaves and comes back, reloads, or logs 
 - in Spending: the Requisitions/Transactions filter and search text, the open requisition, and the expanded reconciliation;
 - in Quotes: the status filter;
 - in Grants: "show all";
-- in Usage: the tips-per-plate draft;
+- in Usage: the open edit, move and tips-per-plate windows;
 - unsaved form drafts (quote, grant, GPU line, PhD entry, usage row, costing items and rooms, rules, facility profile, requisition notes), cleared on Save or Cancel.
 
 A saved value that no longer exists (a hidden year, a removed sub-tab, a deleted requisition or quote) is ignored silently.
 
-**Where it is stored:** the hook uses mff-core's `coreApi.usePageState` (per user, server side) when the core has it. Until then it uses a `localStorage` stand-in per user id with the same signature (`index.js` calls `configurePersist(coreApi)` once).
+**Where it is stored:** core's `coreApi.usePageState` (per user, on the server); frontend/persist.js only passes the call on.
+
+## Screens and layout (core 0.1.395 and later)
+
+The module has no stylesheet and no style helpers. Looks are core's shared classes (mff-btn, mff-table inside mff-table-wrap, mff-tabs/mff-tab, mff-input, mff-field, mff-box, mff-chip-*, mff-error/mff-ok ...); add and edit open core's `ui.Dialog` with the buttons in its `actions` prop; mff-btn-small only for buttons inside table rows; colours only through core's CSS variables. The Usage tab keeps its own dark group boxes and total rows (its tables are not in mff-table-wrap). Dates are core's `coreApi.dates` and `ui.DateInput` (frontend/dateText.js and components/DateInput.js only wrap them and mark a half-typed date).
+
+## Rooms in core's list
+
+Core keeps one list of rooms (`coreApi.rooms`). Finance keeps its costing rows per year but no second list: at start-up (backend/lib/coreRooms.js) and whenever a room row is saved, its name is given to `coreApi.rooms.ensure` (safe to repeat; guarded until core has it). Nothing changes on screen.
+
+## Daily report
+
+Finance registers a part in core's daily report (`coreApi.registerDailyReport`, area people): light ok, "N orders of this financial year are waiting to be linked to a purchase order", figure "Orders waiting", link "Open Finance"; nothing is said when none are waiting (backend/lib/dailyReport.js).
 
 ## Tables (all `finance_`)
 
@@ -156,17 +162,16 @@ A saved value that no longer exists (a hidden year, a removed sub-tab, a deleted
   code parsed from the REQ PDF (plain text); the "Category" of a transaction is its costing item
   (`non_salary`, per year).
 - Quotes: `facility_profiles` (letterhead), `quotes`, `quote_items`.
-- Usage: `usage_mx`, `usage_settings` (see "Usage tab" above).
+- Usage: `usage_mx`, `usage_settings`, `usage_mx_moves` and `usage_mx_move_log` (see "Usage tab" above); Years: `year_freeze_log` (all with the `finance_` prefix).
 
 Users and groups are core's: every user/group column (`pi_user_id`, `phd_student_user_id`, `supervisor_*_id`,
 `reconciled_by`, `created_by`, `group_id`, ...) holds a core id, with no foreign key (another database).
 
 ## Access
 
-- Reading a route: logged in and granted the page (`coreApi.requirePage`). Routes shared by all tabs (the year
+- Reading a route: logged in and granted the page (core's page check). Routes shared by all tabs (the year
   list) accept any of the module's pages.
-- Writing: the page plus one of `developer`, `administrator`, `facility_manager`, `facility_staff`.
-  Deleting: `developer`, `administrator` or `facility_manager`.
+- Writing: the page (write level) plus a staff role from core's `coreApi.staffRoles`. Deleting and the manager-only writes (GPU allocations, Usage changes, facility profile add/edit, freeze): the same roles without `facility_staff`. Deleting a facility profile: administrators (and developers) only. The module holds no role-name list of its own.
 - Salary and costing data are only as visible as the page grants make them; grant `costing_model`,
   `recovery` and `spending` only to roles that may see them.
 
@@ -177,4 +182,4 @@ read through `coreApi.getModuleConfig()`.
 
 ## Status
 
-All tabs are built except Commercial, which is a placeholder as in the old app. The Usage tab is built, MX only for now. The "+" button copies the current year forward (see Financial years). The SQL has been exercised only on a SQLite stand-in, not yet on MariaDB, and the screens have not yet been checked in a browser. Requisition files default to <default files folder> (see `MFF-Module-Finance_api-and-config.md`).
+All tabs are built except Commercial (placeholder). Usage is MX only. Needs mff-core 0.1.406 (search box). The SQL has been exercised on a SQLite stand-in; the user tests on the live site.

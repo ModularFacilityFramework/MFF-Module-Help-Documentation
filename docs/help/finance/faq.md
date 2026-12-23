@@ -1,7 +1,7 @@
 ---
 title: Finance questions
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 ## Why can I not see a tab? {#missing-tab}
@@ -17,7 +17,7 @@ Nothing in that year can be changed, including by a change made from another yea
 Click **+** at the right of the row of years. It makes the year after the current one, copying forward what is still current (see [the financial year row](finance/overview#years)). It asks nothing and opens the new year. If it says the year already exists, it was made before and nothing was copied again.
 
 ## I closed a form and lost what I typed {#lost-form}
-**Cancel** and **x** throw the form away. Leaving the page or reloading keeps your forms, ticks and choices. Only chosen files are not kept: choose them again.
+**Cancel**, **×** and **Esc** throw the form away. Leaving the page or reloading keeps your forms, ticks and choices. Only chosen files are not kept: choose them again.
 
 ## Usage shows no prices {#no-mx}
 The year's Costing Model has no service called **MX**. Add it, with its quantity and costs.

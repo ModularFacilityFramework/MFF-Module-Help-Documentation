@@ -1,7 +1,7 @@
 ---
 title: Finance
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 Finance holds the facility's money matters: what services cost to run, what is charged for them, grants, quotes, purchases, and how much use PhD projects pay back.
@@ -53,9 +53,9 @@ Wherever a person is chosen, click the box, search by name and click the person.
 - When there is no year at all, staff click **Create first year**. A window asks for the name (for example 2025-2026); **Create** saves it and **Cancel** closes it without saving. A half-typed name is kept.
 
 ## Things that work the same everywhere {#everywhere}
-- **Search**: every long list has a search box above it (each status list on Grants and the GPU and PhD allocations, the Quotes list, the PhD entries on Recovery, the Costing Model lists, Rules and the Reconcile lists on Spending, and the move history on Usage). Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40"). Your search is kept when you leave the page or reload.
+- **Search**: every long list has a search box above it (each status list on Grants and the GPU and PhD allocations, the Quotes list, the PhD entries on Recovery, the Costing Model lists, Rules, Requisitions, Transactions and the Reconcile lists on Spending, and the move history on Usage). Type in the search box to see only the rows that contain what you typed. Several words: a row must contain all of them. Dates can be typed as dd/mm/yyyy. The box shows how many rows match ("3 of 40") and has a **×** that clears it. Your search is kept when you leave the page or reload.
 - **Your place is remembered.** The year, tab, filters, search text and most half-filled forms are still there when you come back or reload.
-- **Cancel** or **x** on an add or edit form throws away what you typed in it. Notes typed in a requisition window are kept until you save them.
+- **Adding and editing open a window** over the page. **Save** closes it. **Cancel**, **×** and **Esc** close it without saving and throw away what you typed; a click beside the window does nothing. Leaving the page or reloading keeps a half-typed window. Notes typed in a requisition window are kept until you save them.
 - **Sorting:** the two small buttons in a column heading sort it up or down. Click the active one again to return to the usual order. Total lines stay at the bottom.
 - **Buttons act at once.** There is no "are you sure" question, except before something is deleted.
 - **Dates** are always day, month, year (dd/mm/yyyy). Type them or use the calendar. A date that does not exist is marked red and cannot be saved.

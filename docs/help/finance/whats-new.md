@@ -1,8 +1,17 @@
 ---
 title: What's new in Finance
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 18/12/2026 (version 0.1.77)
+- The search boxes are MFF's shared search box: they also have a **×** to clear them. Searches you typed before this version are not kept once.
+
+## 18/12/2026 (versions 0.1.71 to 0.1.75)
+- Finance now looks like the rest of MFF: the same buttons, tables, tabs, boxes and windows. Add and edit windows have their buttons at the bottom of the window, and **Esc** closes them without saving.
+- Small buttons are used only inside table rows; the others are the normal size. The year buttons and the status filter on Quotes show the chosen one as pressed.
+- Tables scroll sideways inside their own frame when they are wide.
+- The calendar and date box are MFF's shared ones.
 
 ## 18/12/2026 (version 0.1.76)
 - Every long list has a search box above it. Several words: a row must contain all of them. The box shows how many rows match. Your search is kept.
