@@ -15,6 +15,8 @@
 - paragraph: About one paragraph on how collection and first processing went. No biological interpretation.
 
 ## gridboxes
+- box_type: Grid box (with a number) is the usual box. 4 clipped grid box (with a name) holds four clipped grids only and has a name instead of a number. New boxes start as the usual kind.
+- name: The name people use for a 4 clipped grid box, which usually has no number. Required for that kind.
 - number: The number written on the grid box.
 - sample: The sample on the grids. You can choose the samples you may see.
 - storage: Where the box is kept. It is shown only: the puck and position (1 to 12) are set in Lab.

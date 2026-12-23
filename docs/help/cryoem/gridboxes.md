@@ -1,19 +1,27 @@
 ---
 title: Grid boxes
 audience: all
-updated: 20/12/2026
+updated: 23/12/2026
 ---
 
-The online version of the paper grid box form. One box holds up to 4 grids made the same way. The tab is there if you were given **Grid boxes** on MFF's Access page (Setup, Preferences, Access): **read** shows the tab, **write** changes boxes.
+The online version of the paper grid box form. One box holds up to 4 grids made the same way. There are two kinds of box, see [Kinds of grid box](#kinds). The tab is there if you were given **Grid boxes** on MFF's Access page (Setup, Preferences, Access): **read** shows the tab, **write** changes boxes.
+
+## Kinds of grid box {#kinds}
+Choose the kind first, in the box window, under **Kind of grid box**. New boxes start as the usual kind.
+- **Grid box (with a number)**: the usual NanoSoft box, with a number, as before.
+- **4 clipped grid box (with a name)**: a box that holds four clipped grids only. These boxes usually have no number, only some made-up name that people use, so you give it a **Name** (required) instead of a number. The four grid positions are all **Clipped** and cannot be changed; everything else about each grid is filled in as usual.
+
+Boxes made before this stay the usual kind. The name is shown wherever the box is shown: the list, the Storage tab (the pool and the places of a puck), the Samples tab of an experiment, and in Lab.
 
 ## The list {#list}
 - **+ Add grid box** opens a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving.
+- The list has a **Type** column (Grid box, or 4 clipped), with the two sort buttons. The search box above the list also finds the name of a box.
 - The search box above the list shows only the rows with your words. The words stay when you come back.
 - **Show archived** adds the boxes that were archived.
 - **Edit** (or **Details** if you can only look) opens a box in the same window.
 
 ## The window {#window}
-- **Grid box number**.
+- **Kind of grid box**, then **Grid box number** (the usual kind) or **Name** (the 4 clipped kind, required).
 - **Colour of the box**: the colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the [Setup](cryoem/setup) tab. In the list of boxes, each box number has a small coloured square beside it (grey when the box has no colour).
 - **User** (pick a person), **Group** and **Sample** (the samples you may see).
 - **Stored in** is only shown: the puck and the position (1 to 12) are set in Lab, not here.
@@ -28,7 +36,7 @@ The online version of the paper grid box form. One box holds up to 4 grids made 
 Each of the four grid positions has its own conditions, whether it is clipped or unclipped, and a note.
 
 ## The diagram {#diagram}
-Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box. The picture is MFF's own drawing of the NanoSoft Hybrid Grid Box (the only box type used here), seen from above, in the colour you chose for the box.
+Wherever a grid box is shown, MFF draws it so you can check MFF against the physical box. The picture is MFF's own drawing of the NanoSoft Hybrid Grid Box (the usual kind), seen from above, in the colour you chose for the box.
 - The left side, **Clipped**, is where autogrids (grids in a clip ring) sit: 2 in each of 2 pockets. The right side, **Unclipped**, has 4 diamond places for grids.
 - The notch, a round bite at the top or bottom, is exactly between the Clipped and Unclipped sides.
 - The places are numbered 1 to 4, counted from the notch end. An autogrid moves straight across to the unclipped place with the same number.

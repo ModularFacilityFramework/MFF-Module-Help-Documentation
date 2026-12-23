@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.218)
+- Grid boxes: there are now two kinds. **Grid box (with a number)** is the usual one. **4 clipped grid box (with a name)** holds four clipped grids only and has a name instead of a number. The list has a **Type** column and the search finds the name. See [Grid boxes](cryoem/gridboxes#kinds).
+
 ## 23/12/2026 (version 0.1.217)
 - Storage: a list **Grid boxes in no puck** beside the picture of the puck. Drag a grid box from it onto a place of the puck to put it there, saved at once; drag it back onto the list to take it out, or to another place to move it. This replaces the window that the click on a place opened in 0.1.214 and 0.1.215; a click on a place now only shows the box in it. Needs MFF-core 0.1.436. See [Storage](cryoem/storage#well).
 
