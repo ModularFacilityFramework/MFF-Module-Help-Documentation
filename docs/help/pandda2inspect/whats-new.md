@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+<!-- staff -->
+## 18/12/2026 (version 0.1.71)
+- On the **pandda2.inspect setup** tab the text of an update is now shown in MFF's shared log viewer: it follows the newest line, and **↓ Latest** jumps back to the end. The **Copy output** button is gone; select the text and copy it.
+<!-- /staff -->
 
 ## 18/12/2026 (version 0.1.73)
 - The list of inspections has a search box above it. It looks at who saved it, the date and the file name, and your search is remembered.

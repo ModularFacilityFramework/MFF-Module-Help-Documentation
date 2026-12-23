@@ -1,7 +1,7 @@
 ---
 title: Inspecting and saving a decision
 audience: all
-updated: 04/12/2026
+updated: 23/12/2026
 ---
 
 On this tab you see a project's saved inspections and, if you can add to the project, the PanDDA2 Inspect app.
@@ -57,7 +57,6 @@ If MFF is updated while you are working, it waits to reload the page until you h
 | **You can't start a new inspection here** | Choose a project you can add to. The text after the message says why this one cannot be used. |
 | A file called **decision.json** appears in your downloads | It was not saved in MFF. Keep the file and tell staff. |
 | **PanDDA2 Inspect is not configured** | Ask an administrator. |
-| **PanDDA2 Inspect needs projects** | Ask an administrator to update MFF. |
 | **Could not list the inspections** | Reload the page. If it stays, give staff the message. |
 | The app area is empty, or asks you to open the app from its tab | Check that you are signed in, then reload the page. Reloading loses anything you have not submitted. |
 

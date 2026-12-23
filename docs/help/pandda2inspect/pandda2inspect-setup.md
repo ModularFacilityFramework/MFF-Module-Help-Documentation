@@ -1,7 +1,7 @@
 ---
 title: Updating the app and downloading decisions
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
 
 This tab updates the PanDDA2 Inspect app and downloads the saved decisions. Developers and administrators always have it. They can give it to other people on MFF's Access page, with read or write access. With **read** access you can see the tab and download every saved decision. With **write** access you can also update the app for everyone. Give either with care.
@@ -17,7 +17,7 @@ This tab updates the PanDDA2 Inspect app and downloads the saved decisions. Deve
 3. Watch the progress below the buttons: the step that is running and how long it has taken.
 4. **Finished** means it worked. **Failed at** names the step that did not.
 
-You can leave the tab or reload the page while an update runs; come back to follow it. Only one update can run at a time. **Copy output** copies the full text, to send to whoever is helping you.
+You can leave the tab or reload the page while an update runs; come back to follow it. Only one update can run at a time. The text of the update appears in a box below the progress line. It scrolls down by itself as new lines come in; scroll up to read earlier lines, and click **↓ Latest** to jump back to the end.
 
 ## Downloading all decisions {#download}
 Click **Download all decisions**. You get one zip file with every saved decision, from all projects and all users. The dates in the file names are day first, in UTC. Handle the file with care: it holds other people's work.
@@ -26,7 +26,7 @@ Click **Download all decisions**. You get one zip file with every saved decision
 | What you see | What to do |
 |---|---|
 | **Could not list branches** | The server could not reach the app's source repository. Try again later; if it stays, send the message to whoever manages the server. |
-| **Failed at** a step | Click **Copy output** and send it to whoever looks after the app. The app may be left incomplete until an update succeeds. |
+| **Failed at** a step | Select the text in the box below the progress line, copy it, and send it to whoever looks after the app. The app may be left incomplete until an update succeeds. |
 | **Could not get the update's status** | The page could not reach MFF. The update may still be running. |
 | **The backend has no record of this update** | MFF restarted during the update. Run the update again. |
 | **No decisions have been saved yet** | There is nothing to download. |
