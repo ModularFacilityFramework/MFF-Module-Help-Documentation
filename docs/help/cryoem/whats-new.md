@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.232)
+- Storage: you can edit the puck itself. Use **Edit puck** next to the name of the shown puck, **Edit** on its row on the shelf, or **Edit** on a puck in **Pucks in no slot**. The window has the puck number, barcode, kind of puck (MiTeGen, 12 places; Molecular Dimensions, 11 places), state (Available, Checked out, In maintenance, Retired, Broken) and a note. The note shows below the puck on the shelf. Setting a puck to Checked out does not take it out of its slot: drag it to Pucks in no slot. See [Editing a puck](cryoem/storage#edit-puck). Needs MFF-Lab 0.1.62.
+
 ## 23/12/2026 (version 0.1.230)
 - Storage: you can edit a grid box's grids without leaving Storage. Click the box's drawing or its **Edit** button in the list under the puck picture, or use **Edit** on a card in **Grid boxes in no puck** (drag with its drawing). The same box window as on the Grid boxes page opens; **Save** closes it and Storage is updated at once, with your puck and place still selected. Both lists also have **Clear**. You need the right to change that grid box. See [Changing a grid box's grids without leaving Storage](cryoem/storage#edit-box).
 

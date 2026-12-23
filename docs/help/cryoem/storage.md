@@ -64,6 +64,28 @@ Both lists also have **Clear**, which disposes of the box's grids and sample at 
 
 You need the right to change that grid box, as on the Grid boxes page. A grid box that Lab has but CryoEM does not know has no buttons.
 
+## Editing a puck {#edit-puck}
+You can change the puck itself here, not only where it is. People who may change Storage see:
+- **Edit puck**, next to the name of the puck shown on the right;
+- **Edit** on the puck's row on the shelf;
+- **Edit** on each puck in **Pucks in no slot**.
+
+On a row of an **empty** slot, **Edit** still chooses which puck goes into the slot: see [Changing a slot](#edit).
+
+The window has:
+- **Puck number** (required, up to 50 characters). It is also the puck's name.
+- **Barcode** (optional). Another item cannot have the same barcode.
+- **Kind of puck**: MiTeGen (12 places) or Molecular Dimensions (11 places). A kind with fewer places is refused while a grid box sits in a place that would go. Take the box out of that place first.
+- **State**: Available, Checked out, In maintenance, Retired or Broken.
+- **Note**: free text.
+
+**Save puck** saves it in Lab. **Cancel**, the × and Escape close the window without saving. If someone changed the puck meanwhile, you are told and nothing is saved: open the puck again.
+
+Things to know:
+- Setting a puck to **Checked out** does not take it out of its slot. Drag it to **Pucks in no slot** yourself. A checked-out puck cannot be put in a slot.
+- The **Note** shows below the puck on the shelf: two lines at most, and the whole text when you point at it. An empty note shows nothing.
+- The places (which grid box is where) are still changed on the puck picture, as described above, not in this window.
+
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.
 
@@ -76,4 +98,4 @@ Under the shelf, **Pucks in no slot** lists every cryo-EM puck that is not in a 
 - **Someone else changed the slot meanwhile**: you are told, and you can look again.
 - **Lab does not answer**: you get a message and nothing is changed.
 
-Needs MFF-core 0.1.437 (the pictures, the drag of grid boxes onto the puck's places, and the 4 clipped grid box) and Lab's storage pages.
+Needs MFF-core 0.1.437 (the pictures, the drag of grid boxes onto the puck's places, and the 4 clipped grid box), and Lab's storage pages (Lab 0.1.62 for editing a puck).
