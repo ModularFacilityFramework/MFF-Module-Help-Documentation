@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.227)
+- Grid boxes and Setup: the colour list now also has **White**, so it is Pink, Blue, Green, Yellow and White. Lists already in use get it once. It can be renamed or removed in the [Setup](cryoem/setup#colours) tab like any colour, and a removed White is not put back. White is shown with an outline so it can be seen on a white page.
+
 ## 23/12/2026 (version 0.1.226)
 - Grid boxes: if you search for a grid box and none is found, then press **+ Add grid box**, the window opens with what you typed (up to 40 characters) already in the **Grid box number**, or in the **Name** if you choose the 4 clipped kind. See [Adding a grid box](cryoem/gridboxes#add).
 
