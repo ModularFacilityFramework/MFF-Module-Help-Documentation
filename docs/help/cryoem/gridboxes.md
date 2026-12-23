@@ -20,10 +20,14 @@ This picture is a sensible drawing, not yet measured from the real box. Needs MF
 
 ## The list {#list}
 - **+ Add grid box** opens a small window over the page for the box itself: see [Adding a grid box](#add). **Save** closes it; **Cancel**, the × and Escape close it without saving.
-- The list has a **Type** column (Grid box, or 4 clipped), with the two sort buttons. The search box above the list also finds the name of a box.
-- The search box above the list shows only the rows with your words. The words stay when you come back.
+- Each grid box is a small **card**. Many cards sit side by side and wrap to the next row, so you see many boxes at once. A card shows the small drawing of the box, its number (or name), its kind and colour (and "archived" if it is), the user, group, sample, freezing device, where it is stored (puck and position), and the number of experiments that used it.
+- The buttons on a card are **Edit** (or **Details** if you can only look) and **Clear**. **Edit** opens the full window, with everything about the box: see [The window](#window).
+- The search box above the cards shows only the boxes with your words, also the name of a box. The words stay when you come back.
 - **Show archived** adds the boxes that were archived.
-- **Edit** (or **Details** if you can only look) on the box's row opens the full window, with everything about the box: see [The window](#window).
+- **Sort by** (next to the search box) puts the cards in order by Type, Box, User, Group, Sample, Grid, Device, Stored in or Experiments. Press **↑** for first to last or **↓** for last to first. Press the pressed button again to take the sort off. Your choice is remembered for you. See [Sorting the cards](#sort).
+
+## Sorting the cards {#sort}
+The cards have no column headings, so the sort is the **Sort by** box above them. Choose what to sort by, then press **↑** (ascending) or **↓** (descending). Numbers are in natural order (1, 3, 20), text ignores capitals, and boxes with nothing in that field come last. Press the pressed arrow again and the sort is off: the cards go back to their usual order.
 
 ## Adding a grid box {#add}
 **+ Add grid box** is only for the box itself. Its window has:
@@ -32,13 +36,13 @@ This picture is a sensible drawing, not yet measured from the real box. Needs MF
 - **User** and **Group**.
 - **Notes**.
 
-It does not have the sample, the grid type, glow discharge, the freezing device, the four grid positions or the picture. Fill those in afterwards: press **Edit** (**Details** if you can only look) on the box's row in the list.
+It does not have the sample, the grid type, glow discharge, the freezing device, the four grid positions or the picture. Fill those in afterwards: press **Edit** (**Details** if you can only look) on the box's card.
 
 ## The window {#window}
-Opened with **Edit** or **Details** on a box's row. It has everything about the box:
+Opened with **Edit** or **Details** on a box's card. It has everything about the box:
 
 - **Kind of grid box**, then **Grid box number** (the usual kind) or **Name** (the 4 clipped kind, required).
-- **Colour of the box**: the colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the [Setup](cryoem/setup) tab. In the list of boxes, each box number has a small coloured square beside it (grey when the box has no colour).
+- **Colour of the box**: the colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the [Setup](cryoem/setup) tab. On the cards, the box's colour shows beside its number (grey when the box has no colour).
 - **User** (pick a person), **Group** and **Sample** (the samples you may see).
 - **Stored in** is only shown: the puck and the position (1 to 12) are set in Lab, not here.
 - **Grid type**: hole size 1.2 or 2 µm, spacing 1, 1.3 or 2 µm, mesh 200 or 300, Quantifoil, UltrAuFoil or other, Au or Cu, and which side the sample goes on (carbon or metal).
@@ -59,11 +63,11 @@ Wherever a grid box is shown, MFF draws it so you can check MFF against the phys
 - A copper disc means a grid is in that place. An empty place is plain. A position marked "not said" is left empty.
 - Each grid shows its sample name.
 - The notch is down by default. **Notch down** / **Notch up** turns the picture round; the numbers stay upright and your choice is remembered.
-- You see it in the grid box window, in the list (small), and under each box in an experiment's Samples tab.
+- You see it in the grid box window, on the cards (small), and under each box in an experiment's Samples tab.
 - SCAUP numbers the boxes differently. MFF's numbering is the correct one, so check the physical box against MFF.
 
 ## Clearing a box {#clear}
-**Clear**, on the box's row (next to **Edit**) and in its window (next to **Delete**), means the box is finished with: its grids and its sample are disposed of, and the box is ready to use again. People who may change the box see it (its owner, its user, its group, administrators and developers). It happens at once, with no question, and nothing is deleted.
+**Clear**, on the box's card (next to **Edit**) and in its window (next to **Delete**), means the box is finished with: its grids and its sample are disposed of, and the box is ready to use again. People who may change the box see it (its owner, its user, its group, administrators and developers). It happens at once, with no question, and nothing is deleted.
 
 What it does:
 - The sample, the grid type, the glow discharge, the freezing device and its settings, and the four grid positions go back to what a new box starts with. A 4 clipped box keeps its four clipped grids.
