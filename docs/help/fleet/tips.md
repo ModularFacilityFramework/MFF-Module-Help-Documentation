@@ -2,6 +2,7 @@
 - refresh: Reads the machines again now. Nothing on them is changed.
 
 ## summary
+- name: The machine's name, with its nickname. Click it to open the machine's tab.
 - search: Type any words to show only the rows that match. Every word you type must match, in any order; capitals and accents are ignored. The box shows "N of M" while you type, and the × button clears it. What you typed is remembered for you.
 - status: OK, WARNING, CRITICAL, DOWN, UNKNOWN or SHUT DOWN. A machine takes the colour of its worst check.
 - group: The section: GPU nodes and Other compute nodes come from SLURM, the rest from Settings. Compute nodes also show their partitions.
@@ -40,6 +41,7 @@
 ## settings
 - search: Type any words to show only the rows that match. Every word you type must match, in any order; capitals and accents are ignored. The box shows "N of M" while you type, and the × button clears it. What you typed is remembered for you.
 - drainFirst: Wait for the job system to free this compute server before an update, restart or driver installation.
+- reportOff: The machine is left out of MFF's daily report. Monitoring, the traffic light and alerts stay as they are.
 - end_sessions: Also signs these people out of this computer. Unsaved work in their sessions is lost.
 - name: The machine's name.
 - access: Core's own answer: the groups in this Windows PC's Users and Administrators boxes, and everybody who may sign in, however they got that right. Point at the cell for the members. Set only in core.
@@ -50,7 +52,7 @@
 - group: The section the machine is listed under. For a compute node SLURM decides, whatever is chosen here.
 - network: Which of the facility's networks the machine is on.
 - expectedHostname: The name the machine should report; for a Windows PC, its computer name. If it reports another name, Fleet gives a Windows PC with a record in the DHCP list that name itself; any other machine is blocked until it has the right name. Empty if it is the same as the name.
-- ssh_user: Windows only. The administrator account Fleet signs in with over SSH. Fill it in only for a PC set up to accept Fleet. While empty, Fleet does not sign in and shows the PC grey: nothing is read.
+- sshUser: Windows only. The administrator account Fleet signs in with over SSH. Fill it in only for a PC set up to accept Fleet. While empty, Fleet does not sign in and shows the PC grey: nothing is read.
 - equipment: The piece of Lab equipment this Windows computer belongs to, or none. A computer has at most one piece of equipment and a piece of equipment has at most one computer: if the equipment already has another computer, Save refuses and you clear that computer's field first. The same link is in Lab's Edit equipment window. The people who may sign in to it are then the people in that equipment's groups. The PC's card, row and tab show it with its room and the groups that use it; "No equipment linked" means there is no link. Saving answers at once; putting the right people on the PC then runs in the background and its result shows on the Settings page for about ten minutes.
 - muninAddress: Only if the usage monitoring answers at another address than the machine.
 - muninName: Only if the usage graphs are kept under another name.

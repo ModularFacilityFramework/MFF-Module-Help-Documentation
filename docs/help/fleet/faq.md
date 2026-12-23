@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 ## Why is a machine grey (UNKNOWN)? {#grey}
@@ -29,7 +29,7 @@ Fleet signs in to machines with a key, never with a password, and needs to admin
 It appears only where the machine reports an NVIDIA graphics card. If it has one and there is no button, press **Refresh**. If the button is greyed out, point at it to see why.
 
 ## Why does a machine show no controller section? {#no-controller}
-It has no management controller, `ipmitool` is not on it, or Fleet's update has not reached it yet. Fleet updates its own code on every machine by itself within an hour.
+It has no management controller, `ipmitool` is not on it, or Fleet's update has not reached it yet. Fleet updates its own code on every machine by itself, within 5 minutes of a new Fleet version.
 
 ## Why is the limit different on each machine? {#controller-limits}
 The limits are the ones each controller carries; they are not set in Fleet.
@@ -41,7 +41,7 @@ The graphs come from the facility's monitoring system. A new machine needs a lit
 No. Looking and pressing Refresh only read. Only the action buttons change a machine, and Fleet keeping its own software there up to date. Update, restart and driver installation start at once when you press them, so check first that nobody is using the machine.
 
 ## Can Fleet manage Windows computers? {#windows}
-Not yet.
+Yes, Windows PCs that have a login name in Settings. Fleet reads them (name, discs, Windows Security, updates, restarts needed) and, for people with write access, sets them up with **Join Fleet** / **Update Fleet setup**, runs **Windows Update** and **Restart**. See [Windows PCs](fleet/machine#windows).
 
 ## Is the computer that runs MFF checked too? {#mff-computer}
 Yes, like every other machine. It never needs **Join fleet**.

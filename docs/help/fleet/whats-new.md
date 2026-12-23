@@ -1,11 +1,20 @@
 ---
 title: What's new in Fleet
 audience: all
-updated: 22/12/2026
+updated: 23/12/2026
 ---
 
 ## 22/12/2026
 - New **Munin** tab: the Munin graphs of the facility inside MFF; the old /munin address now leads here. A new **Munin pages** box in Settings sets the folder where Munin writes its pages.
+
+## 21/12/2026 (version 0.1.181)
+- The Windows Update search now also finds drivers and counts them as left to a person. A PC with only drivers waiting no longer reads as having no updates.
+
+## 21/12/2026 (version 0.1.178)
+- On a machine's tab, the controller dials (air in, air out, each processor, the fans) are in one row.
+
+## 21/12/2026 (version 0.1.177)
+- A new version of Fleet now reaches every machine within 5 minutes (it was up to an hour).
 
 ## 21/12/2026 (version 0.1.182)
 - The **Join Fleet** / **Update Fleet setup** button is now greyed when there is nothing for it to do, with **Up to date** beside it. It becomes usable again when the PC's name, the sign-in setup or our Windows setup is behind.

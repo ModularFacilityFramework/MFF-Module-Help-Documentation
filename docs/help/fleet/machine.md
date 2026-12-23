@@ -1,7 +1,7 @@
 ---
 title: A machine's tab
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 At the top: the name, the light with its reason, the address, how long the machine has been running and when it last answered. **Refresh** reads it again now.
@@ -88,7 +88,8 @@ A management controller (the small built-in computer that looks after a server) 
 ## Controller temperatures and fans {#controller-sensors}
 On the machine's tab, under **Health**, below the Gauges. Many servers have a small separate computer inside, the management controller (iDRAC, iLO, BMC). It measures the temperature of the air going in, the air coming out and each processor, and the speed of every fan. Fleet reads these every 5 minutes and shows them here.
 - Each dial shows the real temperature in °C and writes the lower limit on the dial (for example "limit 33 °C"). The note under it gives both the controller's warning limit and its critical limit.
-- The fan line gives the fastest fan. A fan that turns slower than its own limit is written in red.
+- All the dials (air in, air out, each processor and the fans) are in one row.
+- The fan dial gives the speed of the fastest fan in RPM. A fan that turns slower than its own limit is written in red.
 - The limits are the ones each controller carries; they are not set in Fleet, so they differ from machine to machine.
 
 Two checks in the Health table, and so in the machine's light, the Summary page and the daily report:
@@ -115,7 +116,7 @@ Only one run at a time works on a PC. While this run goes on a PC, Fleet's own a
 
 Once a computer has joined, the panel says one of:
 
-- **Joined, up to date**, with the version and date. **Update Fleet setup** is still there: pressing it does what is not done yet in the recipe, and skips the sign-in setup.
+- **Joined, up to date**, with the version and date. **Update Fleet setup** is greyed, with **Up to date** beside it, while the PC's name, the sign-in setup and our Windows setup are all current.
 - **Update required**, with why. Press **Update Fleet setup**.
 
 When Fleet itself is updated, it updates every joined computer by itself. A computer that is switched off or cannot be reached is updated when it can be reached again. Until then its page shows **Update required** and, if the last try failed, why. Computers are updated one at a time, and each is checked afterwards: the sign-in service runs, the new files are there and the sign-in screen is working. If nothing could be done on a computer because it was not reached, Fleet tries again after half an hour. If an update ran on a computer and did not work, Fleet puts the previous sign-in back and updates no computer by itself until somebody has pressed **Update Fleet setup** on that computer and it has worked (or a newer Fleet version arrives). The reason is shown on its page and on the pages of the computers that are waiting.
@@ -172,7 +173,7 @@ Follow the output. It ends with the result, including a line for Munin (the usag
 The first time, Fleet records the machine's security key. If that key later changes, Fleet sends nothing and shows a warning; see [Settings](fleet/settings).
 
 ### Fleet keeps itself up to date {#updates-itself}
-After that you never need to join again. When the software on a machine is out of date or incomplete, Fleet updates it by itself, usually within an hour and always before an update or driver installation. It waits while other software is being installed there. **Update Fleet on this machine** appears meanwhile: press it only if you do not want to wait, or to try again after a failure.
+After that you never need to join again. When the software on a machine is out of date or incomplete, Fleet updates it by itself, within 5 minutes of a new version of Fleet (it looks at every machine every 5 minutes) and always before an update or driver installation. A machine that is busy or does not answer is tried again after 5 minutes; one where the update ran and failed, after 30 minutes. It waits while other software is being installed there. **Update Fleet on this machine** appears meanwhile: press it only if you do not want to wait, or to try again after a failure.
 
 ## Linux account changes {#account-changes}
 MFF makes and manages Linux accounts on every machine in Fleet, from the **Resources** page. There is nothing to switch on in Fleet.

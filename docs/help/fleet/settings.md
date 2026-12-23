@@ -1,7 +1,7 @@
 ---
 title: Settings
 audience: all
-updated: 22/12/2026
+updated: 23/12/2026
 ---
 
 The list of machines and the limits of the traffic light. Settings is for administrators unless access is given. With read access you see the machine list, disc roles and limits, with the note "You can look at these settings but not change them."
@@ -40,8 +40,12 @@ When you save the Lab equipment (here, or from Lab's **Edit equipment** window),
 
 ## Traffic-light limits {#limits}
 - The box lists the limits with an **Edit limits** button. The window has **Cancel**, **Use defaults** (puts the standard values back) and **Save limits**. Change the numbers at which a light turns amber or red, then **Save limits**.
+- **Load per CPU thread: warning / critical** (1 and 2 by default): the work waiting for the processors, divided by their threads.
+- **Memory %: warning / critical** (90 and 95 by default).
 - **OS disc %: warning** and **OS disc %: critical** (85 and 95 by default): the two limits of the system discs.
 - **Cache disc %: warning (only at this value)** (100 by default): a cache disc, and its inodes, is flagged only when it is this full, and then as a warning. A cache disc that is 95% full is not a warning.
+- **CPU °C: warning / critical** (80 and 90 by default): used for processor temperatures that the machine's own sensors report, and for the processors of a management controller that gives no limit of its own.
+- **GPU °C: warning / critical** (80 and 90 by default): the temperature of a graphics card.
 - Data storage has no limit.
 
 ## Removing a machine {#remove}
