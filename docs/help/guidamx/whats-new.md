@@ -1,8 +1,15 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026
+- guida-MX no longer depends on MX in any way; where it sits in the menu is decided by MFF alone.
+- The tabs and messages use MFF's shared look, the same as every other page.
+
+## 17/12/2026
+- Access now has levels (no access, read, write) set on MFF's Access page. guida-MX has nothing to change yet, so read is enough for everything it shows.
 
 ## 08/12/2026 (version 0.1.41)
 - The Page Access sub-tab is gone. Who can open guida-MX is now set only on MFF's own Access page, the same as for the rest of MFF.
@@ -10,10 +17,6 @@ updated: 08/12/2026
 ## 04/12/2026 (version 0.1.37)
 - A "?" at the end of the sub-tab row opens the help for the sub-tab you are on.
 
-## 04/12/2026 (version 0.1.36)
-- Page Access: only developers and administrators can change it. Other staff now see it read-only, instead of a Save button that did not work for them.
-
 ## 04/12/2026 (version 0.1.35)
 - First version. guida-MX appears as a sub-tab inside the MX page.
 - The sub-tab is a placeholder; the real guida-MX screens will follow.
-- A Page Access sub-tab for staff: which roles see guida-MX's sub-tabs.
