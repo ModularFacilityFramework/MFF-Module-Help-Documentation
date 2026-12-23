@@ -79,7 +79,7 @@ Core's `styles/shared.css` is global: put the class on the element. No module st
 - **Messages:** `mff-card-title` (the name on a card: 1.3rem, bold, wraps; core v0.1.408) with `mff-meta` for the muted line under it, `mff-note`, `mff-ok`, `mff-warning`, `mff-error` (boxes), `mff-empty`, `mff-loading`, `mff-hint`, `mff-meta`, `mff-muted`, `mff-danger-text`, `mff-warn-text`; `mff-progress` (with `-ok`, `-warn` or `-danger` on the inner bar); `mff-pre` (plain output) and `mff-mono`.
 - **New theme variables:** `--neutral`, `--brand-soft`, `--info-soft`, `--ok-soft`, `--warn-soft`, `--danger-soft`, `--shade`, `--shadow`.
 
-- **Item picture variables (core v0.1.428, changed in v0.1.429)**, used by `GridBoxDiagram` and `PuckDiagram`: `--item-copper`, `--item-copper-dark`, `--item-box-grey`, `--item-on-light`, `--item-on-dark` (v0.1.428); `--item-puck-violet-a`, `--item-puck-violet-b`, `--item-puck-violet-well`, `--item-puck-violet-floor`, `--item-puck-red-a`, `--item-puck-red-b`, `--item-unipuck-a`, `--item-unipuck-b` and `--item-steel` (v0.1.429). `--item-puck-violet` is removed.
+- **Item picture variables (core v0.1.428, changed in v0.1.429)**, used by `GridBoxDiagram` and `PuckDiagram`: `--item-copper`, `--item-copper-dark`, `--item-box-grey`, `--item-on-light`, `--item-on-dark` (v0.1.428); `--item-puck-violet-a`, `--item-puck-violet-b`, `--item-puck-violet-well`, `--item-puck-violet-floor`, `--item-puck-blue-a`, `--item-puck-blue-b`, `--item-puck-blue-well`, `--item-puck-lid` (the side view of the puck, v0.1.434), `--item-brass`, `--item-brass-dark` (v0.1.434), `--item-puck-red-a`, `--item-puck-red-b`, `--item-unipuck-a`, `--item-unipuck-b` and `--item-steel` (v0.1.429). `--item-puck-violet` is removed.
 
 A module's own stylesheet holds only what core cannot have, such as a calendar grid.
 
@@ -105,7 +105,7 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `orientation`: `'down'` or `'up'`, the notch end. Left out, the notch is down and a "Notch down / Notch up" switch is shown; the choice is kept per user under `rememberAs`. When `orientation` is given it is fixed and there is no switch. Numbers, labels and the words "Clipped" and "Unclipped" always stay upright.
   - `size`: `'small'` (150 px), `'normal'` (280 px, default) or a number of pixels.
   - `rememberAs`: the key of the kept choice (default `core.gridBoxDiagram.orientation`).
-- `PuckDiagram({ kind, positions, selected, onSelect, size, caption })` (core v0.1.428, replaced in v0.1.429; `caption` added in v0.1.433): the one picture of a puck seen from above. A module does not draw a puck of its own.
+- `PuckDiagram({ kind, positions, selected, onSelect, size, caption, view })` (core v0.1.428, replaced in v0.1.429; `caption` added in v0.1.433; `view` added in v0.1.434): the one picture of a puck seen from above. A module does not draw a puck of its own.
   - `kind`: which puck. `PuckDiagram.kinds` lists the kinds:
     - `'mitegen-gen2-cryoem'`: MiTeGen Gen 2.0 cryo-EM puck (M-CEMG2-1), 12 wells, violet, with a clear lid that has a slot from the bottom edge.
     - `'moldim-cryoem'`: Molecular Dimensions cryo-EM puck, 11 wells, red, no lid.
@@ -117,6 +117,10 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `size`: pixels, default 360.
   - `caption` (core v0.1.433): text, for example the puck number, drawn under the puck and readable at size 90. Not given means no caption.
   - Without `onSelect` the puck is not clickable.
+  - `view` (core v0.1.434): `'top'` (default) or `'side'`. `'side'` draws the puck standing on a shelf, seen from the front, as a true elevation: blue body, a lighter lid band with the slot at the front, a round brass barcode label in the middle of the side, "MTG" engraved on the left and `caption` (the puck's number) engraved on the right.
+    - Only the kind `'mitegen-gen2-cryoem'` has a side view; `PuckDiagram.sideKinds` lists them. Any other kind with `view="side"` is drawn from the top.
+    - In the side view `positions`, `selected` and `onSelect` mean nothing, and `caption` is engraved on the body instead of drawn under the puck. `size` is the width in pixels.
+    - The proportions were worked out from the user's oblique photo (23/12/2026): the top face is an ellipse with minor/major 0.77 (camera 50 degrees above horizontal), and the puck is 0.36 of its diameter high (body 0.285, lid 0.075). Source: `App_frontend/src/core/components/PuckSide.js` (measurements in `PUCK_SIDES`).
   - Grid box and puck pictures are item viewers, not graphs (like the structure viewer): they use no chart colours.
 - `DragItem({ type, id, data, label, disabled, style, className, children })` (core v0.1.433): wraps anything in a draggable inline-block `div`. `type` is a kind string, `id` says which one, `data` is JSON that goes with it, and `label` is its accessible name and tooltip. While it is dragged it has `data-dragging="true"` and half opacity. Source: `App_frontend/src/core/components/DragDrop.js`.
 - `DropZone({ accept, onDrop, label, disabled, style, className, children })` (core v0.1.433): the place a `DragItem` is dropped. `accept` is a type or a list of types (left out: any). `onDrop({ type, id, data })` is called once per drop; the module saves at once, with no confirmation. While an accepted item is over it, it has an accent outline and `data-over="true"`. It works with mouse and pen drag only, so a module keeps a click or a menu for people who cannot drag.
