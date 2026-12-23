@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.61)
+- You can also put a grid box in a puck's well, or take it out, from CryoEM's Storage tab. It follows the same rules as Lab's puck Edit window: a grid box can be in one well only, and the history under each puck is kept the same way.
+
 ## 23/12/2026 (version 0.1.60)
 - A PUCK shelf can be renamed and given more or fewer slots from CryoEM's Storage tab. You cannot give it fewer slots than the highest slot that holds a puck. A puck that is checked out (status In use) cannot be put in a storage slot until it is checked back in.
 
