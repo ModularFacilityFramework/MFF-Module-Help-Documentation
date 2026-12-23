@@ -1,9 +1,9 @@
 # CCP4i2 module (`ccp4i2`)
 
-Module `ccp4i2`, v0.1.3. CCP4i2 React, the new CCP4i2 web interface (https://github.com/ccp4/ccp4i2), runs in MFF **as the signed-in user**, inside a project.
+Module `ccp4i2`, v0.1.25. CCP4i2 React, the new CCP4i2 web interface (https://github.com/ccp4/ccp4i2), runs in MFF **as the signed-in user**, inside a project.
 
 ## Where it is
-- A **CCP4i2** tab on the Dashboard, and a CCP4i2 entry in the left menu that opens the same page.
+- A **CCP4i2** tab on the Dashboard, and a CCP4i2 entry in the left menu that opens the same page. Where the module sits in the menu is set in core.
 - The project picker sits in the tab row. The page is a viewer page, so it has no padding and can go into Focus mode.
 - It has two sub-tabs:
   - **CCP4i2**: the full CCP4i2 app, opened in your CCP4i2 project for the chosen MFF project.
@@ -15,8 +15,8 @@ Module `ccp4i2`, v0.1.3. CCP4i2 React, the new CCP4i2 web interface (https://git
 - **One CCP4i2 project per MFF project and person.** The first time you open an MFF project, the module makes a CCP4i2 project named after it (for example `P-0001_Example`). The MFF project lists it as an item. CCP4i2 is single-user, so project members do not see each other's CCP4i2 jobs.
 - With read-only access, or in an archived project or the Project template, no CCP4i2 project is made. CCP4i2 then opens on your project list.
 - Where you were inside CCP4i2 is remembered for each MFF project.
-- **Your server** starts when you first open the tab; the first start sets up your CCP4i2 database and takes up to a minute. It stops after a set time without use (default 12 hours), but not while a job is queued or running. Jobs keep running when the server stops. Settings shows its state, start and stop buttons, and its log.
-- **Browsers:** Chrome and Edge run the Moorhen viewer inside the MFF page. In other browsers, use "Open in its own tab".
+- **Your server** starts when you first open the tab; the first start sets up your CCP4i2 database and takes up to a minute. It stops after a set time without use (default 12 hours), but not while a job is queued or running. Jobs keep running when the server stops. Settings shows its state, start and stop buttons, and its log in core's log viewer (it follows the newest line; "↓ Latest" jumps back to it).
+- **Browsers:** Chrome and Edge run the Moorhen viewer inside the MFF page. In other browsers a message says the viewer needs Chrome or Edge. Things CCP4i2 itself opens in a new tab still open there, as in CCP4i2 on its own.
 - CCP4i2's own screens show dates in CCP4i2's own format.
 
 ## Settings (administrators, page `admin`)
@@ -24,6 +24,15 @@ Module `ccp4i2`, v0.1.3. CCP4i2 React, the new CCP4i2 web interface (https://git
 - The `.env` keys, each shown as set or not set.
 - The idle stop time (0 = never).
 - Everyone's running servers, with a Stop button.
+
+## Daily report
+
+The module adds its part to core's daily report (area: computing), only when there is something to say:
+- a part CCP4i2 needs is missing, so nobody can start it (problem, with a link to Settings);
+- CCP4i2 did not start for someone and they have not managed to start it since (watch, up to 10 people named; this is kept in memory, so a restart of the MFF backend forgets it);
+- new CCP4i2 projects were made for MFF projects that day (ok, with the number).
+
+On a day with none of these it answers nothing, and core lists the module under "Nothing to report".
 
 ## Server setup
 1. **`.env`** (core's `App_backend/.env`, then restart the backend). The values: see the internal notes.

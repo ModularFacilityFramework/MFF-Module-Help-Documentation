@@ -1,7 +1,7 @@
 ---
 title: CCP4i2 tab
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
 
 The CCP4i2 tab shows CCP4i2 for the MFF project you chose, and lets you look after your own CCP4i2 server. It has two sub-tabs: **CCP4i2** and **Settings**.
@@ -45,7 +45,7 @@ If you have read-only access to CCP4i2, the CCP4i2 sub-tab says so and does not 
 Buttons:
 - **Start**: starts your server. You do not normally need it: opening the CCP4i2 sub-tab starts it for you.
 - **Stop**: stops your server at once. Stopping the server **does not stop your jobs**: they carry on, and you see their progress again when the server runs.
-- **Show log** / **Hide log**: what your server wrote while it ran. Useful when it does not start; staff may ask you for it.
+- **Show log** / **Hide log**: what your server wrote while it ran, in a box that scrolls by itself to the newest line. If you scroll up it stops, and "↓ Latest" takes you back down. An empty log says "(empty)". Useful when it does not start; staff may ask you for it.
 
 Your server stops by itself after a set time without use (the text above the table says how long), but never while a job is queued or running.
 
@@ -53,6 +53,10 @@ Your server stops by itself after a set time without use (the text above the tab
 - **"There is no server account named ..."**: you have no facility server account that CCP4i2 can use. Ask facility staff.
 - **"... is a system account and cannot run CCP4i2"**: your account is a special account that cannot run CCP4i2. Ask facility staff.
 - **"CCP4i2 is not set up ..."**: CCP4i2 is not fully installed on the server yet. Ask facility staff.
+- **"The sudo rule for the CCP4i2 helper is not installed"**: the permission that starts your server is not set up on the server. Ask facility staff.
+- **"Your CCP4i2 server did not start."**: your server started but did not answer. Open **Settings**, click **Show log**, and send what it says to facility staff.
+- **"Your CCP4i2 server did not answer about this project" or "CCP4i2 did not create the project"**: your server could not make or find your CCP4i2 project. Click **Try again**; if it stays, send the message to facility staff.
+- **"You can no longer use CCP4i2."**: your access to CCP4i2 was changed or your account was switched off while the page was open. Ask facility staff.
 - **"CCP4i2 did not start within 5 minutes"**: open **Settings**, click **Show log**, and send what it says to facility staff. Then click **Try again**.
 - **"Not available while viewing as another user"**: staff using "view as" cannot open or start someone else's CCP4i2.
 - **The page asks to sign in again, or stays blank after a long break**: choose the project again, or reload the page. MFF signs CCP4i2 in again for you.

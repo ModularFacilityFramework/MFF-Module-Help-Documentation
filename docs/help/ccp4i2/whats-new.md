@@ -1,8 +1,12 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.25)
+- **Settings** look the same as the rest of MFF (core's buttons, tables and tabs), and the server log is shown in MFF's log viewer: it follows the newest line, and "↓ Latest" brings you back to it.
+- CCP4i2 now takes part in MFF's daily report: it is mentioned when a part is missing, a start failed, or new CCP4i2 projects were made. See [In the daily report](ccp4i2/admin#daily-report).
 
 ## 08/12/2026 (version 0.1.15)
 - The **Open in its own tab** button is gone: CCP4i2 runs in the MFF page, where the Moorhen 3D viewer needs Chrome or Edge. What CCP4i2 itself opens in a new tab still opens there, as in CCP4i2 on its own. See [Tabs that CCP4i2 opens](ccp4i2/ccp4i2#ccp4i2-tabs).
