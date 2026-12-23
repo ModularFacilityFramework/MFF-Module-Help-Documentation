@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
+
+## 21/12/2026 (version 0.1.182)
+- The searches of a protein now use 4 processor cores, one for each of its four searches, so they no longer fight for the cores of the job.
+- A job sent from AlphaPulldown with an MSA file of another method than its MSA method is refused. Such a chain shows its method, set and provenance on Results.
+- A protein is searched for only once, even when an ABCFold job and an AlphaPulldown job want it at the same time: the second job waits and reuses the result.
 
 ## 21/12/2026 (version 0.1.179)
 - On the Run tab, the **Use MMseqs2** tick box is now a choice called **MSA method**: jackhmmer, MMseqs2 (public ColabFold server) or MMseqs2 (local service, not installed yet). Under it, **Alignments already in the shared library** shows, for each protein, which methods are stored and when. A job reads only the sets made with its own method.

@@ -1,7 +1,7 @@
 ---
 title: Setup: your default settings
 audience: all
-updated: 09/12/2026
+updated: 23/12/2026
 ---
 
 Your own default settings for new jobs. They are the same for all projects.
@@ -9,7 +9,7 @@ Your own default settings for new jobs. They are the same for all projects.
 ## Saving your settings {#setup}
 1. Check the **Environment** settings. Leave them as they are unless facility staff tell you otherwise.
 2. Check the **Resource request**: partition (which group of computers), CPUs per task, memory and wall time (the longest the job may run).
-3. Choose whether new jobs use MMseqs2 and templates by default.
+3. Choose which **MSA method** new jobs start with (the tick box says "Use MMseqs2 (public ColabFold server, needs internet) instead of jackhmmer (the local sequence databases), by default": ticked = MMseqs2, not ticked = jackhmmer) and whether new jobs use templates. You can still choose another method on the Run tab for each job.
 4. Press **Save settings**. You see "Settings saved."
 
 ## For the whole site {#site}

@@ -1,7 +1,7 @@
 ---
 title: Results: jobs
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 Follow your jobs, read the report and get the files.
@@ -61,6 +61,8 @@ The library keeps jackhmmer and MMseqs2 MSAs side by side, and a job reads only 
 The **MSAs & methods** section starts with the **MSA method**: jackhmmer (local sequence databases) or MMseqs2 (public ColabFold server). It is shown for every job, also one that did not use the shared library. Then, for each chain, it says whether its MSA was reused or computed, which set was used (its name), and its **provenance**: a short code for the record of who made the set, with which tool, databases and software, and when. A set made before such records existed says "no provenance file (an older set, read as jackhmmer)". Under **For a methods section** is a paragraph you can copy; it starts with the MSA method. Anything not recorded is left out, so check it before you publish.
 
 If only some of your proteins are in the library, their MSAs are reused and only the others are searched for. A job that searches the facility's own databases (not MMseqs2) with AlphaFold 3 searches for the missing ones itself first and adds them to the library. If someone else's job is already searching for the same protein, yours waits for it and reuses the result. The library is not used for a job with your own custom template, or an MMseqs2 job with templates and any program besides AlphaFold 3 alone.
+
+A chain whose MSA was given with the job (for example a job sent from AlphaPulldown) says "taken from the file given with the job". When that file came from the shared library it also shows the method, the set and the provenance code. A job is refused if a given library file was made with another method than the job's MSA method.
 
 **This job did not use the shared MSA library** means it searched as set on the Run tab. **Not recorded yet** means the job has not started writing its record.
 

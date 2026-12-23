@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 ## Why can't I press Run job? {#cannot-run}
@@ -54,6 +54,9 @@ Updating the PDB databases does not make stored MSAs old. A job that uses templa
 
 ## Why did my MMseqs2 job search again although the protein was already in the library? {#msa-method-again}
 The library keeps jackhmmer and MMseqs2 alignments side by side, and a job reads only the method it asked for. If the protein is stored only as a jackhmmer set, an MMseqs2 job makes its own MMseqs2 MSA (and stores it for the next person). The same holds the other way round. The Run tab's **Alignments already in the shared library** shows which methods are stored for each protein.
+
+## Why do the searches use only 4 cores although I asked for more? {#search-cores}
+The four searches of a protein (they run at the same time) get one processor core each, 4 in all, whatever **CPUs per task** you asked for. The rest of the job, such as the prediction programs, uses what you asked for.
 
 ## Why is my AlphaFold 3 job refused because of the model parameters folder? {#model-params}
 AlphaFold 3 needs its model parameters when the job searches the local database or uses the shared MSA library. The folder is set once for the whole site on the Setup tab, by an administrator or developer. When you press **Run**, the job is refused with one of these messages:

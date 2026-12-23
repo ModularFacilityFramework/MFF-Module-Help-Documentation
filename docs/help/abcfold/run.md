@@ -1,7 +1,7 @@
 ---
 title: Run: starting a job
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 Enter your sequences and start a job in the chosen project.
@@ -31,6 +31,8 @@ New jobs start with the method set for you on the Setup tab ("by default"). When
 Under the choice, **Alignments already in the shared library** has a line for each protein you typed, for example "Protein 1: jackhmmer: stored, made 12/10/2025; MMseqs2: none stored". It shows which of the two methods already have an MSA for that sequence in the shared library, and the date it was made.
 
 A job reads only the sets made with its own method. If you choose MMseqs2 and only a jackhmmer set is stored, the job makes the MMseqs2 MSA itself and stores it for the next person; it never borrows the other method's set. A stored set is not always reused: a jackhmmer set is reused only when the facility's sequence databases and the AlphaFold 3 version are the same as when it was made.
+
+The searches of one protein use 4 processor cores, one for each of its four searches (they run at the same time), however many **CPUs per task** you set on the Setup tab. That setting is what the whole job asks for.
 
 A job is stored in the storage of the project's owner. In someone else's project you only need write access to the project, not storage of your own. If a message says the project owner has no storage, ask an administrator to switch it on for the owner.
 
