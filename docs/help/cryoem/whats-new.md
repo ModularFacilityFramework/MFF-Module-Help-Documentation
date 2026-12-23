@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.219)
+- Grid boxes: **+ Add grid box** is now only for the box itself: kind, number (or name), colour, user, group and notes. The sample, grid type, glow discharge, freezing device, the four grids and the picture are filled in afterwards with **Edit** on the box's row, whose window is unchanged. See [Adding a grid box](cryoem/gridboxes#add).
+
 ## 23/12/2026 (version 0.1.218)
 - Grid boxes: there are now two kinds. **Grid box (with a number)** is the usual one. **4 clipped grid box (with a name)** holds four clipped grids only and has a name instead of a number. The list has a **Type** column and the search finds the name. See [Grid boxes](cryoem/gridboxes#kinds).
 

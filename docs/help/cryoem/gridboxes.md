@@ -14,13 +14,24 @@ Choose the kind first, in the box window, under **Kind of grid box**. New boxes 
 Boxes made before this stay the usual kind. The name is shown wherever the box is shown: the list, the Storage tab (the pool and the places of a puck), the Samples tab of an experiment, and in Lab.
 
 ## The list {#list}
-- **+ Add grid box** opens a window over the page. **Save** closes it; **Cancel**, the × and Escape close it without saving.
+- **+ Add grid box** opens a small window over the page for the box itself: see [Adding a grid box](#add). **Save** closes it; **Cancel**, the × and Escape close it without saving.
 - The list has a **Type** column (Grid box, or 4 clipped), with the two sort buttons. The search box above the list also finds the name of a box.
 - The search box above the list shows only the rows with your words. The words stay when you come back.
 - **Show archived** adds the boxes that were archived.
-- **Edit** (or **Details** if you can only look) opens a box in the same window.
+- **Edit** (or **Details** if you can only look) on the box's row opens the full window, with everything about the box: see [The window](#window).
+
+## Adding a grid box {#add}
+**+ Add grid box** is only for the box itself. Its window has:
+- **Kind of grid box**, then the **number** (or the **Name** for a 4 clipped box).
+- **Colour of the box**.
+- **User** and **Group**.
+- **Notes**.
+
+It does not have the sample, the grid type, glow discharge, the freezing device, the four grid positions or the picture. Fill those in afterwards: press **Edit** (**Details** if you can only look) on the box's row in the list.
 
 ## The window {#window}
+Opened with **Edit** or **Details** on a box's row. It has everything about the box:
+
 - **Kind of grid box**, then **Grid box number** (the usual kind) or **Name** (the 4 clipped kind, required).
 - **Colour of the box**: the colour of the real box in your hand. Choose it from the list; if you choose nothing, the box is shown grey. The list is kept in the [Setup](cryoem/setup) tab. In the list of boxes, each box number has a small coloured square beside it (grey when the box has no colour).
 - **User** (pick a person), **Group** and **Sample** (the samples you may see).
