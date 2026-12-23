@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.59)
+- You can add a PUCK shelf from CryoEM's Storage tab (name and number of slots). It also appears in Lab > Tools > PUCK shelves, where its capacity is the number of slots.
+
 ## 23/12/2026 (version 0.1.57)
 - CryoEM and X-ray PUCKs are now identified by their puck number only; there is no separate name. Pucks that were saved with a name show that name as their number until you edit them.
 
