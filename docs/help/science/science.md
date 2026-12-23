@@ -1,7 +1,7 @@
 ---
 title: Science
 audience: all
-updated: 19/12/2026
+updated: 23/12/2026
 ---
 
 The Science page has the main tabs **Projects**, **Materials**, **Sample declarations** and **Project requests**. Opening a project shows its own tabs: **Overview**, **Items**, **Ligands**, **Samples**, **Sharing** and, for those who manage it, **History**. Science remembers the tab, search, sort and the project you had open, also after a reload.
@@ -63,7 +63,7 @@ What stays: the ligand records themselves, every module's own data and files, th
 ## Materials {#materials}
 Your ligands, kept once and linked into as many projects as you need. Proteins, DNA and RNA are not here: they are samples, on the **Sample declarations** tab and a project's **Samples** tab.
 - Search by name or owner, and show **All I can see**, **Mine** or **Public**.
-- **+ New ligand** opens a window: enter a Name and, if you have it, a SMILES string. Then choose the Visibility and **Save**. **Save** closes the window; **Cancel**, the × and Escape close it without saving.
+- **+ New ligand** opens a window: enter a Name and, if you have them, a SMILES string and a Description. Then choose the Visibility and **Save**. **Save** closes the window; **Cancel**, the × and Escape close it without saving.
 - **Private** records can only be used in your own projects. **Public** records can be found by everyone and used in their projects.
 - **Edit** (it opens the same window) and **Delete** are offered on your own records. A record still used in a project cannot be deleted: remove it from those projects first.
 - The **In projects** column says how many projects use the record.

@@ -1,7 +1,7 @@
 ---
 title: Science tips
 audience: all
-updated: 19/12/2026
+updated: 23/12/2026
 ---
 
 ## common
@@ -9,7 +9,6 @@ updated: 19/12/2026
 - project_number: The project's number, for example P-0012. It never changes, even if the title does.
 
 ## science
-- projects.scope: My projects are the ones you own; Shared with me are others' projects you can see; All I can see is both.
 - projects.show_archived: Tick to include archived projects. Archived projects keep everything but are not offered in pickers.
 - projects.title: A short name everyone will recognise. The owner can change it later.
 - projects.description: What the project is about. Optional, and can be changed later.
@@ -22,6 +21,9 @@ updated: 19/12/2026
 - sharing.hand_over: Gives the project to a new owner. You stay on it with Write access.
 - delete.confirm_number: Type the project number exactly to confirm. Deleting cannot be undone; files and module data are kept.
 - materials.smiles: The ligand's structure as a SMILES string. Optional.
+- materials.name: A short name for the ligand, for example the compound's common name. Required.
+- materials.description: Anything others should know about this ligand, for example where it comes from. Optional.
+- samples.component: One protein, DNA or RNA in the sample. Choose its kind, then give its name, what it does, its UniProt ID (proteins only), its kDa and how many copies are in the sample, and paste its sequence below. The sequence takes letters only; a FASTA header, spaces and numbers are ignored.
 - materials.visibility: Private records can be used only in your own projects. Public records can be found and used by everyone.
 - materials.in_projects: How many projects use this record. A record in use cannot be deleted.
 - requests.title: The title you would like for the project. The approver may keep or change it.

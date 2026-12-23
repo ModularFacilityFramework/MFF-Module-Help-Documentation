@@ -1,7 +1,7 @@
 ---
 title: Science questions
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
 
 ## Why can't I create a project? {#cannot-create}
@@ -42,3 +42,9 @@ They are kept, in no project. The person who made each one, the people named on 
 
 ## Why can't I add or change anything in a Science tab? {#read-only-tab}
 Your access to that tab is read-only. Ask an administrator for more access on core's Access page. See [If a tab is missing or read-only](science/science#page-access).
+
+## Where do I add a sample? {#add-sample}
+Click **+ New sample** on the **Sample declarations** tab, or on the **Samples** tab inside a project. On the Sample declarations tab you choose the project in the window; inside a project it is that project. You need Write access to a project that is not archived and is not the Project template.
+
+## Does a sample belong to a project? {#sample-project}
+Yes. Every new sample has exactly one project, and the project decides who can see and change it. A project has no protein of its own: the proteins, DNA and RNA are the sample's own **Components**, which you type on the sample. Science does not check them against the project.

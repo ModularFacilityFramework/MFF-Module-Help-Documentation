@@ -1,8 +1,20 @@
 ---
 title: What's new in Science
 audience: all
-updated: 19/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.58)
+- The ligand window's Name and Description, the project Edit window's Title and Description, the note when you decide a request, and each component of a sample now have an "i" help tip.
+
+## 23/12/2026 (version 0.1.57)
+- In the New project, project Edit, ligand and request windows, the description box now takes the full width, like the title.
+
+## 19/12/2026 (version 0.1.54)
+- Other modules can read and create samples in Science with the same rules as the Sample declarations tab: a sample is always in a project. Nothing changes on screen.
+
+## 18/12/2026 (version 0.1.50)
+- The tab rows (the main tabs and a project's tabs) and the search boxes use MFF's shared look, the same as the other modules.
 
 ## 19/12/2026 (version 0.1.53)
 - The **Materials** tab now holds ligands only. Proteins, DNA and RNA are samples, on the **Sample declarations** tab and a project's **Samples** tab.
