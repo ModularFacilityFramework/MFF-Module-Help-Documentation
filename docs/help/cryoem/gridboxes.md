@@ -72,7 +72,7 @@ What it does:
 
 **Clearings** {#clearings}: what was in the box is kept. Each clearing is a record with the date and time (dd/MM/yyyy HH:mm) and the name of the person who cleared it. In the box window, the **Clearings** section lists them, for example "Cleared 23/12/2026 14:05 by Ann Smith". **Open** shows what the box held then: the sample, grid type, side, device and settings, glow discharge, and the four grid positions with their conditions, clipped or unclipped, and notes. It is read only: it cannot be changed or deleted, and it stays even if the box is deleted.
 
-**Take care:** an experiment reads its grid preparation from the box as it is now. After a box is cleared, the Methods text of an older experiment that used the box shows the cleared values. The old values are in the Clearings record.
+**Earlier experiments are not changed.** When a box is cleared, the experiments that used it before keep reading it as it was at that moment: their Methods text, the Samples tab and the forms' grid choices do not change. Experiments made after the clearing, or boxes added to an experiment later, read the box as it is then. So clearing never changes an existing experiment.
 
 ## Who can change a box {#rights}
 A box can be changed by whoever made it, its user, people of its group, and administrators.
