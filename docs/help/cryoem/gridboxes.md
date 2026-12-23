@@ -36,6 +36,8 @@ The cards have no column headings, so the sort is the **Sort by** box above them
 - **User** and **Group**.
 - **Notes**.
 
+**Searched and found nothing?** If you search for a grid box and no box is found, then press **+ Add grid box**, the window opens with what you typed in the search already filled in (up to 40 characters) as the **Grid box number**. If you then choose the 4 clipped kind, the same text is its **Name**. If the search finds a box, or the search is empty, the window opens empty as before. Archived boxes that **Show archived** is hiding do not count as found.
+
 It does not have the sample, the grid type, glow discharge, the freezing device, the four grid positions or the picture. Fill those in afterwards: press **Edit** (**Details** if you can only look) on the box's card.
 
 ## The window {#window}

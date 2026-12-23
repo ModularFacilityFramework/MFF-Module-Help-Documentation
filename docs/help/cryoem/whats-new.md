@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.226)
+- Grid boxes: if you search for a grid box and none is found, then press **+ Add grid box**, the window opens with what you typed (up to 40 characters) already in the **Grid box number**, or in the **Name** if you choose the 4 clipped kind. See [Adding a grid box](cryoem/gridboxes#add).
+
 ## 23/12/2026 (version 0.1.224)
 - Grid boxes: the list is no longer a wide table. Each box is a small card, and many cards sit side by side and wrap to the next row. A card shows the small drawing, the number or name, kind and colour (and "archived"), user, group, sample, freezing device, where it is stored, the number of experiments that used it, and the buttons **Edit** (**Details** if you can only look) and **Clear**. The search box, **Show archived** and **+ Add grid box** are as before.
 - Grid boxes: a **Sort by** box replaces the column sort buttons. Choose Type, Box, User, Group, Sample, Grid, Device, Stored in or Experiments, then press **↑** or **↓**; press the pressed button again to take the sort off. Kept for each person. See [Sorting the cards](cryoem/gridboxes#sort).
