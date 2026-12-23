@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.233)
+- Storage: a new **Clear** button on each puck (on its row on the shelf, on pucks in no slot, and next to **Edit puck**). It takes every grid box out of the puck's places at once, with no question, and they go back to **Grid boxes in no puck**. Nothing is disposed of: the boxes keep their grids and samples. Each clearing is logged under **Clearings** in the puck's Edit window, with the date, time, person and which box came out of which place. See [Clearing a puck](cryoem/storage#clear-puck).
+
 ## 23/12/2026 (version 0.1.232)
 - Storage: you can edit the puck itself. Use **Edit puck** next to the name of the shown puck, **Edit** on its row on the shelf, or **Edit** on a puck in **Pucks in no slot**. The window has the puck number, barcode, kind of puck (MiTeGen, 12 places; Molecular Dimensions, 11 places), state (Available, Checked out, In maintenance, Retired, Broken) and a note. The note shows below the puck on the shelf. Setting a puck to Checked out does not take it out of its slot: drag it to Pucks in no slot. See [Editing a puck](cryoem/storage#edit-puck). Needs MFF-Lab 0.1.62.
 

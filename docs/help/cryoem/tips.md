@@ -42,6 +42,7 @@
 - puck_barcode: The barcode on the puck. Optional. Another item cannot have the same barcode.
 - puck_kind: MiTeGen has 12 places, Molecular Dimensions has 11. A kind with fewer places is refused while a grid box sits in a place that would go.
 - puck_status: Available, Checked out, In maintenance, Retired or Broken. Checked out does not take the puck out of its slot; drag it to Pucks in no slot. A checked-out puck cannot be put in a slot.
+- puck_clearings: Every time the puck was cleared, with the date, time and person, and which grid box came out of which place. Read only.
 - puck_notes: Free text about the puck. It shows below the puck on the shelf, two lines at most; point at it to read it all.
 - puck: The cryo-EM puck in this slot, by its puck number, or Empty. The pucks are made in Lab. Drag a puck onto an empty slot to move it, or click it to see its grid boxes. A checked-out puck cannot be placed.
 

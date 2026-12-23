@@ -81,10 +81,20 @@ The window has:
 
 **Save puck** saves it in Lab. **Cancel**, the × and Escape close the window without saving. If someone changed the puck meanwhile, you are told and nothing is saved: open the puck again.
 
+**Clearings** (in the puck's Edit window, read only) is the log of every time the puck was cleared: for example "Cleared 23/12/2026 14:05 by <name>", then "place 3: 40620, ..." (which box came out of which place). See [Clearing a puck](#clear-puck).
+
 Things to know:
 - Setting a puck to **Checked out** does not take it out of its slot. Drag it to **Pucks in no slot** yourself. A checked-out puck cannot be put in a slot.
 - The **Note** shows below the puck on the shelf: two lines at most, and the whole text when you point at it. An empty note shows nothing.
 - The places (which grid box is where) are still changed on the puck picture, as described above, not in this window.
+
+## Clearing a puck {#clear-puck}
+**Clear** takes every grid box out of the puck's places at once, with no question. The boxes go back to **Grid boxes in no puck**. People who may change Storage see **Clear** on the puck's row on the shelf (next to **Edit**), on each puck in **Pucks in no slot**, and next to **Edit puck** on the shown puck.
+
+- Nothing is disposed of. The boxes keep their grids and samples. To dispose of a box's grids and sample, use **Clear** on the box itself: see [Clearing a box](cryoem/gridboxes#clear).
+- Each clearing is logged with the date and time (dd/MM/yyyy HH:mm), the person, and which box came out of which place. The log is **Clearings** in the puck's Edit window, and it is read only.
+- A puck with no grid boxes: **Clear** does nothing.
+- If Lab refuses one place, its message is shown. The boxes already taken out stay out, and they are in the log.
 
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.
