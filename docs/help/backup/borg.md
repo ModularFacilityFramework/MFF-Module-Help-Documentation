@@ -52,7 +52,7 @@ The **Setup** button of a card opens a window with the settings of that Borg. Th
 - **Archive name starts with**: every archive that a run makes starts with it. Removing old archives touches only names that start with it. So two Borgs in one archive need different prefixes, and a prefix must not start the same way as another one's.
 - **Keep** (daily, weekly, monthly): how many daily, weekly and monthly archives are kept. The others are removed. They cannot all be 0. Borg does not give the disc space back until a "compact" is made, and MFF does not do that.
 
-Press **Save** to keep the changes, or **Cancel** in the window to leave without saving.
+Press **Save** to keep the changes. **Cancel**, the × and Escape close the window without saving. Text you have typed and not saved is kept for you until then.
 
 ## Reading a card {#reading}
 - **Last backup**: the date of the newest archive and how old it is, and the result of the last run started from here. "Done, with warnings" means, for example, that a file changed while it was being copied, as happens with the folder of a database that is running.

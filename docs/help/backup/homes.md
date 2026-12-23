@@ -43,7 +43,7 @@ One row for each:
 
 New folders appear by themselves within the hour.
 
-- **Size** is the length of the files added together, not disc space used: a network share cannot report that reliably. The space left on the share belongs to the University and is not shown.
+- **Size (file length)** is the length of the files added together, not disc space used: a network share cannot report that reliably. The space left on the share belongs to the University and is not shown.
 - The figures come from a saved count on the schedule set in [Setup](backup/setup#share-times). It counts one folder at a time, gently. Opening the page counts nothing.
 - "not yet" means the folder has never been measured. It never means 0.
 - If a count fails or is only partly done, or the share is not mounted on the server, the last good figures stay and the row says so. A line at the top says that the share is not mounted at the moment and that these are the last figures that were saved.
@@ -51,8 +51,8 @@ New folders appear by themselves within the hour.
 ## The copy of the Linux home folders {#mirror}
 This table is headed with the name of the second storage server, followed by **: copy of the Linux home folders**. That server holds a copy of the Linux home folders. One row for each folder, with the **Sync** button at the end.
 
-- **Size on Linux homes** is disc space used. the size on the second storage server is the length of the files. The two are not comparable byte for byte.
-- **Last synced** is the last successful sync of that folder.
+- **Size on Linux homes (disc space)** is disc space used. **Size on the second server (file length)** is the length of the files. The two are not comparable byte for byte.
+- **Last successful sync** is the last successful sync of that folder.
 - **State** says what is happening to the folder (see below).
 - The sizes on the second storage server are measured after the file share count on the same schedule, and for one folder after its sync, but only when no sync is waiting.
 - If the second storage server is not mounted, the line at the top says that these are the last figures that were saved and that nothing can be synced.
