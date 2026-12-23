@@ -8,7 +8,7 @@ The Storage tab shows where the cryo-EM pucks are kept. It is shown if you were 
 
 ## The slots {#slots}
 The pucks are shown as one column of slots, like the shelf. The top of the list is the top slot, and **slot 1 is at the bottom**: the slots are numbered upwards from the bottom.
-- On the shelf, each puck is drawn from the side, as you see a puck standing in the storage, stacked from slot 1 at the bottom to the top slot, with its **puck number** engraved on the puck. Only the MiTeGen puck has a side picture; other kinds of puck are shown from above. Beside the drawing are its **puck number**, where it is now in a few words if that has been said (for example "at another facility over the break"), and how many grid boxes it holds.
+- On the shelf, each puck is drawn from the side, as you see a puck standing in the storage, stacked from slot 1 at the bottom to the top slot, with its **puck number** engraved on it: the letters to the left of the round barcode label, the digits to the right. It is the same puck as the one seen from above. Only the MiTeGen puck has a side picture; other kinds of puck are shown from above. Beside the drawing are its **puck number**, where it is now in a few words if that has been said (for example "at another facility over the break"), and how many grid boxes it holds.
 - A slot with no puck says **Empty**.
 - The number of slots is the **Capacity** of the PUCK shelf in Lab.
 
@@ -56,4 +56,4 @@ Under the shelf, **Pucks in no slot** lists every cryo-EM puck that is not in a 
 - **Someone else changed the place meanwhile**: you are told, and you can look again.
 - **Lab does not answer**: you get a message and nothing is changed.
 
-Needs MFF-core 0.1.434 (the pictures) and Lab's storage pages.
+Needs MFF-core 0.1.435 (the pictures) and Lab's storage pages.

@@ -4,8 +4,8 @@ audience: all
 updated: 23/12/2026
 ---
 
-## 23/12/2026 (version 0.1.211)
-- Storage: on the shelf each puck is drawn from the side, as you see a puck standing in the storage, stacked from slot 1 at the bottom, with its number engraved on it. Click a puck to see it from above, with its grid boxes, on the right. Only the MiTeGen puck has a side picture. Needs MFF-core 0.1.434.
+## 23/12/2026 (version 0.1.212)
+- Storage: on the shelf each puck is drawn from the side, as you see a puck standing in the storage, stacked from slot 1 at the bottom, with its number engraved on it (letters left of the round barcode label, digits right of it). Click a puck to see it from above, with its grid boxes, on the right. Only the MiTeGen puck has a side picture. Needs MFF-core 0.1.435.
 
 ## 23/12/2026 (version 0.1.209)
 - Storage: every puck is drawn as the puck seen from above, with its number, where it is now and how many grid boxes it holds, in the slots and in **Pucks in no slot**. Click a puck to see its grid boxes larger on the right.
