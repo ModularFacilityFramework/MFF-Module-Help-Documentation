@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.62)
+- You can change a CryoEM puck from CryoEM's Storage tab as well as in Lab: its puck number, barcode, kind, status (including checked out) and notes. It follows the same rules as Lab's puck Edit window. The notes are the puck's own Notes, the same as in Lab, and CryoEM shows them below the puck on the shelf.
+
 ## 23/12/2026 (version 0.1.61)
 - You can also put a grid box in a puck's well, or take it out, from CryoEM's Storage tab. It follows the same rules as Lab's puck Edit window: a grid box can be in one well only, and the history under each puck is kept the same way.
 

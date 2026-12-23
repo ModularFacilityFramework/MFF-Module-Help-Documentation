@@ -33,7 +33,7 @@
 - distributor: Who sold it.
 - website: A web address starting http, shown in the list as Link.
 - purchase_date: Day, month, year.
-- status: Available, In Use, Maintenance, Retired or Broken.
+- status: Available, In Use (checked out), Maintenance, Retired or Broken. A CryoEM PUCK that is In Use cannot be put in a storage slot until it is checked back in.
 - capacity: How many it holds, as a whole number. For a PUCK shelf, the capacity is the number of puck slots. CryoEM's Storage tab shows that many slots, slot 1 at the bottom.
 - puck_number: The number written on the puck, kept exactly as you type it (for example AG03148 or 03149). Required, for CryoEM and X-ray pucks. A puck has no other name. A copy of a puck starts with an empty puck number.
 - storage: Where the puck is kept (for example the dewar or tank), in your own words.
@@ -46,7 +46,7 @@
 - weight: The shipper's weight, as a number.
 - holding_time: How long it stays cold, as a whole number.
 - retirement_date: When it is due to be, or was, taken out of use.
-- notes: Anything else worth knowing. Shown in this form, not in the list.
+- notes: Anything else worth knowing. Shown in this form, not in the list. For a CryoEM PUCK the notes also show below the puck on its shelf in CryoEM's Storage tab.
 
 - search: Type any words to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). Every word you type must be in the row, in any order. The box shows how many of all, and × clears it. Your search is kept for next time.
 

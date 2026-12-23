@@ -4,7 +4,7 @@ audience: all
 updated: 23/12/2026
 ---
 
-Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, with a **Search** box above it, and an add button. Only the name is required, and a barcode can belong to one item only.
+Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, with a **Search** box above it, and an add button. Only the name is required (for a puck, the Puck number instead), and a barcode can belong to one item only.
 
 ## Search {#search}
 Type any words in the **Search** box above a list to show only the rows that have them. It looks at every detail of the row (name, barcode, maker, status, notes and so on). With text typed, the box shows "3 of 40" (rows shown of all) and has a × button that clears it. Every word you type must be in the row, in any order; capitals and accents are ignored, and dates are searched as dd/MM/yyyy. Your search is kept for next time.
@@ -34,7 +34,9 @@ CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The
 - **Shelf**: one of the PUCK shelves listed on the PUCK shelves tab, or "No shelf" if the puck is not on one.
 - **Kind**: which puck this is, MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.
 - **Positions (one grid box in each well)**: a puck has 12 positions (11 for Molecular Dimensions). Choose the grid box that sits in each one, or Empty. Each line then shows the grid box's protein, user and lab, as the CryoEM module has them. A grid box can be in only one position of one puck. If it is already in another puck, take it out there first; Lab says which puck. Grid boxes are made in the CryoEM module, not here. Saving records who put a box in or took it out, and when. You can also change a well from CryoEM's Storage tab.
-- **Notes**: free text.
+- **Notes**: free text. CryoEM's Storage tab shows a puck's notes below the puck on its shelf, and you can change them there too.
+
+You can also change a puck's puck number, barcode, kind, status and notes from CryoEM's [Storage](cryoem/storage) tab. The rules are the same as here: a puck that is checked out (status In Use) cannot be put in a storage slot, and a puck cannot get a kind with fewer wells while a grid box is in a well that goes.
 
 **Show history** lists what was in each position and when it was placed and taken out, and by whom. "Still there" marks what is in the puck now. It has a search box and sortable columns, and it remembers how you left it.
 
