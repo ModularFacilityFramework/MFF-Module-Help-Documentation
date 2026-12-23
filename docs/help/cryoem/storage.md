@@ -43,7 +43,12 @@ Click a puck, in a slot or in **Pucks in no slot**. Its grid boxes appear larger
 ### Putting a grid box in a place {#well}
 People who may change Storage can click a place (well) in the picture of the clicked puck, the top view on the right. A window opens with **Grid box in this place**: a list of the grid boxes ("number · protein"; a box that is already in another place is marked "(in puck X, place n)") and **Empty**. Choose a box, or **Empty** to take the box out, and press **Save**. The picture updates at once.
 
-Lab keeps the record. If Lab refuses (for example the place or the box is taken), its message is shown in the window and nothing is changed. Archived grid boxes are not offered. People who may only look still click a place to see the box in it.
+Lab keeps the record, and its rules apply. If Lab refuses, its message is shown in the window and nothing is changed.
+- A grid box that is already in a place of **another** puck cannot be put here: take it out there first. The list marks such boxes "(in puck X, place n)".
+- The same grid box cannot be in two places of one puck.
+- Choosing another box for a place that already holds one replaces it; Lab keeps the history.
+- If someone changed the puck meanwhile, you are told and the picture is read again. Choose again.
+- Archived grid boxes are not offered. People who may only look still click a place to see the box in it.
 
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.

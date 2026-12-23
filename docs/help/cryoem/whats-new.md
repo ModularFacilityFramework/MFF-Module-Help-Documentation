@@ -4,8 +4,8 @@ audience: all
 updated: 23/12/2026
 ---
 
-## 23/12/2026 (version 0.1.214)
-- Storage: put grid boxes in the places (wells) of a puck from the Storage tab. Click a place in the picture of the puck, choose a grid box or Empty, and press Save. See [Storage](cryoem/storage#well).
+## 23/12/2026 (version 0.1.215)
+- Storage: put grid boxes in the places (wells) of a puck from the Storage tab. Click a place in the picture of the puck, choose a grid box or Empty, and press Save. Lab's rules apply: a grid box can be in one place only, and a box in another puck must be taken out there first. See [Storage](cryoem/storage#well).
 
 ## 23/12/2026 (version 0.1.213)
 - "Where it is now" is removed from the Storage tab: no text under the pucks, no such field in a slot's Edit window, and no Edit on **Pucks in no slot**. A slot's **Edit** only chooses the puck for the slot, and you can still drag pucks in and out of the slots.
