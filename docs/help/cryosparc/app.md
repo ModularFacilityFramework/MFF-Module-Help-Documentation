@@ -1,7 +1,7 @@
 ---
 title: The cryoSPARC page
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 When you open the page, MFF signs you in to cryoSPARC automatically and cryoSPARC appears right on the page, filling it. A short "Opening cryoSPARC..." shows first. There is no button to press, no new tab, and you do not leave MFF. What you do in cryoSPARC is cryoSPARC's own; MFF does not change it.
@@ -20,7 +20,7 @@ If a message appears instead of cryoSPARC, it is shown in place of cryoSPARC on 
 | cryoSPARC has no account with the e-mail ..., although it is in cryoSPARC's list of accounts | cryoSPARC lists an account that it will not use for you. | Ask the facility to check your cryoSPARC account. |
 | MFF could not read cryoSPARC's list of accounts with cryoSPARC's own command, so it cannot find yours. Tell an administrator. | A set-up problem. | Tell an administrator. |
 | cryoSPARC keeps asking for a sign-in and does not accept the one MFF gives. Tell an administrator. | cryoSPARC refused MFF's automatic sign-in three times in a row. | Tell an administrator. |
-| Messages that end "Tell an administrator": cryoSPARC is not on the same server as MFF; MFF could not find or run cryoSPARC's own password command; cryoSPARC did not accept the password MFF set; core cannot keep passwords safely; a core that is too old; an unexpected error | This is a set-up problem, not a temporary one. Waiting will not fix it. | Tell an administrator and pass on the message. |
+| Messages that end "Tell an administrator": MFF could not find the folder cryoSPARC is installed in; MFF cannot run cryoSPARC's own password command, or it failed; cryoSPARC did not accept the password MFF set; cryoSPARC accepted the sign-in but gave no session (possibly a cryoSPARC version MFF does not know); MFF cannot keep your cryoSPARC password safely (core's store for passwords is not available, or core is too old); an unexpected error | This is a set-up problem, not a temporary one. Waiting will not fix it. | Tell an administrator and pass on the message. |
 
 ## Coming back {#leaving}
 When you leave the page and come back, or reload, cryoSPARC opens again, signed in, on the page you were last looking at inside cryoSPARC. You should never see cryoSPARC's sign-in page. If cryoSPARC's session ends (or you sign out inside cryoSPARC), MFF signs you in again by itself within a second or two and brings you back to where you were. Signing out of MFF ends your cryoSPARC session too (see `cryosparc/faq#sign-out`).
