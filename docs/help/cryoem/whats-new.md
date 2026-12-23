@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.220)
+- Grid boxes and Storage: the 4 clipped grid box is now drawn, with four pockets in 2 rows of 2 and its name under the drawing, also in the places of a puck. The drawing is not yet measured from the real box. Needs MFF-core 0.1.437. See [Grid boxes](cryoem/gridboxes#clipped4-diagram).
+
 ## 23/12/2026 (version 0.1.219)
 - Grid boxes: **+ Add grid box** is now only for the box itself: kind, number (or name), colour, user, group and notes. The sample, grid type, glow discharge, freezing device, the four grids and the picture are filled in afterwards with **Edit** on the box's row, whose window is unchanged. See [Adding a grid box](cryoem/gridboxes#add).
 

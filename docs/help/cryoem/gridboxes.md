@@ -13,6 +13,11 @@ Choose the kind first, in the box window, under **Kind of grid box**. New boxes 
 
 Boxes made before this stay the usual kind. The name is shown wherever the box is shown: the list, the Storage tab (the pool and the places of a puck), the Samples tab of an experiment, and in Lab.
 
+### The drawing of a 4 clipped box {#clipped4-diagram}
+The picture of a 4 clipped box has four pockets in 2 rows of 2, with the notch up: 1 top left, 2 top right, 3 bottom left, 4 bottom right. The name is shown under the drawing. There are no **Clipped** and **Unclipped** words, because all four grids are clipped. In a place of a puck, the small label shows the name cut at 7 characters, and the full name is in the hover text.
+
+This picture is a sensible drawing, not yet measured from the real box. Needs MFF-core 0.1.437.
+
 ## The list {#list}
 - **+ Add grid box** opens a small window over the page for the box itself: see [Adding a grid box](#add). **Save** closes it; **Cancel**, the × and Escape close it without saving.
 - The list has a **Type** column (Grid box, or 4 clipped), with the two sort buttons. The search box above the list also finds the name of a box.

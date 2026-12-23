@@ -65,4 +65,4 @@ Under the shelf, **Pucks in no slot** lists every cryo-EM puck that is not in a 
 - **Someone else changed the slot meanwhile**: you are told, and you can look again.
 - **Lab does not answer**: you get a message and nothing is changed.
 
-Needs MFF-core 0.1.436 (the pictures and the drag of grid boxes onto the puck's places) and Lab's storage pages.
+Needs MFF-core 0.1.437 (the pictures, the drag of grid boxes onto the puck's places, and the 4 clipped grid box) and Lab's storage pages.
