@@ -4,6 +4,11 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.209)
+- Storage: every puck is drawn as the puck seen from above, with its number, where it is now and how many grid boxes it holds, in the slots and in **Pucks in no slot**. Click a puck to see its grid boxes larger on the right.
+- Storage: drag a puck and drop it on an empty slot, or back onto **Pucks in no slot**. A drop is saved at once. **Edit shelf**, next to the shelf's name, changes its name and number of slots; it cannot be shorter than its highest slot that holds a puck.
+- Storage: a puck that is checked out in Lab shows **Checked out** and cannot be placed in a slot until it is checked back in. See [Storage](cryoem/storage).
+
 ## 23/12/2026 (version 0.1.208)
 - Storage: **+ Add shelf** makes a new shelf with a name and a number of slots, and **Pucks in no slot** lists the pucks that are not in a slot (for example away at another facility), with where each one is now. See [Storage](cryoem/storage).
 

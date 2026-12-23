@@ -8,11 +8,25 @@ The Storage tab shows where the cryo-EM pucks are kept. It is shown if you were 
 
 ## The slots {#slots}
 The pucks are shown as one column of slots, like the shelf. The top of the list is the top slot, and **slot 1 is at the bottom**: the slots are numbered upwards from the bottom.
-- Each slot shows its puck by its **puck number**, and, if there is one, where the puck is now in a few words (for example "at another facility over the break").
+- Each puck is drawn as the puck seen from above, its places with the grid boxes in their colours. Beside the drawing are its **puck number**, where it is now in a few words if that has been said (for example "at another facility over the break"), and how many grid boxes it holds.
 - A slot with no puck says **Empty**.
 - The number of slots is the **Capacity** of the PUCK shelf in Lab.
 
 The pucks, the shelf, and which grid box is in which place of a puck are kept in Lab: the Lab pages change those. This tab only shows them, and lets you change which puck is in a slot and where it is now. If no shelf has been set up in Lab yet, the tab says so.
+
+## Editing the shelf {#edit-shelf}
+**Edit shelf**, next to the shelf's name, opens a window with the **name** and the **number of slots**. You cannot make the shelf shorter than its highest slot that holds a puck: Lab refuses, and the message says so. Move the pucks first.
+
+## Moving pucks {#move}
+People who may change Storage can drag a puck with the mouse and drop it:
+- from **Pucks in no slot** onto an **empty** slot of the shelf;
+- from one slot onto an empty slot;
+- from a slot back onto the **Pucks in no slot** area, to take it out of the slot.
+
+A drop is saved at once; there is no Save button. A slot that already holds a puck does not take a drop: drag that puck away first. **Edit** on a slot works as before.
+
+### A puck that is checked out {#checked-out}
+A puck that is checked out (marked "in use" in Lab) shows a **Checked out** label. It cannot be dragged into a slot, it is not offered in a slot's **Edit**, and Lab refuses it too. It stays in **Pucks in no slot** with where it is now. When it is checked back in, in Lab, it can be placed again.
 
 ## Adding a shelf {#add-shelf}
 Press **+ Add shelf**, above the column (only people who may change Storage see it). A window opens over the page with:
@@ -22,8 +36,8 @@ Press **+ Add shelf**, above the column (only people who may change Storage see 
 **Add shelf** makes the shelf in Lab. Nothing is put in the slots by itself: fill them with **Edit** on each slot. A shelf made on Lab's Tools page for pucks also shows here.
 
 ## Looking at a puck {#puck}
-Click a slot. The puck appears as a picture: the puck seen from above, its places numbered, each grid box drawn in its colour with its number.
-- Click a place to see just that grid box: its sample, and which grids are clipped or unclipped. Click it again, or choose another place, to go back.
+Click a puck, in a slot or in **Pucks in no slot**. Its grid boxes appear larger on the right: the puck seen from above, its places numbered, each grid box drawn in its colour with its number.
+- Click a place on that picture to see just that grid box: its sample, and which grids are clipped or unclipped. Click it again, or choose another place, to go back.
 - Without a click on a place, all the puck's grid boxes are listed under the picture.
 
 ## Changing a slot {#edit}
@@ -34,7 +48,7 @@ Press **Edit** on the slot. A window opens over the page with two fields:
 **Save slot** saves both and closes the window. **Cancel**, the × and Escape close it without saving. Nothing asks you first.
 
 ## Pucks in no slot {#away}
-Under the shelf, **Pucks in no slot** lists every cryo-EM puck that is not in a slot, for example a puck that is away at another facility. Each shows its puck number and where it is now. Click a puck to see its grid boxes.
+Under the shelf, **Pucks in no slot** lists every cryo-EM puck that is not in a slot, for example a puck that is away at another facility. Each is drawn like the pucks in the slots, with its number, where it is now and how many grid boxes it holds. Click a puck to see its grid boxes.
 
 **Edit** (only people who may change Storage) changes only where the puck is now, up to 255 characters; leave it empty to say the puck is back with the others. To put the puck in a slot, use **Edit** on the slot and choose the puck there.
 
