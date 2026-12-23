@@ -1,8 +1,17 @@
 ---
 title: What's new in Moorhen
 audience: all
-updated: 16/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.32)
+- The table of your Moorhen work in projects that are gone has a Search box. What you type is kept.
+
+## 18/12/2026 (version 0.1.31)
+- The Moorhen tabs and the Settings tab use MFF's shared look (tabs, buttons, tables, messages). They work as before.
+
+## 17/12/2026 (version 0.1.29)
+- Moorhen now takes part in MFF's daily report: administrators are told when something Moorhen needs on the server is missing (the file helper, a Moorhen version, a shared folder or the monomer library), and otherwise how much Moorhen was used.
 
 ## 16/12/2026 (version 0.1.25)
 - Open AlphaPulldown models straight in Moorhen.

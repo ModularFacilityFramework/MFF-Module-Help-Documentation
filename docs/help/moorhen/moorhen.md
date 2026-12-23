@@ -1,7 +1,7 @@
 ---
 title: Using Moorhen
 audience: all
-updated: 16/12/2026
+updated: 23/12/2026
 ---
 
 The Moorhen page has two tabs: **Moorhen**, where you work, and **Settings**.
@@ -68,6 +68,8 @@ Besides your home folder and the facility's shared folders, you can add up to 10
 ### Your Moorhen work in projects that are gone {#gone-projects}
 If a project is deleted, or is no longer shared with you, your Moorhen work in it is listed here, marked "(project deleted)": the models you saved, how many sessions you had, and the backups kept for it. Your files on the server are never touched. This section shows only when there is something to list.
 
+The table has a **Search** box above it. Type a word or part of a word (or several, in any order) and only the rows that contain all of them stay; the number shown, such as "3 of 40", says how many match, and × clears the search. Your search is kept for next time. Click the arrows in a column heading to sort.
+
 ### Facility settings {#facility-settings}
 Moorhen administrators also see **Facility settings** at the bottom of this tab. See [Facility settings](moorhen/admin#facility-settings).
 
@@ -77,6 +79,8 @@ Moorhen administrators also see **Facility settings** at the bottom of this tab.
 - **"This project is no longer available (deleted, or no longer shared with you)…"**: the project was deleted or unshared. Your files are untouched; your earlier work is listed on the Settings tab.
 - **"This project is read-only for you, so models cannot be saved from it."**: you can open files but not save in this project. Ask the owner for write access, or work in your own project.
 - **"Moorhen cannot be opened while viewing as someone else."**: this happens while an administrator views MFF as another user. Go back to your own view.
+- **"Saving is off while viewing as someone else."**: the same view-as case: Moorhen can be looked at but nothing is saved. Go back to your own view.
+- **"The Moorhen session is larger than 300 MB."**, **"Backup larger than 300 MB."** or **"The model is larger than 200 MB."**: what you tried to keep or save is too big. Remove some models or maps in Moorhen and try again, or save fewer models at once.
 - **"Read-only while viewing as someone else."** on the Settings tab: while an administrator views MFF as another user, Settings can be read but not saved. Go back to your own view to change them.
 - **"You have read-only access to Moorhen, so models cannot be saved to the server."**: you may open Moorhen and look at server files, but not save models, keep backups or change settings. If you need to, ask an administrator for write access to Moorhen.
 - **"Read-only: your access to Moorhen lets you look but not change anything."** on the Settings tab: the same read-only access. Settings can be seen but not saved.
