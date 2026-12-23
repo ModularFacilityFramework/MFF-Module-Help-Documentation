@@ -1,7 +1,7 @@
 ---
 title: Health
 audience: staff
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 Use this tab when the desktop is slow or will not open.
@@ -33,7 +33,11 @@ The **Result** column says:
 The **Type** column says "new tab" or "reconnect".
 
 ## Details and logs {#details}
-Click **Details** on a row to see each step explained, when the picture arrived, and the server's log lines from that time. **Read again** reloads the logs. A log marked as unreadable needs a permission set by whoever runs the server. Send them the connection's date and time when you report a problem.
+Click **Details** on a row to see each step explained, when the picture arrived, and the server's log lines from that time. If the connection had an error, it is shown in red at the top. **Read again** reloads the logs.
+
+Each log is in its own box. It scrolls by itself and follows the newest line; if you scroll up it stops, and **↓ Latest** takes you back to the end. The first number on a line (for example +1.2s) is how long after the connection started that line was written. Dates in the logs are shown day/month/year.
+
+A log marked **no times found: last lines of the file** has no times that can be matched, so you see its last lines whatever the time. A log that cannot be read says why in red; it needs a permission set by whoever runs the server. Send them the connection's date and time when you report a problem.
 
 ## Daily report {#daily-report}
 Desk adds one line to the nightly daily report, shown only to the Desk user. It says how many remote desktop connections were made the day before and how many did not work, with the typical total time.

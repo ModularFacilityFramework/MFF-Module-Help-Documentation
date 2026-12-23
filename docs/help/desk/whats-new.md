@@ -1,8 +1,18 @@
 ---
 title: What's new
 audience: staff
-updated: 08/12/2026
+updated: 23/12/2026
 ---
+
+## 21/12/2026 (version 0.1.38)
+- Desk adds a line to the nightly daily report (shown only to you): how many remote desktop connections were made the day before and how many did not work.
+
+## 18/12/2026 (version 0.1.36)
+- A search box above the connections table on the Health tab.
+
+## 18/12/2026 (version 0.1.34)
+- Desk now looks like the rest of MFF: the same buttons, tabs, tables and colours.
+- Logs are shown in MFF's log viewer, which follows the newest line. Dates in logs and error messages are shown day/month/year.
 
 ## 08/12/2026 (version 0.1.30)
 - Renaming an account that can use Desk keeps its access.
