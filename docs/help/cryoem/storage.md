@@ -12,7 +12,7 @@ The pucks are shown as one column of slots, like the shelf. The top of the list 
 - A slot with no puck says **Empty**.
 - The number of slots is the **Capacity** of the PUCK shelf in Lab.
 
-The pucks, the shelf, and which grid box is in which place of a puck are kept in Lab: the Lab pages change those. This tab only shows them, and lets you change which puck is in a slot. If no shelf has been set up in Lab yet, the tab says so.
+The pucks, the shelf, and which grid box is in which place of a puck are kept in Lab. This tab shows them, and lets you change which puck is in a slot and which grid box is in a place of a puck; Lab's own pages change them too. If no shelf has been set up in Lab yet, the tab says so.
 
 ## Editing the shelf {#edit-shelf}
 **Edit shelf**, next to the shelf's name, opens a window with the **name** and the **number of slots**. You cannot make the shelf shorter than its highest slot that holds a puck: Lab refuses, and the message says so. Move the pucks first.
@@ -39,6 +39,11 @@ Press **+ Add shelf**, above the column (only people who may change Storage see 
 Click a puck, in a slot or in **Pucks in no slot**. Its grid boxes appear larger on the right, and there the puck is always seen from above: its places numbered, each grid box drawn in its colour with its number.
 - Click a place on that picture to see just that grid box: its sample, and which grids are clipped or unclipped. Click it again, or choose another place, to go back.
 - Without a click on a place, all the puck's grid boxes are listed under the picture.
+
+### Putting a grid box in a place {#well}
+People who may change Storage can click a place (well) in the picture of the clicked puck, the top view on the right. A window opens with **Grid box in this place**: a list of the grid boxes ("number · protein"; a box that is already in another place is marked "(in puck X, place n)") and **Empty**. Choose a box, or **Empty** to take the box out, and press **Save**. The picture updates at once.
+
+Lab keeps the record. If Lab refuses (for example the place or the box is taken), its message is shown in the window and nothing is changed. Archived grid boxes are not offered. People who may only look still click a place to see the box in it.
 
 ## Changing a slot {#edit}
 Press **Edit** on the slot. A window opens over the page with one field, **Puck in this slot**: choose from Lab's cryo-EM pucks (by puck number), or **Empty**.
