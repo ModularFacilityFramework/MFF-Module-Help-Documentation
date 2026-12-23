@@ -1,8 +1,18 @@
 ---
 title: What's new
 audience: all
-updated: 17/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.62)
+- The list of replies and events has MFF's standard search box: type words, in any order, and an entry is listed when it has all of them. It shows "N of M" while you type and has a × to clear it. Your saved search text from before is not kept: the box starts empty once.
+- Dates and times in the list and in the microscope's messages are always day month year. A time that carries a time zone is shown as written.
+- The newest entries are first by their real date and time until you sort a column.
+- The page uses MFF's standard buttons, boxes, messages and status lights; nothing changes in what it does.
+- TemControl is listed in the menu under CryoEM, and it no longer depends on CryoEM being installed.
+<!-- staff -->
+- TemControl needs MFF-core 0.1.406 or later.
+<!-- /staff -->
 
 <!-- staff -->
 ## 17/12/2026 (version 0.1.53)

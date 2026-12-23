@@ -1,8 +1,8 @@
 # TemControl module (`temcontrol`)
 
-Module `temcontrol` v0.1.36 and later (this page describes v0.1.38). It is a child of the cryoEM module: core lists it as a part of cryoEM (core v0.1.283 or later; the place is set in core, not in the manifest): its page is a sub-tab inside cryoEM's page when cryoEM is installed and you have it. TemControl installs and works on its own, with its own menu entry and tab, when cryoEM is missing (core 0.1.424 or later). Its repo, version, Update/Remove and page access stay its own. (Before 03/12/2026 the page was part of cryoEM, v0.1.42 to v0.1.92.) TemControl is the Windows microscope-control program. This is step 1: the
+Module `temcontrol` v0.1.36 and later (this page describes v0.1.62). It is a child of the cryoEM module: core lists it as a part of cryoEM (core v0.1.283 or later; the place is set in core, not in the manifest): its page is a sub-tab inside cryoEM's page when cryoEM is installed and you have it. TemControl installs and works on its own, with its own menu entry and tab, when cryoEM is missing (core 0.1.424 or later). Its repo, version, Update/Remove and page access stay its own. (Before 03/12/2026 the page was part of cryoEM, v0.1.42 to v0.1.92.) TemControl is the Windows microscope-control program. This is step 1: the
 connection from the TemControl page to **Nucleo** (the C++ service that relays to instruments). TemControl
-itself is not connected yet, and its own look and controls come later.
+itself is not connected yet, and its own look and controls come later. The module needs MFF-core 0.1.406 or later (core's search box and date functions).
 
 Path: TemControl page ⇄ temcontrol backend ⇄ Nucleo ⇄ TemControl. The browser never talks to Nucleo.
 Nucleo's API is described in Nucleo's own repository (`docs/instruments.md`).
@@ -17,11 +17,12 @@ CryoEM page → TemControl sub-tab. A viewer page, like Moorhen: no padding, Foc
   none), give its arguments as a JSON object, press Send. The command's description and arguments are shown.
   Nothing is pre-chosen. Send is greyed, with the reason, without a connection or while the instrument is offline.
 - **Replies and events.** A live table with time, entry number, type, command and details. "Show" opens the whole
-  entry. Filter by type (state snapshots are hidden by default), search, and core's two-way column sorting. Newest
-  first until a column is sorted. The page opens with recent history and keeps up to 500 entries plus the 20
+  entry. Filter by type (state snapshots are hidden by default), core's search box (typed words may be in any order; capitals and accents are ignored; it searches the type, command and details; it shows "N of M" while text is typed and has a × button to clear it), and core's two-way column sorting. Newest first, by the entry's real date, until a column is sorted. The page opens with recent history and keeps up to 500 entries plus the 20
   latest state snapshots. It says so if Nucleo started a new stream or if entries were lost.
 - Per user, kept across leaving and reloading: the chosen command, the arguments typed for each command, the type
   filter, the search text, the sort order and the opened entries. Users' saved choices from the old cryoEM page do not carry over: the page starts from defaults once.
+  The search text is kept by core's search box (page state `temcontrol.page.replies.search`); the text saved before module v0.1.58 is not carried over.
+- Dates and times. Every date and time on the page is day month year, through core's date functions (`coreApi.dates`): the time column shows HH:mm:ss.SSS for today and dd/MM/yyyy HH:mm:ss for earlier days, and the dates written inside Nucleo's messages and entries (`formatDatesInText`) are shown day first; a time that carries a time zone is shown as written, for example 28/11/2026 14:20:01+0000.
 - The page does not belong to a project; the project tabs do not change it.
 
 ## Control: the local operator comes first
@@ -48,7 +49,8 @@ any time. Nucleo's lease API is in its `docs/instruments.md` §4.1.
   developers and administrators only. Grant it at Setup → Preferences → 🔐 Access. Grants made for cryoEM's page `temcontrol` do not carry over: an administrator grants the new module's page again.
 - The server checks it on every TemControl route (`requirePage('temcontrol')`). Calls made by another module on
   a user's behalf, and background calls, are refused. A developer's "view as" is read-only (core).
-- Anyone with the page can read, and can take control when it is free. Only one MFF user has control at a time.
+- Access has two levels (`"accessLevels": true` in the manifest). **Read** access shows the connection, who has control, and the list of replies and events. **Write** access is also needed to take control, renew or release it, and send commands: every POST route (`/commands`, `/lease`, `/lease/renew`, `/lease/release`) asks `requirePage('temcontrol', { level: 'write' })`, and the page hides the Take control button and the "Send a command" part for read-only users, with the text "You can watch only: you have read access to TemControl."
+- Only one MFF user has control at a time. The page `setup` ("TemControl setup", `"admin": true`: administrators and developers until granted) shows the Setup part: read access lets a person see it, write access lets them change the microscope.
 
 ## Safety rules of the relay
 - Each press of Send sends one command once. Nothing is retried automatically.
@@ -82,6 +84,8 @@ any time. Nucleo's lease API is in its `docs/instruments.md` §4.1.
 | `POST /commands` `{ command, args? }` | 202 `{ command, request_id }`. Request ids start with `temcontrol-` (were `cryoem-`). Errors `{ error, code }`: 400, 404, 409 `instrument_offline`, 422 `unknown_command`, 409 `lease_required`, 409 `local_control`, 502 (`unreachable`, `refused` or Nucleo's code, `outcome_unknown`), 503 `not_configured` |
 | `POST /lease` (no body) | Take control, or renew it if already held. Returns Nucleo's lease `{ id, by, on_behalf_of, granted, expires }`. Refusals are Nucleo's, passed on as 409 with code `lease_held`, `lease_required` or `local_control` |
 | `POST /lease/renew` | Renew. Never takes a new lease. Returns Nucleo's lease, as above. The same 409 refusals |
+| `GET /setup` | Page `setup` (read level). `{ chosen, override, instrument, realFound, choices, problem? }`: `chosen` is the saved choice (`auto` by default), `override` the server's `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` (it wins), `instrument` the one in use, `realFound` whether Nucleo has `temcontrol` (null: it could not say), `choices` `["auto", "temcontrol", "temcontrol-sim"]` |
+| `PUT /setup` `{ instrument }` | Page `setup`, write level. `instrument` is `auto` or an instrument name; answers like `GET /setup`. 400 `bad_request`, 503 `not_saved` |
 | `POST /lease/release` | Release the user's own lease. `{ released, remote, local }`; `released` is false when nothing is held. Releasing another user's control is 409 `lease_held` (before it was 200 with `released: false`) |
 
 The module's own codes `lease_ended` and `no_leases` are gone.
@@ -94,7 +98,7 @@ After a Nucleo restart, a command that was delivered but not yet acknowledged is
 The agent must ignore an id it has already received, so that nothing is executed twice.
 
 ## Daily report
-`backend/dailyReport.js` registers with `coreApi.registerDailyReport` (area `data`, core v0.1.379). It reads Nucleo's `GET .../stream` for the day that ended (up to 200 pages of 500); nothing is sent or stored. It answers `null` when no command was sent or failed, or Nucleo is not set up, and says "At least" when the record no longer reaches back to the start of the day. The light is `watch` when a command failed. It links to `/temcontrol`.
+`backend/dailyReport.js` registers with `coreApi.registerDailyReport` (area `data`, core v0.1.379). It reads Nucleo's `GET .../stream` for the day that ended (up to 200 pages of 500, within 45 s); nothing is sent or stored. It counts the commands sent that day and the replies that failed. Sentence: "3 commands were sent to the microscope, and 1 failed." ("the practice microscope" when the instrument is the simulator; "At least" in front when the record no longer reaches back to the start of the day or was not read to its end; "2 commands failed on the microscope." when only failures are in the record). Figures: Commands, Failed. Light: `watch` when a command failed, else `ok`. Link: the TemControl page. It answers `null` (no line) when nothing was sent and nothing failed that day, when Nucleo is not set up, or when Nucleo has no such instrument (404); any other error is reported by core as "did not answer".
 
 ## Later
 The real TemControl screens will be generated from TemControl's Qt `.ui` files by Nucleo's converter (`ui-screens.md`), including live video.

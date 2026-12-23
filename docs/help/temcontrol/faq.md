@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
 
 ## Can I break the microscope from here? {#can-i-break-it}
@@ -23,7 +23,7 @@ Yes. With write access, commands marked "No control needed" can be sent without 
 Look for your command in the list below. If it is there, it was sent: do not send it again. If it is not there after a few seconds, send it again.
 
 ## Why don't I see TemControl? {#no-tab}
-You need access to TemControl, given by facility staff. It is a sub-tab of CryoEM.
+You need access to TemControl, given by facility staff. It is in the menu, under CryoEM.
 
 ## The page says "Set up two-factor sign-in to use TemControl". Why? {#two-factor}
 MFF needs two-factor sign-in on your account before it lets you use any module. Set it up, then reload the page.

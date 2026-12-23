@@ -1,7 +1,7 @@
 ---
 title: The TemControl page
 audience: all
-updated: 09/12/2026
+updated: 23/12/2026
 ---
 
 The page has four parts, from top to bottom: the connection, control, sending a command, and the list of replies and events.
@@ -45,9 +45,9 @@ Press **Release control** as soon as you have finished.
 Each press sends the command **once**. MFF never sends it again by itself.
 
 ## Replies and events {#replies-and-events}
-The live list of what happens at the microscope, newest first: the commands sent (by anyone), the microscope's replies, its events, changes of control, the program connecting and disconnecting, and regular snapshots of the microscope's state.
+The live list of what happens at the microscope, newest first (by the time of the entry): the commands sent (by anyone), the microscope's replies, its events, changes of control, the program connecting and disconnecting, and regular snapshots of the microscope's state.
 - **Show:** which kinds of entries to list. The default, "All but state snapshots", hides the snapshots that arrive every few seconds. Choose **State** to see them.
-- **Search:** finds entries by type, command or details.
+- **Search:** finds entries by type, command or details. Type one or more words: an entry is listed when it has all of them, in any order. Capitals and accents do not matter. While you type, the box says how many of the listed entries match ("3 of 40"); the × clears it. MFF keeps your search when you leave the page or reload.
 - Sort any column with its two arrows. "No." is the order in which entries arrived.
 - **Show** on a row opens the whole entry; **Hide** closes it.
 - The list keeps the latest 500 entries and the latest 20 state snapshots.
@@ -62,9 +62,9 @@ Administrators see a Setup part under the connection, with one choice, **Microsc
 - **temcontrol**: always the real microscope. If the instrument service does not have it, the choice says "not in Nucleo".
 - **temcontrol-sim**: always the practice microscope (the page shows SIMULATED).
 
-The choice is saved as soon as you make it, for everyone. If the server has its own setting for the microscope, the choice is greyed out and the page says which microscope the server uses.
+People with only read access to the setup page see the choice but cannot change it. The choice is saved as soon as you make it, for everyone. If the server has its own setting for the microscope, the choice is greyed out and the page says which microscope the server uses.
 
-Who sees Setup is the page **TemControl setup** on core's Access page: administrators and developers, and nobody else until it is given.
+Who sees Setup is the page **TemControl setup** on core's Access page: administrators and developers, and nobody else until it is given; read access shows the choice, write access changes it.
 <!-- /staff -->
 
 ## If something goes wrong {#problems}
@@ -78,9 +78,16 @@ Who sees Setup is the page **TemControl setup** on core's Access page: administr
 - **"Some entries are missing"**: the list was away too long and the service no longer had them.
 - **"You do not have access to TemControl."** Ask facility staff for access.
 - **"Set up two-factor sign-in to use TemControl."** Set up two-factor sign-in for your MFF account, then reload the page.
+- **"The instrument is offline." (in the Control box)**: you have control, but the TemControl program at the microscope is not connected. Commands cannot be sent until it is back.
+- **"This Nucleo has no control lease."** The instrument service is too old for remote control. Tell facility staff.
+- **"The MFF server did not answer."** MFF could not be reached from your browser. The Control box shows who has control again when it answers. If you pressed Send, look at the list before sending again (see above).
+- **"Choose a command." / "The arguments are not valid JSON." / "The arguments must be a JSON object, in { }."** Send is grey until you fix it.
+- **"Nothing matches the filter."** No entry fits the chosen kind and your search words. Clear the search (×) or choose "Everything" in Show.
+- **"Nucleo refuses this server." / "Nucleo refused the request." / "No connection to Nucleo."** The instrument service is not accepting MFF. Tell facility staff.
 
 <!-- staff -->
 ## For staff {#for-staff}
+- TemControl needs MFF-core 0.1.406 or later.
 - Access is the page **TemControl** of the TemControl module, on core's Access page. Read lets a person watch; write lets them take control and send commands. Nobody but administrators and developers has it until it is given. Access given to the old TemControl tab of CryoEM (before 03/12/2026) does not carry over.
 - TemControl uses MFF's own Nucleo address, and the microscope chosen in Setup (Automatic by default). The settings `MODULE_TEMCONTROL_NUCLEO_URL` (an address for TemControl only) and `MODULE_TEMCONTROL_NUCLEO_INSTRUMENT` (a fixed microscope, which wins over Setup) are optional; change them in core's settings file, then restart the backend.
 - Control is held by the instrument service (Nucleo 0.22.0 or later). It decides who holds control, for how long (two minutes unless set otherwise), and refuses commands from anyone else.
