@@ -1,7 +1,7 @@
 ---
 title: CCP4 Cloud
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 # CCP4 Cloud in MFF {#ccp4-cloud-in-mff}
@@ -9,6 +9,8 @@ updated: 18/12/2026
 CCP4 Cloud is the facility's web service for solving and refining crystal structures. In MFF it opens inside the page, and you are signed in automatically.
 
 ## How to start {#how-to-start}
+You need the **Use CCP4 Cloud** page (access is given on MFF's Access page; read-only is not enough to open it).
+
 1. Open **CCP4 Cloud** in the left menu.
 2. Wait a few seconds. CCP4 Cloud opens already signed in with your MFF name.
 3. Work as you always did in CCP4 Cloud: projects, tasks, jobs.

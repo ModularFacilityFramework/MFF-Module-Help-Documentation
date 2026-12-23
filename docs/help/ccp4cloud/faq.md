@@ -1,7 +1,7 @@
 ---
 title: Questions
 audience: all
-updated: 19/12/2026
+updated: 23/12/2026
 ---
 
 # Questions {#questions}
@@ -29,3 +29,11 @@ That is expected the first time, or after you signed out of MFF. Sign in and you
 
 ## Why does CCP4 Cloud Remote say the server is too old? {#remote-too-old}
 Its version has to match the server's. An administrator can install the newer version on the Setup page, in the CCP4 Cloud box.
+
+## CCP4 Cloud signed me out. {#signed-out}
+CCP4 Cloud was restarted, for example after an update. Open the CCP4 Cloud tab again: you are signed in at once and your projects are as you left them. Jobs on the number cruncher carry on when only the front end restarts.
+
+<!-- staff -->
+## An update to a new version failed. {#update-failed}
+See [Setup tab](ccp4cloud/setup#ccp4-cloud), "If an update does not work".
+<!-- /staff -->

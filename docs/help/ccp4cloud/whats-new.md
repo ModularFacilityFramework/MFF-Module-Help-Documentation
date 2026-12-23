@@ -1,7 +1,7 @@
 ---
 title: What's new
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 # What's new {#whats-new}
@@ -14,6 +14,15 @@ updated: 21/12/2026
 
 ## 19/12/2026 (version 0.1.15)
 - Staff: the update no longer fails at the package step, and it moves the server to the right CCP4. The **Last run** box at the top of the Setup page shows every run.
+
+## 19/12/2026 (version 0.1.14)
+- Staff: the table of versions says in red when a version's packages need a newer Node than the server's CCP4 has.
+
+## 19/12/2026 (version 0.1.13)
+- Staff: Update and Roll back run the install's own update script, the chosen version stays in place, npm's output is in the log, and a look for new versions no longer says GitLab could not be reached when only some tags differ.
+
+## 19/12/2026 (version 0.1.12)
+- Staff: the table offers only CCP4's own published releases, its latest master and develop, and places this server was at before.
 
 ## 19/12/2026 (version 0.1.11)
 - Staff: the Setup page can update CCP4 Cloud to a newer version and roll back to an earlier one, with the output of the run in the log.

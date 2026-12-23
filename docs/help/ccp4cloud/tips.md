@@ -6,8 +6,6 @@
 - places: Where the module keeps its files and where today's setup is read from. Import copies it into MFF.
 - scripts: The setup scripts from CCP4 that MFF keeps its own copy of.
 - patch: The facility's one change to the scripts (a restart stops everything, then starts it). In place means it is on the current copy.
-- ccp4cloud: The version of CCP4 Cloud that is installed on the server.
-- versions: Update or roll back CCP4 Cloud itself. CCP4's own 'CCP4 Cloud Remote' program needs the server to be the same version as it.
+- ccp4cloud: The version of CCP4 Cloud on the server and the versions you can go to. Update or Roll back installs one, restarts CCP4 Cloud and may move the server to another CCP4. CCP4's own 'CCP4 Cloud Remote' program needs the server to be the same version as it.
 - settings: Every value of the setup, saved in MFF. Nothing is live until you press Apply.
 - folders: The folders CCP4 Cloud users can browse. $LOGIN becomes the person's own login.
-- apply: The button in the Last run box. It writes the configuration from the saved settings and restarts CCP4 Cloud. Everybody is signed out of CCP4 Cloud.
