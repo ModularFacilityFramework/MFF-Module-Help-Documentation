@@ -1,8 +1,14 @@
 ---
 title: What's new
 audience: all
-updated: 20/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.57)
+- CryoEM and X-ray PUCKs are now identified by their puck number only; there is no separate name. Pucks that were saved with a name show that name as their number until you edit them.
+
+## 23/12/2026 (version 0.1.56)
+- CryoEM can now show where each CryoEM PUCK is stored: PUCK shelves have numbered slots (from the bottom) and each puck can have a note of where it is (for example away at another facility). You set these in CryoEM's Storage tab.
 
 ## 20/12/2026 (version 0.1.52)
 - CryoEM PUCKs have a kind: MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The puck is drawn as the real puck with each grid box in its colour; click a box to see it with its grids. This needs the matching MFF-core update.

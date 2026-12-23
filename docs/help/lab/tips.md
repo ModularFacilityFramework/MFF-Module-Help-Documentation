@@ -26,7 +26,7 @@
 - search: Type any words to show only the equipment cards that have them. It looks at the name, serial number, maker, barcode, notes, status, equipment groups, unavailable periods and file names. Every word you type must be on the card, in any order. The box shows how many of all, and × clears it. Your search is kept for next time.
 
 ## tools
-- name: What people call the item. Required.
+- name: What people call the item. Required for dry shippers and PUCK shelves. Pucks have no name: they are found by their puck number.
 - barcode: The label on the item. Each barcode is used once.
 - cost_gbp: Purchase cost in pounds, digits only.
 - manufacturer: Who made it.
@@ -34,8 +34,8 @@
 - website: A web address starting http, shown in the list as Link.
 - purchase_date: Day, month, year.
 - status: Available, In Use, Maintenance, Retired or Broken.
-- capacity: How many it holds, as a whole number.
-- puck_number: The number written on the puck.
+- capacity: How many it holds, as a whole number. For a PUCK shelf, the capacity is the number of puck slots. CryoEM's Storage tab shows that many slots, slot 1 at the bottom.
+- puck_number: The number written on the puck, kept exactly as you type it (for example AG03148 or 03149). Required, for CryoEM and X-ray pucks. A puck has no other name. A copy of a puck starts with an empty puck number.
 - storage: Where the puck is kept (for example the dewar or tank), in your own words.
 - shelf_asset_id: One of the PUCK shelves listed on the PUCK shelves tab. "No shelf" if it is not on one.
 - kind: Which puck this is: MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.

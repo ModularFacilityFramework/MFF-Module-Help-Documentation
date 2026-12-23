@@ -26,6 +26,11 @@
 - colour_name: What people call the colour, for example Pink. Two colours cannot have the same name.
 - colour_value: Pick the colour in the colour box, or type its code, for example #ECC0C7.
 
+## storage
+- shelf: The PUCK shelf as a column of slots. The top of the list is the top slot; slot 1 is at the bottom. The shelf is set up in Lab.
+- puck: The cryo-EM puck in this slot, by its puck number, or Empty. The pucks are made in Lab. Click the slot to see the puck as a picture.
+- location: Where the puck is now, in a few words (up to 500 characters), for example "at another facility over the break". Empty the text to say it is back in its slot.
+
 ## experiments
 - screening_magnification: The magnification used for acquiring particles. It is kept for documentation.
 - cassette_position: The place of the grid in the microscope's cassette, 1 to 12.

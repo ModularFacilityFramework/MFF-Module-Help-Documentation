@@ -1,7 +1,7 @@
 ---
 title: Tools
 audience: all
-updated: 20/12/2026
+updated: 23/12/2026
 ---
 
 Registers for tools, each on its own inner tab. Lab remembers the inner tab you had open. Each has a list you can sort, with a **Search** box above it, and an add button. Only the name is required, and a barcode can belong to one item only.
@@ -17,20 +17,19 @@ Choose **View** on a line to see all of an item's details, including notes; **Cl
 
 ## The buttons on a line {#actions}
 - **Edit**: change the item.
-- **Copy**: a new item with the same details and "(Copy)" added to the name. The barcode is not copied.
+- **Copy**: a new item with the same details and "(Copy)" added to the name. The barcode is not copied. For a puck, which has no name, the copy has an empty Puck number to fill in.
 - **Check out**: sets the status to In Use. Lab does not record who or when. To check it back in, edit the item and set the status.
 - **Archive**: sets the status to Retired. The item stays in the list.
 - **Delete**: removes the item. This cannot be undone.
 
 ## X-ray PUCKs {#xray-pucks}
-X-ray PUCKs, with their capacity. Add one with **+ Add X-ray PUCK**.
+X-ray PUCKs, with their capacity. Add one with **+ Add X-ray PUCK**. A puck is shown and found by its **Puck number** alone, kept exactly as you type it (for example AG03148 or 03149). The Puck number is required; there is no separate name. A copy of a puck starts with an empty Puck number.
 
 X-ray PUCKs show a drawing of the Unipuck (16 positions) in their window, so you can compare with the real puck. It is empty because MFF does not record what is in an X-ray puck.
 
 ## CryoEM PUCKs {#cryoem-pucks}
 CryoEM PUCKs, as on the paper puck form. Add one with **+ Add CryoEM PUCK**. The Add and Edit window has:
-- **Puck number**: the number written on the puck.
-- **Puck name**: the name of the puck.
+- **Puck number**: the number written on the puck, kept exactly as you type it (for example AG03148 or 03149). It is required, and it is how the puck is shown and found: a CryoEM puck has no separate name. A copy of a puck starts with an empty Puck number. Pucks saved earlier with a name show that name as their number until you edit them.
 - **Storage**: where the puck is kept (for example the dewar or tank), in your own words.
 - **Shelf**: one of the PUCK shelves listed on the PUCK shelves tab, or "No shelf" if the puck is not on one.
 - **Kind**: which puck this is, MiTeGen Gen 2.0 (12 wells) or Molecular Dimensions (11 wells). The number of wells, and the drawing, follow from the kind. Existing pucks are MiTeGen Gen 2.0. To change a puck to a kind with fewer wells, first take the grid box out of the well that goes (position 12) and save.
@@ -52,7 +51,7 @@ You see the drawing in the CryoEM PUCKs list (in the **Grid boxes** column), in 
 If the CryoEM module does not answer, the positions still show the grid box numbers saved earlier, without protein, user and lab, and the list of grid boxes cannot be opened. Try again later.
 
 ## PUCK shelves {#puck-shelves}
-Shelves for PUCKs, with their capacity. Add one with **+ Add PUCK shelf**. Only a CryoEM PUCK can be put on a shelf, in its own Add and Edit window; X-ray PUCKs cannot.
+Shelves for PUCKs, with their capacity. The **Capacity** of a shelf is the number of puck slots on it: CryoEM's [Storage](cryoem/storage) tab shows that many slots, slot 1 at the bottom. Add one with **+ Add PUCK shelf**. Only a CryoEM PUCK can be put on a shelf, in its own Add and Edit window; X-ray PUCKs cannot.
 
 ## Dry shippers {#dry-shippers}
 Dry shippers, with lifetime, volume, weight, holding time and retirement date. Add one with **+ Add dry shipper**. **Diamond dewar code** is the facility code of the dewar in Diamond's dewar registry, written DLS-BI-1234 or DLS-MX-1234 (BI or MX, then the number). Capitals are added for you, and Lab refuses anything that does not look like that. Leave it empty if the shipper has no Diamond code. It is used later to match the shipper to Diamond's registry. Lab does not set units for these figures; note them in **Notes** if it matters.

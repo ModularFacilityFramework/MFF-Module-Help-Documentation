@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 20/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.205)
+- New **Storage** tab: where the cryo-EM pucks are kept, as one column of slots (slot 1 at the bottom), with the puck number in each slot and where it is now. Click a slot to see the puck as a picture and its grid boxes; **Edit** changes the puck in the slot and where it is now. See [Storage](cryoem/storage). Added in 0.1.203; since 0.1.205 a slot shows the puck number only.
 
 ## 20/12/2026 (version 0.1.201)
 - New field **Colour of the box** on a grid box. Boxes with no colour are shown grey.
