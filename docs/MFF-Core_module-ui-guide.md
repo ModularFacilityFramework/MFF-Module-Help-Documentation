@@ -105,7 +105,7 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `orientation`: `'down'` or `'up'`, the notch end. Left out, the notch is down and a "Notch down / Notch up" switch is shown; the choice is kept per user under `rememberAs`. When `orientation` is given it is fixed and there is no switch. Numbers, labels and the words "Clipped" and "Unclipped" always stay upright.
   - `size`: `'small'` (150 px), `'normal'` (280 px, default) or a number of pixels.
   - `rememberAs`: the key of the kept choice (default `core.gridBoxDiagram.orientation`).
-- `PuckDiagram({ kind, positions, selected, onSelect, size, caption, view })` (core v0.1.428, replaced in v0.1.429; `caption` added in v0.1.433; `view` added in v0.1.434): the one picture of a puck seen from above. A module does not draw a puck of its own.
+- `PuckDiagram({ kind, positions, selected, onSelect, size, caption, view, dropAccept, onDropWell, dropDisabled })` (core v0.1.428, replaced in v0.1.429; `caption` added in v0.1.433; `view` added in v0.1.434; the drag and drop props added in v0.1.436): the one picture of a puck seen from above. A module does not draw a puck of its own.
   - `kind`: which puck. `PuckDiagram.kinds` lists the kinds:
     - `'mitegen-gen2-cryoem'`: MiTeGen Gen 2.0 cryo-EM puck (M-CEMG2-1), 12 wells, violet, with a clear lid that has a slot from the bottom edge.
     - `'moldim-cryoem'`: Molecular Dimensions cryo-EM puck, 11 wells, red, no lid.
@@ -117,6 +117,12 @@ A module's own stylesheet holds only what core cannot have, such as a calendar g
   - `size`: pixels, default 360.
   - `caption` (core v0.1.433): text, for example the puck number, drawn under the puck and readable at size 90. Not given means no caption. In the top view it is sized to fit long numbers (core v0.1.435).
   - Without `onSelect` the puck is not clickable.
+  - **Drag and drop (core v0.1.436, top view: the wells and the Unipuck sockets).** The module saves and re-renders; core does not move anything.
+    - `dropAccept`: a type or a list of types of `DragItem` that a position accepts (left out: any).
+    - `onDropWell(n, { type, id, data })`: called when an item from `coreApi.ui.DragItem` of an accepted type is dropped on position `n`. While one is over a position, it shows a dashed accent ring and `data-over="true"`.
+    - `dropDisabled`: `true`, or a function of `n`, switches positions off.
+    - `positions[n].drag = { type, id, data, label }` makes what is in position `n` draggable (half opacity while dragged), to a `DropZone` or to another position.
+  - `DragDrop.js` also exports `beginDrag`, `endDrag`, `dragTakes` and `takeDragged`, for drawings that are not divs. They are for core's own use and are not in `coreApi`.
   - `view` (core v0.1.434): `'top'` (default) or `'side'`. `'side'` draws the puck standing on a shelf, seen from the front, as a true elevation. It is the same puck as the top view (core v0.1.435): the same colours (the violet of `'mitegen-gen2-cryoem'`), the same diameter and scale (at one size its width equals the top view's width) and the same lid slot width, all from `puckKinds.js`. The height is 0.36 of the diameter. A round brass data-matrix label is in the middle of the side. `caption` (for example AG03148) is engraved on it: the letters at the start on the left of the label, the rest (the digits) on the right; with no letters, the digits only, on the right. There is no "MTG" text.
     - Only the kind `'mitegen-gen2-cryoem'` has a side view; `PuckDiagram.sideKinds` lists them. Any other kind with `view="side"` is drawn from the top.
     - In the side view `positions`, `selected` and `onSelect` mean nothing, and `caption` is engraved on the body instead of drawn under the puck. `size` is the width in pixels.
