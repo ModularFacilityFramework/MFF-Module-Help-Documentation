@@ -1,7 +1,7 @@
 ---
 title: Tips
 audience: all
-updated: 14/12/2026
+updated: 23/12/2026
 ---
 
 ## common
@@ -15,6 +15,7 @@ updated: 14/12/2026
 - size: On disk for a downloaded proteome; otherwise an estimate of the download.
 - status: What the library has of this proteome.
 - isoforms: Adds the alternative versions of genes. This tick also applies to the table.
+- clear_message: Clear hides this one message line for everybody. The counts and the run itself are not changed. The line shows again if something new happens, such as another failure.
 - remove_release (staff): Removes the release for everyone; features already computed from it are kept. Not possible while a project uses its proteins.
 
 ## target
@@ -71,8 +72,8 @@ updated: 14/12/2026
 - env_name: The software environment the jobs use.
 - max_template_date: Templates released after this date are not used.
 - mail_type: Optional. Job events that send an email, for example END,FAIL.
-- partition: Cluster queue for the searches. cpu unless you change it.
-- cpus: Processor cores for each protein.
+- partition: Not used any more: the feature searches go to the site's own partitions. Leave it as it is.
+- cpus: Processor cores for each protein searched. 4 unless you change it.
 - memory: Memory for each protein, for example 64G.
 - wall_time: Longest time allowed for each protein, for example 10:00:00.
 - at_once: Proteins searched at the same time. Multiplies the resources of one job.

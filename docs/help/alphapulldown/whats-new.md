@@ -1,8 +1,23 @@
 ---
 title: What's new
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.183)
+Changes in versions 0.1.161 to 0.1.183.
+- **One MSA run card.** The MSA run of a project is now one card, **MSA run**, with the plan, the progress and **Details** / **Hide details**. The buttons are **Run** (the first time only), **Cancel not running**, **Cancel all** and **Restart**. See [Features: the MSA run](alphapulldown/alphapulldown#features) (0.1.164).
+- **One job for each protein** (0.1.165): every protein without features is a Slurm job of its own, shortest first, 200 jobs in Slurm at once (0.1.174). The card says "N jobs: a done, b running, c queued in Slurm, d not sent yet" and when Slurm was last asked (0.1.173). If Slurm's queue cannot be read, nothing is sent and the card says so (0.1.171 to 0.1.173).
+- **Each sequence is searched once, ever** (0.1.175). A job that finds the same sequence being searched waits for its features. A protein can stay "not sent yet" for a while without anything being wrong.
+- **Two cancel buttons instead of Stop** (0.1.178), on the MSA run, the Screen runs, the Modelling runs, the Library precompute panel and the redo of templates. **Cancel not running** lets the jobs that are running finish and keep their features; **Cancel all** cancels every job. After a cancel the state is Cancelling, and there is no **Restart** until every job of the run has ended (0.1.169).
+- **Restart** replaces Resume in the Library precompute panel, and is on the MSA run (0.1.164). Every finished protein is kept. A Restart that fails says why and leaves the run as it was (0.1.168).
+- **MSA method** (0.1.179): a choice next to Run, on the MSA run, the Screen plan, the Modelling window and the Library precompute panel. jackhmmer works; MMseqs2 is listed and cannot be chosen until it is installed. Runs show the method they used. See [MSA method](alphapulldown/alphapulldown#msa-method).
+- **Feature sets** (0.1.179): the Feature set status table on a proteome's ID card has two new columns, **MSA method** and **Set made**. See [Feature sets](alphapulldown/library#feature-sets).
+- **MSA sets** column (0.1.180) on the Candidates tab and in the precompute protein list: the date each method's features were made. A modelling run records the method and set it used and sends them to ABCFold, so ABCFold's report shows them.
+- **Precompute runs go in turn** (0.1.182): a later run takes the free places and does not wait until the earlier run has finished.
+- **Clear** on the messages of **Precompute progress** (0.1.183): hides that one message line for everybody. The counts and the run are not changed. See [Clear a message](alphapulldown/library#clear-message).
+- **Setup** (0.1.166 to 0.1.181): every feature job asks for **4 CPUs per protein**. There is no partition choice any more: the feature jobs of the MSA run and the Screen tab go to the site's own search partitions. The **Partition** field is still on the Setup page but is ignored (0.1.161).
+- A run whose Slurm job has ended is no longer shown as going to whoever opens the page, so it can be started again (0.1.161).
 
 ## 21/12/2026 (version 0.1.160)
 - Library, precompute: the features of a proteome are searched one protein per cluster job. If a job is cut off, only that protein's search is lost and the module sends it again by itself. Finished proteins are never searched again.

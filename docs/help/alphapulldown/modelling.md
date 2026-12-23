@@ -1,7 +1,7 @@
 ---
 title: Modelling (ABCFold)
 audience: all
-updated: 16/12/2026
+updated: 23/12/2026
 ---
 
 This tab takes the promising folds of a screen further with ABCFold. It opens once the bait is confirmed. Pick one of the bait's screens that has at least one finished fold; your choice is remembered for each bait.
@@ -27,10 +27,10 @@ Press **Model the shortlist...** to open a window with the engines, seeds, templ
 - **Templates**: used only when AlphaFold 3 is the only engine; otherwise the box is greyed.
 - **Also model the shortlists of**, under the engine ticks, lists the other screens of this bait. Tick any to send their shortlists too. One run is made per screen, each with every engine ticked, all in one click; the button then reads **Model the N shortlists**. A screen with an empty shortlist is named in a warning and skipped: a screen with no fold on its shortlist cannot be modelled, so tick folds under **On the list** first.
 
-A line shows the number of folds × engines × seeds, and how many proteins have no stored features (ABCFold then searches for them itself). Press **Model the shortlist**.
+The window also has the **MSA method** choice (jackhmmer, or MMseqs2 once it is installed): see [MSA method](alphapulldown/alphapulldown#msa-method). The run keeps the method and the feature set it used and sends them to ABCFold, so ABCFold's report shows them. A line shows the number of folds × engines × seeds, and how many proteins have no stored features (ABCFold then searches for them itself). Press **Model the shortlist**.
 
 ## Modelling runs {#results}
-One row per run, with how many jobs are done, running, waiting and failed, and the buttons **Show results**, **Stop**, **Delete** and **Send the unsent again**.
+One row per run, with how many jobs are done, running, waiting and failed, and the buttons **Show results**, **Cancel not running**, **Cancel all**, **Delete** and **Send the unsent again**. The line also says " · MSA method: jackhmmer" (the method whose features the run used).
 
 ABCFold runs a few of your jobs at a time and queues the rest, so a big run takes hours. It keeps going when you close the browser. Opening the tab brings the list up to date and sends the jobs not yet sent.
 
@@ -38,7 +38,7 @@ Each run's line also says where its folds came from: the shortlist, ticked by ha
 
 The results table can be sorted and downloaded as CSV. For each engine it gives the interface ipTM, the ipTM and the ranking score, next to the screen's interface ipTM. **Place on the screen** is the fold's place among all finished folds of the screen by interface ipTM (1 is the best). The interface ipTM of a model with several chains is only a guide: ABCFold has checked these values on a single chain only.
 
-**Stop** stops the whole run: it drops the jobs not yet sent to ABCFold, cancels every job still waiting in ABCFold's queue, and then cancels on the cluster the jobs ABCFold had already started. A job that has finished, or is just finishing, is left as it is. **Delete** only removes the run from this list; its jobs stay in ABCFold.
+The old **Stop** is now two buttons, and your choice is passed on to ABCFold. **Cancel not running** drops the jobs not yet sent to ABCFold and cancels what is still waiting; the jobs that are running finish. **Cancel all** also cancels the jobs ABCFold had already started, the running ones too. A job that has finished, or is just finishing, is left as it is. Neither asks a question first. Only people who may change the run see them. **Delete** only removes the run from this list; its jobs stay in ABCFold.
 
 ### Open a job to see its models {#models}
 In a run's results table, press **Open** on a row. Everything about that fold's modelling job shows right here: you never have to go to the ABCFold module.

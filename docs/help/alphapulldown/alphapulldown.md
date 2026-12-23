@@ -1,15 +1,36 @@
 ---
 title: AlphaPulldown
 audience: all
-updated: 16/12/2026
+updated: 23/12/2026
 ---
 
 This tab screens your bait against a list of candidates. First prepare the **features** (the sequence searches), then choose what to fold and start the screen. The tab opens once the bait is confirmed.
 
-## Features {#features}
+## Features: the MSA run {#features}
 - Pick one of the project's saved lists of candidates (the same lists as on the Candidates tab); your choice is remembered for each bait.
-- The screen needs the features of the bait's chains and of every candidate. Proteins the shared library already has features for are used as they are, so nobody searches the same protein twice. The missing ones are computed by a job in your own name and added to the shared library for everybody.
-- The panel under the list says how many proteins already have features, how many have to be searched and how long it should take. **Start** runs it. You can follow the run, and it goes on if you leave the page.
+- The screen needs the features of the bait's chains and of every candidate. Proteins the shared library already has features for are used as they are, so nobody searches the same protein twice. The missing ones are searched and added to the shared library for everybody.
+- The project has **one** card, **MSA run**. It shows the plan (how many proteins already have features, how many have to be searched, the CPUs, memory and time asked for), then the progress. **Details** opens more and **Hide details** closes it. Older runs of the project show under Details only when they hold results.
+- **Run** starts the run. It shows only the first time. You can follow the run, and it goes on if you leave the page.
+- **One job for each protein.** Every protein that still has no features is a Slurm job of its own, shortest proteins first. Each job asks for 4 CPUs (the module splits them between the searches) and the memory and time set in [Setup](alphapulldown/setup#resources), with more memory for long proteins. You do not choose a queue: the jobs go to the site's own search partitions.
+- **200 jobs** are in Slurm at once; the rest are sent as room comes, and Slurm queues what does not fit. The line under the card reads, for example, "40 jobs: 12 done, 8 running, 15 queued in Slurm, 5 not sent yet (asked Slurm at 23/12/2026 14:05)". The card reads Slurm every few seconds at most.
+- **Each sequence is searched once, ever.** Before a job searches, it claims the sequence in the shared store. A job that finds somebody else's job searching the same sequence waits ("Another job ... is searching this sequence: waiting for its features") and counts the protein done when the features appear. A protein can therefore stay **not sent yet** for a long time while another job does the work: nothing is wrong.
+- If Slurm's queue cannot be read, nothing is sent and the card says "Slurm's queue could not be read, so no job is sent now." (with the reason). It goes on by itself when Slurm answers.
+
+### Cancel not running, Cancel all and Restart {#msa-run-buttons}
+Only the person who started the run, an administrator or a developer sees these buttons. None of them asks a question first.
+- **Cancel not running**: drops what is not sent yet and cancels only the jobs Slurm still has waiting. The jobs that are **running** finish and keep their features. The card says "Stopping: N still running, they will finish", and when the last job has ended the state is **Cancelled**.
+- **Cancel all**: cancels every job of the run, the running ones too. The proteins they were searching are lost.
+- **Restart**: shows when the run is not going (cancelled, or ended with proteins left). The same run picks up where it stopped: every finished protein is kept, and only the others are searched. A run that was made earlier as one big job is ended and goes on with one job for each protein. If Restart fails, the card says why and leaves the run as it was, so you can press it again.
+- Right after a cancel the state is **Cancelling** and there is **no Restart** until Slurm says every job of the run has ended. Then it is **Cancelled** and Restart appears.
+- The old **Stop** button no longer exists. The two cancel buttons are also on the Screen runs ([below](#screen)), the Modelling runs and the Library precompute panel.
+
+### MSA method {#msa-method}
+The **MSA method** drop-down, next to **Run**, says which search program makes the features: **jackhmmer** or **MMseqs2**. It is on this tab (before the first run), in the plan of a screen, in the Modelling window and in the Library precompute panel (while the proteome has no run yet). Your choice is remembered for you.
+- **MMseqs2 (not installed yet)** is listed but cannot be chosen until the facility has set it up.
+- The module never switches method by itself. A run uses the method you chose and builds that method's features for a protein if they are missing; features made with the other method are not used in their place.
+- The plan line says what the shared store already holds for the project's proteins with each method, for example "In the shared store: jackhmmer 21 proteins, MMseqs2 0".
+- The card says which method the run used: "MSA method: jackhmmer".
+- On the Candidates tab and in the precompute protein list, the **MSA sets** column shows, for each protein, the date each method's features were made (day month year), "-" for none, or "yes" when the date is not known. It has the two sort buttons.
 - A bait chain you edited (a mutation, or your own sequence) is kept in the shared store too, so it is not searched twice either. There is no **Search again** tick box.
 - You are not asked for a template cut-off date here. A protein searched now takes today's date; a protein already in the shared store keeps the date it has, and is not searched again. Features and templates of the same protein are never made twice.
 - The bait and the candidates should come from one proteome.
@@ -31,7 +52,7 @@ If two choices give the same fold, it is made once.
 
 **Options:** seeds (1 unless changed), samples per seed (5) and recycles (10).
 
-**The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
+**The plan.** Before you start you see the number of folds to run, how many are controls, how many are skipped as too big, the largest fold, the number of GPU jobs and their queue (partition). The **MSA method** choice is here too. **Start the screen** is off while the plan has a problem: the administrator has not set the folder of the AlphaFold 3 weights, features are missing, or there is nothing to run. You are warned if your workspace storage is not available or if every fold is above the size limit.
 
 **Time estimate.** Under "N folds to run" a line gives the time, for example "Estimated 3.2 hours with 4 jobs side by side (slow case 6 hours), about 12 GPU-hours. From 85 timed folds".
 - It may add a caution: "some folds are longer or shorter than any timed, so read it as a minimum", or "few folds were timed or on other cards".
@@ -39,7 +60,7 @@ If two choices give the same fold, it is made once.
 - The estimate is per size class: small folds on the normal cards and large folds on the big cards, if the site has both.
 - It assumes every job of the screen runs at once. The real time can be longer when the cluster is busy: the wait in the queue is not included.
 
-**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is cancelled, killed or loses its computer ends and is not put back in the queue. Its finished folds are kept (a fold counts only when it is whole), and the folds not yet done can be sent again with **Continue the N stopped folds** (below). Jobs sent before version 0.1.118 may still have been put back in the queue. One failed fold does not stop the others. **Stop** stops a screen; the folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
+**While it runs.** A screen runs as GPU jobs in your own name, and the folds run one after another. A job that is cancelled, killed or loses its computer ends and is not put back in the queue. Its finished folds are kept (a fold counts only when it is whole), and the folds not yet done can be sent again with **Continue the N stopped folds** (below). Jobs sent before version 0.1.118 may still have been put back in the queue. One failed fold does not stop the others. **Cancel not running** and **Cancel all** replace the old **Stop** (see [above](#msa-run-buttons)): **Cancel not running** cancels what has not started and lets the jobs that are running finish; **Cancel all** cancels every job of the screen, the running ones too. The folds not done are marked **Stopped**. A screen's folder and logs stay until you press **Delete** on the screen. You can **Delete** it once nothing is running; its folder, results and logs are removed, so read or copy any reason for a failure first.
 
 ## Predictor {#predictor}
 Under **Show size limit and prediction options**, **Predictor** is **AlphaFold 3** (the default) or **AlphaFold-Multimer (experimental)**.
