@@ -37,7 +37,7 @@
 - well: A place on the puck. Click it to see the grid box in it. With the right to change Storage, drag a grid box from the list onto it, or drag the box out of it back onto the list.
 - pool: The grid boxes that are in no puck. Drag one onto a place of the puck to put it there. Search by box number or protein.
 - away: Every cryo-EM puck that is in no slot. Drag a puck onto an empty slot to give it one, or edit the slot.
-- box_edit: Edit opens the same box window as on the Grid boxes tab: sample, grid type, glow discharge, freezing device, the four grids and notes. Save updates Storage. Clear disposes of the grids and sample at once.
+- box_edit: Edit opens the same box window as on the Grid boxes tab: sample, grid type, glow discharge, freezing device, the four grids and notes. Save updates Storage. Clear takes the sample off the box at once; the box and its grids stay.
 - puck_number: The number engraved on the puck. Required, up to 50 characters. It is also the puck's name.
 - puck_barcode: The barcode on the puck. Optional. Another item cannot have the same barcode.
 - puck_kind: MiTeGen has 12 places, Molecular Dimensions has 11. A kind with fewer places is refused while a grid box sits in a place that would go.

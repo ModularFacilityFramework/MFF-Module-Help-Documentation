@@ -1,13 +1,13 @@
 # CryoEM module: projects
 
-Module `cryoem` (v0.1.40 and later; needs MFF-core v0.1.227 or later for the project tabs). Samples and BAG
-time-request proposals belong to a Science project. `module.manifest.json` has `"requires": ["science"]`:
+Module `cryoem` (v0.1.40 and later; needs MFF-core v0.1.227 or later for the project tabs). BAG
+time-request proposals and session reports (the Forms tab) belong to a Science project; samples are made in Science. `module.manifest.json` has `"requires": ["science"]`:
 install Science first (core refuses the install or update with 409 otherwise).
 
 ## The page
 - Core's project tabs (`coreApi.ui.ProjectTabs`, remembered as `cryoem.dashboard`) are at the top of the
-  CryoEM page. The Sample and Forms pages (Forms was the Proposal page before v0.1.108; see
-  `docs/MFF-Module-CryoEM_forms.md`) list only the selected project's records. The Project template tab
+  CryoEM page. The Forms page (Forms was the Proposal page before v0.1.108; see
+  `docs/MFF-Module-CryoEM_forms.md`) lists only the selected project's records (there is no Sample page any more). The Project template tab
   lists the records made before projects.
 - A new record goes into the selected project. In a tab where the user cannot create (template, read-only,
   archived, or no project of their own) the new-record button is greyed out with core's reason.

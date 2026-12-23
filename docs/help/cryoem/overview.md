@@ -9,14 +9,14 @@ The CryoEM module is where you write a request for microscope time or a session 
 ## What is where {#what-is-where}
 | Tab | What it is for |
 |---|---|
-| **Forms** | Write a BAG time request or an eBIC session report and export it as a Word file (needs the Forms right) |
+| **Storage** | Where the cryo-EM pucks are kept: one column of slots, the puck in each slot (needs the Storage right) |
 | **Grid boxes** | The online grid box form: which grids were made, how, and where the box is kept (needs the Grid boxes right) |
+| **Forms** | Write a BAG time request or an eBIC session report and export it as a Word file (needs the Forms right) |
 | **Experiments** | One place per visit to a facility: its samples, decisions and grid preparation (needs the Experiments right) |
+| **TemControl** | Remote control of the microscope |
 | **EPU import** | Sessions that arrived from the microscope, and copying them |
 | **Raw data** | The datasets on the facility's discs, and export to cryoSPARC |
 | **cryoSPARC** | The cryoSPARC project folders, their sizes and who they are shared with |
-| **TemControl** | Remote control of the microscope |
-| **Storage** | Where the cryo-EM pucks are kept: one column of slots, the puck in each slot (needs the Storage right) |
 | **Setup** | The list of grid box colours (for administrators and developers by default) |
 
 Each tab has its own help page. Export to cryoSPARC, a button in Raw data, has one too.

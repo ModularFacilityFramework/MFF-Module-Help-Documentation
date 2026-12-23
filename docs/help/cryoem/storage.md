@@ -60,7 +60,7 @@ You can edit a grid box here, with no need to go to the Grid boxes tab.
 
 The same box window as on the [Grid boxes](cryoem/gridboxes#window) page opens: box, colour, sample, grid type, glow discharge, freezing device, the four grid positions (clipped or unclipped), notes, Clearings and Delete. **Save** closes it, and Storage is updated at once. The puck and the place you had selected stay selected.
 
-Both lists also have **Clear**, which disposes of the box's grids and sample at once, with no question: see [Clearing a box](cryoem/gridboxes#clear).
+Both lists also have **Clear**, which takes the sample off the box at once, with no question; the box, its grids and their settings stay: see [Clearing a box](cryoem/gridboxes#clear).
 
 You need the right to change that grid box, as on the Grid boxes page. A grid box that Lab has but CryoEM does not know has no buttons.
 
@@ -91,7 +91,7 @@ Things to know:
 ## Clearing a puck {#clear-puck}
 **Clear** takes every grid box out of the puck's places at once, with no question. The boxes go back to **Grid boxes in no puck**. People who may change Storage see **Clear** on the puck's row on the shelf (next to **Edit**), on each puck in **Pucks in no slot**, and next to **Edit puck** on the shown puck.
 
-- Nothing is disposed of. The boxes keep their grids and samples. To dispose of a box's grids and sample, use **Clear** on the box itself: see [Clearing a box](cryoem/gridboxes#clear).
+- Nothing is taken off the boxes. They keep their grids and samples. To take the sample off a box, use **Clear** on the box itself: see [Clearing a box](cryoem/gridboxes#clear).
 - Each clearing is logged with the date and time (dd/MM/yyyy HH:mm), the person, and which box came out of which place. The log is **Clearings** in the puck's Edit window, and it is read only.
 - A puck with no grid boxes: **Clear** does nothing.
 - If Lab refuses one place, its message is shown. The boxes already taken out stay out, and they are in the log.

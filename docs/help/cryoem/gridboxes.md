@@ -69,16 +69,16 @@ Wherever a grid box is shown, MFF draws it so you can check MFF against the phys
 - SCAUP numbers the boxes differently. MFF's numbering is the correct one, so check the physical box against MFF.
 
 ## Clearing a box {#clear}
-**Clear**, on the box's card (next to **Edit**) and in its window (next to **Delete**), means the box is finished with: its grids and its sample are disposed of, and the box is ready to use again. People who may change the box see it (its owner, its user, its group, administrators and developers). It happens at once, with no question, and nothing is deleted.
+**Clear**, on the box's card (next to **Edit**) and in its window (next to **Delete**), takes the **sample** off the box. It happens at once, with no question, and nothing is deleted. People who may change the box see it (its owner, its user, its group, administrators and developers).
 
 What it does:
-- The sample, the grid type, the glow discharge, the freezing device and its settings, and the four grid positions go back to what a new box starts with. A 4 clipped box keeps its four clipped grids.
-- The box's number or name, kind, colour, user, group and notes stay. The box stays where it is in its puck (kept in Lab).
-- The sample itself, in Science, is not touched: only its grid on this box.
+- Only the sample goes: the box's link to the Science sample, and the sample name shown on the box.
+- Everything else stays as it was: the grid type, the glow discharge, the freezing device and its settings, the four grid positions (clipped or unclipped, conditions and notes), the box's number or name, kind, colour, user, group and notes. The box also stays where it is in its puck (kept in Lab). So the box can be given a new sample straight away, with the same grids and settings.
+- The sample itself, in Science, is not touched.
 
 **Clearings** {#clearings}: what was in the box is kept. Each clearing is a record with the date and time (dd/MM/yyyy HH:mm) and the name of the person who cleared it. In the box window, the **Clearings** section lists them, for example "Cleared 23/12/2026 14:05 by Ann Smith". **Open** shows what the box held then: the sample, grid type, side, device and settings, glow discharge, and the four grid positions with their conditions, clipped or unclipped, and notes. It is read only: it cannot be changed or deleted, and it stays even if the box is deleted.
 
-**Earlier experiments are not changed.** When a box is cleared, the experiments that used it before keep reading it as it was at that moment: their Methods text, the Samples tab and the forms' grid choices do not change. Experiments made after the clearing, or boxes added to an experiment later, read the box as it is then. So clearing never changes an existing experiment.
+**Earlier experiments are not changed.** When a box is cleared, the experiments that used it before keep reading it as it was at that moment (with its sample): their Methods text, the Samples tab and the forms' grid choices do not change. Experiments made after the clearing, or boxes added to an experiment later, read the box as it is then. So clearing never changes an existing experiment.
 
 ## Who can change a box {#rights}
 A box can be changed by whoever made it, its user, people of its group, and administrators.

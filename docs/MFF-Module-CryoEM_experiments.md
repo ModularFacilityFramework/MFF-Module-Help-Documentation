@@ -9,7 +9,7 @@ module: `docs/MFF-Module-CryoEM_ai-routes.md`.
 
 ## Tables
 `cryoem_facilities`, `cryoem_experiments`, `cryoem_experiment_lines`, `cryoem_experiment_shipments`,
-`cryoem_experiment_datasets`, `cryoem_experiment_processing` and `cryoem_experiment_methods`. Their columns are in
+`cryoem_experiment_datasets`, `cryoem_experiment_processing` and `cryoem_experiment_methods`, plus `cryoem_experiment_line_boxes` (the grid boxes of a line; `frozen_clearing_id` set when a box is cleared, so the line keeps reading the box as it was), `cryoem_experiment_grids`, `cryoem_experiment_results`, `cryoem_screenings` and `cryoem_screening_images`. Their columns are in
 the module's `backend/db/schema.sql`.
 
 Removing an experiment removes only these rows.

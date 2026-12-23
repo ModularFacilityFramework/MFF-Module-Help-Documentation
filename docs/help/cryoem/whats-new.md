@@ -4,6 +4,9 @@ audience: all
 updated: 23/12/2026
 ---
 
+## 23/12/2026 (version 0.1.237)
+- Grid boxes: **Clear** now takes off the **sample only**. The grid type, glow discharge, freezing device and its settings, the four grid positions, colour, kind, people and notes stay, so the box can be given a new sample at once. This replaces what Clear did in version 0.1.221 (which also reset the grids and settings). The clearing is still logged with the date, time and person, and earlier experiments still read the box as it was. Clear on a puck is unchanged: the boxes go back to **Grid boxes in no puck** and keep their samples. See [Clearing a box](cryoem/gridboxes#clear).
+
 ## 23/12/2026 (version 0.1.233)
 - Storage: a new **Clear** button on each puck (on its row on the shelf, on pucks in no slot, and next to **Edit puck**). It takes every grid box out of the puck's places at once, with no question, and they go back to **Grid boxes in no puck**. Nothing is disposed of: the boxes keep their grids and samples. Each clearing is logged under **Clearings** in the puck's Edit window, with the date, time, person and which box came out of which place. See [Clearing a puck](cryoem/storage#clear-puck).
 
@@ -30,7 +33,7 @@ updated: 23/12/2026
 - Grid boxes: clearing a box leaves the grid facts of earlier experiments as they were. Their Methods text, Samples tab and grid choices in the forms do not change.
 
 ## 23/12/2026 (version 0.1.221)
-- Grid boxes: **Clear** on a box's row and in its window says the box is finished with. Its sample, grid type, glow discharge, freezing device and four grid positions go back to a new box's, and the box can be used again. Nothing is deleted: the **Clearings** section keeps what the box held, with the date, time and who cleared it. See [Clearing a box](cryoem/gridboxes#clear).
+- Grid boxes: **Clear** on a box's row and in its window says the box is finished with. Its sample, grid type, glow discharge, freezing device and four grid positions go back to a new box's, and the box can be used again. Nothing is deleted: the **Clearings** section keeps what the box held, with the date, time and who cleared it. See [Clearing a box](cryoem/gridboxes#clear). (From version 0.1.237 Clear takes off the sample only.)
 
 ## 23/12/2026 (version 0.1.220)
 - Grid boxes and Storage: the 4 clipped grid box is now drawn, with four pockets in 2 rows of 2 and its name under the drawing, also in the places of a puck. The drawing is not yet measured from the real box. Needs MFF-core 0.1.437. See [Grid boxes](cryoem/gridboxes#clipped4-diagram).
