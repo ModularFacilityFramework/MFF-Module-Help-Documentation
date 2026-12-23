@@ -1,10 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 ## 18/12/2026
+- Making or changing a booking now opens in a window over the page (**Save**, or **Cancel**, the × or Escape to close without saving). **My bookings** has a search box above the Coming and Past lists. The Week, Day and My bookings tabs use MFF's standard tab look.
 - The Bookings page has the project picker at the right end of the tab row. The project chosen there is the project of a new booking, and **All my projects** on My bookings shows your bookings for every project.
 
 ## 18/12/2026

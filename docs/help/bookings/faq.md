@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 ## Can I book an instrument here? {#can-i-book}
@@ -20,4 +20,7 @@ In the MFF menu. If you do not see it, ask facility staff.
 No. A booking reserves the time on the calendar. It does not lock the equipment's computer.
 
 ## Why can I not book at a time? {#why-not}
-The time may be taken by another booking, may already have started, or facility staff may have made the equipment unavailable then (the calendar shows **Unavailable** and the reason).
+The time may be taken by another booking, may already have passed, or facility staff may have made the equipment unavailable then (the calendar shows **Unavailable** and the reason). You also cannot book without a project: see the next question.
+
+## Why does it say I need a project? {#project-needed}
+Every booking belongs to a project, and you can only book for a project you can write to. If you have none, ask for a project first. Bookings made before projects were required show **No project** and can stay as they are.
