@@ -1,8 +1,13 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.226)
+- Search boxes and tab bars now look and work the same as in the other modules (they are the facility-wide ones). **Search tools**, **Search skills** and **Search chats** are the same kind of box, filter as you type and are kept for you. In tables, a search matches every word you type, in any order, ignoring capitals and accents.
+- The score strip of a rotation record is now the facility-wide bar graph: same bars, flags and click-to-go-to-the-view.
+- Needs MFF-core 0.1.414.
 
 ## 18/12/2026 (version 0.1.222)
 - Every table longer than 8 rows has a **Search this table** box above it, which filters as you type over every column and is kept for you. The Benchmark question list has **Search the questions** from 9 questions.

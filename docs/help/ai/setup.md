@@ -1,7 +1,7 @@
 ---
 title: Setup
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
 
 The Setup sub-tab of the AI tab is for the people who run the AI. Only people the facility has given the page "Setup" see it. Changes apply to everyone at once. The sub-tab you were on is kept if you leave the page or reload it.
@@ -9,8 +9,14 @@ The Setup sub-tab of the AI tab is for the people who run the AI. Only people th
 **Search and windows.** Every table longer than 8 rows (Training records, examples and dataset versions, Usage, Model catalogue, Safety events, Switch log, and the history tables of Tools and Skills) has a **Search this table** box above it. It filters as you type, over every column, and shows "n of m". What you typed is kept when you leave the page and when you reload. The Benchmark question list has **Search the questions** the same way, from 9 questions. Adding and editing open in a window over the page. **Save** closes it. **Cancel**, the × and Escape close it without saving. Text you have half typed is kept if you leave the page or reload.
 
 ## Model {#model}
-Which AI model is loaded and how it is doing: what it can do, how long a conversation it accepts, memory and load.
-- **Switch** loads another model. The AI is unavailable for everyone for a few minutes while it switches; a banner tells people.
+Which AI model is loaded and how it is doing. The page has four parts that open and close; which are open is kept for you.
+- **Loaded model**: what it can do, how long a conversation it accepts, memory and load. **Refresh** checks the model again.
+- **Models available on the server**: the catalogue, with search over its columns.
+- **How each model answers**: choose a model, then change the instruction given to it before every conversation, **Creativity (temperature)**, **Word choice (top_p)** and **Word choice (top_k)**. An empty number means the model's own default. **Save** applies it from the next question; **Discard changes** drops what you typed; **Reset to default** goes back to the module's values.
+- **Technical: how the model was started**: the start command of the model server, for the people who run it.
+
+**Switch the model** loads another one. The AI is unavailable for everyone for about 2 to 3 minutes (about 10 the first time a model starts at a new length); a banner tells people. Choose the model, then **Switch**. While answers are running the button reads **Switch when running answers finish**; **Stop them and switch now** ends those answers first. **Cancel the switch** stops a switch that is under way. The live log of the switch is shown while it runs.
+
 - The models you can switch to:
   - **Qwen3.6 27B**: the default. It sees images, uses tools and can think before answering.
   - **Qwen4 35B-A3B**: newer and much faster, above all when it thinks. It also sees images, uses tools and thinks.
@@ -19,10 +25,9 @@ Which AI model is loaded and how it is doing: what it can do, how long a convers
   The model in use is shown beside the chat.
 - **Switch** and the benchmark's **Run** are only for people the facility has given the page "Switch the AI model and run benchmarks (on Setup)" on MFF's Access page. Administrators and developers always have it. Everyone else on Setup sees the model, but cannot switch it.
 - **History of switches** is below the switch.
-- **Refresh** checks the model again.
 
 ## Benchmark {#benchmark}
-A set of test questions to compare models. **Add a question** (above the list) and **Edit** on each row open a window. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. While a benchmark runs, questions from people wait.
+A set of test questions to compare models. **Add a question** (above the list) and **Edit** on each row open a window. Run it on the loaded model, score each answer from 1 to 5, and download the results as CSV. Choose the models and **Think first**, then **Run** (it reads **Run when running answers finish** while people are being answered); **Cancel** stops a run. The results table shows each model's answers, checks passed, score, speed and first-word time, with a **Speed** bar graph. **Show the answers** lists every answer under its question. **Hide model names until all answers are scored** (people who may run benchmarks) shows 'Answer A, B, ...' so that your score is not swayed by the name. The question list has **Search the questions** from 9 questions, and a tick box on each question to use it or not. While a benchmark runs, questions from people wait.
 
 **Live skills (camera).** Tests the skills the AI uses with an instrument's live camera, for example centring the
 beam spot on the microscope screen.
@@ -72,7 +77,7 @@ Nothing asks "are you sure". Install downloads nothing.
 
 Click a tool's name to open its details under the row: what it does, an example question, what it can see, what it needs, whether it is a service or direct access, and which roles may use it (tick roles to restrict it).
 
-Every column sorts up or down with its two buttons. The search, the filters, the sort and the rows you opened are kept for you.
+Every column sorts up or down with its two buttons. **Search tools** finds a tool as you type, over its name, what it does and its example. **Show** (All / Installed / Not installed) and **Source** (all, built into the module, or one tool server) narrow the list. The search, the filters, the sort and the rows you opened are kept for you.
 
 "What the AI can do" at the top starts closed: click it to see what is tested, done or planned.
 
@@ -104,7 +109,7 @@ The text that tells the AI who it is, what its field is, what to decline and the
 
 ## Skills {#skills}
 Skills are short written instructions the AI follows for one kind of task.
-- **New skill** and **Edit** open the skill editor in a wide window (it was a box above the list): tag, level, command, when to use, example requests, SKILL.md and reference files, and the history of versions. Write a new skill, or edit, test, switch on or off an existing one. A skill can have a shortcut command and say when to use it, with example requests; the AI reads these to choose skills.
+- **Search skills** (above the list) finds a skill as you type, over its name and when the AI uses it. Beside it, a tag filter and **Show** (all, on, off) narrow the list. What you typed is kept for you. **New skill** (above the list) and **Edit** on each row open the skill editor in a wide window: tag, level, command, when to use, example requests, SKILL.md and reference files, and the history of versions. **+ Reference file** adds a file; each file has its own tab. **Save** closes the window; **Cancel**, the × and Escape close it without saving, and half-typed text is kept. A skill can have a shortcut command and say when to use it, with example requests; the AI reads these to choose skills. You can also switch a skill on or off, or delete it (a permanent delete asks first).
 - **Add** brings in a ready-made skill that comes with the module. **Update** appears when the module has a newer text of a skill you already have.
 - A yellow note above the list, and "n tools missing" under a skill's state, show when a skill that is on needs tools that are not installed or are switched off. Install and switch them on in **Setup → Tools**: a skill never switches tools on by itself.
 - **History** keeps every saved version of a skill, and can restore one.
@@ -126,13 +131,25 @@ CryoEM's **Write with AI** needs the skill cryoem-methods (/methods) and two too
 <!-- /staff -->
 
 ## Safety {#safety}
-The safety check on questions and answers: its settings, how many checks of each kind were made, and the questions and answers it stopped.
+The safety check on questions and answers, and what it has stopped. People who may change it are administrators and developers.
+- **Settings**: the guard for the Standard level, the guard for the Advanced level, what to do when the guard does not answer (refuse, or answer without it), the scope check, the output scan, and **Server names to hide** (extra names replaced by '[hidden]' in answers to Standard users). **Save** applies them; unsaved text is kept.
+- The guard's state: its model, and whether it is answering.
+- **Period** (1, 7 or 30 days): the average and longest delay the checks add to an answer, by level.
+- **Checks by kind** (open or closed): how many checks of each kind were made and their results.
+- **Questions and answers stopped** (open or closed): the last 50, with when, who, which check and the category. It never holds the text of a question or an answer.
 
 ## Limits {#limits}
-How much the AI may do: answers at the same time, queue length, questions per person, answer length, tool steps per answer, waiting times, file sizes, storage per person, and how long deleted chats are kept. Each limit shows its default and allowed range. Changed values are highlighted until you save them.
+How much the AI may do. Every row shows the allowed range and the default, a note on what it does, and **Reset to default**. Changed values are highlighted until you press **Save**; **Discard changes** drops them. They apply within a few seconds, with no restart; answers already running keep the limits they started with.
+- Answers at the same time (everyone, and one person), queue length, questions per person and the time window they are counted over.
+- Background jobs from other programs (Nucleo): how many at the same time, the queue length and the longest wait. They start only when no chat question is waiting.
+- Answer length (also when thinking), tool rounds and tool uses per answer.
+- Waiting times: for the first word, the longest pause inside an answer, and the longest answer.
+- Question length, file size, image size and files per question.
+- Storage per person (chats and uploads together) and how long deleted chats are kept.
+Only administrators and developers can change them.
 
 ## Usage {#usage}
-How much the AI is used.
+How much the AI is used. Choose the **Period**. The page says how many answers, for how many people and how many tokens were written, how many answers are running or waiting now, how much storage chats and uploads use, and how many tokens the model server has written since the model started (the difference from MFF's own count is benchmarks, other programs and people who use the server directly). The table shows, for each day and model: answers, people, tokens read and written, the time to the first word, the average answer time, the longest wait, and how many answers were stopped or ended with an error.
 
 ## Training bank {#trainingbank}
 This is the folder where the training-data bank keeps its examples and dataset versions. The default is a folder on the facility's large data storage. The AI backend must be able to write there: the status shows "ready", or why it is not.
