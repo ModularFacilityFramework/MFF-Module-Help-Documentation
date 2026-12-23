@@ -9,6 +9,9 @@ updated: 19/12/2026
 - If Doppio cannot start, the page says why. Open the page again to start it.
 - The status line, the Started and Ended times and the note about updating MFF and **Reload Doppio** are gone.
 
+## 18/12/2026 (version 0.1.94)
+- Doppio now finds RELION 5.0 and the facility's other programs (Phenix, CTFFIND, MotionCor2, Gctf, ResMap, crYOLO, Topaz, cryoDRGN) for everyone, and jobs use the facility's queue settings.
+
 ## 18/12/2026 (version 0.1.92)
 - No more one-time link of your account: **Start Doppio** just starts it.
 - Doppio's jobs go to SLURM, with **Partition** and **GPUs** choices.

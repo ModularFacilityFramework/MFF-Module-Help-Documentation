@@ -1,7 +1,7 @@
 ---
 title: The Doppio page
 audience: all
-updated: 19/12/2026
+updated: 23/12/2026
 ---
 
 Here you work in your own Doppio. People who have been given **Doppio setup** also see a second tab of that name.
@@ -40,7 +40,9 @@ Open the Doppio page again to start it again.
 If Doppio cannot start, the page tells you why in plain words.
 - Doppio is not set up on this server: tell facility staff.
 - You have no account on the server (the message names the account): ask facility staff. The same if a message says MFF is not allowed to run Doppio for you.
-- "Doppio did not start.", or Doppio has stopped: open the Doppio page again to start it. If it fails again, send facility staff the message the page shows.
+- "Doppio could not be started: ..." (followed by the reason), "Doppio is no longer running.", or another message that Doppio has stopped: open the Doppio page again to start it. If it fails again, send facility staff the message the page shows.
+- Doppio is not started by an MFF that runs as root: tell facility staff.
+- The message "Only you, in the Doppio module itself, can start, open or stop your Doppio": Doppio can only be started by the person themselves, not for or on behalf of someone else. Open Doppio from MFF's menu while signed in as yourself.
 - The Doppio screen stays blank or stops answering: reload the MFF page in your browser. Anything you typed in Doppio and did not save is lost.
 - A message that a file or folder must be changeable by you alone: run `chmod go-w` on the file or folder it names, or ask facility staff.
 - "Missing, invalid or expired ticket", "Open Doppio from its start page" or "Doppio is not running": go back to the Doppio page in MFF.
