@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 18/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.32)
+- The tabs, the campaign list and its messages now use the same look as the rest of MFF. The list has a border and an error shows in a red box. Nothing else changes.
 
 ## 18/12/2026 (version 0.1.29)
 - XCHEM is now a tab inside MX, next to CrystalEye.
