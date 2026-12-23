@@ -19,7 +19,8 @@ None of the variables below are declared `"required": true` in the manifest - th
 | `SLURM_ADMIN_USER` | `root` | OS user the node-recovery resume command runs as, via local `sudo -u` - see "Node recovery" below. Set to a dedicated non-root Slurm operator account instead if preferred, or `""` (empty) to run as the backend's own OS user with no sudo hop at all |
 | `SLURM_BIN_SACCTMGR` | `sacctmgr` | Override if not on PATH - used by the external API's Slurm-access gate (see below) |
 | `SLURM_BIN_SACCT` | `sacct` | Override if not on PATH - used by the external API's job-status route |
-| `SLURM_BIN_SCANCEL` | `scancel` | Override if not on PATH - used only to cancel jobs queued by a version before 0.1.62 |
+| `SLURM_BIN_SCANCEL` | `scancel` | Override if not on PATH - used to cancel a job that has no account of its own to run as: a service job (kind `precompute`) and a job queued by a version before 0.1.62. Also the Resource provider's cancel of pending jobs |
+| `DB_CONNECTION_LIMIT` | `5` | Size of this module's own database connection pool |
 | `SLURM_RESTART_MUNGE_CMD` | `sudo -n systemctl restart munge` | Command run over SSH on a node by Recover to restart munge |
 | `SLURM_ENABLE_NODE_CMD` | `sudo -n systemctl enable slurmd` | Command run over SSH on a node by Recover to enable slurmd at boot |
 | `SLURM_SLURMD_LOG_PATH` | `/var/log/slurm/slurmd.log` | Path on a node whose tail Recover reads when the node is still unhealthy |
@@ -162,7 +163,9 @@ Every write:
 
 HTTP routes (all under `/api/slurm`, administrator only):
 - `GET /admin/users`, `/admin/accounts`, `/admin/runtime`, `/admin/audit`
-- `POST /admin/users/{add-to-account,default-account,limits,block,unblock}`, `/admin/accounts`, `/admin/accounts/limits`, `/admin/partitions/update`, `/admin/nodes/{drain,resume}`
+- `POST /admin/users/{add-to-account,default-account,limits,block,unblock}`, `/admin/accounts`, `/admin/accounts/limits`, `/admin/partitions/update`, `/admin/nodes/{drain,resume,accept}`
+- `POST /admin/nodes/accept` (Runtime tab "Accept"): body `{ node, accepted }`; `accepted: true` leaves a node that is out of service out of the daily report while its state and reason stay the same, `false` puts it back; 404 for an unknown node, 400 if the node is not out of service; nothing changes on the cluster; audit actions `node_accept`, `node_unaccept`; table `slurm_report_accepted`.
+- This module's own (non-admin) routes under `/api/slurm`, each needing the page named in brackets (read for GET, write otherwise): `POST /restart/node/:nodeName`, `/restart/nodes`, `/restart/master`, `/restart/all` [runtime] (SSH restart of one node, all nodes, the controller, or all nodes then the controller; 200 when every step worked, else 502; every attempt is a row of `slurm_restart_log`); `GET /logs/controller` [logs] (the last SLURM_LOG_TAIL_LINES lines of slurmctld's log as a text download, named slurmctld-<dd-MM-yyyy...>.log; 502 if SSH is not set up); `GET /gpu-models`, `POST /gpu-models` `{ model, memoryGb }` (insert or update), `DELETE /gpu-models/:model`; `GET /resource-profiles`, `POST /resource-profiles` `{ gpuCount, partition, gres, cpusPerTask, mem, time }` (all required; insert or update), `DELETE /resource-profiles/:gpuCount` [job_profiles] (tables `slurm_gpu_model`, `slurm_resource_profile`; the Job Profiles tab's two add forms are core Dialogs since 0.1.95).
 - `GET /config/files`, `/config/changes`, `/config/changes/:id`
 - `POST /config/preview`, `/config/apply`, `/config/changes/:id/rollback`
 
@@ -227,12 +230,32 @@ The finance module records GPU allocations: a core group, a number of GPUs, star
 - The daily run acts as the last administrator who saved the settings or pressed "Sync now" (`callModuleAsUser` needs a user). If that user is no longer an active administrator, the run log reports the refusal: open the tab and press "Sync now" to set a new one.
 
 **Routes** (all `/api/slurm`, administrator only):
-- `GET /admin/allocations`: the view (groups, lines with active/upcoming/ended state, next change date, the account's current quota, mapping status, the finance error if any, last runs)
+- `GET /admin/allocations`: the view (the sync result also lists `members`, see "GPUs from Finance are not typed in Slurm"; groups, lines with active/upcoming/ended state, next change date, the account's current quota, mapping status, the finance error if any, last runs)
 - `POST /admin/allocations/mapping` `{ groupId, groupName, account|null, ignored }`
 - `POST /admin/allocations/settings` `{ autoEnabled, syncHour }`
 - `POST /admin/allocations/sync` `{ dryRun }`
 
 **Logging.** Every account change is one row in the Audit tab (category `allocation`, action `allocation_apply`: the GPU quota before and after, the lines used, the exact `sacctmgr` command, the result). Mapping and settings changes are logged too (`allocation_mapping`, `allocation_settings`). Every sync attempt is also a row in `slurm_allocation_run`, shown as "Last run" in the tab. New tables: `slurm_group_account`, `slurm_allocation_settings`, `slurm_allocation_run` (installed by the module Update).
+
+## GPUs from Finance are not typed in Slurm
+
+(0.1.101 and 0.1.102.) An account counts as Finance-owned when a Finance group is mapped to it (stored mapping in `slurm_group_account`, or the group and the account have the same name). `allocations.managedAccounts()` works this out and keeps the answer 30 seconds. When Finance cannot be asked, only the stored mappings count and the answer carries `financeError`.
+- `POST /admin/accounts/limits`: a change of the `gres/gpu` entry of Group TRES of a Finance-owned account answers `409 { success: false, error: "GPUs come from Finance", message }`. Other entries of Group TRES and every other limit still save. An account whose group has no active line in Finance, or when Finance is unreachable, is not Finance-owned for this check.
+- `GET /admin/accounts` also returns `financeGroups` (`{ account: [group names] }`) and `financeError` (null, or why Finance could not be asked). The tab shows "GPUs from Finance: <group>" and a note in the Limits window.
+- Member cap (0.1.102): no member may have more GPUs than the account's Finance figure. The cap of an account is the lowest Finance figure along the account and the accounts above it (sub-accounts share their parent's group). `POST /admin/users/add-to-account` (field `gpuQuota`) and `POST /admin/users/limits` (the `gres/gpu` of `limits.grpTres`) with a number above the cap answer `409 { success: false, error: "More than the group has", message }`. Where Finance gives no figure, or cannot be asked, nothing is refused. `GET /admin/users` also returns `memberCaps` (`{ account: cap }`); the forms show it as a note and refuse above it.
+- The sync (`runSync`) also lowers every direct member of a changed account whose own `gres/gpu` is above the account's new figure to that figure. A member with no GPU limit of their own is left alone. Each change is one Audit row (category `allocation`, action `allocation_member`, target `<user> ＠ <account>`, before `{ gpuBefore, gpuAfter, date, trigger }`). The sync result has a new list `members` (`{ user, account, from, to }`; in Preview it lists what would change) and the result message says "N member limit(s) lowered to the group's". Nothing is lowered when Finance cannot be asked or has no lines (the sync changes nothing then).
+
+## GPU limit check at submission
+
+(0.1.100.) A job that asks for more GPUs than its user or group may use at once is refused when it is submitted, with a plain message (for example "Refused: this job asks for 4 GPUs, but group labA may use at most 3 GPUs at once. Ask for 3 or fewer."), instead of waiting for ever. slurmctld's `job_submit.lua` cannot ask sacctmgr, so this module writes the limits to `<SLURM_CONF_DIR>/gpu_limits.lua` on the controller (same way as the Config tab writes slurm.conf: SSH, SLURM_CONF_WRITE_CMD with the exact path) and the rule `gpu_refusal()` (deploy/job_submit_gpu_check.lua in the module's repository) reads it.
+- The file holds, per Slurm user (by Unix user id, from `getent passwd`) and account, the most GPUs one job may ask for and whose limit that is (user, account or a sub-account chain). A limit that is only for one partition is not used.
+- It is written when the backend starts (after 30 seconds), whenever Slurm accounting is changed from MFF (Users, Accounts, Allocations sync), and every 10 minutes (to pick up changes made by hand with sacctmgr), and only when its content differs from the last write. When the limits cannot be read, the old file stays. The backend log says "GPU limits file ... not written" when it cannot be written.
+- The rule never refuses when anything is unknown: the file is missing, the user or account is not in it, no limit applies, or the request cannot be read. Deleting `gpu_limits.lua` or removing the `gpu_refusal` lines from `job_submit.lua` switches the check off.
+- Install (root, once; the steps are in deploy/INSTALL.md of the repository): a sudoers line for the SSH user on the controller, `slurm ALL=(root) NOPASSWD: /usr/bin/install -m 0644 /dev/stdin /etc/slurm/gpu_limits.lua`, and the `gpu_refusal` call at the start of `slurm_job_submit` in /etc/slurm/job_submit.lua (check with `luac5.4 -p`; slurmctld rereads the file, no restart). Test: `sbatch --test-only --gres=gpu:99 --wrap=true` as a user with a limit prints the refusal.
+
+## Daily report and job states for other modules
+
+(0.1.89, 0.1.91.) This module registers its part of core's daily report (`coreApi.registerDailyReport`, area `computing`): jobs finished and failed on the day, running and waiting jobs, nodes out of service with the reason, jobs per day for the last 7 days; a cancelled or preempted job counts as neither finished nor failed; 5 or more failures of one kind are named as a problem. A node that an administrator accepted (Runtime tab "Accept", table `slurm_report_accepted`) is left out until its state or reason changes. It also registers `coreApi.registerJobStates`, which core hands to other modules' report parts: given job ids it answers how those jobs stand (no user names, job names or paths; at most 1000 ids per call).
 
 ## Page state
 
@@ -437,6 +460,7 @@ A service job is work the facility runs for everyone. The one kind is `"precompu
 - `workDir` is `<library>/precompute-runs/run-<n>-batch-<n>` (0.1.68 on), given by its real path, holding `submit.sh`.
 - The job does not run as the sender. Which account runs it, its environment, and what the folders must satisfy: see the internal notes.
 - No partition or CPU limit is added to the script's own.
+- A service job is cancelled directly with SLURM_BIN_SCANCEL (also with `pendingOnly`: `scancel --state=PENDING`), no launcher is involved.
 
 Answers are as for other jobs. Reasons for a refusal: `403` `caller_not_allowed`, `workdir_not_allowed`, `service_folder_unsafe`; `400` `bad_kind`, `bad_script`, `bad_output_file`; `503` `service_not_configured`; `409` `slurm_timeout` (the job may be queued: do not resend by itself).
 

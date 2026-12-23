@@ -1,7 +1,7 @@
 ---
 title: What's new
 audience: all
-updated: 21/12/2026
+updated: 23/12/2026
 ---
 
 ## 21/12/2026 (version 0.1.102)
@@ -12,6 +12,15 @@ updated: 21/12/2026
 
 ## 21/12/2026 (version 0.1.100)
 - A job that asks for more GPUs than its user or group may use at once is now refused when it is sent, with a message that says how many it may ask for, instead of waiting for ever.
+
+## 18/12/2026 (version 0.1.99)
+- The tab bars (the pages' tabs, Day/Month/Year on Stats, and the files on Config) now look like the tabs everywhere else in MFF.
+
+## 18/12/2026 (version 0.1.96)
+- Long lists have a search box above them: Users (both lists), Nodes on the Monitor tab when there are more than 8, Nodes on the Runtime tab, Accounts, the groups on the Allocations tab, the Audit tab and the Config history. What you type is kept for next time. The filter box that was on the Users tab is gone; use the search box.
+
+## 18/12/2026 (version 0.1.95)
+- **Add GPU model...** and **Add profile...** on the Job Profiles tab open a window instead of a row at the end of the table.
 
 ## 17/12/2026 (version 0.1.91)
 - **Add user...** on the **Users** tab has a person picker.
