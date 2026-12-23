@@ -1,8 +1,11 @@
 ---
 title: What's new
 audience: all
-updated: 08/12/2026
+updated: 23/12/2026
 ---
+
+## 23/12/2026 (version 0.1.51)
+- The sub-tab row now uses MFF's one tab style, the same font and size as every other tab in MFF. Nothing else changed: Scouteum is still not connected to the instrument.
 
 ## 08/12/2026 (version 0.1.41)
 - The **Page Access** sub-tab is gone. Who can open Scouteum is now set only in MFF's **Access** page, like every other part of MFF, and everyone who can open it sees all of its sub-tabs.
