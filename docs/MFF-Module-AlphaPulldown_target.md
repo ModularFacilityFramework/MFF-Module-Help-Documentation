@@ -1,6 +1,6 @@
 # MFF-Module-AlphaPulldown: Bait tab
 
-Module `alphapulldown` 0.1.35. Step 1 of the new workflow (Bait -> Candidates -> pairing -> prediction -> ranked summary). The Bait tab defines the protein or complex the bait is. It is saved as a draft at any time (valid or not) and confirmed explicitly. The Candidates tab is locked until the selected bait is confirmed; picking candidates is built (0.1.60). Pairing and prediction are not built yet.
+Module `alphapulldown` 0.1.183 (23/12/2026). Step 1 of the workflow (Bait -> Candidates -> features -> Screen -> Modelling -> Summary; every step is built, see `MFF-Module-AlphaPulldown_overview.md`). The Bait tab defines the protein or complex the bait is. It is saved as a draft at any time (valid or not) and confirmed explicitly. The Candidates tab is locked until the selected bait is confirmed.
 
 **Naming (from 03/12/2026, module 0.1.35).** In a pulldown the protein of interest is the **bait** and the list screened against it is the **candidates** (Yu et al. 2023; Molodenskiy et al. 2025). What was called "Target" is now **Bait** (the tab, the selector, the button texts, the "bait chains"). What was called "Baits" (the proteins picked from the bait's genome) is now **Candidates**. This file keeps its name, `MFF-Module-AlphaPulldown_target.md`. In code and storage the Bait is still called "target" and the Candidates tab "baits", because renaming them would need migrations and would lose saved selections. These stay as they are:
 - the tab keys `target` and `baits` (also the page-access keys);
@@ -21,7 +21,7 @@ Words: bait = the protein or complex of interest (one or more chains). Candidate
 
 ## Genome and the check of each chain
 - Since v0.1.40 there is no separate genome step. The genome is taken automatically from the proteome cross-reference of the **first UniProt chain** (a reference proteome first, then the strain's, then the taxon's). If the entry has no proteome, the tab says so.
-- Chains are checked before saving. A proteome missing from the library downloads automatically, with progress, at every size (no confirmation since 0.1.44).
+- Chains are checked before saving. A proteome missing from the library is downloaded automatically, with progress, at every size, only when the person is staff (since 0.1.75); anyone else sees "Only staff can download a proteome into the shared library. Ask staff to add it."
 - The user can still change the genome by hand, by typing an organism name, taxon id or proteome id (UP...). The change is recorded in the history and in the methods text.
 - What was typed and how the genome was chosen are recorded, plus the proteome record as UniProt had it (organism, taxon, type, strain, genome assembly, BUSCO, modified date).
 - Each chain is checked against the genome on every save (and on "Check again"):
@@ -35,13 +35,13 @@ A complex with two or more different chain sequences is chimeric when any chain 
 ## 3D model (optional)
 - Sources: PDB entry (files.rcsb.org, mmCIF), AlphaFold DB (alphafold.ebi.ac.uk, by UniProt accession), a model predicted with ABCFold (uploaded; picking directly from ABCFold jobs waits for an ABCFold API), or any mmCIF/PDB upload.
 - The file is read (mmCIF via the ciftools library, PDB via a small reader), its protein chains' sequences are extracted and matched to the bait's chains (identical / chain is part of the model chain / model chain shorter / similar / none, with identity and coverage). A fetched or uploaded model becomes the selected model; the user checks the match and accepts it, or removes it.
-- Stored in the user's workspace at module-AlphaPulldown/P<n>/targets/T<id>/model.cif|pdb, with SHA-256, size, source, id, version (AlphaFold DB: v<n>; PDB: last revision date), and fetch date. It is not used for folding (bait and candidates are co-folded).
+- Stored in the user's workspace at module-AlphaPulldown/P<n>/targets/T<id>/model.cif|pdb, with SHA-256, size, source, id, version (AlphaFold DB: v<n>; PDB: last revision date), and fetch date. It is not used for folding (bait and candidates are folded together in the Screen).
 
 ## Confirming
 Needs: at least one chain, a genome, and acceptance of the model if one is loaded. All chains are re-checked first. Changing the chains or genome of a confirmed bait, or its model, reopens it as a draft and clears the chimera acknowledgement; a rename does not.
 
 ## Who sees it
-Who may see a bait is who may see its Science project (core's `coreApi.projects`, asked on every request): read access reads; write access is needed to change anything; an archived project is read-only; no access answers `404`; Science unavailable answers `503`. Anyone with write access can change any bait of the project (the bait shows who made it).
+Who may see a bait is who may see its Science project (core's `coreApi.projects`, asked on every request): read access reads; write access is needed to change anything; an archived project is read-only; no access answers `404`; Science unavailable answers `503`. Anyone with write access can change any bait of the project (the bait shows who made it). Everyone who may read the project sees every bait in it (`services/staffView.js`); administrators and developers may change and delete every user's baits.
 
 ## Record for the methods
 The tab shows a methods paragraph built from what was recorded (UniProt accessions with release and date, sequence edits, genome and assembly, the protein sets used (release, all or reviewed, canonical or isoforms; 0.1.38), which chains were confirmed, chimera acknowledgement, model source/id/version/date, confirmation date) and a history. Unrecorded facts are left out, never guessed. Events table: saved, checked_against_genome, reopened, chimera_acknowledged, confirmed, model_loaded, model_accepted, model_removed.
