@@ -1,10 +1,10 @@
 # Help & documentation: the facility wiki
 
-How the module `help` connects MFF to the facility's MediaWiki (module version 0.1.605, core v0.1.322 or later). Code: `backend/lib/wiki/`, `backend/routes/wikiRoutes.js`, `frontend/components/Wiki*.js`.
+How the module `help` connects MFF to the facility's MediaWiki (module version 0.1.605, core v0.1.322 or later). Code: `backend/lib/wiki/`, `backend/routes/wikiRoutes.js`, `frontend/components/Wiki*.js`. The module as a whole: `MFF-Module-Help_overview.md`.
 
 ## Setup
 
-Three values in core's one `App_backend/.env` (written by whoever runs the deployment), read through `coreApi.getModuleConfig()`:
+These values in core's one `App_backend/.env` (written by whoever runs the deployment), read through `coreApi.getModuleConfig()`:
 
 | Key | Value |
 |---|---|
@@ -27,7 +27,7 @@ The service account needs the grants to read, edit, create, move (with subpages)
 - **Never written:** pages not on that list, `/Notes` pages, facility pages.
 - **Edit summary:** `MFF docs <short hash> <commit subject>`, marked as a bot edit.
 - **Result:** saved in `help_wiki_state` (`last_run`, and `last_commit` when nothing failed); returned to core as `{ message, failed: [{ item, error }] }`. The first run writes every file (about 250 pages, a few minutes).
-- **Articles:** the facility wiki is the only place for articles. "Write articles" and its tables were removed in 0.1.632; at start-up the module drops `help_articles` and `help_article_modules` if they are still there and empty (a non-empty one is left and logged).
+- **Articles:** facility articles (procedures, policies) live on the facility wiki only. Longer how-it-works articles are files in `docs/knowledge/`, not on the wiki (`MFF-Module-Help_knowledge-base.md`). "Write articles" and its tables were removed in 0.1.632; at start-up the module drops `help_articles` and `help_article_modules` if they are still there and empty (a non-empty one is left and logged).
 
 ### Conversion
 
